@@ -417,6 +417,7 @@ pub fn View.on_wheel<Msg>(mut v: View<Msg>, move msg: Msg) { v.on(EVENT_WHEEL, m
 pub fn View.on_scroll<Msg>(mut v: View<Msg>, move msg: Msg) { v.on(EVENT_SCROLL, move msg) }
 pub fn View.on_copy<Msg>(mut v: View<Msg>, move msg: Msg) { v.on(EVENT_COPY, move msg) }
 pub fn View.on_select<Msg>(mut v: View<Msg>, move msg: Msg) { v.on(EVENT_SELECT, move msg) }
+pub fn View.on_context_menu<Msg>(mut v: View<Msg>, move msg: Msg) { v.on(EVENT_CONTEXT_MENU, move msg) }
 
 pub fn View.has_events<Msg>(v: View<Msg>) -> bool { !v.bindings.is_empty() }
 

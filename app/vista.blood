@@ -82,6 +82,7 @@ priv fn vv_sello(mut v: web.View<Msg>, clase: str, t: str, msg: Msg) {
 pub fn dibujar_vista(s: S, mut v: web.View<Msg>) {
     v.div { v =>
         v.class(match s.etapa { .Portada => "app en-portada", .Armado => "app en-armado", .Libre => if s.en_micro() { "app en-libre en-micro" } else { "app en-libre" } })
+        v.on_context_menu(.Menu(false))
         vv_tintas(mut v)
         v.canvas { v =>
             v.id("lienzo")
@@ -94,6 +95,7 @@ pub fn dibujar_vista(s: S, mut v: web.View<Msg>) {
             v.on_pointer_leave(.Fuera)
             v.on_lost_pointer_capture(.PierdeCaptura)
             v.on_wheel(.Rueda)
+            v.on_context_menu(.Menu(true))
         }
         if s.sin_gl {
             v.div { v =>

@@ -173,6 +173,21 @@ test "La pinza termina sin seleccionar y un arrastre cancelado no deja inercia" 
     assert s.vel_y == 0.0f32 && s.dedos.len() == 0 && s.toque_accion != 1
 }
 
+test "El menú del navegador solo se calla tras un arrastre con el botón derecho" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.etapa = .Libre
+    s.w = 1600.0
+    s.h = 900.0
+    let _ = s.puntero(.Abajo, "800,400,800,400,1600,900,1,2,0", mut c)
+    assert s.pan && s.sin_menu
+    let _ = s.puntero(.Arriba, "300,400,300,400,1600,900,1,0,0", mut c)
+    let _ = s.menu(false, mut c)
+    assert !s.sin_menu
+    let _ = s.puntero(.Abajo, "800,400,800,400,1600,900,1,1,0", mut c)
+    assert !s.pan && !s.sin_menu
+}
+
 test "Un archivo que se rinde deja su lugar en la cola al siguiente" {
     let s = s_nuevo("v1")
     let c = web.Cmds.new<Msg>()
