@@ -84,6 +84,7 @@ pub fn S.soltar_gpu(mut s: S) {
     s.gl = false
     s.compilado = false
     s.luz_lista = false
+    s.luz_pedida = false
     s.fab = fabrica_nueva()
     s.fab_lista = false
     s.pelo_listo = false
@@ -283,7 +284,11 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     let g = web.GpuBuf.new()
     if s.sin_gl || s.sin_contexto { return sucio }
     if !s.gl { s.iniciar_gpu(mut g) }
-    if !s.fab_lista { if s.fab.avanzar(9) { s.fab.subir(mut g); s.fab_lista = true; sucio = true } }
+    else {
+        if s.pw == 0 { s.medir(mut g) }
+        else if !s.luz_pedida { s.compilar_luz(mut g) }
+    }
+    if !s.fab_lista { if s.fab.avanzar(6) { s.fab.subir(mut g); s.fab.soltar(); s.fab_lista = true; sucio = true } }
     if s.pelo_crudo.len() > 0 {
         let p = std.mem.replace(mut s.pelo_crudo, [])
         s.subir_pelo(p, mut g)
@@ -294,7 +299,8 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     if espera { s.velo_meta = 0.0 }
     if s.cargas.len() > 0 && !espera {
         let c = std.mem.replace(mut s.cargas, [])
-        let cupo: u32 = if s.etapa == .Portada { 26000u32 } else { 12000u32 }
+        let en_vert = c[0].fase == 2
+        let cupo: u32 = if !s.compilado { 85000u32 } else if s.etapa == .Portada { if en_vert { 48000u32 } else { 85000u32 } } else { if en_vert { 22000u32 } else { 42000u32 } }
         if c[0].fase == 0 && c[0].sin_empezar() {
             if c[0].grupo == G_MICRO { s.micro_en_gpu = 0 }
             s.listo[c[0].grupo.to_u64()] = false
@@ -344,6 +350,7 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     if s.compilado && s.fab_lista {
         if activo || s.vivo || luz || s.tablas_sucias || s.sombra_sucia || s.acum < MAX_ACUM || w * h < 1.0f32 {
             s.dibujar(mut g, mueve || anima, forma || (s.vivo && !mueve))
+            if s.cuadro == 2u32 { cmds.set_style_sel("#lienzo", "opacity", "1") }
             if activo { s.ritmo(dtm) }
         }
         if s.pide_toque && !s.espera_toque && !(s.dedos.len() > 0 && s.toque_accion == 0) { s.tocar(mut g, 5) }
@@ -535,7 +542,6 @@ pub fn S.responder(mut s: S, m: str, mut cmds: web.Cmds<Msg>) -> bool {
     if p[0] == "n" { s.sin_gl = true; s.aplicar_idioma(mut cmds); return true }
     if p[0] == "r" {
         s.compilado = true
-        cmds.set_style_sel("#lienzo", "opacity", "1")
         if p[1] == "2" { s.luz_lista = true; s.acum = std.num.min(s.acum, 6u32); s.reposo = 0 }
         s.armar(mut cmds)
         return true

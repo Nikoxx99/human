@@ -61,9 +61,6 @@ pub fn S.iniciar_gpu(mut s: S, mut g: web.GpuBuf) {
     g.create_program(P_FINAL, ll, glsl_final_f())
     g.create_program(P_TOQUE, ll, glsl_toque_f())
     g.programs_ready(REQ_PROG)
-    // la luz completa tarda varios segundos la primera vez; mientras tanto dibuja la ligera
-    g.create_program(P_LUZ, ll, glsl_luz_f())
-    g.programs_ready(REQ_LUZ)
     let nada: [u8; 0] = []
     g.tex(T_INFO, 64, 64, web.GPU_FMT_RGBA32F, web.GPU_NEAREST, false, nada)
     g.tex(T_FICHA, 64, 64, web.GPU_FMT_RGBA8, web.GPU_NEAREST, false, nada)
@@ -84,8 +81,16 @@ pub fn S.iniciar_gpu(mut s: S, mut g: web.GpuBuf) {
     s.tablas_sucias = true
 }
 
+/// Empieza a compilar el programa de luz completa aparte para no frenar los programas ligeros.
+pub fn S.compilar_luz(mut s: S, mut g: web.GpuBuf) {
+    if s.luz_pedida || !s.gl { return }
+    s.luz_pedida = true
+    g.create_program(P_LUZ, glsl_lleno_v(), glsl_luz_f())
+    g.programs_ready(REQ_LUZ)
+}
+
 /// Ajusta los lienzos al tamaño de la ventana.
-priv fn S.medir(mut s: S, mut g: web.GpuBuf) {
+pub fn S.medir(mut s: S, mut g: web.GpuBuf) {
     let area = s.w * s.h
     let q = std.num.min(std.num.min(s.dpr, 2.0f32), std.f32.sqrt(s.tope / std.num.max(area, 1.0f32)))
     let w = std.num.max(2.0f32, std.f32.floor(s.w * q)).to_u32()

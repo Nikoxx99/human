@@ -122,3 +122,9 @@ pub fn Fabrica.subir(f: Fabrica, mut g: web.GpuBuf) {
     g.tex_3d(T_RUIDO, RUIDO_N.to_u32(), f.ruido.view_of())
     g.tex_3d(T_CELDA, CELDA_N.to_u32(), f.celda.view_of())
 }
+
+pub fn Fabrica.soltar(mut f: Fabrica) {
+    f.azar = []
+    f.ruido = []
+    f.celda = []
+}

@@ -85,6 +85,7 @@ function createGpuState(canvas, gl, onContextEvent) {
     gl,
     onContextEvent,
     programs: new Map(),
+    vertShaders: new Map(),
     buffers: new Map(),
     textures: new Map(),
     textures3d: new Map(),
@@ -97,6 +98,7 @@ function createGpuState(canvas, gl, onContextEvent) {
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
     st.programs.clear();
+    st.vertShaders.clear();
     st.buffers.clear();
     st.textures.clear();
     st.textures3d.clear();
@@ -118,6 +120,7 @@ function createGpuState(canvas, gl, onContextEvent) {
 
 function resetObjects(st) {
   st.programs.clear();
+  st.vertShaders.clear();
   st.buffers.clear();
   st.textures.clear();
   st.textures3d.clear();
@@ -146,9 +149,14 @@ function compileShader(gl, type, src) {
 }
 
 // Links without asking for the status, so the driver compiles every program in parallel.
-// `checkProgram` reads it the first time the program is used.
-function linkProgram(gl, vertSrc, fragSrc) {
-  const vs = compileShader(gl, gl.VERTEX_SHADER, vertSrc);
+// Vertex shaders are cached by source string so shared vertex stages compile once.
+// `checkProgram` reads link status the first time the program is used.
+function linkProgram(st, gl, vertSrc, fragSrc) {
+  let vs = st.vertShaders.get(vertSrc);
+  if (!vs) {
+    vs = compileShader(gl, gl.VERTEX_SHADER, vertSrc);
+    st.vertShaders.set(vertSrc, vs);
+  }
   const fs = compileShader(gl, gl.FRAGMENT_SHADER, fragSrc);
   const prog = gl.createProgram();
   gl.attachShader(prog, vs);
@@ -168,7 +176,6 @@ function checkProgram(gl, entry) {
     }
     console.error("blood-gpu: program " + entry.id + " link failed:\n" + (gl.getProgramInfoLog(entry.prog) || ""));
   }
-  gl.deleteShader(entry.vs);
   gl.deleteShader(entry.fs);
   return entry.ok;
 }
@@ -312,7 +319,7 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       const frag = strRef();
       const old = st.programs.get(id);
       if (old) gl.deleteProgram(old.prog);
-      st.programs.set(id, { gl, id, ...linkProgram(gl, vert, frag), checked: false, ok: false, uniforms: new Map() });
+      st.programs.set(id, { gl, id, ...linkProgram(st, gl, vert, frag), checked: false, ok: false, uniforms: new Map() });
       if (st.currentProgram === id) st.currentProgram = null;
     } else if (op === OP_USE_PROGRAM) {
       const id = u();
@@ -404,9 +411,6 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
       if (texEntry) {
         gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texEntry.tex, 0);
-      }
-      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
-        console.error("blood-gpu: framebuffer " + id + " incomplete");
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, prev);
       st.fbos.set(id, { fbo, texId });
@@ -575,8 +579,6 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       });
       if (depth) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, st.textures.get(depth)?.tex ?? null, 0);
       gl.drawBuffers(cols.length ? cols.map((_, k) => gl.COLOR_ATTACHMENT0 + k) : [gl.NONE]);
-      const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
-      if (status !== gl.FRAMEBUFFER_COMPLETE) console.error("blood-gpu: framebuffer " + id + " incomplete 0x" + status.toString(16));
       st.fbos.set(id, { fbo, texId: cols[0] || 0 });
       st.currentFbo = id;
     } else if (op === OP_CLEAR_ALL) {
@@ -677,12 +679,14 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       queueMicrotask(() => st.onMessage?.(line));
     } else if (op === OP_PROGRAMS_READY) {
       const req = u();
-      const pend = [...st.programs.values()]; // only the programs created before this request
+      const pend = [...st.programs.values()].filter((e) => !e.checked);
       const poll = () => {
         if (gl.isContextLost()) return;
         const par = st.ext.par;
         for (const e of pend) {
-          if (!e.checked && par && !gl.getProgramParameter(e.prog, par.COMPLETION_STATUS_KHR)) { setTimeout(poll, 16); return; }
+          if (e.checked) continue;
+          if (par && !gl.getProgramParameter(e.prog, par.COMPLETION_STATUS_KHR)) { setTimeout(poll, 16); return; }
+          checkProgram(gl, e);
         }
         st.onMessage?.("r," + req);
       };

@@ -19,6 +19,13 @@ float sombra(sampler2DShadow t, mat4 M, vec3 p, vec3 N, vec3 L, float radio, int
   for (int i = 0; i < n; i++) { float f = (float(i) + giro.y) / float(n); float an = float(i) * 2.39996; vec2 d = R * vec2(cos(an), sin(an)) * sqrt(f) * radio; s += texture(t, vec3(c.xy + d, c.z + clamp(dot(d, pe), -0.004, 0.004) - uTex.y)); }
   return s / float(n);
 }
+float sombra1(sampler2DShadow t, mat4 M, vec3 p, vec3 N, vec3 L, float radio, vec2 giro) {
+  float nl = dot(N, L); vec4 q = M * vec4(p + N * uTex.x * (1.4 + 2.2 * (1.0 - clamp(nl, 0.0, 1.0))) + L * uTex.x * 0.8, 1.0); vec3 c = q.xyz * 0.5 + 0.5;
+  if (any(lessThan(c, vec3(0.002))) || any(greaterThan(c, vec3(0.998)))) return 1.0;
+  vec3 X = vec3(M[0].x, M[1].x, M[2].x), Y = vec3(M[0].y, M[1].y, M[2].y), Z = vec3(M[0].z, M[1].z, M[2].z); vec3 pn = vec3(dot(X, N) / dot(X, X), dot(Y, N) / dot(Y, Y), dot(Z, N) / dot(Z, Z)); vec2 pe = -pn.xy / (abs(pn.z) < 1e-5 ? 1e-5 : pn.z);
+  float a = giro.x * 6.2831; vec2 d = vec2(cos(a), -sin(a)) * sqrt(giro.y) * radio;
+  return texture(t, vec3(c.xy + d, c.z + clamp(dot(d, pe), -0.004, 0.004) - uTex.y));
+}
 float D_ggx(float nh, float a) { float a2 = a * a, d = nh * nh * (a2 - 1.0) + 1.0; return a2 / (PI * d * d); }
 float V_smith(float nl, float nv, float a) { float k = a * 0.5; return 0.25 / ((nl * (1.0 - k) + k) * (nv * (1.0 - k) + k)); }
 vec3 envolver(float nl, vec3 w) { vec3 x = clamp((nl + w) / (1.0 + w), 0.0, 1.0); return x * x * (3.0 - 2.0 * x) * 0.5 + x * 0.5; }
@@ -79,7 +86,7 @@ void main() {
   } else {
     N = t.N; c = lampara(t, N, Nr, T, V, uKey, luzK, s0) + lampara(t, N, Nr, T, V, uRim, luzR, s1);
     float nv = max(dot(N, V), 0.0); vec3 oc = ocluir(ao, t.color); vec3 am = irradiancia(tej == 26 ? normalize(N + Nr) : N) * oc;
-    if (uDomo.w > 0.0) { float s2 = sombra(uSom2, uLM2, pw, Ns, uDomo.xyz, 1.2 / uTex.z, 1, giro.yx); vec3 nd = tej == 26 ? Nr : N; if (enLupa) s2 = mix(s2, 1.0, 0.8); float cl = max(dot(nd, uDomo.xyz), 0.0); vec3 ce = irradiancia(uDomo.xyz) * 1.12; am = mix(am, ce * cl * s2 * 4.0 * mix(0.55, 1.0, ao) + irradiancia(nd) * t.color * 0.16, uDomo.w); }
+    if (uDomo.w > 0.0) { float s2 = sombra1(uSom2, uLM2, pw, Ns, uDomo.xyz, 1.2 / uTex.z, giro.yx); vec3 nd = tej == 26 ? Nr : N; if (enLupa) s2 = mix(s2, 1.0, 0.8); float cl = max(dot(nd, uDomo.xyz), 0.0); vec3 ce = irradiancia(uDomo.xyz) * 1.12; am = mix(am, ce * cl * s2 * 4.0 * mix(0.55, 1.0, ao) + irradiancia(nd) * t.color * 0.16, uDomo.w); }
     c += t.color * am * (tej == 26 ? vec3(1.05, 0.96, 0.92) : vec3(1.0));
     // reflejo del estudio, apagado donde la pieza está tapada
     float ru = t.rugoso, Fe = t.f0 + (max(1.0 - ru, t.f0) - t.f0) * pow(1.0 - nv, 5.0), so = clamp(pow(nv + ao, exp2(-10.0 * ru - 1.0)) - 1.0 + ao, 0.0, 1.0) * mix(0.35, 1.0, s0 * 0.6 + s1 * 0.4); vec3 R = reflect(-V, N);
