@@ -1,0 +1,62 @@
+namespace hum_app
+
+priv fn cerca(a: f32, b: f32) -> bool { absol(a - b) < 0.0005f32 }
+
+test "Cada vista muestra lo que nombra y nada de lo que la cubre" {
+    let huesos = capas_de(0)
+    let organos = capas_de(1)
+    let musculos = capas_de(2)
+    let piel = capas_de(3)
+    assert huesos[0] && !huesos[5] && !huesos[7] && !huesos[9]
+    assert organos[0] && organos[5] && !organos[7] && !organos[9]
+    assert musculos[7] && !musculos[9] && !musculos[10]
+    assert piel[9] && piel[10]
+}
+
+test "Separar aleja las piezas de forma simétrica a ambos lados" {
+    let z = 0.1f32
+    while z < 1.7f32 {
+        let x = 0.03f32
+        while x < 0.3f32 {
+            for c in 0u32..9u32 {
+                let a = separa(v3(x, -0.02, z), c.to_f32())
+                let b = separa(v3(0.0f32 - x, -0.02, z), c.to_f32())
+                assert cerca(a.x, 0.0f32 - b.x) && cerca(a.y, b.y) && cerca(a.z, b.z)
+                assert a.largo() < 1.2f32
+            }
+            x += 0.045f32
+        }
+        z += 0.1f32
+    }
+}
+
+test "La cámara no sale de sus límites al acercar y alejar sin parar" {
+    let s = s_nuevo("v1")
+    s.h = 900.0
+    s.w = 1600.0
+    for _ in 0u32..200u32 { s.acercar(0.8) }
+    let (mn, mx) = s.limites()
+    assert s.meta.dist >= mn - 0.0001f32
+    for _ in 0u32..200u32 { s.acercar(1.25) }
+    assert s.meta.dist <= mx + 0.0001f32
+    assert s.meta.t.z > 0.0f32 && s.meta.t.z < 1.8f32
+}
+
+test "Cada corte gira la cámara hasta ver la cara cortada" {
+    let s = s_nuevo("v1")
+    s.h = 900.0
+    s.w = 1600.0
+    s.corte = true
+    for k in 0u32..3u32 {
+        s.corte_eje = k
+        s.corte_pos = 0.5
+        s.mirar_corte()
+        let (n, _) = s.plano_corte()
+        assert s.meta.eje().punto(n) > 0.55f32
+    }
+}
+
+test "El idioma inicial es inglés; el español se pide en la dirección" {
+    assert !s_nuevo("v1").es
+    assert s_nuevo("v1|es").es
+}

@@ -1,0 +1,134 @@
+/// Página única: metadatos, contenido para buscadores y la isla que toma la pantalla.
+namespace hum_sitio
+
+/// Una página por idioma: el inglés vive en la raíz y el español en `/es/`.
+priv struct Textos {
+    es: bool
+    ruta: str
+    titulo: str
+    resumen: str
+    lema: str
+    imagen: str
+}
+
+priv fn textos(es: bool) -> Textos {
+    if es {
+        Textos {
+            es, ruta: "/es/", titulo: "Human: atlas del cuerpo en 3D, escrito en Blood",
+            resumen: "Gira, pela y corta más de 3.000 estructuras del cuerpo humano. Acércate desde la piel hasta una sola fibra muscular, en el navegador.",
+            lema: "Más de 3.000 estructuras para girar, pelar y cortar.", imagen: "Cuerpo humano a medio disecar junto a la palabra HUMAN en rojo",
+        }
+    } else {
+        Textos {
+            es, ruta: "/", titulo: "Human: a 3D atlas of the body, written in Blood",
+            resumen: "Spin, peel and slice over 3,000 structures of the human body. Zoom from the skin down to a single muscle fiber, in the browser.",
+            lema: "Over 3,000 structures to spin, peel and slice.", imagen: "Half-dissected human body next to the word HUMAN in red",
+        }
+    }
+}
+
+priv const CABECERAS: str = "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Strict-Transport-Security: max-age=31536000\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/datos/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/fuentes/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/*.wasm\n  Content-Type: application/wasm\n"
+priv const SITIO: str = "https://human.nicodelatam.com"
+
+priv fn datos_ld(t: Textos) -> str {
+    let idioma = if t.es { "es" } else { "en" }
+    "{\"@context\":\"https://schema.org\",\"@type\":\"WebApplication\",\"name\":\"Human\",\"url\":\"${SITIO}${t.ruta}\",\"applicationCategory\":\"EducationalApplication\",\"operatingSystem\":\"Web\",\"inLanguage\":\"${idioma}\",\"isAccessibleForFree\":true,\"description\":\"${t.resumen}\",\"license\":\"https://creativecommons.org/licenses/by-sa/4.0/\"}"
+}
+
+priv fn pagina(t: Textos, css: str, js: [str], wasm: str, version: str) -> web.Document {
+    let v = web.View.new<web.NoMsg>()
+    v.island_client_only<web.NoMsg>(
+        web.IslandSpec { name: "human", src: wasm.clone(), trigger: .Load, state: if t.es { "${version}|es" } else { "${version}|en" }, entry: "human" },
+        { v =>
+            v.main_el { v =>
+                v.class("espera")
+                v.h1 { v => v.text("HUMAN") }
+                v.p { v => v.text(t.lema) }
+            }
+        },
+    )
+    let h = web.Head.new(t.titulo.clone())
+    h.description = t.resumen.clone()
+    h.canonical = "${SITIO}${t.ruta}"
+    h.theme_color = "#0a0a0a"
+    h.links.push(web.LinkTag { rel: "alternate", href: "${SITIO}/", hreflang: "en" })
+    h.links.push(web.LinkTag { rel: "alternate", href: "${SITIO}/es/", hreflang: "es" })
+    h.links.push(web.LinkTag { rel: "alternate", href: "${SITIO}/", hreflang: "x-default" })
+    h.links.push(web.LinkTag { rel: "icon", href: "/favicon.svg" })
+    h.links.push(web.LinkTag { rel: "apple-touch-icon", href: "/icono-180.png" })
+    h.preload_font("/fuentes/openmono-kinky-400.woff2")
+    h.preload_font("/fuentes/anton.woff2")
+    h.meta("twitter:card", "summary_large_image")
+    h.og = web.OgMeta {
+        kind: "website", site_name: "Human", title: t.titulo.clone(), description: t.resumen.clone(), locale: if t.es { "es_CO" } else { "en_US" }, url: "${SITIO}${t.ruta}",
+        image: "${SITIO}/card.png", image_width: "1200", image_height: "630", image_alt: t.imagen.clone(),
+    }
+    h.strict_csp = true
+    h.view_transitions = false
+    h.stylesheet(css)
+    for i in 0u64..js.len() { h.module_script(js[i].clone()) }
+    h.add_json_ld(datos_ld(t))
+    let d = web.Document.from_view(move h, v)
+    d.lang = if t.es { "es" } else { "en" }
+    d.body_style = "margin:0;background:#0a0a0a"
+    d
+}
+
+priv fn no_esta(css: str) -> web.Document {
+    let v = web.View.new<web.NoMsg>()
+    v.main_el { v =>
+        v.class("espera")
+        v.h1 { v => v.text("404") }
+        v.p { v => v.text("this page does not exist. "); v.a("/") { v => v.text("go to the body") } }
+    }
+    let h = web.Head.new("Page not found")
+    h.robots = "noindex"
+    h.strict_csp = true
+    h.view_transitions = false
+    h.stylesheet(css)
+    let d = web.Document.from_view(move h, v)
+    d.lang = "en"
+    d.body_style = "margin:0;background:#0a0a0a"
+    d.in_sitemap = false
+    d
+}
+
+priv fn copiar(mut s: web_build.Site, dir: str, prefijo: str) -> () needs { std.sys.Fs } fails { std.sys.IoError } {
+    let es = std.sys.Fs.list(dir)?
+    for i in 0u64..es.len() {
+        let e = es[i]
+        if e.kind is std.sys.FileKind.File { s.add_raw_file("${prefijo}${e.name}", std.path.join(dir, e.name.clone()))? }
+    }
+}
+
+priv fn construir() -> () needs { std.sys.Fs, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let a = std.os.args()
+    let salida = if a.len() > 0u64 { a[0].clone() } else { "target/dist" }
+    let version = if a.len() > 1u64 { a[1].clone() } else { "0" }
+    let s = web_build.Site.new(salida)
+    s.origin = "https://human.nicodelatam.com"
+    s.public_dir = "sitio/public"
+    s.emit_cf_headers = false
+    s.add_raw("_headers", CABECERAS)
+    s.runtime_file = "target/js/blood-dom.js"
+    let css = s.add_asset("human.css", "sitio/human.css")?
+    let gpu = s.add_asset("blood-gpu.js", "target/js/blood-gpu.js")?
+    let audio = s.add_asset("blood-audio.js", "target/js/blood-audio.js")?
+    let wasm = s.add_asset("human.wasm", "target/app.wasm")?
+    s.add_raw_file("js/blood-worklet.js", "target/js/blood-worklet.js")?
+    s.add_raw_file("w/audio.wasm", "target/audio.wasm")?
+    copiar(mut s, "assets/datos", "datos/")?
+    let js: Vec<str> = [gpu, audio]
+    s.add_page("/", pagina(textos(false), css, js, wasm, version))
+    s.add_page("/es/", pagina(textos(true), css, js, wasm, version))
+    s.add_page("/404.html", no_esta(css))
+    let r = s.build()?
+    std.sys.Stdio.write_out(r.format_table())?
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let bien = try { construir()?; true } catch { e => { std.sys.Stdio.eprintln("no se pudo generar el sitio: $e"); false } }
+        if bien { 0u8 } else { 1u8 }
+    }
+}

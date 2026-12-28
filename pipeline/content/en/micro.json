@@ -1,0 +1,388 @@
+{
+"musculo": {
+"titulo": "Skeletal muscle",
+"texto": "",
+"partes": [
+{
+"nombre": "Epimysium",
+"latin": "Epimysium",
+"texto": "This connective tissue sheath wraps the muscle and continues into the tendon."
+},
+{
+"nombre": "Perimysium",
+"latin": "Perimysium",
+"texto": "It separates muscle fascicles and carries vessels and nerves to the fibers."
+},
+{
+"nombre": "Arteriole",
+"latin": "Arteriola",
+"texto": "It supplies capillaries around the muscle fibers."
+},
+{
+"nombre": "Venule",
+"latin": "Venula",
+"texto": "It collects blood from the muscle capillaries."
+},
+{
+"nombre": "Muscle fiber",
+"latin": "Myofibra striata skeletalis",
+"texto": "Each fiber is a long cell with many nuclei. Several fibers form a fascicle."
+},
+{
+"nombre": "Peripheral nucleus",
+"latin": "Nucleus",
+"texto": "In mature skeletal muscle fibers, the nuclei usually lie just under the cell membrane."
+},
+{
+"nombre": "Capillary",
+"latin": "Vas capillare",
+"texto": "Capillaries run along the fibers and deliver oxygen and nutrients."
+},
+{
+"nombre": "Sarcolemma",
+"latin": "Sarcolemma",
+"texto": "The fiber membrane carries the electrical signal that triggers contraction."
+},
+{
+"nombre": "Myofibril",
+"latin": "Myofibrilla",
+"texto": "Sarcomeres form a chain in each myofibril. Their aligned bands give muscle its striped appearance."
+},
+{
+"nombre": "Z disc",
+"latin": "Discus Z",
+"texto": "Each sarcomere spans two successive Z discs. Thin filaments anchor to these discs."
+},
+{
+"nombre": "A band",
+"latin": "Discus anisotropicus",
+"texto": "Its width matches the length of the thick filaments. Actin and myosin overlap at its ends."
+},
+{
+"nombre": "I band",
+"latin": "Discus isotropicus",
+"texto": "This light band contains thin filaments and shortens during contraction. The Z disc divides it in two."
+},
+{
+"nombre": "Thick filament",
+"latin": "Myofilamentum crassum",
+"texto": "Myosin heads bind to actin and pull it toward the center of the sarcomere."
+},
+{
+"nombre": "Thin filament",
+"latin": "Myofilamentum tenue",
+"texto": "Two actin strands form a helix. They slide between thick filaments during contraction."
+},
+{
+"nombre": "Muscle fascicle",
+"latin": "Fasciculus muscularis",
+"texto": "These fibers share a perimysial sheath that carries blood vessels and nerves."
+},
+{
+"nombre": "Sarcomere",
+"latin": "Sarcomerum",
+"texto": "This is the contractile unit of the myofibril. As actin slides past myosin, the Z discs move closer."
+},
+{
+"nombre": "M line",
+"latin": "Linea M",
+"texto": "Proteins at the center of the sarcomere keep the thick filaments aligned."
+}
+]
+},
+"hueso": {
+"titulo": "Compact and spongy bone",
+"texto": "",
+"partes": [
+{
+"nombre": "Periosteum",
+"latin": "Periosteum",
+"texto": "This vascular membrane covers the outside of the bone except where articular cartilage covers it."
+},
+{
+"nombre": "Compact bone",
+"latin": "Substantia compacta",
+"texto": "Osteons and the lamellae between them form a dense cortex that resists bending."
+},
+{
+"nombre": "Osteonal lamellae",
+"latin": "Lamellae osteoni",
+"texto": "Layers of mineralized matrix surround the central canal. Collagen changes direction between layers."
+},
+{
+"nombre": "Haversian canal",
+"latin": "Canalis centralis osteoni",
+"texto": "Small blood vessels and nerve fibers run through the center of each osteon."
+},
+{
+"nombre": "Volkmann canal",
+"latin": "Canalis perforans",
+"texto": "It crosses the lamellae and links vessels in the periosteum and marrow to the central canals."
+},
+{
+"nombre": "Osteocyte lacuna",
+"latin": "Lacuna ossea",
+"texto": "Each lacuna holds an osteocyte. Its processes connect with those of other cells through tiny canaliculi."
+},
+{
+"nombre": "Bone arteriole",
+"latin": "Arteriola",
+"texto": "It feeds the capillary network that nourishes bone."
+},
+{
+"nombre": "Bone venule",
+"latin": "Venula",
+"texto": "It drains blood from the osteon capillaries."
+},
+{
+"nombre": "Trabeculae",
+"latin": "Trabeculae osseae",
+"texto": "These plates and rods of bone form a network that spreads loads and leaves space for bone marrow."
+},
+{
+"nombre": "Bone marrow",
+"latin": "Medulla ossium",
+"texto": "It fills the spaces between trabeculae. Red marrow produces blood cells."
+}
+]
+},
+"piel": {
+"titulo": "Hair-bearing skin",
+"texto": "",
+"partes": [
+{
+"nombre": "Epidermis",
+"latin": "Epidermis",
+"texto": "New keratinocytes form at the base and move upward to build a protective outer barrier."
+},
+{
+"nombre": "Dermis",
+"latin": "Dermis",
+"texto": "Collagen gives skin strength. The dermal papillae interlock with the epidermal ridges."
+},
+{
+"nombre": "Hypodermis",
+"latin": "Tela subcutanea",
+"texto": "Fat cells cluster in lobules and store fat that cushions impacts and helps retain heat."
+},
+{
+"nombre": "Hair",
+"latin": "Pilus",
+"texto": "Keratinized cells form the shaft that protrudes from the skin. Hair grows from the bulb."
+},
+{
+"nombre": "Hair follicle",
+"latin": "Folliculus pili",
+"texto": "This inward fold of epidermis surrounds the hair root. Matrix cells at its base form the shaft."
+},
+{
+"nombre": "Sebaceous gland",
+"latin": "Glandula sebacea",
+"texto": "It releases sebum into the follicle. This lipid mixture lubricates hair and skin."
+},
+{
+"nombre": "Eccrine sweat gland",
+"latin": "Glandula sudorifera eccrina",
+"texto": "The coiled part makes sweat. A duct carries it to the pore, where evaporation cools the skin."
+},
+{
+"nombre": "Arterial plexus",
+"latin": "Plexus arteriosus cutaneus",
+"texto": "Dermal arterioles supply capillary networks in the papillae and skin appendages."
+},
+{
+"nombre": "Venous plexus",
+"latin": "Plexus venosus cutaneus",
+"texto": "Venules collect blood from dermal capillaries and carry it to deeper veins."
+},
+{
+"nombre": "Free nerve ending",
+"latin": "Terminatio nervosa libera",
+"texto": "These branches reach the epidermis. Some respond to heat, cold or painful stimuli."
+},
+{
+"nombre": "Arrector pili muscle",
+"latin": "Musculus arrector pili",
+"texto": "This smooth muscle links the follicle to the upper dermis. It raises the hair and causes goose bumps as it contracts."
+},
+{
+"nombre": "Collagen bundles",
+"latin": "Fasciculi collageni",
+"texto": "Collagen bundles interweave in the dermis and resist tension in several directions."
+},
+{
+"nombre": "Stratum corneum",
+"latin": "Stratum corneum",
+"texto": "Flat cells in this layer and the lipids around them limit water loss."
+}
+]
+},
+"nervio": {
+"titulo": "Peripheral nerve",
+"texto": "",
+"partes": [
+{
+"nombre": "Epineurium",
+"latin": "Epineurium",
+"texto": "The connective tissue around the nerve also fills the space between fascicles."
+},
+{
+"nombre": "Perineurium",
+"latin": "Perineurium",
+"texto": "Layers of flat cells surround each fascicle and regulate which substances enter it."
+},
+{
+"nombre": "Nerve arteriole",
+"latin": "Arteriola nervi",
+"texto": "Arterioles branch inside the nerve and supply the capillaries of the fascicles."
+},
+{
+"nombre": "Nerve venule",
+"latin": "Venula nervi",
+"texto": "Venules collect blood from the capillaries that feed the nerve."
+},
+{
+"nombre": "Endoneurium",
+"latin": "Endoneurium",
+"texto": "A fine collagen network supports each nerve fiber within the fascicle."
+},
+{
+"nombre": "Axon",
+"latin": "Axon",
+"texto": "This extension of a neuron carries impulses to other neurons, muscles or glands."
+},
+{
+"nombre": "Myelin sheath",
+"latin": "Vagina myelini",
+"texto": "A Schwann cell membrane wraps around a segment of the axon to form insulating layers."
+},
+{
+"nombre": "Schwann cell",
+"latin": "Neurolemmocytus",
+"texto": "Each myelin-producing Schwann cell covers one segment of a peripheral axon. Its nucleus lies outside the myelin."
+},
+{
+"nombre": "Node of Ranvier",
+"latin": "Nodus neurofibrae",
+"texto": "In this short gap between myelin sheaths, sodium channels allow the nerve impulse to regenerate."
+}
+]
+},
+"arteria": {
+"titulo": "Muscular artery",
+"texto": "",
+"partes": [
+{
+"nombre": "Tunica adventitia",
+"latin": "Tunica adventitia",
+"texto": "Collagen in the outer layer supports the artery and binds it to nearby tissue."
+},
+{
+"nombre": "Tunica media",
+"latin": "Tunica media",
+"texto": "Smooth muscle contraction narrows the artery and regulates blood flow."
+},
+{
+"nombre": "Internal elastic lamina",
+"latin": "Lamina elastica interna",
+"texto": "This wavy elastin sheet separates the intima from the media and lets the wall stretch."
+},
+{
+"nombre": "Tunica intima",
+"latin": "Tunica intima",
+"texto": "The innermost arterial layer includes the endothelium and its supporting connective tissue."
+},
+{
+"nombre": "Endothelium",
+"latin": "Endothelium",
+"texto": "A single layer of flat cells touches the blood and regulates exchange with the vessel wall."
+},
+{
+"nombre": "Smooth muscle cell",
+"latin": "Myocytus levis",
+"texto": "These elongated cells encircle the lumen. Each has a central nucleus."
+},
+{
+"nombre": "Red blood cell",
+"latin": "Erythrocytus",
+"texto": "This biconcave disc changes shape as it passes through capillaries. Hemoglobin inside carries oxygen."
+},
+{
+"nombre": "White blood cell",
+"latin": "Leucocytus",
+"texto": "White blood cells help defend the body. Some cross the endothelium to reach tissues."
+},
+{
+"nombre": "Platelet",
+"latin": "Thrombocytus",
+"texto": "This cell fragment sticks to the damaged vessel wall and helps stop bleeding."
+},
+{
+"nombre": "External elastic lamina",
+"latin": "Lamina elastica externa",
+"texto": "This layer of elastic fibers marks the boundary between the media and adventitia."
+}
+]
+},
+"alveolo": {
+"titulo": "Pulmonary alveoli",
+"texto": "",
+"partes": [
+{
+"nombre": "Terminal bronchiole",
+"latin": "Bronchiolus terminalis",
+"texto": "This last purely conducting airway has no cartilage or alveoli in its wall."
+},
+{
+"nombre": "Alveolar duct",
+"latin": "Ductus alveolaris",
+"texto": "Alveoli open along this duct, which carries air to the alveolar sacs."
+},
+{
+"nombre": "Alveolar septum",
+"latin": "Septum interalveolare",
+"texto": "It separates adjacent air spaces and contains capillaries and elastic fibers."
+},
+{
+"nombre": "Pulmonary capillary",
+"latin": "Vas capillare pulmonale",
+"texto": "Blood takes up oxygen from alveolar air and releases carbon dioxide."
+},
+{
+"nombre": "Type I pneumocyte",
+"latin": "Pneumocytus typus I",
+"texto": "These flat cells cover most of the alveolar surface. Oxygen and carbon dioxide cross their thin cytoplasm."
+},
+{
+"nombre": "Type II pneumocyte",
+"latin": "Pneumocytus typus II",
+"texto": "It makes surfactant, a mixture that lowers surface tension and helps keep the alveolus open during exhalation."
+},
+{
+"nombre": "Red blood cell",
+"latin": "Erythrocytus",
+"texto": "As the cell passes through the capillary, its hemoglobin picks up oxygen and carries it to the tissues."
+},
+{
+"nombre": "Pulmonary arteriole",
+"latin": "Arteriola pulmonalis",
+"texto": "It carries oxygen-poor blood from pulmonary artery branches to the capillary network."
+},
+{
+"nombre": "Pulmonary venule",
+"latin": "Venula pulmonalis",
+"texto": "It carries oxygenated blood from alveolar capillaries to pulmonary veins."
+},
+{
+"nombre": "Bronchiolar smooth muscle",
+"latin": "Musculus levis",
+"texto": "When muscle cells in the wall contract, the bronchiole narrows."
+},
+{
+"nombre": "Respiratory bronchiole",
+"latin": "Bronchiolus respiratorius",
+"texto": "The first alveoli appear in its wall. This segment conducts air and also takes part in gas exchange."
+}
+]
+}
+}

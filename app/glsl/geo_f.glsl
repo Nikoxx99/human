@@ -1,0 +1,82 @@
+//@ comun
+//@ recorte
+in vec3 vP; in vec3 vN; in vec3 vT; in vec3 vQ; in vec2 vA;
+in float vPz; in vec4 vFicha; in vec4 vEst; in vec4 vInfo;
+uniform vec3 uOjo;
+layout(location = 0) out uvec4 o0;
+layout(location = 1) out vec4 o1;
+
+vec3 gradSup(float dhx, float dhy, vec3 dpx, vec3 dpy, vec3 N) {
+  vec3 a = cross(dpy, N), b = cross(N, dpx); float det = dot(dpx, a);
+  return (dhx * a + dhy * b) / (abs(det) < 1e-16 ? 1e-16 : det);
+}
+// Fibras de una escala. El espacio se reparte en celdas que se traslapan; en cada una el ruido se estira
+// a lo largo de la fibra desde su propio centro, así el trazo sigue curvas sin torcerse. Devuelve altura y pendiente.
+vec4 hebra(vec3 p, vec3 T, float f, float n0, float px) {
+  float ve = 1.0 - smoothstep(0.20, 0.55, px * f); if (ve <= 0.0) return vec4(0.5, 0.0, 0.0, 0.0);
+  float esc = f / n0; vec3 s = p * esc, i = floor(s + (s.x + s.y + s.z) / 3.0), x0 = s - i + (i.x + i.y + i.z) / 6.0;
+  vec3 g = step(x0.yzx, x0.xyz), l = 1.0 - g, i1 = min(g, l.zxy), i2 = max(g, l.zxy); vec4 a = vec4(0.0); float w2 = 0.0;
+  for (int c = 0; c < 4; c++) {
+    vec3 k = c == 0 ? vec3(0.0) : c == 1 ? i1 : c == 2 ? i2 : vec3(1.0); vec3 d = x0 - k + float(c) / 6.0; float w = max(0.6 - dot(d, d), 0.0); w *= w * w; if (w <= 0.0) continue;
+    vec3 h = i + k; h = fract(sin(vec3(dot(h, vec3(127.1, 311.7, 74.7)), dot(h, vec3(269.5, 183.3, 246.1)), dot(h, vec3(113.5, 271.9, 124.6)))) * 43758.5453) * 16.0;
+    vec4 n = ruidoG((d - T * dot(d, T) * 0.990) * n0 + h); a += w * vec4(n.x - 0.5, n.yzw); w2 += w * w;
+  }
+  a /= max(sqrt(w2), 1e-9); a.yzw -= T * dot(a.yzw, T); return vec4(clamp(a.x * 1.5 * ve + 0.5, 0.0, 1.0), a.yzw * ve);
+}
+vec3 iris(vec2 e, float semilla, out float brillo) {
+  float r = length(e) / 0.46, a = atan(e.y, e.x); float pup = 0.33;
+  float f1 = ruido(vec3(cos(a) * 9.0, sin(a) * 9.0, r * 2.2)), f2 = ruido(vec3(cos(a) * 26.0, sin(a) * 26.0, r * 3.0 + 4.0));
+  float radial = f1 * 0.55 + f2 * 0.45; float collar = smoothstep(0.62, 0.42, r + (f1 - 0.5) * 0.16);
+  vec3 c = mix(vec3(0.060, 0.026, 0.010), vec3(0.210, 0.098, 0.035), smoothstep(0.25, 0.8, radial)); c = mix(c, vec3(0.33, 0.16, 0.050), collar * 0.55 * (0.5 + radial));
+  c *= mix(1.0, 0.16, smoothstep(0.80, 1.0, r)); c = mix(vec3(0.0015), c, smoothstep(pup - 0.02, pup + 0.035, r + (f2 - 0.5) * 0.02));
+  brillo = 1.0 - smoothstep(0.98, 1.06, r); return c;
+}
+void main() {
+  vec3 dpx = dFdx(vP), dpy = dFdy(vP);
+  float borde = presente(vP, vEst, vInfo, vFicha, gl_FragCoord.xy); // lo retirado ya quedó fuera en la pasada de profundidad
+  int tej = int(vFicha.x + 0.5); vec3 N = normalize(vN); float px = length(max(abs(dpx), abs(dpy)));
+  uint marcas = borde < 0.045 ? 2u : 0u; vec3 V = normalize(uOjo - vP);
+  bool dentro = !gl_FrontFacing;
+  if (dentro && uCorte.w < 9.0) { N = uCorte.xyz; marcas |= 1u; }
+  else if (dentro) N = -N;
+  vec3 T = normalize(vT - N * dot(vT, N)); vec4 mat = vec4(vA.x, vA.y, 0.5, 0.5); vec2 cuarto = aOcta(T);
+  if (tej >= 3 && tej <= 5 && (marcas & 1u) == 0u) {
+    vec4 h0 = hebra(vP, T, 200.0, 11.0, px), h1 = hebra(vP + 3.1, T, 640.0, 12.0, px), h2 = hebra(vP + 7.7, T, 2300.0, 17.0, px), h3 = hebra(vP + 1.3, T, 8600.0, 32.0, px), h4 = hebra(vP + 5.9, T, 21000.0, 40.0, px); float q = 1.0 - smoothstep(0.00002, 0.00012, px);
+    float ten = vA.y, h = h0.x * mix(0.34, 0.12, q) + h1.x * mix(0.34, 0.20, q) + h2.x * mix(0.22, 0.28, q) + h3.x * mix(0.10, 0.25, q) + h4.x * 0.15 * q;
+    float t = tej == 4 ? smoothstep(0.30, 0.66, ten + ((h0.x - 0.5) * 0.35 + (h1.x - 0.5) * 0.50 + (h2.x - 0.5) * 0.25) * smoothstep(0.02, 0.30, ten)) : 1.0;
+    float amp = mix(1.0, 0.42, t);
+    vec3 g = h0.yzw * 0.42 + h1.yzw * 0.70 + h2.yzw * mix(0.55, 0.85, q) + h3.yzw * mix(0.42, 0.85, q) + h4.yzw * 0.55 * q; g -= N * dot(g, N);
+    // hendidura oscura entre fascículos
+    float hueco = smoothstep(0.42, 0.16, h1.x) * (1.0 - t) * 0.7 + smoothstep(0.36, 0.12, h0.x) * (1.0 - t) * 0.5 + smoothstep(0.40, 0.18, h2.x) * (1.0 - t) * 0.45 * q;
+    N = normalize(N - g * amp * mix(0.56, 0.72, q));
+    mat = vec4(vA.x * (1.0 - hueco * 0.6), t, clamp(h, 0.0, 1.0), clamp(h0.x * mix(0.5, 0.36, q) + h2.x * mix(0.5, 0.34, q) + h3.x * 0.30 * q, 0.0, 1.0));
+  } else if (tej == 26) {
+    vec3 Ng = N; float s = (vA.y - 0.5) * 0.018, pl = vQ.z;
+    float fuerza = pl < 0.004 ? 0.0 : abs(pl - 0.5) * 2.0;
+    if (fuerza > 0.01 && px < 0.0012) {
+      vec3 G = gradSup(dFdx(vA.y), dFdy(vA.y), dpx, dpy, N) * 0.018; float gl = length(G);
+      if (gl > 0.2 && gl < 4.0) {
+        G /= gl; float w = (ruido(vP * 420.0) - 0.5) * 0.0016, d = 0.0;
+        if (pl < 0.5) { for (int i = 0; i < 3; i++) { float c = float(i - 1) * 0.0026 + w, x = (s - c) / 0.00034; d += -2.0 * x * exp(-x * x) * (i == 1 ? 1.0 : 0.55); } d *= -0.55; }
+        else { float x = s + w * 1.5; d = cos(x * 5200.0) * 0.28 * smoothstep(0.35, 0.75, ruido(vP * 300.0 + 4.0)) + cos(x * 2600.0 + 1.0) * 0.26; }
+        N = normalize(N - G * d * fuerza * (1.0 - smoothstep(0.0003, 0.0012, px)));
+      }
+    }
+    mat = vec4(vA.x, fuerza > 0.0 ? 0.0 : vA.y, vQ.x, vQ.y); cuarto = aOcta(Ng);
+  } else if (tej == 28) {
+    vec2 e = (vQ.xy - 0.5) * 2.5; float z = (vQ.z - 0.5) * 2.5, br = 0.0;
+    // refracción aproximada: el iris queda por debajo de la córnea
+    vec3 ve = vec3(V.x, V.z, -V.y); vec2 ei = e - ve.xy / max(ve.z, 0.25) * 0.10 * smoothstep(0.6, 0.0, length(e));
+    vec3 ci = iris(ei, 0.0, br); float r = length(e);
+    float ven = smoothstep(0.60, 0.72, ruido(vec3(e * 7.0, 2.0)) + (ruido(vec3(e * 21.0, 5.0)) - 0.5) * 0.5) * smoothstep(0.5, 1.0, r);
+    vec3 blanco = mix(vec3(0.46, 0.41, 0.37), vec3(0.50, 0.20, 0.16), ven * 0.35 + smoothstep(0.75, 1.1, r) * 0.25);
+    vec3 col = mix(blanco, ci, z > 0.0 ? br : 0.0); mat = vec4(sqrt(col), z > 0.0 ? br : 0.0);
+  } else if (tej == 40) mat = vec4(sqrt(max(vQ, 0.0)), vA.y);
+  else if (tej == 27) mat = vec4(vA.x, 0.0, vQ.x, 0.5);
+  else if (tej == 7 || tej == 8 || tej == 9 || tej == 24) {
+    float n = ruido(vP * 900.0); mat = vec4(vA.x, 0.0, n, 0.5);
+  }
+  o0 = uvec4(uvec2(aOcta(N) * 32767.0 + 32768.0), uint(vPz + 0.5) | (marcas << 12u), 0u);
+  uvec2 c = uvec2(cuarto * 127.0 + 128.0); o0.w = c.x | (c.y << 8u);
+  o1 = mat;
+}

@@ -1,0 +1,3518 @@
+{
+"(Deep branch of transverse cervical artery)": {
+"en": "Deep branch of transverse cervical artery"
+},
+"(Superficial branch of transverse cervical artery)": {
+"en": "Superficial branch of transverse cervical artery"
+},
+"(Ulnar recurrent artery)": {
+"en": "Ulnar recurrent artery"
+},
+"Abdominal aorta": {
+"en": "Abdominal aorta",
+"t": {
+"d": "The thoracic aorta continues below the diaphragm. It descends in front of the lumbar vertebrae and usually divides into common iliac arteries at L4.",
+"r": "From diaphragm to common iliac arteries, with visceral and abdominal wall branches"
+}
+},
+"Accessory branch of middle meningeal artery": {
+"en": "Accessory branch of middle meningeal artery"
+},
+"Angular artery": {
+"en": "Angular artery"
+},
+"Anterior basal segmental artery of left lung": {
+"en": "Anterior basal segmental artery of left lung",
+"t": {
+"d": "It follows the bronchus of the anterior basal segment of the left lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From left pulmonary artery to the anterior basal segment"
+}
+},
+"Anterior basal segmental artery of right lung": {
+"en": "Anterior basal segmental artery of right lung",
+"t": {
+"d": "It follows the bronchus of the anterior basal segment of the right lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From right pulmonary artery to the anterior basal segment"
+}
+},
+"Anterior branch of renal artery": {
+"en": "Anterior branch of renal artery"
+},
+"Anterior cerebral artery": {
+"en": "Anterior cerebral artery",
+"t": {
+"d": "It runs between the hemispheres and curves around the corpus callosum. It supplies the motor cortex mainly controlling the opposite leg.",
+"r": "From the internal carotid to the medial frontal and parietal lobes"
+}
+},
+"Anterior circumflex humeral artery": {
+"en": "Anterior circumflex humeral artery"
+},
+"Anterior communicating artery": {
+"en": "Anterior communicating artery",
+"t": {
+"d": "This short artery links the anterior cerebral arteries in front of the optic chiasm. It allows blood to flow between the two halves of the cerebral arterial circle.",
+"r": "Between the two anterior cerebral arteries"
+}
+},
+"Anterior deep temporal artery": {
+"en": "Anterior deep temporal artery"
+},
+"Anterior division of internal iliac artery": {
+"en": "Anterior division of internal iliac artery"
+},
+"Anterior ethmoidal artery": {
+"en": "Anterior ethmoidal artery"
+},
+"Anterior inferior cerebellar artery": {
+"en": "Anterior inferior cerebellar artery",
+"t": {
+"d": "It usually arises from the lower half of the basilar artery and curves around the pons. It may give off the labyrinthine artery to the inner ear.",
+"r": "Lateral pons, middle cerebellar peduncle and anteroinferior cerebellum"
+}
+},
+"Anterior inferior pancreaticoduodenal artery": {
+"en": "Anterior inferior pancreaticoduodenal artery"
+},
+"Anterior interventricular artery": {
+"en": "Anterior interventricular artery",
+"t": {
+"d": "Also called the left anterior descending artery, it follows the groove between the ventricles to the apex. Branches enter the cardiac septum.",
+"r": "From the left coronary artery to the anterior left ventricular wall and anterior septum"
+}
+},
+"Anterior segmental artery of left lung": {
+"en": "Anterior segmental artery of left lung",
+"t": {
+"d": "It follows the bronchus of the anterior segment of the left lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From left pulmonary artery to the anterior segment"
+}
+},
+"Anterior segmental artery of right lung": {
+"en": "Anterior segmental artery of right lung",
+"t": {
+"d": "It follows the bronchus of the anterior segment of the right lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From right pulmonary artery to the anterior segment"
+}
+},
+"Anterior septal branches of anterior ethmoidal artery": {
+"en": "Anterior septal branches of anterior ethmoidal artery"
+},
+"Anterior spinal artery": {
+"en": "Anterior spinal artery",
+"t": {
+"d": "It descends in the anterior median fissure of the spinal cord. Segmental arteries reinforce it as it supplies a large share of the motor pathways.",
+"r": "From vertebral artery branches to the anterior two-thirds of the spinal cord"
+}
+},
+"Anterior temporal branch": {
+"en": "Anterior temporal branch"
+},
+"Anterior tibial artery": {
+"en": "Anterior tibial artery",
+"t": {
+"d": "It crosses the interosseous membrane from the back of the leg into the anterior compartment. At the ankle it becomes the dorsalis pedis artery.",
+"r": "From popliteal artery to ankle along the front of the leg"
+}
+},
+"Aortic arch": {
+"en": "Aortic arch",
+"t": {
+"d": "The aorta arches over the left main bronchus. Its outer curve usually gives rise to the brachiocephalic trunk, left common carotid and left subclavian arteries.",
+"r": "Between ascending and descending aorta, with branches to head, neck and arms"
+}
+},
+"Apical segmental artery of left lung": {
+"en": "Apical segmental artery of left lung",
+"t": {
+"d": "It follows the bronchus of the apical segment of the left lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From left pulmonary artery to the apical segment"
+}
+},
+"Apical segmental artery of right lung": {
+"en": "Apical segmental artery of right lung",
+"t": {
+"d": "It follows the bronchus of the apical segment of the right lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From right pulmonary artery to the apical segment"
+}
+},
+"Appendicular artery": {
+"en": "Appendicular artery"
+},
+"Arcuate artery": {
+"en": "Arcuate artery of the foot"
+},
+"Artery of central sulcus": {
+"en": "Artery of central sulcus"
+},
+"Artery of precentral sulcus": {
+"en": "Artery of precentral sulcus"
+},
+"Artery of pterygoid canal": {
+"en": "Artery of pterygoid canal"
+},
+"Ascending aorta": {
+"en": "Ascending aorta",
+"t": {
+"d": "It rises from the left ventricle within the pericardium. Both coronary arteries arise from its sinuses just above the aortic valve.",
+"r": "From the left ventricular aortic orifice to the aortic arch"
+}
+},
+"Ascending branch of left colic artery": {
+"en": "Ascending branch of left colic artery"
+},
+"Ascending pharyngeal artery": {
+"en": "Ascending pharyngeal artery",
+"t": {
+"d": "This slender external carotid branch rises between the pharynx and internal carotid artery. Some branches reach the dura at the skull base.",
+"r": "Pharyngeal wall, prevertebral muscles and part of the meninges"
+}
+},
+"Axillary artery": {
+"en": "Axillary artery",
+"t": {
+"d": "The subclavian artery becomes the axillary artery as it crosses the first rib. Pectoralis minor crosses in front, dividing it into three parts.",
+"r": "From first rib to lower edge of teres major, where it becomes the brachial artery"
+}
+},
+"Basilar artery": {
+"en": "Basilar artery",
+"t": {
+"d": "The vertebral arteries unite to form this artery. It ascends in a groove on the front of the pons and splits into the posterior cerebral arteries.",
+"r": "From pontomedullary junction to midbrain, with brainstem and cerebellar branches"
+}
+},
+"Bifurcation of pulmonary trunk": {
+"en": "Bifurcation of pulmonary trunk",
+"t": {
+"d": "Here blood from the right ventricle splits into two streams, one for each lung. The fork lies below the aortic arch near the ligamentum arteriosum.",
+"r": "From the pulmonary trunk to the right and left pulmonary arteries"
+}
+},
+"Brachial artery": {
+"en": "Brachial artery",
+"t": {
+"d": "It descends along the inner arm with the median nerve. In the cubital fossa it usually splits into the radial and ulnar arteries of the forearm.",
+"r": "From the axillary artery to the fork near the radial neck"
+}
+},
+"Brachiocephalic trunk": {
+"en": "Brachiocephalic trunk",
+"t": {
+"d": "The first major branch of the aortic arch crosses to the right in front of the trachea. It divides behind the right sternoclavicular joint.",
+"r": "From aortic arch to right common carotid and subclavian arteries"
+}
+},
+"Branch to angular gyrus": {
+"en": "Branch to angular gyrus"
+},
+"Buccal artery": {
+"en": "Buccal artery"
+},
+"Calcaneal branches of fibular artery": {
+"en": "Calcaneal branches of fibular artery"
+},
+"Calcaneal branches of posterior tibial artery": {
+"en": "Calcaneal branches of posterior tibial artery"
+},
+"Callosomarginal artery": {
+"en": "Callosomarginal artery"
+},
+"Central retinal artery": {
+"en": "Central retinal artery",
+"t": {
+"d": "It enters the optic nerve before reaching the eye and emerges at the optic disc. Branches fan out over the retina to supply its inner layers.",
+"r": "From the ophthalmic artery to the inner retina"
+}
+},
+"Circumflex artery of heart": {
+"en": "Circumflex coronary artery",
+"t": {
+"d": "It curves around the left heart border in the groove between atrium and ventricle. Marginal branches descend along the lateral left ventricular wall.",
+"r": "From left coronary to lateral and part of posterior heart wall"
+}
+},
+"Circumflex scapular artery": {
+"en": "Circumflex scapular artery"
+},
+"Coeliac trunk": {
+"en": "Celiac trunk",
+"t": {
+"d": "This short branch of the abdominal aorta lies just below the diaphragm. It usually divides into the left gastric, splenic and common hepatic arteries.",
+"r": "Stomach, liver, spleen, pancreas and proximal duodenum"
+}
+},
+"Colic branch of ileocolic artery": {
+"en": "Colic branch of ileocolic artery"
+},
+"Common hepatic artery": {
+"en": "Common hepatic artery",
+"t": {
+"d": "It runs rightward along the top of the pancreas. After giving off the gastroduodenal artery, it usually continues as the proper hepatic artery.",
+"r": "From celiac trunk to liver, stomach, duodenum and pancreas"
+}
+},
+"Common iliac artery": {
+"en": "Common iliac artery",
+"t": {
+"d": "One of the two terminal branches of the abdominal aorta, it runs toward the sacroiliac joint and divides into internal and external iliac arteries.",
+"r": "From the aortic bifurcation to the pelvis and lower limb"
+}
+},
+"Common interosseous artery": {
+"en": "Common interosseous artery"
+},
+"Common palmar digital arteries": {
+"en": "Common palmar digital arteries"
+},
+"Common plantar digital arteries": {
+"en": "Common plantar digital arteries"
+},
+"Costocervical trunk": {
+"en": "Costocervical trunk"
+},
+"Deep artery of penis": {
+"en": "Deep artery of penis"
+},
+"Deep brachial artery": {
+"en": "Deep brachial artery",
+"t": {
+"d": "It follows the radial nerve in a groove on the back of the humerus. Its branches join the arterial network around the elbow.",
+"r": "From the brachial artery to the triceps and elbow collaterals"
+}
+},
+"Deep cervical artery": {
+"en": "Deep cervical artery"
+},
+"Deep external pudendal artery": {
+"en": "Deep external pudendal artery"
+},
+"Deep femoral artery": {
+"en": "Deep femoral artery",
+"t": {
+"d": "It arises near the groin and passes between adductors. Perforating branches reach the posterior thigh compartment and circumflex branches circle the femur.",
+"r": "From the femoral artery to the deep thigh muscles and hip region"
+}
+},
+"Deep palmar arch": {
+"en": "Deep palmar arch",
+"t": {
+"d": "It curves in front of the metacarpal bases, deep to the flexor tendons. The radial artery supplies most of the blood in this arch.",
+"r": "From the radial and deep ulnar branch to the palmar metacarpal arteries"
+}
+},
+"Deep plantar artery": {
+"en": "Deep plantar artery"
+},
+"Descending branch of lateral circumflex femoral artery": {
+"en": "Descending branch of lateral circumflex femoral artery"
+},
+"Descending branch of left colic artery": {
+"en": "Descending branch of left colic artery"
+},
+"Descending palatine artery": {
+"en": "Descending palatine artery"
+},
+"Distal lateral striate branches": {
+"en": "Distal lateral striate branches"
+},
+"Dorsal artery of penis": {
+"en": "Dorsal artery of penis"
+},
+"Dorsal carpal anastomosis": {
+"en": "Dorsal carpal network"
+},
+"Dorsal carpal branch of ulnar artery": {
+"en": "Dorsal carpal branch of ulnar artery"
+},
+"Dorsal digital arteries of foot": {
+"en": "Dorsal digital arteries of foot"
+},
+"Dorsal digital arteries of hand": {
+"en": "Dorsal digital arteries of hand"
+},
+"Dorsal metacarpal arteries": {
+"en": "Dorsal metacarpal arteries"
+},
+"Dorsal metatarsal arteries": {
+"en": "Dorsal metatarsal arteries"
+},
+"Dorsalis pedis artery": {
+"en": "Dorsalis pedis artery",
+"t": {
+"d": "It continues the anterior tibial artery in front of the ankle beside the extensor hallucis longus tendon. A branch crosses the first intermetatarsal space.",
+"r": "Dorsum of the foot and deep link to the plantar circulation"
+}
+},
+"External carotid artery": {
+"en": "External carotid artery",
+"t": {
+"d": "It ascends the neck and divides in the parotid gland into maxillary and superficial temporal arteries. It also supplies the tongue, pharynx and thyroid.",
+"r": "From the common carotid to the face, scalp and deep neck structures"
+}
+},
+"External iliac artery": {
+"en": "External iliac artery",
+"t": {
+"d": "It follows the pelvic brim along psoas major. It supplies the abdominal wall before passing under the inguinal ligament to become the femoral artery.",
+"r": "From common iliac to femoral artery"
+}
+},
+"Facial artery": {
+"en": "Facial artery",
+"t": {
+"d": "It curves around the lower jaw in front of the masseter. Its winding course lets the lips and cheeks move freely during speech.",
+"r": "From the external carotid to the lips, nose and medial eye corner"
+}
+},
+"Femoral artery": {
+"en": "Femoral artery",
+"t": {
+"d": "The external iliac artery becomes the femoral artery under the inguinal ligament. It crosses the femoral triangle and adductor canal to reach the back of the knee.",
+"r": "From groin to adductor hiatus, then as the popliteal artery"
+}
+},
+"Fibular artery": {
+"en": "Fibular artery",
+"t": {
+"d": "It descends behind the fibula under the deep muscles. Its branches cross the septa to reach the lateral compartment and ankle.",
+"r": "From posterior tibial artery or tibiofibular trunk to lateral leg and heel"
+}
+},
+"First posterior intercostal artery": {
+"en": "First posterior intercostal artery"
+},
+"Frontal branch of superficial temporal artery": {
+"en": "Frontal branch of superficial temporal artery"
+},
+"Frontal branches of callosomarginal artery": {
+"en": "Frontal branches of callosomarginal artery"
+},
+"Gastroduodenal artery": {
+"en": "Gastroduodenal artery"
+},
+"Greater palatine artery": {
+"en": "Greater palatine artery"
+},
+"Ileal branch of ileocolic artery": {
+"en": "Ileal branch of ileocolic artery"
+},
+"Ileocolic artery": {
+"en": "Ileocolic artery"
+},
+"Iliacus branch of iliolumbar artery": {
+"en": "Iliac branch of iliolumbar artery"
+},
+"Iliolumbar artery": {
+"en": "Iliolumbar artery"
+},
+"Inferior alveolar artery": {
+"en": "Inferior alveolar artery"
+},
+"Inferior epigastric artery": {
+"en": "Inferior epigastric artery"
+},
+"Inferior gluteal artery": {
+"en": "Inferior gluteal artery"
+},
+"Inferior labial artery": {
+"en": "Inferior labial artery"
+},
+"Inferior lateral genicular artery": {
+"en": "Inferior lateral genicular artery"
+},
+"Inferior lingular artery of left lung": {
+"en": "Inferior lingular artery of left lung",
+"t": {
+"d": "It follows the bronchus of the inferior lingular segment of the left lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From left pulmonary artery to the inferior lingular segment"
+}
+},
+"Inferior lobar artery of right lung": {
+"en": "Inferior lobar artery of right lung"
+},
+"Inferior medial genicular artery": {
+"en": "Inferior medial genicular artery"
+},
+"Inferior mesenteric artery": {
+"en": "Inferior mesenteric artery",
+"t": {
+"d": "It arises from the front of the aorta below the renal arteries. Its branches follow the left colon and link to the superior mesenteric circulation.",
+"r": "From distal transverse colon to upper rectum"
+}
+},
+"Inferior pancreaticoduodenal artery": {
+"en": "Inferior pancreaticoduodenal artery"
+},
+"Inferior phrenic artery": {
+"en": "Inferior phrenic artery"
+},
+"Inferior suprarenal artery": {
+"en": "Inferior suprarenal artery"
+},
+"Inferior thyroid artery": {
+"en": "Inferior thyroid artery",
+"t": {
+"d": "It usually arises from the thyrocervical trunk and turns toward the back of the thyroid. Its relation to the recurrent laryngeal nerve varies by side.",
+"r": "Thyroid, parathyroids and branches to larynx, trachea and esophagus"
+}
+},
+"Inferior ulnar collateral artery": {
+"en": "Inferior ulnar collateral artery"
+},
+"Infra-orbital artery": {
+"en": "Infraorbital artery",
+"t": {
+"d": "It follows the infraorbital nerve along the orbital floor. Before reaching the cheek, it sends branches to the upper teeth and maxillary sinus.",
+"r": "From the maxillary artery to the lower eyelid, nose and upper lip"
+}
+},
+"Insular branches of middle cerebral artery (M2)": {
+"en": "Insular branches of the middle cerebral artery",
+"t": {
+"d": "These branches spread over the insula deep in the lateral sulcus. Here the middle cerebral artery divides into trunks that curve around the insular gyri.",
+"r": "Middle cerebral artery to insula and opercula"
+}
+},
+"Insular branches of middle cerebral artery (M2-segment)": {
+"en": "Branches of the insular segment of the middle cerebral artery",
+"t": {
+"d": "The arteries of the insular segment run over the insular cortex beneath the opercula. Short branches enter the gyri around the central sulcus of the insula.",
+"r": "Middle cerebral artery to insula and opercula"
+}
+},
+"Internal carotid artery": {
+"en": "Internal carotid artery",
+"t": {
+"d": "It usually has no neck branches and enters the skull through the carotid canal. After several turns it divides into anterior and middle cerebral arteries.",
+"r": "From common carotid to eye and much of the cerebral hemisphere"
+}
+},
+"Internal iliac artery": {
+"en": "Internal iliac artery",
+"t": {
+"d": "It descends into the pelvis and divides into anterior and posterior branches. Some pass through the sciatic foramina to the buttocks and perineum.",
+"r": "From common iliac to pelvic walls and organs, buttocks and perineum"
+}
+},
+"Internal pudendal artery": {
+"en": "Internal pudendal artery"
+},
+"Internal thoracic artery": {
+"en": "Internal thoracic artery",
+"t": {
+"d": "It descends beside the sternum behind the costal cartilages. It ends as the musculophrenic and superior epigastric arteries.",
+"r": "From subclavian artery to anterior chest and upper abdominal walls"
+}
+},
+"Intrarenal arteries of left kidney": {
+"en": "Intrarenal arteries of left kidney"
+},
+"Intrarenal arteries of right kidney": {
+"en": "Intrarenal arteries of right kidney"
+},
+"Lacrimal artery": {
+"en": "Lacrimal artery",
+"t": {
+"d": "It usually arises from the ophthalmic artery and follows the outer orbital wall beside the lateral rectus. Its eyelid branches join vessels from the nasal side.",
+"r": "Lacrimal gland, conjunctiva and lateral eyelids"
+}
+},
+"Lateral basal segmental artery of left lung": {
+"en": "Lateral basal segmental artery of left lung",
+"t": {
+"d": "It follows the bronchus of the lateral basal segment of the left lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From left pulmonary artery to the lateral basal segment"
+}
+},
+"Lateral basal segmental artery of right lung": {
+"en": "Lateral basal segmental artery of right lung",
+"t": {
+"d": "It follows the bronchus of the lateral basal segment of the right lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From right pulmonary artery to the lateral basal segment"
+}
+},
+"Lateral circumflex femoral artery": {
+"en": "Lateral circumflex femoral artery"
+},
+"Lateral frontobasal artery": {
+"en": "Lateral frontobasal artery"
+},
+"Lateral occipital artery": {
+"en": "Lateral occipital artery"
+},
+"Lateral plantar artery": {
+"en": "Lateral plantar artery"
+},
+"Lateral pontine branches of basilar artery": {
+"en": "Lateral pontine branches of basilar artery"
+},
+"Lateral segmental artery of right lung": {
+"en": "Lateral segmental artery of right lung",
+"t": {
+"d": "It follows the bronchus of the lateral segment of the right lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From right pulmonary artery to the lateral segment"
+}
+},
+"Lateral tarsal artery": {
+"en": "Lateral tarsal artery"
+},
+"Lateral thoracic artery": {
+"en": "Lateral thoracic artery"
+},
+"Left colic artery": {
+"en": "Left colic artery"
+},
+"Left common carotid artery": {
+"en": "Left common carotid artery",
+"t": {
+"d": "It usually arises from the aortic arch between the brachiocephalic trunk and left subclavian artery. It rises beside the trachea and forks in the neck.",
+"r": "From aortic arch to left internal and external carotids"
+}
+},
+"Left coronary artery": {
+"en": "Left coronary artery",
+"t": {
+"d": "It arises at the aortic root and runs between the pulmonary trunk and left auricle. Its short trunk usually splits into anterior interventricular and circumflex branches.",
+"r": "Much of the left ventricle, septum and left atrium"
+}
+},
+"Left gastric artery": {
+"en": "Left gastric artery",
+"t": {
+"d": "This celiac branch ascends to the esophagus, then follows the lesser curvature of the stomach to join the right gastric artery.",
+"r": "From celiac trunk to abdominal esophagus and lesser gastric curvature"
+}
+},
+"Left pulmonary artery": {
+"en": "Left pulmonary artery",
+"t": {
+"d": "It passes above the left main bronchus and below the aortic arch. It carries oxygen-poor blood to the capillaries of both left lung lobes.",
+"r": "From pulmonary trunk to upper and lower lobes of the left lung"
+}
+},
+"Left renal artery": {
+"en": "Left renal artery",
+"t": {
+"d": "It runs a short distance from the abdominal aorta behind the left renal vein. Near the hilum it divides into branches that supply different kidney segments.",
+"r": "From aorta to left kidney, with ureteral and adrenal branches"
+}
+},
+"Left subclavian artery": {
+"en": "Left subclavian artery",
+"t": {
+"d": "Usually the last branch of the aortic arch, it rises to the neck base. It passes between the anterior and middle scalenes before crossing the first rib.",
+"r": "From aortic arch to left axillary artery, with neck and chest branches"
+}
+},
+"Left testicular artery": {
+"en": "Left testicular artery",
+"t": {
+"d": "It descends from the aorta behind the peritoneum and crosses the left ureter. It runs in the spermatic cord through the inguinal canal to the testis.",
+"r": "From abdominal aorta to left testis and epididymis"
+}
+},
+"Long posterior ciliary arteries": {
+"en": "Long posterior ciliary arteries",
+"t": {
+"d": "These ophthalmic branches pierce the sclera near the optic nerve and run between sclera and choroid. They help form the major arterial circle of the iris.",
+"r": "From the posterior pole of the eye to the ciliary body and iris"
+}
+},
+"Lumbar arteries": {
+"en": "Lumbar arteries"
+},
+"Lumbar branch of iliolumbar artery": {
+"en": "Lumbar branch of iliolumbar artery"
+},
+"Marginal artery": {
+"en": "Marginal artery of the colon"
+},
+"Maxillary artery": {
+"en": "Maxillary artery",
+"t": {
+"d": "This terminal branch of the external carotid passes behind the neck of the mandible. It runs deep in the cheek to the pterygopalatine fossa.",
+"r": "Teeth, muscles of mastication, nasal cavity, palate and dura mater"
+}
+},
+"Medial basal segmental artery of left lung": {
+"en": "Medial basal segmental artery of left lung",
+"t": {
+"d": "It follows the bronchus of the medial basal segment of the left lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From left pulmonary artery to the medial basal segment"
+}
+},
+"Medial basal segmental artery of right lung": {
+"en": "Medial basal segmental artery of right lung",
+"t": {
+"d": "It follows the bronchus of the medial basal segment of the right lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From right pulmonary artery to the medial basal segment"
+}
+},
+"Medial circumflex femoral artery": {
+"en": "Medial circumflex femoral artery"
+},
+"Medial occipital artery": {
+"en": "Medial occipital artery"
+},
+"Medial plantar artery": {
+"en": "Medial plantar artery"
+},
+"Medial pontine branches of basilar artery": {
+"en": "Medial pontine branches of basilar artery"
+},
+"Medial segmental artery of right lung": {
+"en": "Medial segmental artery of right lung",
+"t": {
+"d": "It follows the bronchus of the medial segment of the right lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From right pulmonary artery to the medial segment"
+}
+},
+"Median sacral artery": {
+"en": "Median sacral artery"
+},
+"Mental branch of inferior alveolar artery": {
+"en": "Mental branch of inferior alveolar artery"
+},
+"Middle cerebral artery (M1-segment)": {
+"en": "Sphenoidal segment of the middle cerebral artery",
+"t": {
+"d": "The first segment of the middle cerebral artery runs toward the lateral sulcus. Small deep branches supply the basal nuclei and internal capsule.",
+"r": "From internal carotid to the edge of the insular region"
+}
+},
+"Middle cerebral artery (M3 segment)": {
+"en": "Opercular portion of the middle cerebral artery",
+"t": {
+"d": "In the opercular segment, vessels run from the insula to the lips of the lateral sulcus. They emerge and spread over the outer surface of the hemisphere.",
+"r": "From insula to lateral surface of the hemisphere"
+}
+},
+"Middle cerebral artery (M3-segment)": {
+"en": "Opercular segment of the middle cerebral artery",
+"t": {
+"d": "This segment runs across the opercula that cover the insula. Its branches approach the opening of the lateral sulcus to reach the cortex.",
+"r": "From insula to lateral surface of the hemisphere"
+}
+},
+"Middle colic artery": {
+"en": "Middle colic artery"
+},
+"Middle collateral artery": {
+"en": "Middle collateral artery"
+},
+"Middle genicular artery": {
+"en": "Middle genicular artery"
+},
+"Middle lobar artery of right lung": {
+"en": "Middle lobar artery of right lung"
+},
+"Middle meningeal artery": {
+"en": "Middle meningeal artery",
+"t": {
+"d": "It enters the skull through the foramen spinosum and grooves the inner bone surfaces. Its anterior branch runs under a bony junction at the temple.",
+"r": "From maxillary artery to dura mater and cranial vault"
+}
+},
+"Musculophrenic artery": {
+"en": "Musculophrenic artery"
+},
+"Mylohyoid branch of inferior alveolar artery": {
+"en": "Mylohyoid branch of inferior alveolar artery"
+},
+"Obturator artery": {
+"en": "Obturator artery"
+},
+"Occipital artery": {
+"en": "Occipital artery"
+},
+"Ophthalmic artery": {
+"en": "Ophthalmic artery",
+"t": {
+"d": "It enters the orbit with the optic nerve through the optic canal. Its branches include the central retinal artery and vessels supplying the choroid.",
+"r": "From internal carotid to eyeball, orbit and part of the forehead"
+}
+},
+"Orbitofrontal branches of anterior cerebral artery": {
+"en": "Orbitofrontal branches of anterior cerebral artery"
+},
+"Palmar carpal branch of radial artery": {
+"en": "Palmar carpal branch of radial artery"
+},
+"Palmar metacarpal arteries": {
+"en": "Palmar metacarpal arteries"
+},
+"Parietal branches of middle cerebral artery": {
+"en": "Parietal branches of middle cerebral artery"
+},
+"Parieto-occipital artery": {
+"en": "Parieto-occipital artery"
+},
+"Patellar anastomosis": {
+"en": "Patellar anastomosis"
+},
+"Pectoral branches of thoraco-acromial artery": {
+"en": "Pectoral branches of the thoracoacromial artery"
+},
+"Perforating branches of plantar metatarsal arteries": {
+"en": "Perforating branches of plantar metatarsal arteries"
+},
+"Perforating femoral arteries": {
+"en": "Perforating femoral arteries"
+},
+"Pericallosal artery": {
+"en": "Pericallosal artery"
+},
+"Plantar arch": {
+"en": "Plantar arch"
+},
+"Plantar metatarsal arteries": {
+"en": "Plantar metatarsal arteries"
+},
+"Popliteal artery": {
+"en": "Popliteal artery",
+"t": {
+"d": "The femoral artery becomes the popliteal artery after crossing adductor magnus. The deepest vessel in the popliteal fossa sends branches around the knee.",
+"r": "From adductor hiatus to the arteries of the leg"
+}
+},
+"Postcentral arterial branch": {
+"en": "Postcentral arterial branch"
+},
+"Posterior basal segmental artery of left lung": {
+"en": "Posterior basal segmental artery of left lung",
+"t": {
+"d": "It follows the bronchus of the posterior basal segment of the left lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From left pulmonary artery to the posterior basal segment"
+}
+},
+"Posterior basal segmental artery of right lung": {
+"en": "Posterior basal segmental artery of right lung",
+"t": {
+"d": "It follows the bronchus of the posterior basal segment of the right lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From right pulmonary artery to the posterior basal segment"
+}
+},
+"Posterior branch of renal artery": {
+"en": "Posterior branch of renal artery"
+},
+"Posterior cerebral artery": {
+"en": "Posterior cerebral artery",
+"t": {
+"d": "It curves around the midbrain to the occipital lobe. Its branches supply the visual cortex and deep areas of the thalamus.",
+"r": "From basilar fork to occipital and inferomedial temporal cortex"
+}
+},
+"Posterior circumflex humeral artery": {
+"en": "Posterior circumflex humeral artery"
+},
+"Posterior communicating artery": {
+"en": "Posterior communicating artery",
+"t": {
+"d": "At the brain base it links the carotid and vertebrobasilar systems laterally. It sends small perforating branches to the diencephalon.",
+"r": "Internal carotid to posterior cerebral artery"
+}
+},
+"Posterior deep temporal artery": {
+"en": "Posterior deep temporal artery"
+},
+"Posterior division of internal iliac artery": {
+"en": "Posterior division of internal iliac artery"
+},
+"Posterior ethmoidal artery": {
+"en": "Posterior ethmoidal artery"
+},
+"Posterior inferior cerebellar artery": {
+"en": "Posterior inferior cerebellar artery",
+"t": {
+"d": "It usually curves from the vertebral artery around the medulla to the lower cerebellum. Branches reach the area near the fourth ventricle.",
+"r": "Lateral medulla, lower vermis and posteroinferior cerebellum"
+}
+},
+"Posterior intercostal arteries": {
+"en": "Posterior intercostal arteries"
+},
+"Posterior interosseous artery": {
+"en": "Posterior interosseous artery"
+},
+"Posterior lateral nasal branches of sphenopalatine artery.": {
+"en": "Posterior lateral nasal branches of the sphenopalatine artery"
+},
+"Posterior parietal artery": {
+"en": "Posterior parietal artery"
+},
+"Posterior segmental artery of left lung": {
+"en": "Posterior segmental artery of left lung",
+"t": {
+"d": "It follows the bronchus of the posterior segment of the left lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From left pulmonary artery to the posterior segment"
+}
+},
+"Posterior segmental artery of right lung": {
+"en": "Posterior segmental artery of right lung",
+"t": {
+"d": "It follows the bronchus of the posterior segment of the right lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From right pulmonary artery to the posterior segment"
+}
+},
+"Posterior septal branches of sphenopalatine artery": {
+"en": "Posterior septal branches of sphenopalatine artery"
+},
+"Posterior superior alveolar artery": {
+"en": "Posterior superior alveolar artery"
+},
+"Posterior temporal branch": {
+"en": "Posterior temporal branch"
+},
+"Posterior tibial artery": {
+"en": "Posterior tibial artery",
+"t": {
+"d": "It descends in the deep posterior leg compartment behind the medial malleolus. It divides into medial and lateral plantar arteries.",
+"r": "From behind the knee to the sole"
+}
+},
+"Prefrontal artery": {
+"en": "Prefrontal artery"
+},
+"Proper hepatic artery": {
+"en": "Proper hepatic artery",
+"t": {
+"d": "It rises in the free edge of the lesser omentum beside the common bile duct, anterior to the portal vein. It splits near the hilum into right and left branches.",
+"r": "From common hepatic artery to hepatic arterial territories"
+}
+},
+"Proper palmar digital arteries": {
+"en": "Proper palmar digital arteries"
+},
+"Proper plantar digital arteries": {
+"en": "Proper plantar digital arteries"
+},
+"Proximal lateral striate branches": {
+"en": "Proximal lateral striate branches"
+},
+"Pulmonary trunk": {
+"en": "Pulmonary trunk",
+"t": {
+"d": "It leaves the right ventricle through the pulmonary valve and curves left in front of the aorta. It divides to supply both lungs.",
+"r": "From right ventricle to both pulmonary arteries"
+}
+},
+"Radial artery": {
+"en": "Radial artery",
+"t": {
+"d": "It descends on the thumb side, where you can feel its pulse at the wrist. It curves through the anatomical snuffbox into the palm between the first two metacarpals.",
+"r": "Brachial artery to deep palmar arch"
+}
+},
+"Radial collateral artery": {
+"en": "Radial collateral artery"
+},
+"Recurrent interosseous artery": {
+"en": "Recurrent interosseous artery"
+},
+"Right colic artery": {
+"en": "Right colic artery"
+},
+"Right common carotid artery": {
+"en": "Right common carotid artery",
+"t": {
+"d": "It arises from the brachiocephalic trunk behind the right sternoclavicular joint. It rises beside the internal jugular vein and forks near the thyroid cartilage.",
+"r": "From brachiocephalic trunk to right internal and external carotids"
+}
+},
+"Right coronary artery": {
+"en": "Right coronary artery",
+"t": {
+"d": "It follows the groove between the right atrium and ventricle to the underside of the heart. It often gives off the posterior interventricular branch.",
+"r": "Right atrium and ventricle and part of the inferior left ventricular wall"
+}
+},
+"Right inferolateral branch of right coronary artery": {
+"en": "Right inferolateral branch of right coronary artery",
+"t": {
+"d": "It arises from the right coronary artery toward the underside of the heart. Its size varies with the pattern of coronary branches over the ventricles.",
+"r": "From right coronary artery to inferolateral heart surface"
+}
+},
+"Right pulmonary artery": {
+"en": "Right pulmonary artery",
+"t": {
+"d": "Longer than the left, it passes behind the ascending aorta and superior vena cava. At the hilum it lies in front of the right main bronchus.",
+"r": "From pulmonary trunk to all three right lung lobes"
+}
+},
+"Right renal artery": {
+"en": "Right renal artery",
+"t": {
+"d": "It crosses behind the inferior vena cava to reach the right kidney. Its course from the aorta is longer than that of the left renal artery.",
+"r": "From aorta to right kidney, with ureteral and adrenal branches"
+}
+},
+"Right subclavian artery": {
+"en": "Right subclavian artery",
+"t": {
+"d": "It arises with the right common carotid as the brachiocephalic trunk divides. It arches over the first rib behind the anterior scalene.",
+"r": "From brachiocephalic trunk to right axillary, with neck and chest branches"
+}
+},
+"Right testicular artery": {
+"en": "Testicular artery",
+"t": {
+"d": "It descends from the aorta behind the peritoneum and crosses the right ureter. It runs in the spermatic cord through the inguinal canal to the testis.",
+"r": "From abdominal aorta to right testis and epididymis"
+}
+},
+"Second posterior intercostal artery": {
+"en": "Second posterior intercostal artery"
+},
+"Septal branches of anterior interventricular artery": {
+"en": "Septal branches of anterior interventricular artery",
+"t": {
+"d": "These short branches enter the septum from the anterior interventricular groove. They supply oxygen to muscle and parts of the ventricular conduction system.",
+"r": "From anterior interventricular artery to anterior interventricular septum"
+}
+},
+"Septal branches of posterior ethmoidal artery": {
+"en": "Septal branches of posterior ethmoidal artery"
+},
+"Short posterior ciliary arteries": {
+"en": "Short posterior ciliary arteries",
+"t": {
+"d": "These small branches pierce the sclera around the optic nerve. They supply the choroid, which nourishes the outer layers of the retina.",
+"r": "From ophthalmic artery to choroid and part of the optic nerve head"
+}
+},
+"Sigmoid arteries": {
+"en": "Sigmoid arteries"
+},
+"Spinal branch of iliolumbar artery": {
+"en": "Spinal branch of iliolumbar artery"
+},
+"Splenic artery": {
+"en": "Splenic artery",
+"t": {
+"d": "It winds along the upper edge of the pancreas. Before dividing at the splenic hilum, it sends branches to the pancreas and gastric fundus.",
+"r": "From celiac trunk to spleen, pancreas and part of stomach"
+}
+},
+"Subcostal artery": {
+"en": "Subcostal artery"
+},
+"Submental artery": {
+"en": "Submental artery"
+},
+"Subscapular artery": {
+"en": "Subscapular artery"
+},
+"Superficial branch of medial plantar artery": {
+"en": "Superficial branch of medial plantar artery"
+},
+"Superficial epigastric artery": {
+"en": "Superficial epigastric artery"
+},
+"Superficial external pudendal artery": {
+"en": "Superficial external pudendal artery"
+},
+"Superficial palmar arch": {
+"en": "Superficial palmar arch",
+"t": {
+"d": "It lies beneath the palmar aponeurosis and in front of the flexor tendons. The ulnar artery usually forms most of the arch, which supplies the fingers.",
+"r": "From ulnar artery, with variable radial input, to palmar digital arteries"
+}
+},
+"Superficial temporal artery": {
+"en": "Superficial temporal artery",
+"t": {
+"d": "It passes in front of the ear over the zygomatic arch. Frontal and parietal branches spread beneath the skin of the scalp.",
+"r": "From external carotid to temple, forehead and parietal region"
+}
+},
+"Superior anorectal artery": {
+"en": "Superior anorectal artery"
+},
+"Superior cerebellar artery": {
+"en": "Superior cerebellar artery",
+"t": {
+"d": "It curves from near the basilar tip around the midbrain. It passes under the oculomotor nerve near its origin on the way to the cerebellum.",
+"r": "Upper cerebellar surface, upper vermis and part of the brainstem"
+}
+},
+"Superior epigastric artery": {
+"en": "Superior epigastric artery"
+},
+"Superior gluteal artery": {
+"en": "Superior gluteal artery"
+},
+"Superior labial artery": {
+"en": "Superior labial artery"
+},
+"Superior lateral genicular artery": {
+"en": "Superior lateral genicular artery"
+},
+"Superior lingular artery of left lung": {
+"en": "Superior lingular artery of left lung",
+"t": {
+"d": "It follows the bronchus of the superior lingular segment of the left lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From left pulmonary artery to the superior lingular segment"
+}
+},
+"Superior lobar artery of right lung": {
+"en": "Superior lobar artery of right lung"
+},
+"Superior medial genicular artery": {
+"en": "Superior medial genicular artery"
+},
+"Superior mesenteric artery": {
+"en": "Superior mesenteric artery",
+"t": {
+"d": "It arises from the aorta behind the pancreatic neck and crosses in front of the duodenum. Its mesenteric arcades supply the small intestine.",
+"r": "From distal duodenum to proximal transverse colon"
+}
+},
+"Superior phrenic arteries": {
+"en": "Superior phrenic arteries"
+},
+"Superior segmental artery of left lung": {
+"en": "Superior segmental artery of left lung",
+"t": {
+"d": "It follows the bronchus of the superior segment of the left lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From left pulmonary artery to the superior segment"
+}
+},
+"Superior segmental artery of right lung": {
+"en": "Superior segmental artery of right lung",
+"t": {
+"d": "It follows the bronchus of the superior segment of the right lung. It branches along the airways to supply capillaries around the alveoli.",
+"r": "From right pulmonary artery to the superior segment"
+}
+},
+"Superior ulnar collateral artery": {
+"en": "Superior ulnar collateral artery"
+},
+"Supra-orbital artery": {
+"en": "Supraorbital artery",
+"t": {
+"d": "It follows the supraorbital nerve along the orbital roof. It crosses the bony rim through a notch or foramen and branches as it ascends the forehead.",
+"r": "From ophthalmic artery to upper eyelid, forehead and scalp"
+}
+},
+"Suprascapular artery": {
+"en": "Suprascapular artery"
+},
+"Supratrochlear artery": {
+"en": "Supratrochlear artery"
+},
+"Supreme intercostal artery": {
+"en": "Supreme intercostal artery"
+},
+"Temporal branches of middle cerebral artery": {
+"en": "Temporal branches of middle cerebral artery"
+},
+"Temporo-occipital branch": {
+"en": "Temporo-occipital branch"
+},
+"Thoracic aorta": {
+"en": "Thoracic aorta",
+"t": {
+"d": "The descending aorta runs down the chest to the left of the spine. It gives off intercostal arteries and crosses the diaphragm at the aortic hiatus.",
+"r": "From aortic arch to abdominal aorta, with visceral and chest wall branches"
+}
+},
+"Thoraco-acromial artery": {
+"en": "Thoracoacromial artery"
+},
+"Thoracodorsal artery": {
+"en": "Thoracodorsal artery"
+},
+"Thyrocervical trunk": {
+"en": "Thyrocervical trunk",
+"t": {
+"d": "This short trunk arises from the subclavian artery near the medial border of the anterior scalene. Its branches supply the thyroid, neck and shoulder.",
+"r": "From subclavian to inferior thyroid, transverse cervical and suprascapular arteries"
+}
+},
+"Transverse cervical artery": {
+"en": "Transverse cervical artery"
+},
+"Transverse facial artery": {
+"en": "Transverse facial artery"
+},
+"Ulnar artery": {
+"en": "Ulnar artery",
+"t": {
+"d": "It runs under the superficial forearm flexors and enters the hand with the ulnar nerve on the little finger side. It forms most of the superficial palmar arch.",
+"r": "From brachial artery to medial forearm and palm"
+}
+},
+"Vertebral artery": {
+"en": "Vertebral artery",
+"t": {
+"d": "It rises through the cervical transverse foramina and curves around the atlas to enter the skull. The two arteries unite to form the basilar artery.",
+"r": "From subclavian artery to cervical cord, brainstem and cerebellum"
+}
+},
+"Acetabular labrum": {
+"en": "Acetabular labrum",
+"t": {
+"d": "A ring of fibrocartilage surrounds the rim of the hip socket. It deepens the socket and helps keep a film of fluid against the femoral head."
+}
+},
+"Articular capsule of acromioclavicular joint": {
+"en": "Capsule of the acromioclavicular joint",
+"t": {
+"d": "It encloses the joint between the end of the clavicle and the acromion. Its fibrous layer holds the bones together and its synovial lining makes lubricating fluid."
+}
+},
+"Articular capsule of elbow joint": {
+"en": "Capsule of the elbow joint",
+"t": {
+"d": "It encloses the joint between the humerus, radius and ulna. Its fibrous layer holds the bones together and its synovial lining makes lubricating fluid."
+}
+},
+"Articular capsule of glenohumeral joint": {
+"en": "Capsule of the glenohumeral joint",
+"t": {
+"d": "It encloses the joint between the humeral head and glenoid cavity. Its fibrous layer holds the bones together and its synovial lining makes lubricating fluid."
+}
+},
+"Articular capsule of hip joint": {
+"en": "Capsule of the hip joint",
+"t": {
+"d": "It extends from the acetabular rim to the femoral neck around the hip joint. Its fibrous layer holds the bones together and its synovial lining makes lubricating fluid."
+}
+},
+"Articular capsule of interphalangeal joint of great toe": {
+"en": "Capsule of the interphalangeal joint of the great toe",
+"t": {
+"d": "It encloses the joint between the facing surfaces of the two great toe phalanges. Its fibrous layer holds the bones together and its synovial lining makes lubricating fluid."
+}
+},
+"Articular capsule of knee joint": {
+"en": "Capsule of the knee joint",
+"t": {
+"d": "It encloses the joint between the joint surfaces of the femur, tibia and back of the patella. Its fibrous layer holds the bones together and its synovial lining makes lubricating fluid."
+}
+},
+"Articular capsule of radiocarpal joint": {
+"en": "Capsule of the radiocarpal joint",
+"t": {
+"d": "It encloses the joint between the distal radius and proximal row of carpal bones. Its fibrous layer holds the bones together and its synovial lining makes lubricating fluid."
+}
+},
+"Articular capsule of sternoclavicular joint": {
+"en": "Capsule of the sternoclavicular joint",
+"t": {
+"d": "It encloses the joint between the medial end of the clavicle and the notch in the sternum. Its fibrous layer holds the bones together and its synovial lining makes lubricating fluid."
+}
+},
+"Articular capsule of superior tibiofibular joint": {
+"en": "Capsule of the proximal tibiofibular joint",
+"t": {
+"d": "It encloses the joint between the fibular head and lateral tibial condyle. Its fibrous layer holds the bones together and its synovial lining makes lubricating fluid."
+}
+},
+"Articular capsule of temporomandibular joint": {
+"en": "Capsule of the temporomandibular joint",
+"t": {
+"d": "It encloses the joint between the mandibular condyle and the mandibular fossa of the temporal bone. Its fibrous layer holds the bones together and its synovial lining makes lubricating fluid."
+}
+},
+"Articular capsules of distal interphalangeal joints": {
+"en": "Capsules of the distal interphalangeal joints of the hand",
+"t": {
+"d": "They surround the distal interphalangeal joints of the hand. They fold and tighten as the fingers bend, keeping synovial fluid against the cartilage."
+}
+},
+"Articular capsules of distal interphalangeal joints of foot": {
+"en": "Capsules of the distal interphalangeal joints of the foot",
+"t": {
+"d": "They surround the distal interphalangeal joints of the foot. They fold and tighten as the toes bend, keeping synovial fluid against the cartilage."
+}
+},
+"Articular capsules of metacarpophalangeal joints": {
+"en": "Capsules of the metacarpophalangeal joints",
+"t": {
+"d": "They surround the metacarpophalangeal joints. They fold and tighten as the fingers bend, keeping synovial fluid against the cartilage."
+}
+},
+"Articular capsules of metatarsophalangeal joints": {
+"en": "Capsules of the metatarsophalangeal joints",
+"t": {
+"d": "They surround the metatarsophalangeal joints. They fold and tighten as the toes bend, keeping synovial fluid against the cartilage."
+}
+},
+"Articular capsules of proximal interphalangeal joints": {
+"en": "Capsules of the proximal interphalangeal joints of the hand",
+"t": {
+"d": "They surround the proximal interphalangeal joints of the hand. They fold and tighten as the fingers bend, keeping synovial fluid against the cartilage."
+}
+},
+"Articular capsules of proximal interphalangeal joints of foot": {
+"en": "Capsules of the proximal interphalangeal joints of the foot",
+"t": {
+"d": "They surround the proximal interphalangeal joints of the foot. They fold and tighten as the toes bend, keeping synovial fluid against the cartilage."
+}
+},
+"Articular disc of acromioclavicular joint": {
+"en": "Articular disc of the acromioclavicular joint",
+"t": {
+"d": "This sheet of fibrocartilage lies between the clavicle and acromion. It spreads loads and compensates for differences in joint surface shape."
+}
+},
+"Articular disc of distal radio-ulnar joint": {
+"en": "Articular disc of the distal radioulnar joint",
+"t": {
+"d": "This sheet of fibrocartilage lies between the distal ulna and carpal bones. It spreads loads and compensates for differences in joint surface shape."
+}
+},
+"Articular disc of sternoclavicular joint": {
+"en": "Articular disc of the sternoclavicular joint",
+"t": {
+"d": "This sheet of fibrocartilage lies between the clavicle and sternal manubrium. It spreads loads and compensates for differences in joint surface shape."
+}
+},
+"Articular disc of temporomandibular joint": {
+"en": "Articular disc of the temporomandibular joint",
+"t": {
+"d": "This sheet of fibrocartilage lies between the mandibular condyle and temporal bone. It spreads loads and compensates for differences in joint surface shape."
+}
+},
+"Glenoid labrum": {
+"en": "Glenoid labrum",
+"t": {
+"d": "A rim of fibrocartilage around the glenoid cavity supports the humeral head. The tendon of the long head of the biceps sends fibers to its upper edge."
+}
+},
+"Infrapatellar fat pad": {
+"en": "Infrapatellar fat pad",
+"t": {
+"d": "This fat pad sits behind the patellar ligament. As the knee bends, it changes shape to fit the spaces between the joint surfaces."
+}
+},
+"Interpubic disc": {
+"en": "Interpubic disc",
+"t": {
+"d": "This fibrocartilage cushion between the pubic bones spreads forces across the front of the pelvic ring during walking."
+}
+},
+"Intervertebral disc C2-C3": {
+"en": "Intervertebral disc C2-C3",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of C2 and C3. The disc spreads pressure and allows small movements of the neck, where flexion, side bending and rotation combine."
+}
+},
+"Intervertebral disc C3-C4": {
+"en": "Intervertebral disc C3-C4",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of C3 and C4. The disc spreads pressure and allows small movements of the neck, where flexion, side bending and rotation combine."
+}
+},
+"Intervertebral disc C4-C5": {
+"en": "Intervertebral disc C4-C5",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of C4 and C5. The disc spreads pressure and allows small movements of the neck, where flexion, side bending and rotation combine."
+}
+},
+"Intervertebral disc C5-C6": {
+"en": "Intervertebral disc C5-C6",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of C5 and C6. The disc spreads pressure and allows small movements of the neck, where flexion, side bending and rotation combine."
+}
+},
+"Intervertebral disc C6-C7": {
+"en": "Intervertebral disc C6-C7",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of C6 and C7. The disc spreads pressure and allows small movements of the neck, where flexion, side bending and rotation combine."
+}
+},
+"Intervertebral disc C7-T1": {
+"en": "Intervertebral disc C7-T1",
+"t": {
+"d": "Between C7 and T1, this disc cushions loads at the junction of the neck and chest. Fibrous layers surround a water-rich core that changes shape as the trunk moves."
+}
+},
+"Intervertebral disc L1-L2": {
+"en": "Intervertebral disc L1-L2",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of L1 and L2. The disc spreads pressure and allows small movements of the lower back, where it bears much of the weight of the trunk."
+}
+},
+"Intervertebral disc L2-L3": {
+"en": "Intervertebral disc L2-L3",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of L2 and L3. The disc spreads pressure and allows small movements of the lower back, where it bears much of the weight of the trunk."
+}
+},
+"Intervertebral disc L3-L4": {
+"en": "Intervertebral disc L3-L4",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of L3 and L4. The disc spreads pressure and allows small movements of the lower back, where it bears much of the weight of the trunk."
+}
+},
+"Intervertebral disc L4-L5": {
+"en": "Intervertebral disc L4-L5",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of L4 and L5. The disc spreads pressure and allows small movements of the lower back, where it bears much of the weight of the trunk."
+}
+},
+"Intervertebral disc L5-S1": {
+"en": "Intervertebral disc L5-S1",
+"t": {
+"d": "Between L5 and S1, this disc cushions loads at the junction of the lumbar spine and sacrum. Fibrous layers surround a water-rich core that changes shape as the trunk moves."
+}
+},
+"Intervertebral disc T1-T2": {
+"en": "Intervertebral disc T1-T2",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T1 and T2. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Intervertebral disc T10-T11": {
+"en": "Intervertebral disc T10-T11",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T10 and T11. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Intervertebral disc T11-T12": {
+"en": "Intervertebral disc T11-T12",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T11 and T12. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Intervertebral disc T12-L1": {
+"en": "Intervertebral disc T12-L1",
+"t": {
+"d": "Between T12 and L1, this disc cushions loads at the junction of the chest and lower back. Fibrous layers surround a water-rich core that changes shape as the trunk moves."
+}
+},
+"Intervertebral disc T2-T3": {
+"en": "Intervertebral disc T2-T3",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T2 and T3. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Intervertebral disc T3-T4": {
+"en": "Intervertebral disc T3-T4",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T3 and T4. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Intervertebral disc T4-T5": {
+"en": "Intervertebral disc T4-T5",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T4 and T5. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Intervertebral disc T5-T6": {
+"en": "Intervertebral disc T5-T6",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T5 and T6. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Intervertebral disc T6-T7": {
+"en": "Intervertebral disc T6-T7",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T6 and T7. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Intervertebral disc T7-T8": {
+"en": "Intervertebral disc T7-T8",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T7 and T8. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Intervertebral disc T8-T9": {
+"en": "Intervertebral disc T8-T9",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T8 and T9. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Intervertebral disc T9-T10": {
+"en": "Intervertebral disc T9-T10",
+"t": {
+"d": "A fibrous ring surrounds a water-rich core between the vertebral bodies of T9 and T10. The disc spreads pressure and allows small movements of the chest, where the ribs also limit motion."
+}
+},
+"Lateral meniscus": {
+"en": "Lateral meniscus",
+"t": {
+"d": "Almost circular, it slides over the outer tibia as the knee bends. It spreads the load and leaves room at the back for the popliteus tendon."
+}
+},
+"Medial meniscus": {
+"en": "Medial meniscus",
+"t": {
+"d": "This C-shaped piece of fibrocartilage sits on the inner side of the tibia. It attaches to the capsule and moves less than the lateral meniscus as the knee bends."
+}
+},
+"Nucleus pulposus C2-C3": {
+"en": "Nucleus pulposus C2-C3",
+"t": {
+"d": "This water-rich core lies in the disc between C2 and C3. Under compression in the neck, where flexion, side bending and rotation combine, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus C3-C4": {
+"en": "Nucleus pulposus C3-C4",
+"t": {
+"d": "This water-rich core lies in the disc between C3 and C4. Under compression in the neck, where flexion, side bending and rotation combine, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus C4-C5": {
+"en": "Nucleus pulposus C4-C5",
+"t": {
+"d": "This water-rich core lies in the disc between C4 and C5. Under compression in the neck, where flexion, side bending and rotation combine, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus C5-C6": {
+"en": "Nucleus pulposus C5-C6",
+"t": {
+"d": "This water-rich core lies in the disc between C5 and C6. Under compression in the neck, where flexion, side bending and rotation combine, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus C6-C7": {
+"en": "Nucleus pulposus C6-C7",
+"t": {
+"d": "This water-rich core lies in the disc between C6 and C7. Under compression in the neck, where flexion, side bending and rotation combine, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus C7-T1": {
+"en": "Nucleus pulposus C7-T1",
+"t": {
+"d": "Water in the gel-like core of the disc between C7 and T1 distributes compressive forces at the junction of the neck and chest."
+}
+},
+"Nucleus pulposus L1-L2": {
+"en": "Nucleus pulposus L1-L2",
+"t": {
+"d": "This water-rich core lies in the disc between L1 and L2. Under compression in the lower back, where it bears much of the weight of the trunk, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus L2-L3": {
+"en": "Nucleus pulposus L2-L3",
+"t": {
+"d": "This water-rich core lies in the disc between L2 and L3. Under compression in the lower back, where it bears much of the weight of the trunk, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus L3-L4": {
+"en": "Nucleus pulposus L3-L4",
+"t": {
+"d": "This water-rich core lies in the disc between L3 and L4. Under compression in the lower back, where it bears much of the weight of the trunk, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus L4-L5": {
+"en": "Nucleus pulposus L4-L5",
+"t": {
+"d": "This water-rich core lies in the disc between L4 and L5. Under compression in the lower back, where it bears much of the weight of the trunk, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus L5-S1": {
+"en": "Nucleus pulposus L5-S1",
+"t": {
+"d": "Water in the gel-like core of the disc between L5 and S1 distributes compressive forces at the junction of the lumbar spine and sacrum."
+}
+},
+"Nucleus pulposus T1-T2": {
+"en": "Nucleus pulposus T1-T2",
+"t": {
+"d": "This water-rich core lies in the disc between T1 and T2. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus T10-T11": {
+"en": "Nucleus pulposus T10-T11",
+"t": {
+"d": "This water-rich core lies in the disc between T10 and T11. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus T11-T12": {
+"en": "Nucleus pulposus T11-T12",
+"t": {
+"d": "This water-rich core lies in the disc between T11 and T12. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus T12-L1": {
+"en": "Nucleus pulposus T12-L1",
+"t": {
+"d": "Water in the gel-like core of the disc between T12 and L1 distributes compressive forces at the junction of the chest and lower back."
+}
+},
+"Nucleus pulposus T2-T3": {
+"en": "Nucleus pulposus T2-T3",
+"t": {
+"d": "This water-rich core lies in the disc between T2 and T3. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus T3-T4": {
+"en": "Nucleus pulposus T3-T4",
+"t": {
+"d": "This water-rich core lies in the disc between T3 and T4. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus T4-T5": {
+"en": "Nucleus pulposus T4-T5",
+"t": {
+"d": "This water-rich core lies in the disc between T4 and T5. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus T5-T6": {
+"en": "Nucleus pulposus T5-T6",
+"t": {
+"d": "This water-rich core lies in the disc between T5 and T6. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus T6-T7": {
+"en": "Nucleus pulposus T6-T7",
+"t": {
+"d": "This water-rich core lies in the disc between T6 and T7. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus T7-T8": {
+"en": "Nucleus pulposus T7-T8",
+"t": {
+"d": "This water-rich core lies in the disc between T7 and T8. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus T8-T9": {
+"en": "Nucleus pulposus T8-T9",
+"t": {
+"d": "This water-rich core lies in the disc between T8 and T9. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Nucleus pulposus T9-T10": {
+"en": "Nucleus pulposus T9-T10",
+"t": {
+"d": "This water-rich core lies in the disc between T9 and T10. Under compression in the chest, where the ribs also limit motion, it transmits pressure in all directions to the annulus fibrosus."
+}
+},
+"Pubic symphysis": {
+"en": "Pubic symphysis",
+"t": {
+"d": "The two pubic bones meet to close the front of the pelvic ring. A fibrocartilage disc allows slight movement during walking."
+}
+},
+"Sacrococcygeal symphysis": {
+"en": "Sacrococcygeal symphysis",
+"t": {
+"d": "A fibrous disc joins the tip of the sacrum to the coccyx. It lets the coccyx shift slightly as pressure on the pelvis changes."
+}
+},
+"Arytenoid cartilage": {
+"en": "Arytenoid cartilage",
+"t": {
+"d": "Each cartilage rests on the cricoid. As it rotates or slides, it shifts a vocal fold to open or close the glottis."
+}
+},
+"Corniculate cartilage": {
+"en": "Corniculate cartilage",
+"t": {
+"d": "This small elastic cone extends the tip of the arytenoid. It raises a bump under the mucosa of the fold bordering the laryngeal inlet."
+}
+},
+"Costal cartilage of eighth rib": {
+"en": "Costal cartilage of the eighth rib",
+"t": {
+"d": "It extends the front end of the eighth rib and usually joins the cartilage above at the costal margin. Its flexibility lets the chest change shape during breathing."
+}
+},
+"Costal cartilage of fifth rib": {
+"en": "Costal cartilage of the fifth rib",
+"t": {
+"d": "It extends the front end of the fifth rib and connects it to the sternum through a small synovial joint. Its flexibility lets the chest change shape during breathing."
+}
+},
+"Costal cartilage of first rib": {
+"en": "Costal cartilage of the first rib",
+"t": {
+"d": "It extends the front end of the first rib and forms a firm hyaline cartilage joint with the manubrium. Its flexibility lets the chest change shape during breathing."
+}
+},
+"Costal cartilage of fourth rib": {
+"en": "Costal cartilage of the fourth rib",
+"t": {
+"d": "It extends the front end of the fourth rib and connects it to the sternum through a small synovial joint. Its flexibility lets the chest change shape during breathing."
+}
+},
+"Costal cartilage of ninth rib": {
+"en": "Costal cartilage of the ninth rib",
+"t": {
+"d": "It extends the front end of the ninth rib and usually joins the cartilage above at the costal margin. Its flexibility lets the chest change shape during breathing."
+}
+},
+"Costal cartilage of second rib": {
+"en": "Costal cartilage of the second rib",
+"t": {
+"d": "It extends the front end of the second rib and connects it to the sternum through a small synovial joint. Its flexibility lets the chest change shape during breathing."
+}
+},
+"Costal cartilage of seventh rib": {
+"en": "Costal cartilage of the seventh rib",
+"t": {
+"d": "It extends the front end of the seventh rib and connects it to the sternum through a small synovial joint. Its flexibility lets the chest change shape during breathing."
+}
+},
+"Costal cartilage of sixth rib": {
+"en": "Costal cartilage of the sixth rib",
+"t": {
+"d": "It extends the front end of the sixth rib and connects it to the sternum through a small synovial joint. Its flexibility lets the chest change shape during breathing."
+}
+},
+"Costal cartilage of tenth rib": {
+"en": "Costal cartilage of the tenth rib",
+"t": {
+"d": "It extends the front end of the tenth rib and usually joins the cartilage above at the costal margin. Its flexibility lets the chest change shape during breathing."
+}
+},
+"Costal cartilage of third rib": {
+"en": "Costal cartilage of the third rib",
+"t": {
+"d": "It extends the front end of the third rib and connects it to the sternum through a small synovial joint. Its flexibility lets the chest change shape during breathing."
+}
+},
+"Cricoid cartilage": {
+"en": "Cricoid cartilage",
+"t": {
+"d": "This ring has a tall plate at the back. It supports the arytenoids and is the only cartilage that forms a complete ring around the airway."
+}
+},
+"Lateral process of nasal septal cartilage": {
+"en": "Lateral process of nasal septal cartilage",
+"t": {
+"d": "This extension of the septum flares toward the outer nasal wall. It supports the middle of the nasal bridge and helps keep the airway open."
+}
+},
+"Major alar cartilage": {
+"en": "Major alar cartilage",
+"t": {
+"d": "A flexible curved plate surrounds the front of the nostril. Its limbs shape the wing and tip of the nose and let them move during breathing."
+}
+},
+"Nasal septal cartilage": {
+"en": "Nasal septal cartilage",
+"t": {
+"d": "It forms the flexible front of the septum between the nasal cavities. Behind, it joins the perpendicular plate of the ethmoid and the vomer."
+}
+},
+"Thyroid cartilage": {
+"en": "Thyroid cartilage",
+"t": {
+"d": "Two plates meet at the front to protect the vocal folds and form the laryngeal prominence. Tilting on the cricoid changes vocal fold tension and voice pitch."
+}
+},
+"Triradiate cartilage": {
+"en": "Triradiate cartilage",
+"t": {
+"d": "During growth it lies in the floor of the acetabulum. Its three arms separate the ilium, ischium and pubis until these bones fuse."
+}
+},
+"Accessory nucleus of oculomotor nerve": {
+"en": "Accessory nucleus of oculomotor nerve"
+},
+"Amygdaloid body": {
+"en": "Amygdala",
+"t": {
+"d": "This cluster of nuclei lies deep in the temporal lobe in front of the hippocampus. It links stimuli and memories to emotions and helps us learn to recognize threats."
+}
+},
+"Angular gyrus": {
+"en": "Angular gyrus",
+"t": {
+"d": "It curves around the end of the superior temporal sulcus in the inferior parietal lobule. Its networks combine visual, verbal and numerical input for reading and calculation."
+}
+},
+"Anterior cochlear nucleus": {
+"en": "Anterior cochlear nucleus"
+},
+"Anterior commissure": {
+"en": "Anterior commissure",
+"t": {
+"d": "This bundle crosses the midline in front of the third ventricle. It connects regions of both temporal lobes and carries olfactory fibers."
+}
+},
+"Anterior corticospinal tract": {
+"en": "Anterior corticospinal tract",
+"t": {
+"d": "It descends near the anterior median fissure of the spinal cord. Many fibers cross near their endpoints and help control trunk muscles."
+}
+},
+"Anterior fasciculus proprius": {
+"en": "Anterior fasciculus proprius"
+},
+"Anterior horn of spinal cord": {
+"en": "Anterior horn of the spinal cord",
+"t": {
+"d": "This forward extension of spinal gray matter contains motor neurons. Their axons leave through the anterior roots to activate skeletal muscle."
+}
+},
+"Anterior occipital sulcus*": {
+"en": "Anterior occipital sulcus"
+},
+"Anterior quadrangular lobule": {
+"en": "Anterior quadrangular lobule",
+"t": {
+"d": "It lies on top of each cerebellar hemisphere in front of the primary fissure. It receives signals that help coordinate limb movements."
+}
+},
+"Anterior spinocerebellar tract": {
+"en": "Anterior spinocerebellar tract"
+},
+"Anterior spinothalamic tract": {
+"en": "Anterior spinothalamic tract"
+},
+"Aqueduct of midbrain": {
+"en": "Cerebral aqueduct",
+"t": {
+"d": "This narrow channel runs through the midbrain beneath the colliculi. It carries cerebrospinal fluid from the third ventricle to the fourth."
+}
+},
+"Base of peduncle": {
+"en": "Base of the cerebral peduncle",
+"t": {
+"d": "This is the front of the cerebral peduncle in the midbrain. Fibers descend through it from the cortex to the pons, brainstem motor nuclei and spinal cord."
+}
+},
+"Biventral lobule": {
+"en": "Biventral lobule",
+"t": {
+"d": "It lies on the underside of the cerebellar hemisphere, lateral to the tonsil. Its folds belong to circuits that fine-tune movement."
+}
+},
+"Calcarine sulcus": {
+"en": "Calcarine sulcus",
+"t": {
+"d": "This groove runs along the medial occipital lobe. The primary visual cortex on both banks maps the opposite visual field in an orderly pattern."
+}
+},
+"Caudate nucleus": {
+"en": "Caudate nucleus",
+"t": {
+"d": "This C-shaped nucleus follows the curve of the lateral ventricle. It forms the striatum with the putamen and helps select actions and guide learning."
+}
+},
+"Central canal": {
+"en": "Central canal of the spinal cord",
+"t": {
+"d": "This narrow channel extends from the fourth ventricle down the center of the spinal cord. Ependymal cells line it, and parts may close in adults."
+}
+},
+"Central canal'": {
+"en": "Central canal in the gray commissure",
+"t": {
+"d": "This channel runs along the gray commissure of the spinal cord. It connects to the fourth ventricle above and may narrow with age."
+}
+},
+"Central lobule": {
+"en": "Central lobule of the cerebellum",
+"t": {
+"d": "This fold of the anterior vermis lies between the lingula and culmen. It belongs to the cerebellar region that integrates signals about body position."
+}
+},
+"Central sulcus": {
+"en": "Central sulcus",
+"t": {
+"d": "It separates the frontal and parietal lobes. The primary motor cortex on the front bank faces the primary somatosensory cortex on the back bank."
+}
+},
+"Choroid plexus": {
+"en": "Choroid plexus",
+"t": {
+"d": "These vascular folds have an epithelial lining inside the ventricles. They produce much of the cerebrospinal fluid and regulate its composition."
+}
+},
+"Cingulate gyrus (Posteroventral part*)": {
+"en": "Posteroventral part of the cingulate gyrus",
+"t": {
+"d": "This part of the gyrus curves behind the posterior end of the corpus callosum. Its connections to medial temporal regions support contextual memory."
+}
+},
+"Cingulate gyrus and sulcus (Middle anterior part)": {
+"en": "Anterior midcingulate gyrus and sulcus",
+"t": {
+"d": "This region lies above the corpus callosum. It links information about effort and outcomes to movement selection and attention."
+}
+},
+"Cingulate gyrus and sulcus (Middle posterior part)": {
+"en": "Posterior midcingulate gyrus and sulcus",
+"t": {
+"d": "This region combines sensory and motor signals on the medial surface of the hemisphere. Its connections help orient the body toward a stimulus."
+}
+},
+"Cingulate gyrus and sulcus (Posterior dorsal part)": {
+"en": "Posterodorsal part of the cingulate gyrus and sulcus",
+"t": {
+"d": "It lies over the back of the corpus callosum beside the precuneus. Its networks shift attention between the surroundings and personal memories."
+}
+},
+"Cingulate sulcus (Marginal part*)": {
+"en": "Marginal branch of the cingulate sulcus",
+"t": {
+"d": "This branch rises to the upper edge of the hemisphere. It marks the rear border of the paracentral lobule, which handles signals for the opposite leg."
+}
+},
+"Circular sulcus of insula": {
+"en": "Circular sulcus of the insula",
+"t": {
+"d": "Deep in the lateral sulcus, it surrounds much of the insula. It separates the insular cortex from the overlying frontal, parietal and temporal regions."
+}
+},
+"Collateral sulcus": {
+"en": "Collateral sulcus",
+"t": {
+"d": "It runs beneath the hemisphere from the temporal to the occipital lobe. It separates the fusiform gyrus from the parahippocampal and lingual gyri."
+}
+},
+"Corpus callosum": {
+"en": "Corpus callosum",
+"t": {
+"d": "This large bridge of white matter links the cerebral hemispheres. Its fibers cross between them to integrate visual, motor and other signals."
+}
+},
+"Culmen": {
+"en": "Culmen",
+"t": {
+"d": "This prominence on top of the vermis lies in front of the primary cerebellar fissure. It belongs to the anterior lobe and helps adjust posture and movement."
+}
+},
+"Cuneate fasciculus": {
+"en": "Cuneate fasciculus"
+},
+"Cuneus": {
+"en": "Cuneus",
+"t": {
+"d": "This triangular occipital region lies between the calcarine and parieto-occipital sulci. Its calcarine border receives signals from the lower half of the opposite visual field."
+}
+},
+"Declive": {
+"en": "Declive",
+"t": {
+"d": "It lies atop the vermis just behind the primary fissure. It forms part of the posterior lobe and extends on either side into the cerebellar hemispheres."
+}
+},
+"Falx cerebri": {
+"en": "Falx cerebri",
+"t": {
+"d": "This vertical fold of dura mater extends between the cerebral hemispheres. The superior and inferior sagittal sinuses run along its edges."
+}
+},
+"Flocculus": {
+"en": "Flocculus",
+"t": {
+"d": "This small lobule lies near the angle between the pons and cerebellum. With the nodule of the vermis it adjusts eye movements to keep the gaze steady."
+}
+},
+"Folium of vermis": {
+"en": "Folium of the vermis",
+"t": {
+"d": "This thin leaf of the posterior vermis lies between the declive and tuber. It continues into folds of the cerebellar hemispheres on both sides."
+}
+},
+"Fornix": {
+"en": "Fornix",
+"t": {
+"d": "This arching bundle links the hippocampus to septal regions and mammillary bodies. It passes under the corpus callosum and forms part of memory circuits."
+}
+},
+"Fourth ventricle": {
+"en": "Fourth ventricle",
+"t": {
+"d": "It lies behind the pons and medulla and in front of the cerebellum. Its openings connect the ventricular system to the space around the brain."
+}
+},
+"Globus pallidus": {
+"en": "Globus pallidus",
+"t": {
+"d": "It forms the inner part of the lentiform nucleus. Its external and internal segments regulate circuits that promote one motor action and suppress others."
+}
+},
+"Gracile fasciculus": {
+"en": "Gracile fasciculus",
+"t": {
+"d": "It ascends near the midline in the posterior column of the spinal cord. It carries fine touch, vibration and position signals from the lower body to the medulla."
+}
+},
+"Gracile lobule": {
+"en": "Gracile lobule",
+"t": {
+"d": "It lies on the underside of the cerebellar hemisphere. Its folds extend between the inferior semilunar and biventral lobules in the posterior lobe."
+}
+},
+"Habenula": {
+"en": "Habenula",
+"t": {
+"d": "This small group of nuclei lies near the back of the third ventricle. It helps us learn when an action produces a different outcome than the expected reward."
+}
+},
+"Hippocampal commissure": {
+"en": "Hippocampal commissure"
+},
+"Hippocampus": {
+"en": "Hippocampus",
+"t": {
+"d": "It lies in the medial temporal lobe and bulges into the lateral ventricle. It helps consolidate memories of experiences and link them to places."
+}
+},
+"Hypothalamus": {
+"en": "Hypothalamus",
+"t": {
+"d": "It forms the floor and part of the walls of the third ventricle. It regulates body temperature, hunger and thirst and relays nerve signals to the pituitary."
+}
+},
+"Inferior colliculus": {
+"en": "Inferior colliculus",
+"t": {
+"d": "This bump on the back of the midbrain gathers sound signals from both ears. Its circuits compare timing and intensity and relay information to the thalamus."
+}
+},
+"Inferior frontal sulcus": {
+"en": "Inferior frontal sulcus",
+"t": {
+"d": "It separates the middle and inferior frontal gyri on the side of the brain. Its rear end approaches the precentral sulcus and borders motor planning areas."
+}
+},
+"Inferior occipital gyrus and sulcus*": {
+"en": "Inferior occipital gyrus and sulcus",
+"t": {
+"d": "These folds occupy the lower outer part of the occipital lobe. They help distinguish outlines and parts of shapes during visual processing."
+}
+},
+"Inferior salivatory nucleus": {
+"en": "Inferior salivatory nucleus"
+},
+"Inferior semilunar lobule": {
+"en": "Inferior semilunar lobule",
+"t": {
+"d": "It lies on the inferolateral surface of the cerebellum below the horizontal fissure. Its connections to the cerebral cortex help plan sequences."
+}
+},
+"Inferior temporal gyrus": {
+"en": "Inferior temporal gyrus",
+"t": {
+"d": "It runs along the lower temporal lobe onto the underside of the brain. It helps identify objects by shape and other visual features."
+}
+},
+"Inferior temporal sulcus": {
+"en": "Inferior temporal sulcus",
+"t": {
+"d": "This often interrupted groove separates the middle and inferior temporal gyri. It marks the transition to areas that analyze object shape."
+}
+},
+"Insula (Subcentral gyrus and ant. and post. sulci*)": {
+"en": "Insula and subcentral region",
+"t": {
+"d": "The insula lies deep in the lateral sulcus beneath the opercula. It integrates signals from inside the body with taste, emotions and pain perception."
+}
+},
+"Intermediolateral nucleus": {
+"en": "Intermediolateral nucleus"
+},
+"Intermediomedial nucleus": {
+"en": "Intermediomedial nucleus"
+},
+"Interpeduncular fossa": {
+"en": "Interpeduncular fossa",
+"t": {
+"d": "This hollow lies between the cerebral peduncles at the base of the midbrain. Nerves that control most eye muscles emerge near its edges."
+}
+},
+"Intraparietal sulcus": {
+"en": "Intraparietal sulcus",
+"t": {
+"d": "It runs between the superior and inferior parietal lobules. Its banks help estimate distances and orient the hand when reaching for objects."
+}
+},
+"Lat_Fis-ant-Horizont": {
+"en": "Anterior horizontal branch of the lateral sulcus"
+},
+"Lat_Fis-ant-Vertical": {
+"en": "Anterior ascending branch of the lateral sulcus"
+},
+"Lat_Fis-post": {
+"en": "Posterior branch of the lateral sulcus"
+},
+"Lateral corticospinal tract": {
+"en": "Lateral corticospinal tract"
+},
+"Lateral fasciculus proprius": {
+"en": "Lateral fasciculus proprius"
+},
+"Lateral geniculate body": {
+"en": "Lateral geniculate body",
+"t": {
+"d": "This visual relay in the thalamus receives most optic tract fibers. It sends information to the occipital cortex through the optic radiations."
+}
+},
+"Lateral intermediate substance": {
+"en": "Lateral intermediate substance"
+},
+"Lateral occipital gyrus (Middle occipital gyrus*)": {
+"en": "Middle occipital gyrus",
+"t": {
+"d": "It lies on the outer occipital lobe and varies in shape from person to person. It helps analyze the outlines and motion of visual stimuli."
+}
+},
+"Lateral occipitotemporal gyrus": {
+"en": "Lateral occipitotemporal gyrus",
+"t": {
+"d": "Also called the fusiform gyrus, it runs along the base of the temporal and occipital lobes. Different regions help recognize faces, words and objects."
+}
+},
+"Lateral reticulospinal tract": {
+"en": "Lateral reticulospinal tract"
+},
+"Lateral spinothalamic tract": {
+"en": "Lateral spinothalamic tract"
+},
+"Lateral ventricle": {
+"en": "Lateral ventricle",
+"t": {
+"d": "Each hemisphere contains a C-shaped cavity that extends into several lobes. Its fluid flows into the third ventricle."
+}
+},
+"Lateral vestibulospinal tract": {
+"en": "Lateral vestibulospinal tract"
+},
+"Lentiform nucleus": {
+"en": "Lentiform nucleus",
+"t": {
+"d": "The putamen and globus pallidus form this deep, lens-shaped structure. The internal capsule separates it from the thalamus, and it helps regulate movement."
+}
+},
+"Lingual gyrus": {
+"en": "Lingual gyrus",
+"t": {
+"d": "It lies below the calcarine sulcus on the medial occipital surface. Part of its cortex maps the upper half of the opposite visual field."
+}
+},
+"Lingula of cerebellum": {
+"en": "Lingula of the cerebellum",
+"t": {
+"d": "This small sheet at the front of the cerebellar vermis rests on the superior medullary velum, which forms part of the roof of the fourth ventricle."
+}
+},
+"Lunate sulcus": {
+"en": "Lunate sulcus"
+},
+"Mamillary body": {
+"en": "Mammillary body",
+"t": {
+"d": "One of two rounded bumps at the base of the hypothalamus, it receives hippocampal fibers through the fornix. It relays signals to thalamic nuclei involved in memory."
+}
+},
+"Medial geniculate body": {
+"en": "Medial geniculate body",
+"t": {
+"d": "This thalamic auditory relay sends signals from the inferior colliculus to the auditory cortex in the transverse temporal gyri."
+}
+},
+"Medial occipitotemporal gyrus (Parahippocampal*)": {
+"en": "Parahippocampal gyrus",
+"t": {
+"d": "It curves beneath the hippocampus in the medial temporal lobe. It helps recognize scenes and link objects to the places where we encountered them."
+}
+},
+"Medial reticulospinal tract": {
+"en": "Medial reticulospinal tract"
+},
+"Medial vestibulospinal tract": {
+"en": "Medial vestibulospinal tract"
+},
+"Medulla oblongata": {
+"en": "Medulla oblongata",
+"t": {
+"d": "This part of the brainstem continues into the spinal cord. It contains circuits that regulate breathing and blood pressure, and many motor fibers cross here."
+}
+},
+"Midbrain": {
+"en": "Midbrain",
+"t": {
+"d": "The midbrain forms the upper brainstem between the pons and diencephalon. It surrounds the cerebral aqueduct and contains nuclei that coordinate eye movements."
+}
+},
+"Middle frontal gyrus": {
+"en": "Middle frontal gyrus",
+"t": {
+"d": "It extends between the superior and inferior frontal sulci. Its cortex responds when we hold information in mind, switch tasks or direct our gaze at will."
+}
+},
+"Middle temporal gyrus": {
+"en": "Middle temporal gyrus",
+"t": {
+"d": "It lies between two long grooves on the outer temporal lobe. Its networks link words to their meanings and recognize actions we observe."
+}
+},
+"Motor nucleus of facial nerve": {
+"en": "Motor nucleus of the facial nerve"
+},
+"Nodule of vermis": {
+"en": "Nodule of the vermis",
+"t": {
+"d": "The lower tip of the vermis lies beside the fourth ventricle. It works with the flocculi and vestibular pathways to adjust balance and steady the gaze as the head moves."
+}
+},
+"Nucleus ambiguus": {
+"en": "Nucleus ambiguus"
+},
+"Nucleus of abducens nerve": {
+"en": "Abducens nucleus"
+},
+"Nucleus of accessory nerve": {
+"en": "Accessory nerve nucleus"
+},
+"Nucleus of hypoglossal nerve": {
+"en": "Hypoglossal nucleus"
+},
+"Nucleus of oculomotor nerve": {
+"en": "Oculomotor nucleus"
+},
+"Nucleus of solitary tract": {
+"en": "Nucleus of the solitary tract"
+},
+"Nucleus of trochlear nerve": {
+"en": "Trochlear nucleus"
+},
+"Nucleus proprius": {
+"en": "Nucleus proprius"
+},
+"Occipital pole": {
+"en": "Occipital pole",
+"t": {
+"d": "This is the back tip of the cerebral hemisphere. Nearby, a large area of visual cortex represents the small region at the center of our gaze."
+}
+},
+"Occipitotemporal sulcus (Lateral part*)": {
+"en": "Lateral part of the occipitotemporal sulcus"
+},
+"Olfactory sulcus": {
+"en": "Olfactory sulcus"
+},
+"Olive": {
+"en": "Olive of the medulla oblongata",
+"t": {
+"d": "The inferior olivary nucleus forms this bulge on the side of the medulla. It sends climbing fibers to the cerebellum to help correct movements during learning."
+}
+},
+"Opercular part of inferior frontal gyrus": {
+"en": "Opercular part of the inferior frontal gyrus",
+"t": {
+"d": "This posterior part of the inferior frontal gyrus lies just ahead of the precentral gyrus. In the dominant hemisphere its networks prepare the movements needed for speech."
+}
+},
+"Orbital gyri": {
+"en": "Orbital gyri",
+"t": {
+"d": "They lie on the underside of the frontal lobe above the eye sockets. Their connections weigh rewards and other consequences to adapt decisions to experience."
+}
+},
+"Orbital gyri (Frontomarginal gyrus and sulcus*)": {
+"en": "Frontomarginal gyrus and sulcus",
+"t": {
+"d": "These folds lie near the front edge of the orbital surface of the frontal lobe. They bound part of the prefrontal cortex that helps evaluate options."
+}
+},
+"Orbital part of  inferior frontal gyrus": {
+"en": "Orbital part of the inferior frontal gyrus",
+"t": {
+"d": "This lower front part of the inferior frontal gyrus extends toward the roof of the orbit. It helps select meanings based on context."
+}
+},
+"Orbital sulci (H-shaped orbital sulci*)": {
+"en": "H-shaped orbital sulci"
+},
+"Orbital sulci (Lateral Orbital sulcus*)": {
+"en": "Lateral orbital sulcus"
+},
+"Paracentral gyrus and sulcus*": {
+"en": "Paracentral gyrus and sulcus",
+"t": {
+"d": "They surround the upper end of the central sulcus on the medial hemisphere. They contain motor and sensory maps of the opposite foot and leg."
+}
+},
+"Paracentral sulcus": {
+"en": "Paracentral sulcus"
+},
+"Parieto-occipital sulcus": {
+"en": "Parieto-occipital sulcus",
+"t": {
+"d": "This deep cleft on the medial surface of the hemisphere separates the parietal precuneus from the occipital cuneus and approaches the calcarine sulcus."
+}
+},
+"Peduncle of flocculus": {
+"en": "Peduncle of the flocculus"
+},
+"Pons": {
+"en": "Pons",
+"t": {
+"d": "It forms the central bulge of the brainstem between the medulla and midbrain. Transverse fibers relay cortical signals to the opposite half of the cerebellum."
+}
+},
+"Postcentral gyrus": {
+"en": "Postcentral gyrus",
+"t": {
+"d": "Behind the central sulcus, its primary somatosensory cortex receives signals from the opposite side of the body. Large areas map the fingers and lips."
+}
+},
+"Postcentral sulcus": {
+"en": "Postcentral sulcus"
+},
+"Posterior cochlear nucleus": {
+"en": "Posterior cochlear nucleus"
+},
+"Posterior commissure": {
+"en": "Posterior commissure"
+},
+"Posterior fasciculus proprius": {
+"en": "Posterior fasciculus proprius"
+},
+"Posterior horn of spinal cord": {
+"en": "Posterior horn of the spinal cord"
+},
+"Posterior nucleus of vagus nerve": {
+"en": "Dorsal motor nucleus of the vagus nerve"
+},
+"Posterior quadrangular lobule": {
+"en": "Posterior quadrangular lobule",
+"t": {
+"d": "It lies atop the cerebellar hemisphere behind the primary fissure. It receives information from the cerebral cortex through the pontine nuclei."
+}
+},
+"Posterior spinocerebellar tract": {
+"en": "Posterior spinocerebellar tract"
+},
+"Posterior transverse collateral sulcus": {
+"en": "Posterior transverse collateral sulcus"
+},
+"Posterolateral tract": {
+"en": "Posterolateral tract"
+},
+"Precentral gyrus": {
+"en": "Precentral gyrus",
+"t": {
+"d": "This strip of the frontal lobe lies just in front of the central sulcus. It contains the primary motor cortex, which directs movement mainly on the opposite side of the body."
+}
+},
+"Precentral sulcus (Superior part)*": {
+"en": "Superior part of the precentral sulcus"
+},
+"Precentral sulcus (inferior part)*": {
+"en": "Inferior part of the precentral sulcus"
+},
+"Precuneus": {
+"en": "Precuneus",
+"t": {
+"d": "This medial parietal region lies in front of the parieto-occipital sulcus. It responds when we reconstruct scenes, recall experiences or shift spatial perspective."
+}
+},
+"Putamen": {
+"en": "Putamen",
+"t": {
+"d": "It forms the outer lentiform nucleus and, with the caudate, the striatum. It receives cortical signals and helps us learn movement sequences and habits."
+}
+},
+"Pyramid of medulla oblongata": {
+"en": "Medullary pyramid",
+"t": {
+"d": "This ridge on the front of the medulla contains corticospinal fibers. Most cross to the opposite side near the junction with the spinal cord."
+}
+},
+"Pyramis of vermis": {
+"en": "Pyramid of the vermis",
+"t": {
+"d": "It lies in the lower vermis between the tuber and uvula. It belongs to the midline region of the cerebellum that adjusts trunk position during movement."
+}
+},
+"Red nucleus": {
+"en": "Red nucleus",
+"t": {
+"d": "It lies in the central midbrain and receives signals from the cerebellum and motor cortex. Blood vessels and iron-containing pigments give it its color."
+}
+},
+"Rubrospinal tract": {
+"en": "Rubrospinal tract"
+},
+"Septal nuclei": {
+"en": "Septal nuclei"
+},
+"Septum pellucidum": {
+"en": "Septum pellucidum",
+"t": {
+"d": "Two thin sheets separate the frontal horns of the lateral ventricles. They extend from the underside of the corpus callosum to the fornix."
+}
+},
+"Spinal dura": {
+"en": "Spinal dura mater"
+},
+"Spinal reticular process": {
+"en": "Spinal reticular process"
+},
+"Spinotectal tract": {
+"en": "Spinotectal tract"
+},
+"Straight gyrus (Gyrus rectus)": {
+"en": "Straight gyrus",
+"t": {
+"d": "It runs along the underside of the frontal lobe between the midline and olfactory sulcus. It is part of the medial prefrontal cortex, which integrates emotional and social cues."
+}
+},
+"Stria medullaris thalami": {
+"en": "Medullary striae of the thalamus"
+},
+"Stria terminalis": {
+"en": "Stria terminalis"
+},
+"Subparietal sulcus": {
+"en": "Subparietal sulcus"
+},
+"Sulcus interm_prim-Jensen": {
+"en": "Primary intermediate sulcus of Jensen"
+},
+"Superior cerebellar peduncle": {
+"en": "Superior cerebellar peduncle",
+"t": {
+"d": "This white matter bundle links the cerebellum to the midbrain. Most outgoing fibers cross to the opposite side and reach the red nucleus or thalamus."
+}
+},
+"Superior colliculus": {
+"en": "Superior colliculus",
+"t": {
+"d": "This bump on the midbrain roof integrates visual and other sensory signals. It helps turn the eyes and head quickly toward a stimulus."
+}
+},
+"Superior frontal gyrus": {
+"en": "Superior frontal gyrus",
+"t": {
+"d": "It follows the upper border of the frontal lobe onto its medial surface. Its regions help control attention and prepare movements."
+}
+},
+"Superior frontal sulcus": {
+"en": "Superior frontal sulcus"
+},
+"Superior occipital gyri": {
+"en": "Superior occipital gyri",
+"t": {
+"d": "These folds extend from the upper occipital surface into the parietal region. They help determine where objects are in space."
+}
+},
+"Superior parietal lobule": {
+"en": "Superior parietal lobule",
+"t": {
+"d": "It lies between the postcentral sulcus and occipital region above the intraparietal sulcus. It combines touch, vision and body position to guide the hand toward an object."
+}
+},
+"Superior salivatory nucleus": {
+"en": "Superior salivatory nucleus"
+},
+"Superior semilunar lobule": {
+"en": "Superior semilunar lobule",
+"t": {
+"d": "It extends over the upper and outer cerebellar surface to the horizontal fissure. Its cortical connections help plan and learn sequences."
+}
+},
+"Superior temporal gyrus (Lateral part)": {
+"en": "Lateral part of the superior temporal gyrus",
+"t": {
+"d": "It follows the upper edge of the temporal lobe beside the lateral sulcus. Near the auditory cortex, its lateral regions help distinguish voices and speech sounds."
+}
+},
+"Superior temporal sulcus": {
+"en": "Superior temporal sulcus"
+},
+"Supramarginal gyrus": {
+"en": "Supramarginal gyrus",
+"t": {
+"d": "It curves around the end of the lateral sulcus. In the dominant hemisphere it helps retain and organize speech sounds, as when repeating words."
+}
+},
+"Tectospinal tract": {
+"en": "Tectospinal tract"
+},
+"Temporal plane": {
+"en": "Planum temporale",
+"t": {
+"d": "This flat surface lies behind the transverse temporal gyri within the lateral sulcus. It helps compare sound patterns and process speech signals."
+}
+},
+"Temporal pole": {
+"en": "Temporal pole",
+"t": {
+"d": "This rounded front tip of the temporal lobe links information about people, objects and words to memories and emotional meaning through its connections."
+}
+},
+"Tentorium cerebelli": {
+"en": "Tentorium cerebelli",
+"t": {
+"d": "This fold of dura mater separates the cerebellum from the occipital lobes. Its front opening accommodates the midbrain and its edges contain venous sinuses."
+}
+},
+"Thalamus": {
+"en": "Thalamus",
+"t": {
+"d": "This group of nuclei flanks the third ventricle. It filters and relays sensory and motor signals to the cortex and helps regulate sleep and attention."
+}
+},
+"Third ventricle": {
+"en": "Third ventricle",
+"t": {
+"d": "This narrow midline cavity lies between the two thalami. It receives fluid from the lateral ventricles and sends it through the aqueduct to the fourth ventricle."
+}
+},
+"Tonsil of cerebellum": {
+"en": "Cerebellar tonsil",
+"t": {
+"d": "This rounded lobule lies on the lower cerebellar hemisphere beside the uvula of the vermis, close to the foramen magnum of the occipital bone."
+}
+},
+"Transverse frontopolar gyrus and sulcus*": {
+"en": "Transverse frontopolar gyrus and sulcus",
+"t": {
+"d": "These folds run across the front tip of the frontal lobe. They border cortex that helps keep a goal in mind while attending to another task."
+}
+},
+"Transverse occipital sulcus": {
+"en": "Transverse occipital sulcus"
+},
+"Transverse temporal gyri": {
+"en": "Transverse temporal gyri",
+"t": {
+"d": "These folds, also called Heschl's gyri, lie deep in the lateral sulcus. They contain primary auditory cortex with areas that respond to different frequencies."
+}
+},
+"Triangular part of inferior frontal gyrus": {
+"en": "Triangular part of the inferior frontal gyrus",
+"t": {
+"d": "It lies between the horizontal and ascending branches of the lateral sulcus. In the dominant hemisphere it helps select and combine words to produce language."
+}
+},
+"Tuber of vermis": {
+"en": "Tuber of the vermis",
+"t": {
+"d": "This ridge of the posterior vermis lies between the folium and pyramid. Its folds continue into the lobules of both cerebellar hemispheres."
+}
+},
+"Uvula of vermis": {
+"en": "Uvula of the vermis",
+"t": {
+"d": "This part of the lower vermis lies between the pyramid and nodule. The cerebellar tonsils flank it, and it receives signals about balance."
+}
+},
+"Vestibular nuclei": {
+"en": "Vestibular nuclei"
+},
+"White matter of spinal cord": {
+"en": "White matter of the spinal cord",
+"t": {
+"d": "It surrounds the spinal gray matter in anterior, lateral and posterior columns. Some pathways ascend to the brain and others carry motor commands."
+}
+},
+"White matter of telencephalon": {
+"en": "White matter of the telencephalon",
+"t": {
+"d": "It lies beneath the cerebral cortex. Its axons link areas within one hemisphere, cross to the other or travel to deep structures and the spinal cord."
+}
+},
+"Wing of central lobule": {
+"en": "Wing of the central lobule",
+"t": {
+"d": "This lateral extension of the central lobule of the vermis belongs to the anterior cerebellar lobe. It connects with circuits that coordinate movement."
+}
+},
+"Anterior papillary muscle of right ventricle": {
+"en": "Anterior papillary muscle of the right ventricle",
+"t": {
+"d": "It projects from the front wall of the right ventricle. As it contracts, it tightens cords on the anterior and inferior tricuspid leaflets to limit movement toward the atrium."
+}
+},
+"Anterior semilunar leaflet of pulmonary valve": {
+"en": "Anterior semilunar cusp of the pulmonary valve",
+"t": {
+"d": "This is one of three cusps that close the right ventricular outlet. As the heart relaxes, blood fills its pocket and brings its edge against the other two."
+}
+},
+"Inferior leaflet of right atrioventricular valve": {
+"en": "Inferior leaflet of the tricuspid valve",
+"t": {
+"d": "This leaflet lies near the lower right ventricular wall. Its chordae tendineae keep it from turning inside out into the atrium during contraction."
+}
+},
+"Inferior papillary muscle of left ventricle": {
+"en": "Inferior papillary muscle of the left ventricle",
+"t": {
+"d": "It arises from the lower left ventricular wall. It tightens cords on both mitral leaflets to help keep them together as ventricular pressure rises."
+}
+},
+"Inferior papillary muscle of right ventricle": {
+"en": "Inferior papillary muscle of the right ventricle",
+"t": {
+"d": "It rises from the lower right ventricular wall. Its chordae tendineae limit motion of the inferior and septal tricuspid leaflets during systole."
+}
+},
+"Left atrium": {
+"en": "Left atrium",
+"t": {
+"d": "The chamber nearest the esophagus receives oxygenated blood from the pulmonary veins and sends it through the mitral valve to the left ventricle."
+}
+},
+"Left coronary leaflet": {
+"en": "Left coronary cusp of the aortic valve",
+"t": {
+"d": "One of three aortic cusps, it prevents backflow into the left ventricle when closed. It borders the sinus where the left coronary artery arises."
+}
+},
+"Left semilunar leaflet of pulmonary valve": {
+"en": "Left semilunar cusp of the pulmonary valve",
+"t": {
+"d": "It opens against the left wall of the pulmonary trunk as blood leaves the right ventricle. When flow reverses, the pocket fills and helps close the valve."
+}
+},
+"Left ventricle": {
+"en": "Left ventricle",
+"t": {
+"d": "It pumps blood through the aortic valve into the aorta. Its wall is thicker than the right ventricular wall because it drives blood through the systemic circulation."
+}
+},
+"Non-coronary leaflet": {
+"en": "Noncoronary cusp of the aortic valve",
+"t": {
+"d": "This is the posterior cusp of the aortic valve. The sinus behind it lies near the interatrial septum and usually lacks a coronary opening."
+}
+},
+"Posterior leaflet of left atrioventricular valve": {
+"en": "Posterior leaflet of the mitral valve",
+"t": {
+"d": "It attaches to the rear rim of the mitral opening and usually has three scallops. As the ventricle contracts, it meets the anterior leaflet to prevent backflow into the left atrium."
+}
+},
+"Right atrium": {
+"en": "Right atrium",
+"t": {
+"d": "It takes blood from the venae cavae and coronary sinus to the right ventricle. The node that sets the heart rhythm lies near the superior vena cava opening."
+}
+},
+"Right coronary leaflet": {
+"en": "Right coronary cusp of the aortic valve",
+"t": {
+"d": "This cusp borders the sinus where the right coronary artery arises. It opens as the ventricle ejects blood and returns to the center as the ventricle relaxes."
+}
+},
+"Right semilunar leaflet of pulmonary valve": {
+"en": "Right semilunar cusp of the pulmonary valve",
+"t": {
+"d": "It occupies the right side of the pulmonary valve. The small sinus behind it fills with blood as ventricular ejection ends, helping the edges meet."
+}
+},
+"Right ventricle": {
+"en": "Right ventricle",
+"t": {
+"d": "It receives blood through the tricuspid valve from the right atrium and sends it to the lungs. Its smooth outlet, the conus arteriosus, leads to the pulmonary valve."
+}
+},
+"Septal leaflet of right atrioventricular valve": {
+"en": "Septal leaflet of the tricuspid valve",
+"t": {
+"d": "This tricuspid leaflet lies closest to the interventricular septum. Several cords arise directly from the septum and hold it as the ventricle contracts."
+}
+},
+"Septal papillary muscle of right ventricle": {
+"en": "Septal papillary muscle of the right ventricle",
+"t": {
+"d": "This small muscular ridge rises from the septum in the right ventricle. It tightens the tricuspid cords and may consist of several bundles."
+}
+},
+"Lower canine": {
+"en": "Mandibular canine",
+"t": {
+"d": "It sits in the mandible, between the lateral incisor and first premolar. Its pointed cusp grips and tears food before grinding."
+}
+},
+"Lower first molar tooth": {
+"en": "Mandibular first molar",
+"t": {
+"d": "It sits in the mandible, behind the second premolar. Cusps and grooves on its broad crown grind food during chewing."
+}
+},
+"Lower first premolar": {
+"en": "Mandibular first premolar",
+"t": {
+"d": "It sits in the mandible, between the canine and second premolar. Its chewing surface marks the shift from cutting to grinding."
+}
+},
+"Lower lateral incisor": {
+"en": "Mandibular lateral incisor",
+"t": {
+"d": "It sits in the mandible, between the central incisor and canine. Its thin edge slices food as the mouth closes."
+}
+},
+"Lower medial incisor": {
+"en": "Mandibular central incisor",
+"t": {
+"d": "It sits in the mandible, near the midline facing the opposing incisor. Its straight edge begins slicing food."
+}
+},
+"Lower second molar tooth": {
+"en": "Mandibular second molar",
+"t": {
+"d": "It sits in the mandible, behind the first molar. Its crown fits against the opposite arch to grind food during chewing."
+}
+},
+"Lower second premolar": {
+"en": "Mandibular second premolar",
+"t": {
+"d": "It sits in the mandible just before the molars. The cusps of this last premolar crush and break up food on each side of the mouth."
+}
+},
+"Upper canine": {
+"en": "Maxillary canine",
+"t": {
+"d": "It sits in the maxilla above the oral cavity, between the lateral incisor and first premolar. Its pointed cusp grips and tears food before grinding."
+}
+},
+"Upper first molar tooth": {
+"en": "Maxillary first molar",
+"t": {
+"d": "It sits in the maxilla above the oral cavity, behind the second premolar. Cusps and grooves on its broad crown grind food during chewing."
+}
+},
+"Upper first premolar": {
+"en": "Maxillary first premolar",
+"t": {
+"d": "It sits in the maxilla above the oral cavity, between the canine and second premolar. Its chewing surface marks the shift from cutting to grinding."
+}
+},
+"Upper lateral incisor": {
+"en": "Maxillary lateral incisor",
+"t": {
+"d": "It sits in the maxilla above the oral cavity, between the central incisor and canine. Its thin edge slices food as the mouth closes."
+}
+},
+"Upper medial incisor": {
+"en": "Maxillary central incisor",
+"t": {
+"d": "It sits in the maxilla above the oral cavity, near the midline facing the opposing incisor. Its straight edge begins slicing food."
+}
+},
+"Upper second molar tooth": {
+"en": "Maxillary second molar",
+"t": {
+"d": "It sits in the maxilla above the oral cavity, behind the first molar. Its crown fits against the opposite arch to grind food during chewing."
+}
+},
+"Upper second premolar": {
+"en": "Maxillary second premolar",
+"t": {
+"d": "It sits in the maxilla above the oral cavity just before the molars. The cusps of this last premolar crush and break up food on each side of the mouth."
+}
+},
+"(Accessory parotid gland)": {
+"en": "Accessory parotid gland",
+"t": {
+"d": "This small, variable mass of salivary tissue lies apart from the main parotid. It usually rests on the masseter and drains into the parotid duct."
+}
+},
+"Accessory pancreatic duct": {
+"en": "Accessory pancreatic duct",
+"t": {
+"d": "This second channel carries pancreatic juice from the head of the pancreas. It may open at the minor duodenal papilla above the major papilla."
+}
+},
+"Anterior lateral segment of liver (VI)": {
+"en": "Liver segment VI (right posteroinferior)",
+"t": {
+"d": "Segment VI lies low in the right posterior sector above the kidney. It receives branches of the portal vein and hepatic artery and drains bile through its own ducts."
+}
+},
+"Anterior medial segment of liver (V)": {
+"en": "Liver segment V (right anteroinferior)",
+"t": {
+"d": "Segment V lies low in the right anterior sector beside the gallbladder. It receives branches of the portal vein and hepatic artery and drains bile through its own ducts."
+}
+},
+"Ascending colon": {
+"en": "Ascending colon",
+"t": {
+"d": "It rises on the right side of the abdomen from the cecum to the bend below the liver. It absorbs water and salts as the intestinal contents thicken."
+}
+},
+"Bile duct": {
+"en": "Common bile duct",
+"t": {
+"d": "It collects bile from the common hepatic and cystic ducts. It descends beside the pancreatic head and usually joins the pancreatic duct before reaching the duodenum."
+}
+},
+"Descending colon": {
+"en": "Descending colon",
+"t": {
+"d": "It descends from the bend below the spleen to the left iliac fossa. It moves and briefly stores intestinal contents before they reach the sigmoid colon."
+}
+},
+"Duodenum": {
+"en": "Duodenum",
+"t": {
+"d": "The first part of the small intestine curves around the pancreatic head. It receives acidic stomach contents, bile and bicarbonate-rich pancreatic secretions."
+}
+},
+"Free taenia": {
+"en": "Free taenia of the colon",
+"t": {
+"d": "Neither the mesocolon nor the omentum attaches to this lengthwise band of the colon. Its tension helps form pouches in the wall called haustra."
+}
+},
+"Gallbladder": {
+"en": "Gallbladder",
+"t": {
+"d": "It stores and concentrates bile from the liver and lies on its underside. When fat enters the intestine, it contracts to send bile through the cystic duct."
+}
+},
+"Gingiva": {
+"en": "Gingiva",
+"t": {
+"d": "It surrounds the necks of the teeth and covers the alveolar processes of both jaws. Its attachment to enamel forms a barrier against the oral environment."
+}
+},
+"Greater omentum": {
+"en": "Greater omentum",
+"t": {
+"d": "This fold of peritoneum hangs from the greater curvature of the stomach in front of the intestine. It contains fat, vessels and clusters of immune cells."
+}
+},
+"Jejunum": {
+"en": "Jejunum",
+"t": {
+"d": "This part of the small intestine follows the duodenum. Its circular folds and villi increase the surface area for absorbing sugars, amino acids and other nutrients."
+}
+},
+"Left anterior lateral segment of liver (III)": {
+"en": "Liver segment III (left lateral inferior)",
+"t": {
+"d": "Segment III lies in the lower lateral part of the left liver. It receives branches of the portal vein and hepatic artery and drains bile through its own ducts."
+}
+},
+"Left medial segment of liver (IV)": {
+"en": "Liver segment IV (left medial)",
+"t": {
+"d": "Segment IV lies in the medial part of the left liver next to the falciform ligament. It receives branches of the portal vein and hepatic artery and drains bile through its own ducts."
+}
+},
+"Left posterior lateral segment of liver (II)": {
+"en": "Liver segment II (left lateral superior)",
+"t": {
+"d": "Segment II lies in the upper lateral part of the left liver. It receives branches of the portal vein and hepatic artery and drains bile through its own ducts."
+}
+},
+"Lesser omentum": {
+"en": "Lesser omentum",
+"t": {
+"d": "This double fold of peritoneum links the liver to the stomach and duodenum. Its free edge contains the portal vein, proper hepatic artery and common bile duct."
+}
+},
+"Liver": {
+"en": "Liver",
+"t": {
+"d": "It receives blood from the intestine through the portal vein and oxygenated blood through the hepatic artery. It processes nutrients and makes bile and plasma proteins."
+}
+},
+"Meso-appendix": {
+"en": "Mesoappendix",
+"t": {
+"d": "This small fold of peritoneum links the appendix to the mesentery of the small intestine. The appendicular artery, veins and lymphatic vessels run between its layers."
+}
+},
+"Mesocolic taenia": {
+"en": "Mesocolic taenia of the colon",
+"t": {
+"d": "The mesocolon attaches to this lengthwise muscle band of the colon. With the other two bands it shortens the wall and helps form the haustra."
+}
+},
+"Mesocolon": {
+"en": "Mesocolon",
+"t": {
+"d": "This double fold of peritoneum joins parts of the colon to the back wall of the abdomen. It carries vessels and nerves and lets the transverse and sigmoid colon move."
+}
+},
+"Mucosa of stomach": {
+"en": "Gastric mucosa",
+"t": {
+"d": "This stomach lining contains glands that secrete acid, enzymes and mucus. A layer of mucus and bicarbonate shields the surface from gastric juice."
+}
+},
+"Oesophagus": {
+"en": "Esophagus",
+"t": {
+"d": "Waves of contraction move food through this muscular tube from the pharynx to the stomach. It descends behind the trachea and crosses the diaphragm."
+}
+},
+"Omental taenia": {
+"en": "Omental taenia of the colon",
+"t": {
+"d": "The greater omentum attaches to this longitudinal muscle band along the transverse colon. Its tension helps give the bowel wall a segmented appearance."
+}
+},
+"Oropharynx": {
+"en": "Oropharynx",
+"t": {
+"d": "It extends behind the mouth from the soft palate to the region of the epiglottis. Air and food pass through it, with the palatine tonsils on either side."
+}
+},
+"Pancreas": {
+"en": "Pancreas",
+"t": {
+"d": "It runs behind the stomach from the duodenum to near the spleen. It releases digestive enzymes into the intestine and insulin and glucagon directly into blood."
+}
+},
+"Pancreatic duct": {
+"en": "Pancreatic duct",
+"t": {
+"d": "It collects lobular secretions as it runs from pancreatic tail to head. It usually joins the common bile duct to reach the major duodenal papilla."
+}
+},
+"Parotid duct": {
+"en": "Parotid duct",
+"t": {
+"d": "It crosses the masseter, turns inward and pierces the buccinator. It releases saliva inside the cheek opposite the upper second molar."
+}
+},
+"Parotid gland": {
+"en": "Parotid gland",
+"t": {
+"d": "The largest salivary gland lies in front of the ear and makes watery saliva rich in amylase. Branches of the facial nerve pass through it."
+}
+},
+"Posterior lateral segment of liver (VII)": {
+"en": "Liver segment VII (right posterosuperior)",
+"t": {
+"d": "Segment VII lies high in the right posterior sector below the diaphragm. It receives branches of the portal vein and hepatic artery and drains bile through its own ducts."
+}
+},
+"Posterior medial segment of liver (VIII)": {
+"en": "Liver segment VIII (right anterosuperior)",
+"t": {
+"d": "Segment VIII lies high in the right anterior sector below the diaphragm. It receives branches of the portal vein and hepatic artery and drains bile through its own ducts."
+}
+},
+"Posterior segment of liver (I)": {
+"en": "Liver segment I (caudate)",
+"t": {
+"d": "Segment I lies beside the inferior vena cava behind the hepatic hilum. It receives branches of the portal vein and hepatic artery and drains bile through its own ducts."
+}
+},
+"Sigmoid colon": {
+"en": "Sigmoid colon",
+"t": {
+"d": "This mobile S-shaped loop connects the descending colon to the rectum. Its own mesocolon lets it shift with changes in its contents."
+}
+},
+"Soft palate": {
+"en": "Soft palate",
+"t": {
+"d": "This muscular, mobile part of the roof of the mouth rises against the pharyngeal wall during swallowing to briefly close the nasal passage."
+}
+},
+"Stomach": {
+"en": "Stomach",
+"t": {
+"d": "It lies between the esophagus and duodenum. Its muscular walls mix food with acid and enzymes, and the pylorus regulates passage into the intestine."
+}
+},
+"Sublingual gland": {
+"en": "Sublingual gland",
+"t": {
+"d": "It lies under the tongue just beneath the lining of the floor of the mouth. Its many small ducts release mucus-rich saliva that lubricates food."
+}
+},
+"Submandibular duct": {
+"en": "Submandibular duct",
+"t": {
+"d": "It carries saliva from the submandibular gland to the floor of the mouth. The lingual nerve loops under it before the duct opens beside the lingual frenulum."
+}
+},
+"Submandibular gland": {
+"en": "Submandibular gland",
+"t": {
+"d": "It wraps around the back edge of the mylohyoid below the jaw. It produces much of the saliva at rest, mixing watery and mucus-rich secretions."
+}
+},
+"Tongue": {
+"en": "Tongue",
+"t": {
+"d": "Intrinsic muscles change its shape and extrinsic muscles move it during speech and swallowing. Some papillae on its surface contain taste buds."
+}
+},
+"Transverse colon": {
+"en": "Transverse colon",
+"t": {
+"d": "It crosses the abdomen between the bends near the liver and spleen. Its mesocolon lets it shift as it moves contents and absorbs water and salts."
+}
+},
+"Uvula of palate": {
+"en": "Palatine uvula",
+"t": {
+"d": "It hangs from the free edge of the soft palate in the midline. Muscle fibers shorten and lift it as the passage to the nasopharynx closes during swallowing."
+}
+},
+"Vermiform appendix": {
+"en": "Vermiform appendix",
+"t": {
+"d": "This narrow, blind-ended tube branches from the cecum near the opening of the small intestine. Its wall contains abundant mucosa-associated lymphoid tissue."
+}
+},
+"Adenohypophysis": {
+"en": "Anterior pituitary",
+"t": {
+"d": "This glandular front part of the pituitary receives signals from the hypothalamus through portal vessels. Its hormones regulate growth, the thyroid and other glands."
+}
+},
+"Inferior parathyroid gland": {
+"en": "Inferior parathyroid gland",
+"t": {
+"d": "Its position varies, but it usually lies near the lower pole of the thyroid. It releases parathyroid hormone when blood calcium levels fall."
+}
+},
+"Neurohypophysis": {
+"en": "Posterior pituitary",
+"t": {
+"d": "In this back part of the pituitary, nerve endings from the hypothalamus release oxytocin and vasopressin into blood capillaries."
+}
+},
+"Pineal gland": {
+"en": "Pineal gland",
+"t": {
+"d": "This small gland attaches to the roof of the third ventricle. It releases more melatonin in darkness, helping synchronize sleep and wake cycles."
+}
+},
+"Superior parathyroid gland": {
+"en": "Superior parathyroid gland",
+"t": {
+"d": "It usually lies on the back of the thyroid lobe. Its hormone works with the kidneys, bones and vitamin D to regulate calcium levels."
+}
+},
+"Suprarenal gland": {
+"en": "Adrenal gland",
+"t": {
+"d": "It sits above the kidney. Its cortex makes hormones such as cortisol and aldosterone, while nerve signals trigger the medulla to release epinephrine and norepinephrine."
+}
+},
+"Thyroid gland": {
+"en": "Thyroid gland",
+"t": {
+"d": "Its two lobes wrap around the front of the trachea and meet at an isthmus. Its follicles store precursors of hormones that regulate metabolism."
+}
+},
+"Antebrachial fascia": {
+"en": "Antebrachial fascia"
+},
+"Anterior intermuscular septum of leg": {
+"en": "Anterior intermuscular septum of leg"
+},
+"Anterior layer of thoracolumbar fascia": {
+"en": "Anterior layer of thoracolumbar fascia"
+},
+"Brachial fascia": {
+"en": "Brachial fascia"
+},
+"Clavipectoral fascia": {
+"en": "Clavipectoral fascia"
+},
+"Crural fascia": {
+"en": "Crural fascia"
+},
+"Deltoid fascia": {
+"en": "Deltoid fascia"
+},
+"Diaphragmatic fascia": {
+"en": "Diaphragmatic fascia"
+},
+"Dorsal fascia of hand": {
+"en": "Dorsal fascia of hand"
+},
+"Epicranial aponeurosis": {
+"en": "Epicranial aponeurosis",
+"t": {
+"d": "This tendinous sheet links the frontal and occipital bellies over the skull. It glides with the skin as the eyebrows rise."
+}
+},
+"Extensor retinaculum of wrist": {
+"en": "Extensor retinaculum of wrist"
+},
+"Fascia lata": {
+"en": "Fascia lata",
+"t": {
+"d": "This deep covering of the thigh sends septa between muscle groups. It thickens on the outer side to form the iliotibial tract."
+}
+},
+"Flexor retinaculum of ankle": {
+"en": "Flexor retinaculum of ankle"
+},
+"Flexor retinaculum of wrist": {
+"en": "Flexor retinaculum of wrist",
+"t": {
+"d": "It spans bony prominences at the wrist to form the carpal tunnel roof. It holds the finger flexor tendons close to the carpus."
+}
+},
+"Iliopectineal arch": {
+"en": "Iliopectineal arch"
+},
+"Iliopsoas fascia": {
+"en": "Iliopsoas fascia"
+},
+"Iliotibial tract": {
+"en": "Iliotibial tract",
+"t": {
+"d": "This fibrous band runs down the outer thigh from pelvis to tibia. It receives fibers from gluteus maximus and tensor fasciae latae and stabilizes the knee."
+}
+},
+"Inferior extensor retinaculum of ankle": {
+"en": "Inferior extensor retinaculum of ankle"
+},
+"Inferior fibular retinaculum": {
+"en": "Inferior fibular retinaculum"
+},
+"Investing abdominal fascia": {
+"en": "Investing abdominal fascia"
+},
+"Lateral femoral intermuscular septum": {
+"en": "Lateral femoral intermuscular septum"
+},
+"Lateral intermuscular septum of arm": {
+"en": "Lateral intermuscular septum of arm"
+},
+"Lateral patellar retinaculum": {
+"en": "Lateral patellar retinaculum"
+},
+"Linea alba": {
+"en": "Linea alba",
+"t": {
+"d": "This midline band joins the abdominal wall aponeuroses from sternum to pubis. The navel interrupts it between the two rectus muscles."
+}
+},
+"Masseteric fascia": {
+"en": "Masseteric fascia"
+},
+"Medial femoral intermuscular septum": {
+"en": "Medial femoral intermuscular septum"
+},
+"Medial intermuscular septum of arm": {
+"en": "Medial intermuscular septum of arm"
+},
+"Medial patellar retinaculum": {
+"en": "Medial patellar retinaculum"
+},
+"Middle layer of thoracolumbar fascia": {
+"en": "Middle layer of thoracolumbar fascia"
+},
+"Palmar aponeurosis": {
+"en": "Palmar aponeurosis",
+"t": {
+"d": "It fans out from the wrist toward the fingers. It anchors the skin of the palm to deeper layers and protects tendons and nerves during gripping."
+}
+},
+"Pectoral fascia": {
+"en": "Pectoral fascia"
+},
+"Piriformis fascia": {
+"en": "Piriformis fascia"
+},
+"Plantar aponeurosis": {
+"en": "Plantar aponeurosis",
+"t": {
+"d": "It runs from the calcaneus to the bases of the toes. Raising the big toe tightens it and lifts the arch to help the foot push off."
+}
+},
+"Popliteal fascia": {
+"en": "Popliteal fascia"
+},
+"Posterior intermuscular septum of leg": {
+"en": "Posterior intermuscular septum of leg"
+},
+"Posterior layer of thoracolumbar fascia": {
+"en": "Posterior layer of thoracolumbar fascia"
+},
+"Superficial investing cervical fascia": {
+"en": "Superficial investing cervical fascia"
+},
+"Superficial layer of temporal fascia": {
+"en": "Superficial layer of temporal fascia"
+},
+"Superior extensor retinaculum of ankle": {
+"en": "Superior extensor retinaculum of ankle"
+},
+"Superior fibular retinaculum": {
+"en": "Superior fibular retinaculum"
+},
+"Tendinous arch of levator ani": {
+"en": "Tendinous arch of levator ani"
+},
+"Transversalis fascia": {
+"en": "Transversalis fascia"
+},
+"Transverse intermuscular septum of leg": {
+"en": "Transverse intermuscular septum of leg"
+},
+"Atlas (C1)": {
+"en": "Atlas",
+"t": {
+"d": "The first cervical vertebra forms a ring without a body and supports the skull. Its upper surfaces receive the occipital condyles and let us nod."
+}
+},
+"Axis (C2)": {
+"en": "Axis",
+"t": {
+"d": "The second cervical vertebra has a projection called the dens. The atlas and head turn around it as we look to either side."
+}
+},
+"Body of sternum": {
+"en": "Body of the sternum",
+"t": {
+"d": "This is the longest part of the sternum. Its edges receive the costal cartilages, and it meets the manubrium at an angle you can feel in the chest."
+}
+},
+"Calcaneus": {
+"en": "Calcaneus",
+"t": {
+"d": "It forms the heel and bears weight from the talus. Its rear end projects behind the ankle and acts as a lever when the calcaneal tendon pulls on it."
+}
+},
+"Capitate bone": {
+"en": "Capitate",
+"t": {
+"d": "The largest carpal bone has a rounded head that fits between the scaphoid and lunate in line with the third metacarpal."
+}
+},
+"Clavicle": {
+"en": "Clavicle",
+"t": {
+"d": "This S-shaped bone holds the shoulder away from the chest and transfers forces to the sternum. Its lateral end meets the acromion."
+}
+},
+"Coccyx": {
+"en": "Coccyx",
+"t": {
+"d": "Several small fused vertebrae usually form this lower tip of the spine. It anchors ligaments and muscles of the pelvic floor."
+}
+},
+"Cuboid bone": {
+"en": "Cuboid",
+"t": {
+"d": "It lies in the lateral tarsus between the calcaneus and the last two metatarsals. A groove underneath guides the fibularis longus tendon."
+}
+},
+"Distal phalanx of fifth finger of foot": {
+"en": "Distal phalanx of the fifth toe",
+"t": {
+"d": "It supports the nail and pad of the fifth toe. Tendons at its base bend and straighten the tip as the foot pushes off during walking."
+}
+},
+"Distal phalanx of fifth finger of hand": {
+"en": "Distal phalanx of the little finger",
+"t": {
+"d": "It supports the nail and pad of the little finger. The deep flexor tendon at its base bends the tip during gripping."
+}
+},
+"Distal phalanx of first finger of foot": {
+"en": "Distal phalanx of the great toe",
+"t": {
+"d": "It supports the nail and pad of the great toe. Tendons at its base bend and straighten the tip as the foot pushes off during walking."
+}
+},
+"Distal phalanx of first finger of hand": {
+"en": "Distal phalanx of the thumb",
+"t": {
+"d": "It supports the nail and pad of the thumb. The flexor pollicis longus tendon at its base bends the tip during pinching."
+}
+},
+"Distal phalanx of fourth finger of foot": {
+"en": "Distal phalanx of the fourth toe",
+"t": {
+"d": "It supports the nail and pad of the fourth toe. Tendons at its base bend and straighten the tip as the foot pushes off during walking."
+}
+},
+"Distal phalanx of fourth finger of hand": {
+"en": "Distal phalanx of the ring finger",
+"t": {
+"d": "It supports the nail and pad of the ring finger. The deep flexor tendon at its base bends the tip during gripping."
+}
+},
+"Distal phalanx of second finger of foot": {
+"en": "Distal phalanx of the second toe",
+"t": {
+"d": "It supports the nail and pad of the second toe. Tendons at its base bend and straighten the tip as the foot pushes off during walking."
+}
+},
+"Distal phalanx of second finger of hand": {
+"en": "Distal phalanx of the index finger",
+"t": {
+"d": "It supports the nail and pad of the index finger. The deep flexor tendon at its base bends the tip during gripping."
+}
+},
+"Distal phalanx of third finger of foot": {
+"en": "Distal phalanx of the third toe",
+"t": {
+"d": "It supports the nail and pad of the third toe. Tendons at its base bend and straighten the tip as the foot pushes off during walking."
+}
+},
+"Distal phalanx of third finger of hand": {
+"en": "Distal phalanx of the middle finger",
+"t": {
+"d": "It supports the nail and pad of the middle finger. The deep flexor tendon at its base bends the tip during gripping."
+}
+},
+"Eighth rib": {
+"en": "Eighth rib",
+"t": {
+"d": "The eighth rib meets T8 at the back and moves with the chest during breathing. Its cartilage joins the cartilage above to form the costal margin."
+}
+},
+"Eleventh rib": {
+"en": "Eleventh rib",
+"t": {
+"d": "The eleventh rib meets T11 at the back and moves with the chest during breathing. This floating rib ends freely in the abdominal wall muscles, short of the sternum."
+}
+},
+"Ethmoid bone": {
+"en": "Ethmoid bone",
+"t": {
+"d": "It separates the eye sockets and forms parts of the nasal roof and septum. Olfactory nerve fibers pass through its cribriform plate into the skull."
+}
+},
+"Femur": {
+"en": "Femur",
+"t": {
+"d": "It links hip to knee and transfers trunk weight to the tibia. Its round head rotates in the acetabulum, and the neck separates the head from the shaft."
+}
+},
+"Fibula": {
+"en": "Fibula",
+"t": {
+"d": "This slender bone, also called the calf bone, runs along the outer leg. Its lower end forms the lateral malleolus, which stabilizes the ankle."
+}
+},
+"Fifth metacarpal bone": {
+"en": "Fifth metacarpal",
+"t": {
+"d": "In the palm, its base meets the hamate and its head supports the proximal phalanx of the little finger. Its mobile base lets the hand's edge move toward the thumb."
+}
+},
+"Fifth metatarsal bone": {
+"en": "Fifth metatarsal",
+"t": {
+"d": "In the sole, its base meets the cuboid and its head supports the proximal phalanx of the fifth toe. The fibularis brevis tendon attaches to a prominent tuberosity at the base."
+}
+},
+"Fifth rib": {
+"en": "Fifth rib",
+"t": {
+"d": "The fifth rib meets T5 at the back and moves with the chest during breathing. Its cartilage joins the sternum and gives the front chest wall flexibility."
+}
+},
+"First metacarpal bone": {
+"en": "First metacarpal",
+"t": {
+"d": "In the palm, its base meets the trapezium and its head supports the proximal phalanx of the thumb. Its short length and mobility allow opposition."
+}
+},
+"First metatarsal bone": {
+"en": "First metatarsal",
+"t": {
+"d": "In the sole, its base meets the medial cuneiform and its head supports the proximal phalanx of the great toe. Two sesamoids beneath the head spread weight during push-off."
+}
+},
+"First rib": {
+"en": "First rib",
+"t": {
+"d": "This short, flat rib meets T1 at the back and moves with the chest during breathing. Grooves on its upper surface carry the subclavian artery and vein."
+}
+},
+"Fourth metacarpal bone": {
+"en": "Fourth metacarpal",
+"t": {
+"d": "In the palm, its base meets the hamate and capitate and its head supports the proximal phalanx of the ring finger. Its slight mobility helps cup the hand."
+}
+},
+"Fourth metatarsal bone": {
+"en": "Fourth metatarsal",
+"t": {
+"d": "In the sole, its base meets the cuboid and its head supports the proximal phalanx of the fourth toe. It helps support the outer forefoot during walking."
+}
+},
+"Fourth rib": {
+"en": "Fourth rib",
+"t": {
+"d": "The fourth rib meets T4 at the back and moves with the chest during breathing. Its cartilage joins the sternum and gives the front chest wall flexibility."
+}
+},
+"Frontal bone": {
+"en": "Frontal bone",
+"t": {
+"d": "It forms the forehead, the roofs of the eye sockets and part of the cranial floor. The frontal sinuses develop between its layers."
+}
+},
+"Hamate bone": {
+"en": "Hamate",
+"t": {
+"d": "It lies on the little finger side of the distal carpal row. Its hook projects into the palm and anchors the flexor retinaculum."
+}
+},
+"Hip bone": {
+"en": "Hip bone",
+"t": {
+"d": "The ilium, ischium and pubis unite at the acetabulum to form this pelvic bone. The femoral head fits into this socket to transfer weight."
+}
+},
+"Humerus": {
+"en": "Humerus",
+"t": {
+"d": "The head of this upper arm bone meets the scapula. Its lower end has separate surfaces for the radius and ulna that allow elbow movement."
+}
+},
+"Hyoid bone": {
+"en": "Hyoid bone",
+"t": {
+"d": "This U-shaped bone supports the tongue and moves during swallowing. Muscles and ligaments suspend it without a joint to any other bone."
+}
+},
+"Incus": {
+"en": "Incus",
+"t": {
+"d": "The middle ossicle of the middle ear receives vibrations from the malleus. Its long limb relays them to the head of the stapes."
+}
+},
+"Inferior nasal concha bone": {
+"en": "Inferior nasal concha",
+"t": {
+"d": "This curved plate of bone lies on the outer nasal wall. Its mucosa increases the surface area that warms and moistens inhaled air."
+}
+},
+"Intermediate cuneiform bone": {
+"en": "Intermediate cuneiform",
+"t": {
+"d": "The smallest of the three tarsal wedges meets the base of the second metatarsal, which fits between the other two cuneiforms."
+}
+},
+"Lacrimal bone": {
+"en": "Lacrimal bone",
+"t": {
+"d": "This thin plate forms part of the inner orbital wall. With the maxilla it bounds the fossa for the sac that collects tears from the eyelids."
+}
+},
+"Lateral cuneiform bone": {
+"en": "Lateral cuneiform",
+"t": {
+"d": "It lies between the intermediate cuneiform and cuboid. It rests against the navicular and lines up with the third metatarsal in front."
+}
+},
+"Lunate bone": {
+"en": "Lunate",
+"t": {
+"d": "It lies in the middle of the proximal carpal row. Its concave surface receives the capitate head and its convex surface meets the radius."
+}
+},
+"Malleus": {
+"en": "Malleus",
+"t": {
+"d": "Its handle attaches to the eardrum and its head meets the incus. It is the first ossicle to move as sound enters the middle ear."
+}
+},
+"Mandible": {
+"en": "Mandible",
+"t": {
+"d": "It supports the lower teeth and meets both temporal bones. Its two condyles rotate and slide forward as the mouth opens wide."
+}
+},
+"Manubrium of sternum": {
+"en": "Manubrium of the sternum",
+"t": {
+"d": "This broad upper part of the sternum has a jugular notch you can feel at the base of the neck between the joints with the clavicles."
+}
+},
+"Maxilla": {
+"en": "Maxilla",
+"t": {
+"d": "It supports the upper teeth and forms parts of the hard palate, nose and orbital floor. It contains the maxillary sinus."
+}
+},
+"Medial cuneiform bone": {
+"en": "Medial cuneiform",
+"t": {
+"d": "The largest cuneiform links the navicular and first metatarsal. The tibialis anterior and fibularis longus tendons attach to it from opposite sides of the leg."
+}
+},
+"Middle phalanx of fifth finger of foot": {
+"en": "Middle phalanx of the fifth toe",
+"t": {
+"d": "This middle bone of the fifth toe meets the other two phalanges. Two slips of flexor digitorum brevis attach here to bend the toe against the ground."
+}
+},
+"Middle phalanx of fifth finger of hand": {
+"en": "Middle phalanx of the little finger",
+"t": {
+"d": "This middle bone of the little finger meets the other two phalanges. Both slips of the superficial flexor tendon attach here to bend the finger's middle joint."
+}
+},
+"Middle phalanx of fourth finger of foot": {
+"en": "Middle phalanx of the fourth toe",
+"t": {
+"d": "This middle bone of the fourth toe meets the other two phalanges. Two slips of flexor digitorum brevis attach here to bend the toe against the ground."
+}
+},
+"Middle phalanx of fourth finger of hand": {
+"en": "Middle phalanx of the ring finger",
+"t": {
+"d": "This middle bone of the ring finger meets the other two phalanges. Both slips of the superficial flexor tendon attach here to bend the finger's middle joint."
+}
+},
+"Middle phalanx of second finger of foot": {
+"en": "Middle phalanx of the second toe",
+"t": {
+"d": "This middle bone of the second toe meets the other two phalanges. Two slips of flexor digitorum brevis attach here to bend the toe against the ground."
+}
+},
+"Middle phalanx of second finger of hand": {
+"en": "Middle phalanx of the index finger",
+"t": {
+"d": "This middle bone of the index finger meets the other two phalanges. Both slips of the superficial flexor tendon attach here to bend the finger's middle joint."
+}
+},
+"Middle phalanx of third finger of foot": {
+"en": "Middle phalanx of the third toe",
+"t": {
+"d": "This middle bone of the third toe meets the other two phalanges. Two slips of flexor digitorum brevis attach here to bend the toe against the ground."
+}
+},
+"Middle phalanx of third finger of hand": {
+"en": "Middle phalanx of the middle finger",
+"t": {
+"d": "This middle bone of the middle finger meets the other two phalanges. Both slips of the superficial flexor tendon attach here to bend the finger's middle joint."
+}
+},
+"Nasal bone": {
+"en": "Nasal bone",
+"t": {
+"d": "The two nasal bones form the rigid bridge of the nose. They join the frontal bone above and give way to cartilage toward the tip."
+}
+},
+"Navicular bone": {
+"en": "Navicular bone",
+"t": {
+"d": "It lies between the talar head and the three cuneiforms. A prominent tuberosity on its inner edge anchors the tibialis posterior tendon."
+}
+},
+"Ninth rib": {
+"en": "Ninth rib",
+"t": {
+"d": "The ninth rib meets T9 at the back and moves with the chest during breathing. Its cartilage joins the cartilage above to form the costal margin."
+}
+},
+"Occipital bone": {
+"en": "Occipital bone",
+"t": {
+"d": "It forms the back and part of the base of the skull. The brainstem continues into the spinal cord through its large central opening."
+}
+},
+"Palatine bone": {
+"en": "Palatine bone",
+"t": {
+"d": "Its horizontal plate forms the back of the hard palate. Another plate rises along the outer wall of the nasal cavity to the orbit."
+}
+},
+"Parietal bone": {
+"en": "Parietal bone",
+"t": {
+"d": "It forms much of the cranial vault. It meets its counterpart at the sagittal suture and protects the cerebral hemispheres from above and on the sides."
+}
+}
+}

@@ -1,0 +1,344 @@
+/// Entrada de la isla: mensajes, avisos del navegador y ABI de wasm.
+namespace hum_app
+
+priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>) -> bool {
+    match m {
+        .Abajo => return s.puntero(.Abajo, ev.value, mut cmds),
+        .Mueve => return s.puntero(.Mueve, ev.value, mut cmds),
+        .Arriba => return s.puntero(.Arriba, ev.value, mut cmds),
+        .Fuera => {
+            let r = s.puntero(.Fuera, ev.value, mut cmds)
+            if s.dedos.len() == 0 && !s.movil {
+                s.cursor = (-1.0f32, -1.0f32)
+                if s.lupa { s.acum = 0; s.despertar(mut cmds) }
+                if s.hov != 0 { s.hov = 0; s.despertar(mut cmds); return true }
+            }
+            return r
+        },
+        .Rueda => return s.rueda(ev.value, mut cmds),
+        .Busca => {
+            s.busca = ev.value.clone()
+            s.panel = .Buscar
+            s.hallados = s.ind.buscar(s.busca, 9)
+            return true
+        },
+        .Entrar => {
+            s.arrancar_audio(mut cmds)
+            s.etapa = .Armado
+            s.t_etapa = 0.0
+            s.mitad_meta = 1.0
+            s.mitad = 1.0
+            s.corte = false
+            for k in 0u64..CAPAS { s.capas[k] = false }
+            for i in 0u64..N_IDS { if i < ID_MICRO.to_u64() { s.pres[i] = 0.0 } }
+            s.meta = Camara { yaw: -0.42, pitch: 0.05, dist: if s.movil { 4.9f32 } else { 4.35f32 }, t: v3(0.0, -0.01, 0.885) }
+            s.cam.yaw = s.cam.yaw - 6.2831853f32 * std.f32.floor(s.cam.yaw / 6.2831853f32 + 0.5f32)
+            s.gesto(EV_INICIO, 0, mut cmds)
+            if s.reducido { s.terminar_armado() }
+        },
+        .Capa(k) => {
+            let i = k.to_u64()
+            s.capas[i] = !s.capas[i]
+            s.aislado.clear()
+            s.barrido(0)
+            s.gesto(if s.capas[i] { EV_PONER } else { EV_QUITAR }, k, mut cmds)
+        },
+        .Vista(k) => {
+            let antes = s.cuantas()
+            s.capas = capas_de(k)
+            s.aislado.clear()
+            s.barrido(0)
+            s.gesto(if s.cuantas() > antes { EV_PONER } else { EV_QUITAR }, 9, mut cmds)
+        },
+        .Pelar(quita) => s.pelar(quita, mut cmds),
+        .Abre(p) => {
+            let era = s.panel == p
+            s.panel = if era && p != .Buscar { Panel.Nada } else { p }
+            if p == .Buscar && s.movil && !era { cmds.focus_sel("#busca") }
+        },
+        .Elige(b) => {
+            let (x, y) = s.ind.piezas_de(b)
+            s.panel = .Nada
+            s.busca = ""
+            s.hallados = []
+            if s.ind.es_conjunto(b) {
+                s.elegir(0, 0, mut cmds)
+                s.hay_punta = false
+                s.grupo = b
+                s.aislado = s.ind.conjunto(b)
+                for id in s.aislado { s.oculto[id.to_u64()] = false }
+                if s.aislado.len() > 0 { let t = s.tejido[s.aislado[0].to_u64()]; s.vivo = t == 15u8 || t == 13u8 }
+                s.barrido(0)
+                s.encuadrar_grupo()
+                s.gesto(EV_AISLAR, 0, mut cmds)
+            } else if x != 0 {
+                s.grupo = 0
+                s.descubrir(x)
+                let c = s.capa[x.to_u64()].to_u64()
+                if c >= C_NERVIO && c <= C_ORGANO { s.aislado = [x]; if y != 0 { s.aislado.push(y) } }
+                if y != 0 { s.oculto[y.to_u64()] = false }
+                s.barrido(0)
+                s.elegir(x, y, mut cmds)
+                s.punta = s.ind.ficha(x).p
+                s.hay_punta = true
+                s.encuadrar(x, y)
+                s.gesto(EV_BUSCA, 0, mut cmds)
+            }
+        },
+        .EligeParte(id) => {
+            let i = id.to_u64()
+            s.hay_punta = false
+            if s.sel == id { s.elegir(0, 0, mut cmds); s.encuadre_muestra() } else { s.oculto[i] = false; s.elegir(id, 0, mut cmds); s.encuadrar_parte(id) }
+        },
+        .Suelta => { if s.sel == 0 { s.grupo = 0; s.aislado.clear() }; s.sel = 0; s.sel_par = 0; if s.en_micro() { s.encuadre_muestra() } },
+        .Encuadra => { if s.en_micro() { s.encuadrar_parte(s.sel) } else if s.sel == 0 { s.encuadrar_grupo() } else { s.encuadrar(s.sel, s.sel_par) } },
+        .Aisla => {
+            if s.en_micro() {
+                // en la muestra se apartan las demás partes
+                let sola = s.sola(s.sel)
+                for id in s.listas[G_MICRO.to_u64()] { s.oculto[id.to_u64()] = !sola && id != s.sel }
+            } else if s.aislado.len() > 0 { s.aislado.clear() } else {
+                s.grupo = 0
+                s.aislado = [s.sel]
+                if s.sel_par != 0 { s.aislado.push(s.sel_par) }
+                s.encuadrar(s.sel, s.sel_par)
+            }
+            s.barrido(0)
+            s.gesto(EV_AISLAR, 0, mut cmds)
+        },
+        .Oculta => {
+            s.modo[s.sel.to_u64()] = 1
+            s.oculto[s.sel.to_u64()] = true
+            if s.sel_par != 0 { s.modo[s.sel_par.to_u64()] = 1; s.oculto[s.sel_par.to_u64()] = true }
+            s.sel = 0
+            s.sel_par = 0
+            s.gesto(EV_QUITAR, 0, mut cmds)
+        },
+        .Muestra => {
+            for i in 0u64..N_IDS { s.oculto[i] = false }
+            s.aislado.clear()
+            s.gesto(EV_PONER, 0, mut cmds)
+        },
+        .Corte => {
+            s.corte = !s.corte
+            if s.corte && s.corte_pos < 0.02f32 { s.corte_pos = 0.42 }
+            if s.corte { s.mirar_corte() }
+            s.acum = 0
+            s.sombra_sucia = true
+            s.gesto(EV_CORTE, 0, mut cmds)
+        },
+        .CorteEje(k) => { s.corte_eje = k; s.corte_pos = match k { 0 => 0.42f32, 1 => 0.60f32, _ => 0.36f32 }; s.mirar_corte(); s.acum = 0; s.sombra_sucia = true; s.gesto(EV_CORTE, 0, mut cmds) },
+        .CortePos => { s.corte_pos = num(ev.value) * 0.001f32; s.toca_corte(); s.despertar(mut cmds); return false },
+        .Separa => {
+            if s.separar_meta > 0.0f32 {
+                s.separar_meta = 0.0
+                if s.meta.dist > 4.0f32 { s.encuadre_general() }
+            } else {
+                // la piel es continua: las piezas se leen mejor sin ella
+                s.separar_meta = 0.7
+                s.capas[C_PIEL] = false
+                s.capas[C_PELO] = false
+                if s.meta.dist > 2.5f32 { s.meta.dist = if s.movil { 7.6f32 } else { 5.9f32 }; s.meta.t = v3(0.0, -0.01, 0.95); s.mano = true }
+            }
+            s.gesto(EV_SEPARA, 0, mut cmds)
+        },
+        .SepararPos => { s.separar_meta = std.num.max(0.001f32, num(ev.value) * 0.001f32); s.despertar(mut cmds); return false },
+        .Lupa => { s.lupa = !s.lupa; s.acum = 0; s.gesto(EV_BOTON, 0, mut cmds) },
+        .Mitad => { s.mitad_meta = if s.mitad_meta < 0.9f32 { 1.0f32 } else { 0.0f32 }; s.gesto(EV_CORTE, 0, mut cmds) },
+        .Vivo => { s.vivo = !s.vivo; s.sombra_sucia = true; s.gesto(EV_BOTON, 0, mut cmds) },
+        .Contorno => { s.contorno = !s.contorno },
+        .Sonido => { s.sonido = !s.sonido; if s.sonido && !s.audio_vivo { s.arrancar_audio(mut cmds) }; s.t_audio = 0.0; s.ambiente(mut cmds) },
+        .Micro(k) => { s.a_micro(k, mut cmds); s.panel = .Nada },
+        .SalirMicro => s.de_micro(mut cmds),
+        .Inicio => {
+            s.capas = capas_de(3)
+            for i in 0u64..N_IDS { s.oculto[i] = false }
+            s.aislado.clear()
+            s.sel = 0
+            s.sel_par = 0
+            s.corte = false
+            s.lupa = false
+            s.vivo = false
+            s.separar_meta = 0.0
+            s.mitad_meta = 1.0
+            s.barrido(0)
+            s.encuadre_general()
+            s.gesto(EV_REINICIO, 0, mut cmds)
+        },
+        .Idioma => {
+            s.es = !s.es
+            s.busca = ""
+            s.hallados = []
+            s.pedir(REQ_INDICE, mut cmds)
+            cmds.replace_state(s.t("/", "/es/"))
+            cmds.set_doc_attr("lang", s.t("en", "es"))
+            cmds.set_title(s.t(TITULO_EN, TITULO_ES))
+            s.gesto(EV_BOTON, 0, mut cmds)
+        },
+        // las palabras selladas de la portada actúan sobre el cuerpo que está detrás
+        .Demo(k) => {
+            s.arrancar_audio(mut cmds)
+            if k == 0 { s.meta.yaw += 6.2831853f32; s.gesto(EV_BOTON, 0, mut cmds) }
+            else if k == 1 { s.demo = (s.demo + 1u32) % 4u32; s.capas = capas_de(3u32 - s.demo); s.barrido(0); s.gesto(if s.demo == 0 { EV_PONER } else { EV_QUITAR }, 9, mut cmds) }
+            else if k == 2 { s.corte = !s.corte; s.corte_eje = 0; s.corte_pos = 0.42; s.acum = 0; s.sombra_sucia = true; s.gesto(EV_CORTE, 0, mut cmds) }
+            else {
+                s.corte = false
+                s.etapa = .Armado
+                s.terminar_armado()
+                s.mitad_meta = 1.0
+                s.mitad = 1.0
+                s.capas = capas_de(2)
+                s.a_micro(1, mut cmds)
+            }
+        }
+    }
+    s.despertar(mut cmds)
+    true
+}
+
+pub fn S.toca_corte(mut s: S) { s.sombra_sucia = true; if s.acum > 2 { s.acum = 2 } }
+priv fn S.cuantas(s: S) -> u32 { let n: u32 = 0; for k in 0u64..CAPAS { if s.capas[k] { n += 1 } }; n }
+/// La parte elegida es la única visible de la muestra.
+pub fn S.sola(s: S, id: u32) -> bool { for k in s.listas[G_MICRO.to_u64()] { if k != id && !s.oculto[k.to_u64()] { return false } }; true }
+priv fn S.barrido(mut s: S, m: u8) { for i in 0u64..N_IDS { s.modo[i] = m } }
+
+/// Quita la capa visible más externa o devuelve la siguiente.
+priv fn S.pelar(mut s: S, quita: bool, mut cmds: web.Cmds<Msg>) {
+    s.barrido(0)
+    s.aislado.clear()
+    if quita {
+        let k = CAPAS
+        while k > 1u64 {
+            k -= 1
+            if s.capas[k] { s.capas[k] = false; s.gesto(EV_QUITAR, k.to_u32(), mut cmds); return }
+        }
+    } else {
+        let alta: u64 = 0
+        for k in 0u64..CAPAS { if s.capas[k] { alta = k } }
+        let k = alta + 1u64
+        if k == C_FASCIA { k += 1 }
+        if k < CAPAS { s.capas[k] = true; s.gesto(EV_PONER, k.to_u32(), mut cmds) }
+    }
+}
+
+priv fn S.tecla(mut s: S, e: web.KeyEvent, mut cmds: web.Cmds<Msg>) -> bool {
+    if s.etapa == .Portada || (e.mods & 14u32) != 0 { return false }
+    let k = e.key
+    if k == "Escape" {
+        if s.panel != .Nada { s.panel = .Nada; s.busca = ""; s.hallados = [] }
+        else if s.sel != 0 { s.sel = 0; s.sel_par = 0 }
+        else if s.en_micro() { s.de_micro(mut cmds) }
+        else if s.aislado.len() > 0 { s.aislado.clear(); s.grupo = 0 }
+        s.despertar(mut cmds)
+        return true
+    }
+    if s.panel == .Buscar {
+        if k == "Enter" && s.hallados.len() > 0 { return al_evento(mut s, .Elige(s.hallados[0]), web.Event.empty(), mut cmds) }
+        return false
+    }
+    if k == "/" { cmds.focus_sel("#busca"); cmds.prevent_default(); s.panel = .Buscar; return true }
+    let giro: f32 = 0.22
+    if k == "ArrowLeft" { s.meta.yaw -= giro } else if k == "ArrowRight" { s.meta.yaw += giro }
+    else if k == "ArrowUp" { s.meta.pitch = entre(s.meta.pitch + 0.14f32, -1.45, 1.45) } else if k == "ArrowDown" { s.meta.pitch = entre(s.meta.pitch - 0.14f32, -1.45, 1.45) }
+    else if k == "+" || k == "=" { s.acercar(0.82) } else if k == "-" { s.acercar(1.22) }
+    else if k == "[" { s.pelar(true, mut cmds); s.despertar(mut cmds); return true }
+    else if k == "]" { s.pelar(false, mut cmds); s.despertar(mut cmds); return true }
+    else { return false }
+    s.despertar(mut cmds)
+    false
+}
+
+priv fn al_aviso(mut s: S, tipo: u32, req: u32, datos: [u8], mut cmds: web.Cmds<Msg>) -> bool {
+    if tipo == web.HOST_BLOB.to_u32() { return s.recibir(req, datos, mut cmds) }
+    let t = std.text.from_utf8_lossy(datos)
+    if tipo == web.HOST_RAF.to_u32() { return s.paso(t, mut cmds) }
+    if tipo == web.HOST_GPU_MSG.to_u32() { return s.responder(t, mut cmds) }
+    if tipo == web.HOST_AUDIO_MSG.to_u32() { s.oir(t); return false }
+    if tipo == web.HOST_WINDOW_KEY.to_u32() { return s.tecla(web.KeyEvent.parse(t), mut cmds) }
+    if tipo == web.HOST_WINDOW_RESIZE.to_u32() { s.despertar(mut cmds); return false }
+    if tipo == web.HOST_VISIBILITY_CHANGE.to_u32() { if t != "0" { s.despertar(mut cmds) }; return false }
+    if tipo == web.HOST_MEDIA.to_u32() { s.reducido = t == "1"; return false }
+    if tipo == web.HOST_GPU_CONTEXT_LOST.to_u32() {
+        if t == "1" { s.soltar_gpu(); s.sin_contexto = true } else { s.recuperar(mut cmds) }
+        return true
+    }
+    if tipo == web.HOST_FETCH_ERR.to_u32() && req >= REQ_INDICE {
+        cmds.timeout(req, 2500)
+        return false
+    }
+    if tipo == web.HOST_TIMEOUT.to_u32() {
+        s.pedir(req, mut cmds)
+    }
+    false
+}
+
+@export("bw_open_entry")
+pub fn bw_open_entry(_entry: [u8], state: [u8]) -> u64 { std.hot.box_new<web.IslandHost<S, Msg>>(web.IslandHost.new<S, Msg>(s_nuevo(std.text.from_utf8_lossy(state)))) }
+
+@export("bw_open")
+pub fn bw_open(state: [u8]) -> u64 { bw_open_entry(state, state) }
+
+@export("bw_close")
+pub fn bw_close(h: u64) -> u32 { if std.hot.try_box_drop<web.IslandHost<S, Msg>>(h) { 1u32 } else { 0u32 } }
+
+@export("bw_mount")
+pub fn bw_mount(id: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<S, Msg>>(id) else { return 0u32 }
+    h.state.mitad = 0.0
+    h.state.mitad_meta = 0.0
+    h.state.comenzar(mut h.cmds)
+    let v = web.View.new<Msg>()
+    dibujar_vista(h.state, mut v)
+    let n = h.mount(move v, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<S, Msg>>(id, move h)
+    n
+}
+
+@export("bw_resume")
+pub fn bw_resume(id: u64, mut out: [u8]) -> u32 { bw_mount(id, mut out) }
+
+@export("bw_event")
+pub fn bw_event(id: u64, slot: u32, payload: [u8], mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<S, Msg>>(id) else { return 0u32 }
+    let n = h.dispatch(slot, std.text.from_utf8_lossy(payload), al_evento, dibujar_vista, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<S, Msg>>(id, move h)
+    n
+}
+
+@export("bw_notify")
+pub fn bw_notify(id: u64, tipo: u32, req: u32, payload: [u8], mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<S, Msg>>(id) else { return 0u32 }
+    h.cmds.clear()
+    let n = if al_aviso(mut h.state, tipo, req, payload, mut h.cmds) {
+        let v = web.View.new<Msg>()
+        dibujar_vista(h.state, mut v)
+        h.commit(move v, mut out)
+    } else { h.emit_cmds_only(mut out) }
+    let _ = std.hot.try_box_put<web.IslandHost<S, Msg>>(id, move h)
+    n
+}
+
+@export("bw_flush")
+pub fn bw_flush(id: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<S, Msg>>(id) else { return 0u32 }
+    let n = h.flush(mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<S, Msg>>(id, move h)
+    n
+}
+
+@export("bw_root")
+pub fn root(flag: u32) -> u32 {
+    if flag == 0x4257_4f50u32 {
+        let nada: [u8; 1] = [0u8]
+        let sal: [u8; 256] = [0u8; 256]
+        let h = bw_open_entry(nada, nada)
+        let _ = bw_open(nada)
+        let _ = bw_mount(h, mut sal)
+        let _ = bw_resume(h, mut sal)
+        let _ = bw_event(h, 0u32, nada, mut sal)
+        let _ = bw_notify(h, 1u32, 1u32, nada, mut sal)
+        let _ = bw_flush(h, mut sal)
+        let _ = bw_close(h)
+    }
+    0x4257_4f50u32
+}

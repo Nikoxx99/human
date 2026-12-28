@@ -1,0 +1,122 @@
+/// Vectores, matrices por columnas y utilidades numéricas.
+namespace hum_app
+
+pub const TITULO_EN: str = "Human: a 3D atlas of the body, written in Blood"
+pub const TITULO_ES: str = "Human: atlas del cuerpo en 3D, escrito en Blood"
+
+@derive(Copy)
+pub struct V3 {
+    pub x: f32 = 0.0
+    pub y: f32 = 0.0
+    pub z: f32 = 0.0
+}
+
+@inline
+pub fn v3(x: f32, y: f32, z: f32) -> V3 { V3 { x, y, z } }
+@inline
+pub fn V3.mas(a: V3, b: V3) -> V3 { v3(a.x + b.x, a.y + b.y, a.z + b.z) }
+@inline
+pub fn V3.menos(a: V3, b: V3) -> V3 { v3(a.x - b.x, a.y - b.y, a.z - b.z) }
+@inline
+pub fn V3.por(a: V3, k: f32) -> V3 { v3(a.x * k, a.y * k, a.z * k) }
+@inline
+pub fn V3.punto(a: V3, b: V3) -> f32 { a.x * b.x + a.y * b.y + a.z * b.z }
+pub fn V3.cruz(a: V3, b: V3) -> V3 { v3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x) }
+pub fn V3.largo(a: V3) -> f32 { std.f32.sqrt(a.punto(a)) }
+pub fn V3.unidad(a: V3) -> V3 { a.por(1.0f32 / std.num.max(a.largo(), 0.0000001f32)) }
+pub fn V3.hacia(a: V3, b: V3, k: f32) -> V3 { a.mas(b.menos(a).por(k)) }
+
+@inline
+pub fn entre(x: f32, a: f32, b: f32) -> f32 { if x < a { a } else if x > b { b } else { x } }
+pub fn suave(x: f32) -> f32 { let t = entre(x, 0.0, 1.0); t * t * (3.0f32 - 2.0f32 * t) }
+pub fn mezcla(a: f32, b: f32, k: f32) -> f32 { a + (b - a) * k }
+pub fn absol(x: f32) -> f32 { std.f32.abs(x) }
+pub fn redondo(x: f32) -> i64 { std.f32.floor(x + 0.5f32).to_i64() }
+
+/// Producto de matrices 4×4 por columnas.
+pub fn m4_por(a: [f32; 16], b: [f32; 16]) -> [f32; 16] {
+    let o: [f32; 16] = [0.0f32; 16]
+    for c in 0u64..4u64 {
+        for r in 0u64..4u64 {
+            o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]
+        }
+    }
+    o
+}
+
+/// Vista desde `ojo` con ejes derecha, arriba y atrás.
+pub fn m4_vista(ojo: V3, d: V3, u: V3, t: V3) -> [f32; 16] {
+    [d.x, u.x, t.x, 0.0, d.y, u.y, t.y, 0.0, d.z, u.z, t.z, 0.0, 0.0f32 - d.punto(ojo), 0.0f32 - u.punto(ojo), 0.0f32 - t.punto(ojo), 1.0]
+}
+
+/// Perspectiva con media apertura `t` y desplazamiento en coordenadas de pantalla.
+pub fn m4_persp(t: f32, asp: f32, n: f32, f: f32, ox: f32, oy: f32) -> [f32; 16] {
+    [1.0f32 / (t * asp), 0.0, 0.0, 0.0, 0.0, 1.0f32 / t, 0.0, 0.0, 0.0f32 - ox, 0.0f32 - oy, (f + n) / (n - f), -1.0, 0.0, 0.0, 2.0f32 * f * n / (n - f), 0.0]
+}
+
+pub fn m4_orto(r: f32, n: f32, f: f32) -> [f32; 16] {
+    [1.0f32 / r, 0.0, 0.0, 0.0, 0.0, 1.0f32 / r, 0.0, 0.0, 0.0, 0.0, 2.0f32 / (n - f), 0.0, 0.0, 0.0, (f + n) / (n - f), 1.0]
+}
+
+/// Inversa general por cofactores.
+pub fn m4_inv(m: [f32; 16]) -> [f32; 16] {
+    let a: [f64; 16] = [0.0; 16]
+    for i in 0u64..16u64 { a[i] = m[i].to_f64() }
+    let b00 = a[0] * a[5] - a[1] * a[4]
+    let b01 = a[0] * a[6] - a[2] * a[4]
+    let b02 = a[0] * a[7] - a[3] * a[4]
+    let b03 = a[1] * a[6] - a[2] * a[5]
+    let b04 = a[1] * a[7] - a[3] * a[5]
+    let b05 = a[2] * a[7] - a[3] * a[6]
+    let b06 = a[8] * a[13] - a[9] * a[12]
+    let b07 = a[8] * a[14] - a[10] * a[12]
+    let b08 = a[8] * a[15] - a[11] * a[12]
+    let b09 = a[9] * a[14] - a[10] * a[13]
+    let b10 = a[9] * a[15] - a[11] * a[13]
+    let b11 = a[10] * a[15] - a[11] * a[14]
+    let det = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06
+    let k: f64 = if det == 0.0 { 0.0 } else { 1.0 / det }
+    let r: [f64; 16] = [
+        a[5] * b11 - a[6] * b10 + a[7] * b09, a[2] * b10 - a[1] * b11 - a[3] * b09,
+        a[13] * b05 - a[14] * b04 + a[15] * b03, a[10] * b04 - a[9] * b05 - a[11] * b03,
+        a[6] * b08 - a[4] * b11 - a[7] * b07, a[0] * b11 - a[2] * b08 + a[3] * b07,
+        a[14] * b02 - a[12] * b05 - a[15] * b01, a[8] * b05 - a[10] * b02 + a[11] * b01,
+        a[4] * b10 - a[5] * b08 + a[7] * b06, a[1] * b08 - a[0] * b10 - a[3] * b06,
+        a[12] * b04 - a[13] * b02 + a[15] * b00, a[9] * b02 - a[8] * b04 - a[11] * b00,
+        a[5] * b07 - a[4] * b09 - a[6] * b06, a[0] * b09 - a[1] * b07 + a[2] * b06,
+        a[13] * b01 - a[12] * b03 - a[14] * b00, a[8] * b03 - a[9] * b01 + a[10] * b00
+    ]
+    let o: [f32; 16] = [0.0f32; 16]
+    for i in 0u64..16u64 { o[i] = (r[i] * k).to_f32() }
+    o
+}
+
+/// Aplica la matriz a un punto y divide por w.
+pub fn m4_punto(m: [f32; 16], p: V3) -> (V3, f32) {
+    let w = m[3] * p.x + m[7] * p.y + m[11] * p.z + m[15]
+    let k = if absol(w) < 0.0000001f32 { 0.0f32 } else { 1.0f32 / w }
+    (v3((m[0] * p.x + m[4] * p.y + m[8] * p.z + m[12]) * k, (m[1] * p.x + m[5] * p.y + m[9] * p.z + m[13]) * k, (m[2] * p.x + m[6] * p.y + m[10] * p.z + m[14]) * k), w)
+}
+
+/// Sucesión de baja discrepancia en [0,1).
+pub fn halton(i: u32, base: u32) -> f32 {
+    let f: f32 = 1.0
+    let r: f32 = 0.0
+    let k: u32 = i
+    while k > 0 {
+        f = f / base.to_f32()
+        r += f * (k % base).to_f32()
+        k = k / base
+    }
+    r
+}
+
+pub fn num(s: str) -> f32 { (std.num.parse_f64(s) ?? 0.0).to_f32() }
+pub fn entero(s: str) -> u32 { (std.num.parse_u64(s) ?? 0u64).to_u32() }
+/// Número con dos decimales para CSS.
+pub fn css(x: f32) -> str {
+    let n = redondo(absol(x) * 100.0f32)
+    let s = if x < 0.0 && n > 0 { "-" } else { "" }
+    let d = n % 100
+    if d < 10 { "${s}${n / 100}.0${d}" } else { "${s}${n / 100}.${d}" }
+}

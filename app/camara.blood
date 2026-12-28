@@ -1,0 +1,222 @@
+/// Cámara orbital con inercia, acercamiento al punto señalado y encuadres.
+namespace hum_app
+
+pub const MEDIA: f32 = 0.24
+pub const MICRO_Z: f32 = 1.0
+pub const MICRO_LADO: f32 = 0.05
+
+pub fn Camara.eje(c: Camara) -> V3 {
+    let cp = std.f32.cos(c.pitch)
+    v3(std.f32.sin(c.yaw) * cp, 0.0f32 - std.f32.cos(c.yaw) * cp, std.f32.sin(c.pitch))
+}
+pub fn Camara.ojo(c: Camara) -> V3 { c.t.mas(c.eje().por(c.dist)) }
+pub fn Camara.ejes(c: Camara) -> (V3, V3, V3) {
+    let a = c.eje()
+    let d = v3(std.f32.cos(c.yaw), std.f32.sin(c.yaw), 0.0)
+    (d, a.cruz(d), a)
+}
+
+pub fn S.limites(s: S) -> (f32, f32) { if s.en_micro() { (0.012f32, 0.48f32) } else { (0.028f32, 6.5f32) } }
+
+/// Un paso de cámara. Devuelve verdadero si todavía se mueve.
+pub fn S.mover_camara(mut s: S, dt: f32) -> bool {
+    if s.dedos.len() == 0 && (absol(s.vel_y) > 0.002f32 || absol(s.vel_p) > 0.002f32) {
+        s.meta.yaw += s.vel_y * dt
+        s.meta.pitch = entre(s.meta.pitch + s.vel_p * dt, -1.45, 1.45)
+        let f = std.f32.exp(0.0f32 - dt * 3.4f32)
+        s.vel_y *= f
+        s.vel_p *= f
+    } else if s.dedos.len() == 0 {
+        s.vel_y = 0.0
+        s.vel_p = 0.0
+    }
+    let r = if s.etapa == .Libre { if s.mano { 9.0f32 } else { 16.0f32 } } else { 2.2f32 }
+    let k = if s.reducido { 1.0f32 } else { 1.0f32 - std.f32.exp(0.0f32 - dt * r) }
+    let a = s.cam
+    let b = s.meta
+    let esc = std.num.max(a.dist, 0.01f32)
+    let dif = absol(b.yaw - a.yaw) + absol(b.pitch - a.pitch) + absol(b.dist - a.dist) / esc + b.t.menos(a.t).largo() / esc + absol(b.ox - a.ox) + absol(b.oy - a.oy)
+    if dif < 0.00012f32 {
+        s.cam = b
+        s.mano = false
+        return dif > 0.0
+    }
+    // la distancia se interpola en escala logarítmica para que acercar y alejar se sientan iguales
+    s.cam = Camara {
+        yaw: mezcla(a.yaw, b.yaw, k), pitch: mezcla(a.pitch, b.pitch, k), dist: a.dist * std.f32.exp(std.f32.ln(b.dist / a.dist) * k),
+        t: a.t.hacia(b.t, k), ox: mezcla(a.ox, b.ox, k), oy: mezcla(a.oy, b.oy, k)
+    }
+    true
+}
+
+/// Acerca o aleja conservando en su sitio el punto señalado.
+pub fn S.acercar(mut s: S, factor: f32) {
+    let (mn, mx) = s.limites()
+    let d = entre(s.meta.dist * factor, mn, mx)
+    let f = d / s.meta.dist
+    if s.hay_ancla && factor < 1.0f32 {
+        s.meta.t = s.ancla.mas(s.meta.t.menos(s.ancla).por(f))
+    } else if factor > 1.0f32 {
+        // al alejarse, el centro vuelve poco a poco al eje del cuerpo
+        let c = if s.en_micro() { v3(0.0, 0.0, MICRO_Z) } else { v3(0.0, -0.01, entre(s.meta.t.z, 0.35, 1.55)) }
+        let q = entre((f - 1.0f32) * suave((d - 0.5f32) / 3.0f32) * 1.3f32, 0.0, 1.0)
+        s.meta.t = s.meta.t.hacia(c, q)
+        if d > 3.0f32 { s.meta.t = s.meta.t.hacia(v3(0.0, -0.01, 0.89), entre((d - 3.0f32) * 0.5f32, 0.0, 1.0)) }
+    }
+    s.meta.dist = d
+    s.limitar()
+}
+
+pub fn S.limitar(mut s: S) {
+    if s.en_micro() {
+        let l = MICRO_LADO
+        s.meta.t = v3(entre(s.meta.t.x, 0.0f32 - l, l), entre(s.meta.t.y, 0.0f32 - l, l), entre(s.meta.t.z, MICRO_Z - l, MICRO_Z + l))
+    } else {
+        s.meta.t = v3(entre(s.meta.t.x, -0.4, 0.4), entre(s.meta.t.y, -0.25, 0.25), entre(s.meta.t.z, 0.0, 1.8))
+    }
+}
+
+/// Coloca el centro de giro a la profundidad del punto señalado, sin que la imagen cambie.
+pub fn S.recentrar(mut s: S) {
+    if !s.hay_ancla { return }
+    let e = s.meta.eje()
+    let ojo = s.meta.ojo()
+    let p = ojo.menos(s.ancla).punto(e)
+    if p < 0.02f32 || p > s.meta.dist * 3.0f32 || s.meta.dist > 2.2f32 { return }
+    s.meta.t = ojo.menos(e.por(p))
+    s.meta.dist = p
+    let c = s.cam
+    let oc = c.ojo()
+    s.cam.t = oc.menos(c.eje().por(p))
+    s.cam.dist = p
+}
+
+pub fn S.desplazar(mut s: S, dx: f32, dy: f32) {
+    let k = 2.0f32 * MEDIA * s.meta.dist / std.num.max(s.h, 1.0f32)
+    let (d, a, _) = s.meta.ejes()
+    s.meta.t = s.meta.t.menos(d.por(dx * k)).mas(a.por(dy * k))
+    s.limitar()
+}
+
+/// Distancia para que una esfera ocupe la parte libre de la pantalla.
+pub fn S.distancia_para(s: S, r: f32) -> f32 {
+    let asp = if s.h > 1.0f32 { s.w / s.h } else { 1.6f32 }
+    let libre: f32 = if asp < 1.0f32 { asp * 0.9f32 } else { 0.78f32 }
+    r / (MEDIA * std.num.min(libre, 0.78f32))
+}
+
+/// Encuadra una o dos piezas; busca el lado desde el que mejor se ven.
+pub fn S.encuadrar(mut s: S, id: u32, otro: u32) {
+    let i = id.to_u64()
+    let c = s.centro[i]
+    let r = s.radio[i]
+    let lejos = otro != 0 && s.centro[otro.to_u64()].menos(c).largo() > 5.0f32 * std.num.max(r, 0.01f32)
+    if otro != 0 && !lejos {
+        let d = s.centro[otro.to_u64()]
+        r = std.num.max(r, d.menos(c).largo() * 0.5f32 + r)
+        c = c.mas(d).por(0.5)
+    }
+    let (mn, mx) = s.limites()
+    s.meta.t = c
+    s.meta.dist = entre(s.distancia_para(std.num.max(r, 0.012f32)) * 1.12f32, mn * 2.0f32, mx)
+    if !s.en_micro() && s.meta.dist < 2.6f32 {
+        // mira desde afuera: el lado del cuerpo donde está la pieza
+        let dx = c.x
+        let dy = c.y + 0.005f32
+        let l = std.f32.sqrt(dx * dx + dy * dy)
+        if l > 0.012f32 {
+            let y = std.f32.atan2(dx, 0.0f32 - dy)
+            let act = s.meta.yaw
+            let dd = y - act
+            while dd > 3.14159265f32 { dd -= 6.2831853f32 }
+            while dd < -3.14159265f32 { dd += 6.2831853f32 }
+            let tope: f32 = 0.9f32
+            if absol(dd) > tope { s.meta.yaw = act + dd - (if dd > 0.0 { tope } else { 0.0f32 - tope }) * 0.45f32 }
+        }
+        s.meta.pitch = entre(s.meta.pitch, -0.35, 0.45)
+        let f = if id < ID_MICRO { s.ind.ficha(id) } else { Ficha {} }
+        if f.frente {
+            let dd = f.yaw - s.meta.yaw
+            while dd > 3.14159265f32 { dd -= 6.2831853f32 }
+            while dd < -3.14159265f32 { dd += 6.2831853f32 }
+            s.meta.yaw += dd
+            s.meta.pitch = entre(f.pitch, -0.7, 0.8)
+        }
+    }
+    s.vel_y = 0.0
+    s.vel_p = 0.0
+    s.mano = true
+}
+
+/// Acerca a una parte de la muestra y la señala; las que ocupan casi toda la muestra se ven completas.
+pub fn S.encuadrar_parte(mut s: S, id: u32) {
+    let i = id.to_u64()
+    let r = s.radio[i]
+    s.punta = s.saliente[(id - ID_MICRO).to_u64()]
+    s.hay_punta = true
+    if r > MICRO_LADO * 0.62f32 { s.encuadre_muestra() } else {
+        s.meta.t = s.centro[i]
+        s.meta.dist = entre(s.distancia_para(r) * 1.35f32, 0.03, 0.27)
+    }
+    s.meta.ox = if s.movil { 0.0f32 } else { -0.03f32 }
+    s.meta.oy = if s.movil { 0.24f32 } else { 0.0f32 }
+    s.vel_y = 0.0
+    s.vel_p = 0.0
+    s.mano = true
+}
+
+pub fn S.encuadre_muestra(mut s: S) {
+    s.meta.t = v3(0.0, 0.0, MICRO_Z)
+    s.meta.dist = if s.movil { 0.455f32 } else { 0.288f32 }
+    s.meta.ox = if s.movil { 0.0f32 } else { 0.10f32 }
+    s.meta.oy = 0.0
+    s.mano = true
+}
+
+/// Encuadra todo lo aislado.
+pub fn S.encuadrar_grupo(mut s: S) {
+    let a = v3(9.0, 9.0, 9.0)
+    let b = v3(-9.0, -9.0, -9.0)
+    for id in s.aislado {
+        let c = s.centro[id.to_u64()]
+        let r = s.radio[id.to_u64()] * 0.6f32
+        a = v3(std.num.min(a.x, c.x - r), std.num.min(a.y, c.y - r), std.num.min(a.z, c.z - r))
+        b = v3(std.num.max(b.x, c.x + r), std.num.max(b.y, c.y + r), std.num.max(b.z, c.z + r))
+    }
+    let (mn, mx) = s.limites()
+    s.meta.t = a.mas(b).por(0.5)
+    s.meta.dist = entre(s.distancia_para(std.num.max(b.menos(a).largo() * 0.5f32, 0.012f32)) * 1.05f32, mn * 2.0f32, mx)
+    s.meta.pitch = 0.08
+    s.vel_y = 0.0
+    s.vel_p = 0.0
+    s.mano = true
+}
+
+pub fn S.encuadre_general(mut s: S) {
+    s.meta.t = v3(0.0, -0.01, 0.885)
+    s.meta.dist = if s.movil { 5.1f32 } else { 4.85f32 }
+    s.meta.oy = if s.movil { 0.06f32 } else { 0.060f32 }
+    s.meta.ox = 0.0
+    s.meta.pitch = 0.05
+    let v = s.meta.yaw / 6.2831853f32
+    s.meta.yaw = 6.2831853f32 * std.f32.floor(v + 0.5f32) - 0.32f32
+    s.vel_y = 0.0
+    s.vel_p = 0.0
+    s.mano = true
+}
+
+/// Gira hacia la cara del corte cuando desde donde se mira no se alcanza a ver.
+pub fn S.mirar_corte(mut s: S) {
+    let (n, w) = s.plano_corte()
+    if s.en_micro() || s.meta.eje().punto(n) > 0.55f32 { return }
+    s.encuadre_general()
+    if s.corte_eje == 1 { s.meta.yaw += 1.44f32 }
+    if s.corte_eje == 2 {
+        s.meta.pitch = 0.80
+        s.meta.t = v3(0.0, -0.01, std.num.max(w - 0.16f32, 0.2f32))
+        s.meta.dist *= 0.56f32
+    }
+    s.vel_y = 0.0
+    s.vel_p = 0.0
+    s.mano = true
+}

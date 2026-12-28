@@ -1,0 +1,10 @@
+/// Worker de Cloudflare: cabeceras de seguridad y caché para los archivos estáticos.
+Package {
+    name: "human_borde"
+    src: "."
+    entry: "hum_borde.root"
+    deps: [Dep { name: "web", caps: [] }]
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["bw_http_*"] }
+}

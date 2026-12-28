@@ -1,0 +1,124 @@
+/// Texturas 3D de ruido y de celdas, periódicas, calculadas una vez al abrir.
+namespace hum_app
+
+pub const RUIDO_N: u64 = 64u64
+pub const CELDA_N: u64 = 80u64
+priv const RED: u64 = 16u64
+
+pub struct Fabrica {
+    pub z: u64 = 0u64
+    azar: Vec<f32>
+    ruido: Vec<u8>
+    celda: Vec<u8>
+}
+
+@overflow(wrap)
+pub fn fabrica_nueva() -> Fabrica {
+    let a: Vec<f32> = Vec.with_capacity<f32>(16384)
+    let s: u32 = 2463534242u32
+    for _ in 0u64..16384u64 {
+        s ^= s << 13u32
+        s ^= s >> 17u32
+        s ^= s << 5u32
+        a.push((s >> 8u32).to_f32() / 16777216.0f32)
+    }
+    Fabrica { azar: move a, ruido: std.Vec.zeroed_u8(RUIDO_N * RUIDO_N * RUIDO_N * 4u64), celda: std.Vec.zeroed_u8(CELDA_N * CELDA_N * CELDA_N * 4u64) }
+}
+
+@inline
+priv fn octeto(x: f32) -> u8 { (entre(x, 0.0, 1.0) * 255.0f32 + 0.5f32).to_u8() }
+@inline
+priv fn nudo(x: u64, y: u64, z: u64) -> u64 { (x & 15u64) + (y & 15u64) * 16u64 + (z & 15u64) * 256u64 }
+
+/// Calcula `n` láminas de cada textura. Devuelve verdadero al terminar.
+pub fn Fabrica.avanzar(mut f: Fabrica, n: u64) -> bool {
+    for _ in 0u64..n {
+        if f.z < RUIDO_N { f.lamina_ruido() }
+        if f.z < CELDA_N { f.lamina_celda() }
+        f.z += 1
+        if f.z >= CELDA_N { return true }
+    }
+    false
+}
+
+priv fn Fabrica.lamina_ruido(mut f: Fabrica) {
+    let k = RED.to_f32() / RUIDO_N.to_f32()
+    let iz = f.z / 4u64
+    let wz = (f.z % 4u64).to_f32() * k
+    let uz = wz * wz * wz * (wz * (wz * 6.0f32 - 15.0f32) + 10.0f32)
+    let dz = 30.0f32 * wz * wz * (wz * (wz - 2.0f32) + 1.0f32)
+    let o = f.z * RUIDO_N * RUIDO_N * 4u64
+    for y in 0u64..RUIDO_N {
+        let iy = y / 4u64
+        let wy = (y % 4u64).to_f32() * k
+        let uy = wy * wy * wy * (wy * (wy * 6.0f32 - 15.0f32) + 10.0f32)
+        let dy = 30.0f32 * wy * wy * (wy * (wy - 2.0f32) + 1.0f32)
+        for x in 0u64..RUIDO_N {
+            let ix = x / 4u64
+            let wx = (x % 4u64).to_f32() * k
+            let ux = wx * wx * wx * (wx * (wx * 6.0f32 - 15.0f32) + 10.0f32)
+            let dx = 30.0f32 * wx * wx * (wx * (wx - 2.0f32) + 1.0f32)
+            let a = f.azar[nudo(ix, iy, iz)]
+            let b = f.azar[nudo(ix + 1u64, iy, iz)]
+            let c = f.azar[nudo(ix, iy + 1u64, iz)]
+            let d = f.azar[nudo(ix + 1u64, iy + 1u64, iz)]
+            let e = f.azar[nudo(ix, iy, iz + 1u64)]
+            let g = f.azar[nudo(ix + 1u64, iy, iz + 1u64)]
+            let h = f.azar[nudo(ix, iy + 1u64, iz + 1u64)]
+            let i = f.azar[nudo(ix + 1u64, iy + 1u64, iz + 1u64)]
+            let k1 = b - a
+            let k2 = c - a
+            let k3 = e - a
+            let k4 = a - b - c + d
+            let k5 = a - c - e + h
+            let k6 = a - b - e + g
+            let k7 = b + c + e + i - a - d - g - h
+            f.ruido[o] = octeto(a + k1 * ux + k2 * uy + k3 * uz + k4 * ux * uy + k5 * uy * uz + k6 * uz * ux + k7 * ux * uy * uz)
+            f.ruido[o + 1] = octeto(0.5f32 + 0.25f32 * dx * (k1 + k4 * uy + k6 * uz + k7 * uy * uz))
+            f.ruido[o + 2] = octeto(0.5f32 + 0.25f32 * dy * (k2 + k5 * uz + k4 * ux + k7 * uz * ux))
+            f.ruido[o + 3] = octeto(0.5f32 + 0.25f32 * dz * (k3 + k6 * ux + k5 * uy + k7 * ux * uy))
+            o += 4
+        }
+    }
+}
+
+priv fn Fabrica.lamina_celda(mut f: Fabrica) {
+    let k = RED.to_f32() / CELDA_N.to_f32()
+    let o = f.z * CELDA_N * CELDA_N * 4u64
+    let pz = f.z.to_f32() * k
+    let iz = f.z / 5u64
+    for y in 0u64..CELDA_N {
+        let py = y.to_f32() * k
+        let iy = y / 5u64
+        for x in 0u64..CELDA_N {
+            let px = x.to_f32() * k
+            let ix = x / 5u64
+            let m: f32 = 9.0
+            let s: f32 = 9.0
+            let quien: u64 = 0
+            for cz in 0u64..3u64 {
+                for cy in 0u64..3u64 {
+                    for cx in 0u64..3u64 {
+                        let q = nudo(ix + cx + 15u64, iy + cy + 15u64, iz + cz + 15u64)
+                        let ax = (ix + cx).to_f32() - 1.0f32 + f.azar[q] - px
+                        let ay = (iy + cy).to_f32() - 1.0f32 + f.azar[4096u64 + q] - py
+                        let az = (iz + cz).to_f32() - 1.0f32 + f.azar[8192u64 + q] - pz
+                        let d = ax * ax + ay * ay + az * az
+                        if d < m { s = m; m = d; quien = q } else if d < s { s = d }
+                    }
+                }
+            }
+            let a = std.f32.sqrt(m)
+            f.celda[o] = octeto(a / 1.5f32)
+            f.celda[o + 1] = octeto(std.f32.sqrt(s) - a)
+            f.celda[o + 2] = octeto(f.azar[12288u64 + quien])
+            f.celda[o + 3] = 255
+            o += 4
+        }
+    }
+}
+
+pub fn Fabrica.subir(f: Fabrica, mut g: web.GpuBuf) {
+    g.tex_3d(T_RUIDO, RUIDO_N.to_u32(), f.ruido.view_of())
+    g.tex_3d(T_CELDA, CELDA_N.to_u32(), f.celda.view_of())
+}

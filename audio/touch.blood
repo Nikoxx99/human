@@ -1,0 +1,180 @@
+/// Resonancias de contacto. Las ráfagas excitan dos modos del tejido y una
+/// banda más ancha de fricción. Cada voz conserva su propia cola y su paneo.
+namespace hum_audio
+
+@derive(Copy)
+priv struct Material {
+    hz: f32
+    ratio: f32
+    loss: f32
+    grit: f32
+    strike: f32
+    rub: f32
+    grains: f32
+    bend: f32
+    duration: f32
+}
+
+priv fn material(id: i32) -> Material {
+    match id {
+        // Hueso, cartílago y fibra tensada.
+        0 => Material { hz: 348.0, ratio: 2.63, loss: 0.042, grit: 1970.0, strike: 0.19, rub: 0.16, grains: 12.0, bend: -0.04, duration: 0.145 },
+        1 => Material { hz: 202.0, ratio: 1.73, loss: 0.12, grit: 815.0, strike: 0.14, rub: 0.12, grains: 24.0, bend: -0.31, duration: 0.17 },
+        2 => Material { hz: 111.0, ratio: 2.11, loss: 0.105, grit: 1120.0, strike: 0.093, rub: 0.19, grains: 66.0, bend: 1.25, duration: 0.28 },
+        // Arteria, vena y nervio.
+        3 => Material { hz: 84.0, ratio: 1.62, loss: 0.16, grit: 315.0, strike: 0.195, rub: 0.48, grains: 8.0, bend: -0.45, duration: 0.22 },
+        4 => Material { hz: 68.0, ratio: 1.38, loss: 0.34, grit: 226.0, strike: 0.096, rub: 0.62, grains: 14.0, bend: -0.12, duration: 0.31 },
+        5 => Material { hz: 989.0, ratio: 2.47, loss: 0.14, grit: 3780.0, strike: 0.038, rub: 0.135, grains: 96.0, bend: 0.62, duration: 0.105 },
+        // Víscera, piel, cabello y linfa.
+        6 => Material { hz: 133.0, ratio: 1.68, loss: 0.17, grit: 422.0, strike: 0.136, rub: 0.34, grains: 19.0, bend: -0.34, duration: 0.25 },
+        7 => Material { hz: 460.0, ratio: 1.53, loss: 0.65, grit: 1430.0, strike: 0.018, rub: 0.29, grains: 150.0, bend: -0.35, duration: 0.29 },
+        8 => Material { hz: 1190.0, ratio: 1.82, loss: 0.79, grit: 3560.0, strike: 0.004, rub: 0.17, grains: 211.0, bend: 0.4, duration: 0.39 },
+        _ => Material { hz: 239.0, ratio: 1.44, loss: 0.125, grit: 734.0, strike: 0.085, rub: 0.18, grains: 21.0, bend: 0.57, duration: 0.27 }
+    }
+}
+
+priv struct Voice {
+    tone: Material
+    phase: f32 = 1.0
+    speed: f32 = 0.0
+    spread: f32 = 0.0
+    pan: f32 = 0.0
+    level: f32 = 0.0
+    sweep: f32 = 0.0
+    detune: f32 = 1.0
+    grain: f32 = 0.0
+    grain_time: f32 = 0.0
+    grain_gain: f32 = 0.0
+    edge: f32 = 0.0
+    strength: f32 = 1.0
+    first: Cavity = Cavity {}
+    second: Cavity = Cavity {}
+    surface: Cavity = Cavity {}
+}
+
+priv struct Contact {
+    pool: Vec<Voice>
+    seed: u32 = 0xec12a403
+    hover_wait: f32 = 0.0
+    intro: f64 = 10.0
+    stage: u64 = 0
+    focus: f32 = 0.0
+}
+
+priv fn strike(mut c: Contact, tissue: i32, pan: f32, level: f32, length: f32, sweep: f32) {
+    let tone = material(tissue)
+    let duration = if length > 0.0 { length } else { tone.duration }
+    for v in mut c.pool {
+        if v.phase >= 1.0 {
+            v = Voice {
+                tone: tone, phase: 0.0, speed: 1.0f32 / duration, level: level,
+                pan: pan, spread: random(mut c.seed) * 0.22f32, sweep: sweep,
+                detune: 1.0f32 + random(mut c.seed) * 0.09f32
+            }
+            return
+        }
+    }
+}
+
+priv fn gesture(mut c: Contact, id: i32, b: i32, pan: f32) {
+    let shade = unit(b.to_f32() * 0.0001f32)
+    match id {
+        0 => {
+            if c.hover_wait <= 0.0 {
+                strike(mut c, 7, pan, 0.11, 0.064, 0.0)
+                c.hover_wait = 0.095
+            }
+        },
+        1 => strike(mut c, b, pan, 1.0, 0.0, 0.0),
+        2 => strike(mut c, b, pan, 1.0, 1.1, -1.0),
+        3 => strike(mut c, b, pan, 0.88, 1.1, 1.0),
+        4 => strike(mut c, 6, pan, 0.76, 0.39, -1.0),
+        5 => strike(mut c, 4, 0.0, 0.85, 0.62, 1.0),
+        6 => {
+            strike(mut c, 3, pan, 0.87, 0.8, -1.0)
+            strike(mut c, 7, -pan, 0.66, 0.5, 1.0)
+        },
+        7 => strike(mut c, 8, pan, 0.77, 0.71, -1.0),
+        8 => strike(mut c, 1, pan, 0.45, 0.071, 0.0),
+        9 => strike(mut c, 7, pan, 0.53, 0.23, 1.0),
+        10 => {
+            c.intro = 0.0
+            c.stage = 0
+        },
+        11 => strike(mut c, 2, pan, 0.93, 0.29, -1.0),
+        12 => strike(mut c, 0, pan, 0.2f32 + shade * 0.6f32, 0.24f32 + shade * 0.53f32, 1.0),
+        _ => {}
+    }
+}
+
+// Del armazón rígido al pulso central y al roce final de los filamentos.
+priv fn assemble(mut c: Contact, dt: f32) {
+    let times: [f64; 11] = [0.12, 0.52, 1.04, 1.67, 2.38, 3.06, 3.87, 4.92, 5.73, 6.61, 7.72]
+    let layers: [i32; 11] = [0, 0, 1, 0, 5, 3, 6, 2, 2, 7, 8]
+    if c.stage < 11 && c.intro >= times[c.stage] {
+        let tissue = layers[c.stage]
+        let side = if c.stage % 2 == 0 { -0.38f32 } else { 0.38f32 }
+        strike(mut c, tissue, side, 1.12, 1.28, 1.0)
+        c.stage += 1
+    }
+    c.intro += dt.to_f64()
+}
+
+priv fn excite(mut v: Voice, dt: f32, noise: f32, mut seed: u32) -> f32 {
+    let t = v.phase
+    let long = std.f32.abs(v.sweep)
+    let travel = v.sweep * (t - 0.5f32)
+    let m = v.tone
+    let first = t == 0.0
+    let impact: f32 = 0.0
+    if v.grain_time <= 0.0 {
+        v.grain_time = (1.0f32 + random(mut seed) * 0.72f32) / m.grains
+        v.strength = 0.7f32 + 0.3f32 * random(mut seed)
+        v.grain = 1.0
+        impact = if first { 1.0f32 } else { v.strength * (0.25f32 + 0.5f32 * long) }
+    }
+    v.grain_time -= dt
+    v.grain *= 1.0f32 - dt * (115.0f32 + m.grains)
+    let bend = v.detune * (1.0f32 + m.bend * t + 0.55f32 * travel)
+    let f = m.hz * dt * bend
+    // El impulso se normaliza por la frecuencia digital de cada modo.
+    let drive = impact / (6.2831853f32 * f)
+    let base = resonance(mut v.first, drive, f, m.loss)
+    let upper = resonance(mut v.second, drive / m.ratio, f * m.ratio, m.loss * 1.45f32)
+    let grit = resonance(mut v.surface, noise, m.grit * dt * (1.0f32 + travel), 0.85)
+    let dry = (base + 0.49f32 * upper) * m.strike
+    // Redondear por separado la entrada de cada escama y la del gesto.
+    let roughness = lowpass(mut v.grain_gain, v.grain * v.strength, 2600.0f32 * dt)
+    let silk = grit * m.rub * (0.25f32 + 1.45f32 * roughness)
+    let shape = if long > 0.0 {
+        ease(t * 5.0f32) * ease((1.0f32 - t) * 3.3f32) * (0.87f32 + travel * 0.61f32)
+    } else {
+        let fall = 1.0f32 - t
+        ease(t * 65.0f32) * fall * fall
+    }
+    v.phase += dt * v.speed
+    let rolloff = 29000.0f32 * dt
+    lowpass(mut v.edge, v.level * shape * (dry + silk), rolloff / (1.0f32 + rolloff))
+}
+
+priv fn contacts(mut c: Contact, dt: f32) -> (f32, f32) {
+    if c.intro < 9.0 { assemble(mut c, dt) }
+    if c.hover_wait > 0.0 { c.hover_wait -= dt }
+    let left: f32 = 0.0
+    let right: f32 = 0.0
+    let target: f32 = 0.0
+    for v in mut c.pool {
+        if v.phase < 1.0 {
+            // Hacer sitio al primer plano sin comprimir la cola de otras voces.
+            target = std.num.max(target, v.level * ease(2.7f32 * (1.0f32 - v.phase)))
+            let n = random(mut c.seed)
+            let x = excite(mut v, dt, n, mut c.seed)
+            let side = v.pan + v.spread + v.sweep * (v.phase - 0.5f32) * 0.48f32
+            left += x * (1.0f32 - side)
+            right += x * (1.0f32 + side)
+        }
+    }
+    let speed = if target > c.focus { 115.0f32 } else { 9.0f32 }
+    c.focus += (target - c.focus) * dt * speed
+    (left, right)
+}

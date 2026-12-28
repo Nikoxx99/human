@@ -1,0 +1,117 @@
+/// Filtros de la cavidad, difusión estéreo y generadores elementales.
+namespace hum_audio
+
+@inline
+priv fn unit(x: f32) -> f32 {
+    if x < 0.0 { return 0.0 }
+    if x > 1.0 { return 1.0 }
+    x
+}
+
+@inline
+priv fn ease(x: f32) -> f32 {
+    let t = unit(x)
+    t * t * (3.0f32 - 2.0f32 * t)
+}
+
+@inline
+priv fn near(x: f32, center: f32, width: f32) -> f32 {
+    ease(1.0f32 - std.f32.abs(x - center) / width)
+}
+
+@inline
+priv fn wave(turns: f32) -> f32 {
+    let x = turns - std.f32.floor(turns + 0.5f32)
+    let y = x * (8.0f32 - 16.0f32 * std.f32.abs(x))
+    y * (0.775f32 + 0.225f32 * std.f32.abs(y))
+}
+
+@inline
+priv fn oscillate(mut phase: f32, inc: f32) -> f32 {
+    phase += inc
+    if phase >= 1.0 { phase -= 1.0 }
+    wave(phase)
+}
+
+@inline
+@overflow(wrap)
+priv fn random(mut seed: u32) -> f32 {
+    seed ^= seed << 13u32
+    seed ^= seed >> 17u32
+    seed ^= seed << 5u32
+    seed.to_f32() * 4.65661287e-10f32 - 1.0f32
+}
+
+// SVF trapezoidal. La frecuencia puede barrerse muestra a muestra sin
+// intercambiar coeficientes ni reiniciar la energía del resonador.
+@derive(Copy)
+priv struct Cavity {
+    band: f32 = 0.0
+    low: f32 = 0.0
+}
+
+@inline
+priv fn resonance(mut state: Cavity, input: f32, turns: f32, damping: f32) -> f32 {
+    let g = std.num.min(1.2f32, 3.14159265f32 * turns)
+    let b = (state.band + g * (input - state.low)) / (1.0f32 + g * (g + damping))
+    state.low += 2.0f32 * g * b
+    state.band = 2.0f32 * b - state.band
+    b
+}
+
+@inline
+priv fn lowpass(mut state: f32, x: f32, rate: f32) -> f32 {
+    state += rate * (x - state)
+    state
+}
+
+priv struct Room {
+    samples: Vec<f32>
+    size: [u64; 4]
+    pos: [u64; 4] = [0u64; 4]
+    warm: [f32; 4] = [0.0f32; 4]
+    decay: f32
+}
+
+priv fn room_at(sr: f32) -> Room {
+    let size: [u64; 4] = [
+        (sr * 0.00917f32).to_u64(), (sr * 0.01361f32).to_u64(),
+        (sr * 0.01987f32).to_u64(), (sr * 0.02653f32).to_u64()
+    ]
+    let n = size[0] + size[1] + size[2] + size[3]
+    Room { samples: Vec.filled<f32>(n, 0.0f32), size: size, decay: 14500.0f32 / (14500.0f32 + sr) }
+}
+
+// Cuatro retardos con realimentación de Hadamard y pérdidas en agudos.
+priv fn diffuse(mut room: Room, left: f32, right: f32) -> (f32, f32) {
+    let i = room.pos[0]
+    let j = room.size[0] + room.pos[1]
+    let k = room.size[0] + room.size[1] + room.pos[2]
+    let m = room.size[0] + room.size[1] + room.size[2] + room.pos[3]
+    let a = lowpass(mut room.warm[0], room.samples[i], room.decay)
+    let b = lowpass(mut room.warm[1], room.samples[j], room.decay)
+    let c = lowpass(mut room.warm[2], room.samples[k], room.decay)
+    let d = lowpass(mut room.warm[3], room.samples[m], room.decay)
+    room.samples[i] = left + 0.32f32 * (a + b + c + d)
+    room.samples[j] = right + 0.32f32 * (a - b + c - d)
+    room.samples[k] = -right + 0.32f32 * (a + b - c - d)
+    room.samples[m] = left + 0.32f32 * (a - b - c + d)
+    for p in 0u64..4u64 {
+        room.pos[p] += 1
+        if room.pos[p] >= room.size[p] { room.pos[p] = 0 }
+    }
+    (a + c, b - d)
+}
+
+@derive(Copy)
+priv struct Channel {
+    low: f32 = 0.0
+    dc: f32 = 0.0
+}
+
+@inline
+priv fn finish(mut ch: Channel, x: f32, shade: f32, dt: f32, gain: f32) -> f32 {
+    let dark = lowpass(mut ch.low, x, shade)
+    let y = (dark - lowpass(mut ch.dc, dark, 85.0f32 * dt)) * gain
+    y / std.f32.sqrt(1.0f32 + 1.3f32 * y * y)
+}

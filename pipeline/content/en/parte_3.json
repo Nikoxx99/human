@@ -1,0 +1,3316 @@
+{
+"Superior oblique muscle": {
+"en": "Superior oblique muscle of the eye",
+"t": {
+"d": "Its tendon turns at a pulley near the nose. It turns the top of the eye inward, abducts the eye and lowers it best when the gaze turns inward.",
+"o": "Body of the sphenoid",
+"n": "Trochlear (IV)",
+"a": "Turns the top of the eye inward, lowers the eye and abducts it",
+"i": "Superolateral sclera behind the equator"
+}
+},
+"Superior pharyngeal constrictor": {
+"en": "Superior pharyngeal constrictor",
+"t": {
+"d": "Its fibers wrap behind the pharynx and meet the buccinator at the pterygomandibular raphe. It narrows the upper pharynx during swallowing.",
+"o": "Pterygoid hamulus, pterygomandibular raphe, mandible, tongue",
+"n": "Vagus (X) via pharyngeal plexus",
+"a": "Narrows the upper pharynx during swallowing",
+"i": "Pharyngeal raphe and tubercle of occipital bone"
+}
+},
+"Superior rectus muscle": {
+"en": "Superior rectus muscle of the eye",
+"t": {
+"d": "It runs under the levator palpebrae superioris. It draws the eye toward the nose, rotates it inward and raises it best when the gaze turns outward.",
+"o": "Common tendinous ring of the orbit",
+"n": "Oculomotor (III)",
+"a": "Raises, adducts and intorts the eye",
+"i": "Superior sclera anterior to equator"
+}
+},
+"Supinator": {
+"en": "Supinator",
+"t": {
+"d": "It wraps around the upper radius, with the deep branch of the radial nerve between its two layers. It turns the forearm palm up.",
+"o": "Lateral epicondyle, elbow ligaments and supinator crest of the ulna",
+"n": "Deep radial nerve branch",
+"a": "Turns the forearm palm up",
+"i": "Proximal third of radius"
+}
+},
+"Supraspinatus muscle": {
+"en": "Supraspinatus",
+"t": {
+"d": "Its tendon runs under the acromion and joins the shoulder capsule as part of the rotator cuff. It helps start arm abduction and centers the humeral head.",
+"o": "Supraspinous fossa of the scapula",
+"n": "Suprascapular",
+"a": "Helps initiate arm abduction and centers the humeral head",
+"i": "Upper facet of the greater humeral tubercle"
+}
+},
+"Temporalis muscle": {
+"en": "Temporalis",
+"t": {
+"d": "Its fibers fan out over the temple and meet in a tendon deep to the zygomatic arch. It raises the mandible, and its posterior fibers pull it back.",
+"o": "Temporal fossa and fascia",
+"n": "Deep temporal nerves (V3)",
+"a": "Elevates jaw and retracts it with posterior fibers",
+"i": "Coronoid process and anterior edge of mandibular ramus"
+}
+},
+"Temporoparietalis muscle": {
+"en": "Temporoparietalis",
+"t": {
+"d": "This variable sheet of superficial fibers crosses the temple over the fascia of the temporalis. It tightens the scalp and may raise the ear.",
+"o": "Fascia above the ear",
+"n": "Facial (VII)",
+"a": "Tightens the scalp and may raise the ear",
+"i": "Epicranial aponeurosis"
+}
+},
+"Tensor fasciae latae": {
+"en": "Tensor fasciae latae",
+"t": {
+"d": "It tenses a fascial band that reaches the tibia and helps steady the knee during stance. It flexes, abducts and medially rotates the thigh.",
+"o": "Anterior superior iliac spine and iliac crest",
+"n": "Superior gluteal",
+"a": "Flexes, abducts and turns the thigh inward",
+"i": "Iliotibial tract"
+}
+},
+"Teres major muscle": {
+"en": "Teres major",
+"t": {
+"d": "It forms part of the posterior axillary fold and ends by the latissimus dorsi tendon. It adducts, extends and turns the arm inward.",
+"o": "Inferior angle of the scapula",
+"n": "Lower subscapular",
+"a": "Adducts, extends and turns the arm inward",
+"i": "Medial lip of the humeral intertubercular groove"
+}
+},
+"Teres minor muscle": {
+"en": "Teres minor",
+"t": {
+"d": "This narrow rotator cuff muscle lies between infraspinatus and teres major. It turns the arm outward and stabilizes the shoulder.",
+"o": "Lateral border of scapula",
+"n": "Axillary",
+"a": "Turns the arm outward and steadies the shoulder",
+"i": "Lower facet of the greater humeral tubercle"
+}
+},
+"Thyro-epiglottic part of thyro-arytenoid muscle": {
+"en": "Thyroepiglottic part of thyroarytenoid",
+"t": {
+"d": "Its fibers branch from the thyroarytenoid and ascend the lateral wall of the laryngeal vestibule toward the epiglottis. It helps widen the laryngeal inlet.",
+"o": "Inner surface of thyroid cartilage",
+"n": "Recurrent laryngeal (X)",
+"a": "Helps widen the laryngeal inlet",
+"i": "Lateral edge of epiglottis and aryepiglottic fold"
+}
+},
+"Thyrohyoid muscle": {
+"en": "Thyrohyoid",
+"t": {
+"d": "This short band draws the larynx toward the tongue base during swallowing. It lowers the hyoid or raises the larynx if the hyoid is fixed.",
+"o": "Oblique line of thyroid cartilage",
+"n": "C1 via hypoglossal",
+"a": "Lowers the hyoid or raises the larynx if the hyoid is fixed",
+"i": "Body and greater horn of hyoid"
+}
+},
+"Tibialis anterior muscle": {
+"en": "Tibialis anterior",
+"t": {
+"d": "Visible beside the tibial crest, it slows the descent of the forefoot after heel strike. It lifts the forefoot and turns the sole inward.",
+"o": "Lateral tibial condyle and surface, interosseous membrane",
+"n": "Deep fibular",
+"a": "Lifts the forefoot and turns the sole inward",
+"i": "Medial cuneiform and base of first metatarsal"
+}
+},
+"Tibialis posterior muscle": {
+"en": "Tibialis posterior",
+"t": {
+"d": "Its tendon runs behind the medial malleolus and fans out in the sole to support the medial longitudinal arch. It turns the sole inward and helps lift the heel.",
+"o": "Posterior tibia and fibula and interosseous membrane",
+"n": "Tibial",
+"a": "Turns the sole inward and helps raise the heel",
+"i": "Navicular tuberosity with slips to other tarsals and metatarsals"
+}
+},
+"Transverse arytenoid muscle": {
+"en": "Transverse arytenoid",
+"t": {
+"d": "This unpaired muscle crosses the back of the larynx to prevent air leaks between the cartilages during speech. It draws the arytenoids together and closes the posterior glottis.",
+"o": "Back of one arytenoid",
+"n": "Recurrent laryngeal (X)",
+"a": "Draws the arytenoids together and closes the posterior glottis",
+"i": "Back of opposite arytenoid"
+}
+},
+"Transverse head of adductor hallucis": {
+"en": "Transverse head of adductor hallucis",
+"t": {
+"d": "Its fibers cross the forefoot under the metatarsal heads and join the oblique head. It draws the big toe toward the second toe and supports the transverse arch.",
+"o": "Plantar ligaments of the lateral metatarsophalangeal joints",
+"n": "Deep branch of lateral plantar",
+"a": "Draws big toe toward second and supports transverse arch",
+"i": "Lateral base of the proximal phalanx of the hallux"
+}
+},
+"Transverse head of adductor pollicis": {
+"en": "Transverse head of adductor pollicis",
+"t": {
+"d": "Its fibers cross the palm transversely and exert pressure when holding a key between thumb and index finger. It draws the thumb toward the index finger during grip.",
+"o": "Palmar surface of third metacarpal",
+"n": "Deep ulnar branch",
+"a": "Draws thumb toward index finger when gripping",
+"i": "Medial base of proximal phalanx of thumb"
+}
+},
+"Transverse part of trapezius muscle": {
+"en": "Transverse part of trapezius",
+"t": {
+"d": "Its nearly horizontal fibers cross the upper back and shorten as the shoulders move back. It draws the scapula toward the spine.",
+"o": "Spinous processes of C7 and upper thoracic vertebrae",
+"n": "Accessory (XI), sensation from C3 and C4",
+"a": "Draws the scapula toward the spine",
+"i": "Acromion and scapular spine"
+}
+},
+"Transversus abdominis muscle": {
+"en": "Transversus abdominis",
+"t": {
+"d": "It forms the deepest muscle layer of the lateral abdominal wall, with most fibers running horizontally. It compresses abdominal contents and aids forced exhalation.",
+"o": "Lower costal cartilages, thoracolumbar fascia, iliac crest and inguinal ligament",
+"n": "Thoracoabdominal, subcostal, iliohypogastric and ilioinguinal",
+"a": "Compresses abdominal contents and aids forced exhalation",
+"i": "Linea alba, pubis"
+}
+},
+"Transversus thoracis muscle": {
+"en": "Transversus thoracis",
+"t": {
+"d": "It fans out along the inner face of the anterior chest wall, deep to the internal thoracic vessels. It helps lower the costal cartilages.",
+"o": "Back of lower sternum and xiphoid process",
+"n": "Intercostal",
+"a": "Helps lower the costal cartilages",
+"i": "Inner surfaces of costal cartilages 2 to 6"
+}
+},
+"Ulnar head of extensor carpi ulnaris": {
+"en": "Ulnar head of extensor carpi ulnaris",
+"t": {
+"d": "Both heads share a tendon that runs in a groove behind the distal ulna and helps steady the wrist. It extends the wrist and draws it toward the ulna.",
+"o": "Posterior border of ulna",
+"n": "Posterior interosseous",
+"a": "Extends wrist and draws it toward the ulna",
+"i": "Dorsal base of fifth metacarpal"
+}
+},
+"Ulnar head of flexor carpi ulnaris": {
+"en": "Ulnar head of flexor carpi ulnaris",
+"t": {
+"d": "It forms the medial edge of the forearm flexors, with the ulnar nerve running deep to its fibers. It flexes the wrist toward the little finger.",
+"o": "Olecranon and posterior border of ulna",
+"n": "Ulnar",
+"a": "Flexes wrist and draws it toward little finger",
+"i": "Pisiform and, via ligaments, hamate and fifth metacarpal"
+}
+},
+"Vastus intermedius muscle": {
+"en": "Vastus intermedius",
+"t": {
+"d": "It lies beneath rectus femoris and arises directly from the femoral shaft. As it contracts, it transmits force through the patella to the tibia.",
+"o": "Anterior and lateral femoral shaft",
+"n": "Femoral",
+"a": "Extends the knee",
+"i": "Patella and, via the patellar ligament, tibial tuberosity"
+}
+},
+"Vastus lateralis muscle": {
+"en": "Vastus lateralis",
+"t": {
+"d": "It shapes the outer thigh and powers knee extension when standing up or jumping. It also helps stabilize the patella.",
+"o": "Greater trochanter, gluteal tuberosity and lateral lip of linea aspera",
+"n": "Femoral",
+"a": "Extends the knee and helps stabilize the patella",
+"i": "Patella and, via the patellar ligament, tibial tuberosity"
+}
+},
+"Vastus medialis muscle": {
+"en": "Vastus medialis",
+"t": {
+"d": "Its lower oblique fibers form a teardrop-shaped bulge above the inner knee. It extends the knee and helps guide the patella inward.",
+"o": "Intertrochanteric line and medial lip of linea aspera",
+"n": "Femoral",
+"a": "Extends the knee and helps guide the patella inward",
+"i": "Patella and, via the patellar ligament, tibial tuberosity"
+}
+},
+"Ventral parts of lateral intertransversarii lumborum muscles": {
+"en": "Ventral parts of the lateral lumbar intertransversarii",
+"t": {
+"d": "Beside quadratus lumborum, they form the front layer of the lateral group between vertebrae. They help bend the trunk sideways and steady lumbar segments.",
+"o": "Lumbar transverse processes",
+"n": "Branches of lumbar spinal nerves",
+"a": "Help bend the trunk sideways and steady lumbar segments",
+"i": "Adjacent lumbar transverse processes"
+}
+},
+"Zygomaticus major muscle": {
+"en": "Zygomaticus major",
+"t": {
+"d": "It runs diagonally across the cheek from the cheekbone. It lifts the corner of the mouth up and out to form a smile.",
+"o": "Lateral surface of zygomatic bone",
+"n": "Facial (VII)",
+"a": "Lifts corner of the mouth up and out",
+"i": "Corner of the mouth"
+}
+},
+"Zygomaticus minor muscle": {
+"en": "Zygomaticus minor",
+"t": {
+"d": "It descends from the cheekbone medial to zygomaticus major. It raises the upper lip and deepens the nasolabial fold in a smile.",
+"o": "Front of zygomatic bone",
+"n": "Facial (VII)",
+"a": "Raises the upper lip",
+"i": "Skin of the upper lip"
+}
+},
+"(Communicating branch of median nerve with ulnar nerve)": {
+"en": "Communicating branch of the median nerve to the ulnar nerve",
+"t": {
+"d": "In this variable connection, median nerve fibers cross to the ulnar nerve in the forearm. It can reroute some motor signals to the hand.",
+"f": "Provides an alternate route to the hand via the median and ulnar nerves"
+}
+},
+"Abducens nerve (VI)": {
+"en": "Abducens nerve (VI)",
+"t": {
+"d": "The sixth cranial nerve exits between pons and medulla. It crosses the cavernous sinus by the internal carotid and enters the orbit to reach the lateral rectus.",
+"f": "Moves the eye toward the temple via the lateral rectus"
+}
+},
+"Accessory nerve (XI)": {
+"en": "Accessory nerve (XI)",
+"t": {
+"d": "Its spinal roots rise from the cervical cord via the foramen magnum and exit via the jugular foramen. The eleventh cranial nerve crosses the posterior neck triangle.",
+"f": "Activates sternocleidomastoid and trapezius to turn the head and move the shoulders"
+}
+},
+"Anterior branch of medial antebrachial cutaneous nerve": {
+"en": "Anterior branch of medial antebrachial cutaneous nerve",
+"t": {
+"d": "It descends along the front of the inner forearm. Near the elbow, it often crosses veins visible under the skin.",
+"f": "Sensation from the anteromedial forearm down to the wrist"
+}
+},
+"Anterior branch of obturator nerve": {
+"en": "Anterior branch of obturator nerve",
+"t": {
+"d": "It descends from the obturator canal between adductors longus and brevis. It supplies gracilis and adductor longus and may also supply adductor brevis.",
+"f": "Activates thigh adductors and carries sensation from part of the inner thigh"
+}
+},
+"Anterior cutaneous branches of femoral nerve": {
+"en": "Anterior cutaneous branches of femoral nerve",
+"t": {
+"d": "They pierce the deep thigh fascia and spread under the skin over the quadriceps. Some join the sensory network around the patella.",
+"f": "Sensation from the front and inner thigh"
+}
+},
+"Anterior division of inferior trunk of brachial plexus": {
+"en": "Anterior division of inferior trunk of brachial plexus",
+"t": {
+"d": "It arises from the inferior trunk behind the clavicle. Its C8 and T1 fibers continue in the medial cord alongside the axillary artery.",
+"f": "Carries fibers to the flexor compartments of the upper limb"
+}
+},
+"Anterior division of mandibular nerve": {
+"en": "Anterior division of mandibular nerve",
+"t": {
+"d": "This small division of the third trigeminal branch runs in the infratemporal fossa. Most fibers are motor, though it also gives rise to the sensory buccal nerve.",
+"f": "Activates chewing muscles and carries sensation from the cheek"
+}
+},
+"Anterior division of middle trunk of brachial plexus": {
+"en": "Anterior division of middle trunk of brachial plexus",
+"t": {
+"d": "It arises from the middle trunk behind the clavicle. Its C7 fibers continue in the lateral cord alongside the axillary artery.",
+"f": "Carries fibers to the flexor compartments of the upper limb"
+}
+},
+"Anterior division of superior trunk of brachial plexus": {
+"en": "Anterior division of superior trunk of brachial plexus",
+"t": {
+"d": "It arises from the superior trunk behind the clavicle. Its C5 and C6 fibers continue in the lateral cord alongside the axillary artery.",
+"f": "Carries fibers to the flexor compartments of the upper limb"
+}
+},
+"Anterior interosseous nerve of forearm": {
+"en": "Anterior interosseous nerve of forearm",
+"t": {
+"d": "It leaves the median nerve and descends in front of the interosseous membrane to pronator quadratus. It bends the thumb and index fingertips for pinching.",
+"f": "Supplies long thumb flexor, part of deep finger flexor and pronator quadratus"
+}
+},
+"Anterior root of posterior femoral cutaneous nerve": {
+"en": "Anterior root of posterior femoral cutaneous nerve",
+"t": {
+"d": "It contributes fibers from the anterior divisions of the sacral plexus to the posterior femoral cutaneous nerve. They join posterior division fibers before entering the thigh.",
+"f": "Adds sensory fibers for the back of the thigh and part of the perineum"
+}
+},
+"Anterior root of spinal nerve": {
+"en": "Anterior root of spinal nerve",
+"t": {
+"d": "These fibers leave the front of the spinal cord and join the posterior root. At certain levels they also carry autonomic signals.",
+"f": "Carries motor signals from the spinal cord to the periphery"
+}
+},
+"Axillary nerve": {
+"en": "Axillary nerve",
+"t": {
+"d": "It arises from the posterior cord of the brachial plexus, mainly C5 and C6. It winds behind the surgical neck of the humerus with the posterior circumflex humeral vessels.",
+"f": "Activates deltoid and teres minor and carries sensation from the outer shoulder"
+}
+},
+"Buccal nerve": {
+"en": "Buccal nerve",
+"t": {
+"d": "This sensory branch of the anterior division of the mandibular nerve passes near the buccinator. The facial nerve controls that muscle.",
+"f": "Sensation from the cheek, buccal mucosa and part of the lower gum"
+}
+},
+"Cauda equina": {
+"en": "Cauda equina",
+"t": {
+"d": "The lower lumbar, sacral and coccygeal nerve roots descend in the vertebral canal below the tip of the spinal cord. They resemble a horse's tail.",
+"f": "Motor, sensory and autonomic signals for the legs and pelvis"
+}
+},
+"Chorda tympani": {
+"en": "Chorda tympani",
+"t": {
+"d": "This facial branch crosses the middle ear by the eardrum and joins the lingual nerve. It carries taste signals and fibers to the submandibular ganglion.",
+"f": "Taste from front two-thirds of tongue and submandibular and sublingual secretion"
+}
+},
+"Cochlear nerve": {
+"en": "Cochlear nerve",
+"t": {
+"d": "Its fibers arise from neurons in the cochlear spiral ganglion. They join vestibular fibers in the eighth cranial nerve and reach the cochlear nuclei in the brainstem.",
+"f": "Carries sound frequency and intensity signals from the inner ear"
+}
+},
+"Common fibular nerve": {
+"en": "Common fibular nerve",
+"t": {
+"d": "This lateral division of the sciatic nerve follows the biceps femoris tendon. It rounds the fibular neck and splits into superficial and deep fibular nerves.",
+"f": "Controls foot dorsiflexion and eversion and carries sensation from the outer leg and top of the foot"
+}
+},
+"Common palmar digital branches of median nerve": {
+"en": "Common palmar digital branches of median nerve",
+"t": {
+"d": "These median nerve branches run along the lateral palm toward the index and middle fingers. Near the finger bases they split into proper digital branches for adjacent sides.",
+"f": "Carry sensation from facing sides of the fingers"
+}
+},
+"Common palmar digital branches of ulnar nerve": {
+"en": "Common palmar digital branches of ulnar nerve",
+"t": {
+"d": "These ulnar nerve branches run along the little finger side of the palm. Near the finger bases they split into proper digital branches for adjacent sides.",
+"f": "Carry sensation from facing sides of the fingers"
+}
+},
+"Common plantar digital branches of lateral plantar nerve": {
+"en": "Common plantar digital branches of lateral plantar nerve",
+"t": {
+"d": "These lateral plantar nerve branches run along the sole near the fifth toe. Near the toe bases they split into proper digital branches for adjacent sides.",
+"f": "Carry sensation from facing sides of the toes"
+}
+},
+"Common plantar digital branches of medial plantar nerve": {
+"en": "Common plantar digital branches of medial plantar nerve",
+"t": {
+"d": "These medial plantar nerve branches follow the inner sole toward the first few toes. Near the toe bases they split into proper digital branches for adjacent sides.",
+"f": "Carry sensation from facing sides of the toes"
+}
+},
+"Deep branch of radial nerve": {
+"en": "Deep branch of radial nerve",
+"t": {
+"d": "This mainly motor radial branch arises near the elbow. It crosses supinator and continues in the posterior compartment as the posterior interosseous nerve.",
+"f": "Activates supinator and sends motor signals to wrist and finger extensors"
+}
+},
+"Deep branch of ulnar nerve": {
+"en": "Deep branch of ulnar nerve",
+"t": {
+"d": "It curves around the hook of the hamate and crosses the deep palm with the deep palmar arch. Its fibers coordinate fine finger movements.",
+"f": "Activates interossei, hypothenar muscles, adductor pollicis and two medial lumbricals"
+}
+},
+"Deep fibular nerve": {
+"en": "Deep fibular nerve",
+"t": {
+"d": "It descends with the anterior tibial artery and crosses the front of the ankle. Its small sensory territory lies between the first two toes.",
+"f": "Lifts the foot, extends the toes and carries sensation from the first web space"
+}
+},
+"Dorsal branch of ulnar nerve": {
+"en": "Dorsal branch of ulnar nerve",
+"t": {
+"d": "It leaves the ulnar nerve in the distal forearm and circles the ulna under the flexor carpi ulnaris tendon. It splits into digital branches on the back of the hand.",
+"f": "Sensation from the ulnar side of the back of the hand and parts of nearby fingers"
+}
+},
+"Dorsal digital branches of deep fibular nerve": {
+"en": "Dorsal digital branches of deep fibular nerve",
+"t": {
+"d": "These fine deep fibular nerve branches supply the web between the first two toes. They branch under the skin, where their territory borders that of neighboring nerves.",
+"f": "Carry touch, pain and temperature signals from the web between the first two toes"
+}
+},
+"Dorsal digital branches of radial nerve": {
+"en": "Dorsal digital branches of radial nerve",
+"t": {
+"d": "These fine radial nerve branches supply the back of the thumb and proximal parts of nearby fingers. They branch under the skin, where their territory borders that of neighboring nerves.",
+"f": "Carry touch, pain and temperature signals from the back of the thumb and bases of nearby fingers"
+}
+},
+"Dorsal digital branches of superficial fibular nerve": {
+"en": "Dorsal digital branches of superficial fibular nerve",
+"t": {
+"d": "These fine superficial fibular nerve branches supply most of the tops of the toes. They branch under the skin, where their territory borders that of neighboring nerves.",
+"f": "Carry touch, pain and temperature signals from most of the tops of the toes"
+}
+},
+"Dorsal digital branches of ulnar nerve": {
+"en": "Dorsal digital branches of ulnar nerve",
+"t": {
+"d": "These fine ulnar nerve branches supply the back of the little finger and adjacent hand. They branch under the skin, where their territory borders that of neighboring nerves.",
+"f": "Carry touch, pain and temperature signals from the back of the little finger and nearby hand"
+}
+},
+"Dorsal scapular nerve": {
+"en": "Dorsal scapular nerve",
+"t": {
+"d": "It usually leaves the C5 root of the brachial plexus through middle scalene. It descends along the medial scapular edge under the rhomboids.",
+"f": "Activates the rhomboids and helps supply levator scapulae"
+}
+},
+"Facial nerve (VII)": {
+"en": "Facial nerve (VII)",
+"t": {
+"d": "The seventh cranial nerve traverses the temporal bone and exits via the stylomastoid foramen. Its motor branches fan out in the parotid gland to the facial muscles.",
+"f": "Facial expression, taste at the front of the tongue, tears and saliva"
+}
+},
+"Femoral branch of genitofemoral nerve": {
+"en": "Femoral branch of genitofemoral nerve",
+"t": {
+"d": "It descends with the external iliac vessels and passes under the inguinal ligament. It pierces the thigh fascia in the upper femoral triangle.",
+"f": "Sensation from a small area of the front thigh just below the groin"
+}
+},
+"Femoral nerve": {
+"en": "Femoral nerve",
+"t": {
+"d": "It arises from L2 to L4 in the lumbar plexus and runs under the inguinal ligament lateral to the femoral artery. The saphenous is its longest sensory branch.",
+"f": "Activates quadriceps and carries sensation from the front of the thigh and inner leg"
+}
+},
+"Ganglia of sympathetic trunk": {
+"en": "Ganglia of sympathetic trunk",
+"t": {
+"d": "These linked clusters of neurons lie on either side of the spine. Many sympathetic fibers from the spinal cord synapse here before signals reach their target organs.",
+"f": "Relay autonomic signals to vessels, sweat glands and internal organs"
+}
+},
+"Genital branch of genitofemoral nerve": {
+"en": "Genital branch of genitofemoral nerve",
+"t": {
+"d": "It enters the deep inguinal ring and accompanies the spermatic cord in males. Its motor fibers help trigger the reflex that raises the testis.",
+"f": "Cremaster contraction and sensation from part of the external genitalia"
+}
+},
+"Genitofemoral nerve": {
+"en": "Genitofemoral nerve",
+"t": {
+"d": "It comes from L1 and L2 and emerges on the front of psoas major. Its genital and femoral branches take separate paths above and below the inguinal ligament.",
+"f": "Sensation from groin and part of external genitalia and cremaster activation"
+}
+},
+"Glossopharyngeal nerve (IX)": {
+"en": "Glossopharyngeal nerve (IX)",
+"t": {
+"d": "The ninth cranial nerve exits via the jugular foramen. It senses carotid blood pressure and chemistry and carries secretory fibers to the parotid gland.",
+"f": "Taste from the back third of the tongue, pharyngeal sensation and stylopharyngeus movement"
+}
+},
+"Hypoglossal nerve (XII)": {
+"en": "Hypoglossal nerve (XII)",
+"t": {
+"d": "The twelfth cranial nerve arises in the medulla and exits via its own canal in the occipital bone. It reaches the tongue above the hyoid and shapes it for speech.",
+"f": "Moves all tongue muscles except palatoglossus"
+}
+},
+"Ilio-inguinal nerve": {
+"en": "Ilioinguinal nerve",
+"t": {
+"d": "It usually arises from L1 and crosses the abdominal wall to enter the inguinal canal. It exits the superficial ring toward the thigh and external genitalia.",
+"f": "Groin, upper inner thigh and external genital sensation and abdominal muscle activity"
+}
+},
+"Iliohypogastric nerve": {
+"en": "Iliohypogastric nerve",
+"t": {
+"d": "This upper lumbar plexus branch crosses quadratus lumborum and pierces transversus abdominis. It splits into lateral and anterior cutaneous branches.",
+"f": "Activates abdominal muscles and senses the suprapubic and outer gluteal areas"
+}
+},
+"Inferior alveolar nerve": {
+"en": "Inferior alveolar nerve",
+"t": {
+"d": "This mandibular nerve branch descends to the mandibular foramen. In the canal it gives off dental branches and splits into the incisive and mental nerves.",
+"f": "Sensation from the lower teeth, lower lip and chin"
+}
+},
+"Inferior lateral brachial cutaneous nerve": {
+"en": "Inferior lateral brachial cutaneous nerve",
+"t": {
+"d": "This radial nerve branch arises near the groove on the back of the humerus. It pierces the fascia to reach the skin over the outer edge of the triceps.",
+"f": "Sensation from the outer arm above the elbow"
+}
+},
+"Inferior subscapular nerve": {
+"en": "Inferior subscapular nerve",
+"t": {
+"d": "It leaves the posterior cord of the brachial plexus. It descends along the axillary wall, supplying subscapularis before reaching teres major.",
+"f": "Activates lower subscapularis and teres major to rotate the arm inward"
+}
+},
+"Inferior trunk of brachial plexus": {
+"en": "Inferior trunk of brachial plexus",
+"t": {
+"d": "The anterior rami of C8 and T1 join near the first rib to form this trunk. Most of its fibers enter nerves to the forearm and hand.",
+"f": "Distributes C8 and T1 fibers to the anterior and posterior divisions"
+}
+},
+"Infrapatellar branch of saphenous nerve": {
+"en": "Infrapatellar branch of saphenous nerve",
+"t": {
+"d": "It leaves the saphenous nerve at the inner knee and crosses forward near sartorius. Its branches join the nerve network around the patella.",
+"f": "Sensation from skin below the patella and over the anteromedial knee"
+}
+},
+"Intercostal nerves": {
+"en": "Intercostal nerves",
+"t": {
+"d": "These anterior rami of the first eleven thoracic nerves run below the ribs. The lower ones continue into the abdominal wall.",
+"f": "Activate chest and abdominal wall muscles and carry sensation from skin and costal pleura"
+}
+},
+"Intermediate dorsal cutaneous nerve of foot": {
+"en": "Intermediate dorsal cutaneous nerve of foot",
+"t": {
+"d": "This terminal branch of the superficial fibular nerve crosses the ankle under the skin. It sends digital branches toward the lateral dorsum of the foot.",
+"f": "Sensation from a variable area of the outer dorsum of the foot and nearby toes"
+}
+},
+"Lateral antebrachial cutaneous nerve": {
+"en": "Lateral antebrachial cutaneous nerve",
+"t": {
+"d": "It continues the musculocutaneous nerve beyond its motor branches. It emerges by the distal biceps tendon and divides under the skin of the forearm.",
+"f": "Sensation from the thumb side of the forearm"
+}
+},
+"Lateral femoral cutaneous nerve": {
+"en": "Lateral femoral cutaneous nerve",
+"t": {
+"d": "This sensory lumbar plexus branch usually carries L2 and L3 fibers. It crosses iliacus and enters the thigh near the anterior superior iliac spine.",
+"f": "Touch, temperature and pain from the anterolateral thigh"
+}
+},
+"Lateral pectoral nerve": {
+"en": "Lateral pectoral nerve",
+"t": {
+"d": "It arises from the lateral cord of the brachial plexus and pierces the clavipectoral fascia. It may join the medial pectoral nerve in front of the axillary vessels.",
+"f": "Mainly activates pectoralis major to draw the arm toward the chest"
+}
+},
+"Lateral plantar nerve": {
+"en": "Lateral plantar nerve",
+"t": {
+"d": "This terminal tibial branch crosses the sole toward the fifth metatarsal between flexor digitorum brevis and quadratus plantae. It splits into two branches.",
+"f": "Controls many sole muscles and senses the little toe and part of the fourth toe"
+}
+},
+"Lingual nerve": {
+"en": "Lingual nerve",
+"t": {
+"d": "It descends medial to the mandible and passes under the submandibular duct. The chorda tympani joins it, adding taste and secretory fibers to the trigeminal fibers.",
+"f": "General sensation from the front of the tongue, floor of the mouth and lingual gums"
+}
+},
+"Long thoracic nerve": {
+"en": "Long thoracic nerve",
+"t": {
+"d": "It usually arises from C5 to C7. It descends along the lateral chest wall over serratus anterior, supplying it along the way.",
+"f": "Activates serratus anterior to fix and rotate the scapula as the arm rises"
+}
+},
+"Maxillary nerve": {
+"en": "Maxillary nerve",
+"t": {
+"d": "The second trigeminal division exits the skull via the foramen rotundum. It crosses the pterygopalatine fossa and continues to the face as the infraorbital nerve.",
+"f": "Sensation from the midface, upper teeth, palate and part of the nose"
+}
+},
+"Medial antebrachial cutaneous nerve": {
+"en": "Medial antebrachial cutaneous nerve",
+"t": {
+"d": "It leaves the medial cord of the brachial plexus and descends with the basilic vein. Its anterior and posterior branches supply skin down to the wrist.",
+"f": "Sensation from the inner forearm"
+}
+},
+"Medial brachial cutaneous nerve": {
+"en": "Medial brachial cutaneous nerve",
+"t": {
+"d": "This thin branch of the medial cord of the brachial plexus joins the intercostobrachial nerve in the axilla. It descends under the skin toward the elbow.",
+"f": "Sensation from the inner arm"
+}
+},
+"Medial crural cutaneous branches of saphenous nerve": {
+"en": "Medial crural cutaneous branches of saphenous nerve",
+"t": {
+"d": "They descend from the inner knee with the great saphenous vein. They become superficial and spread over the tibia as far as the medial malleolus.",
+"f": "Sensation from skin on the inner leg and ankle"
+}
+},
+"Medial dorsal cutaneous nerve of foot": {
+"en": "Medial dorsal cutaneous nerve of foot",
+"t": {
+"d": "This medial branch of the superficial fibular nerve runs over the foot toward the big toe. It joins sensory branches of the saphenous and deep fibular nerves.",
+"f": "Sensation from the medial dorsum and parts of the first few toes"
+}
+},
+"Medial pectoral nerve": {
+"en": "Medial pectoral nerve",
+"t": {
+"d": "It leaves the medial cord of the brachial plexus and usually pierces pectoralis minor. Some branches reach the deep surface of pectoralis major.",
+"f": "Activates pectoralis minor and part of major to move the scapula and arm"
+}
+},
+"Medial plantar nerve": {
+"en": "Medial plantar nerve",
+"t": {
+"d": "The larger terminal branch of the tibial nerve passes under abductor hallucis. It splits into branches along the inner sole.",
+"f": "Sensation from the inner sole and three and a half toes and control of several foot muscles"
+}
+},
+"Medial sural cutaneous nerve": {
+"en": "Medial sural cutaneous nerve",
+"t": {
+"d": "It descends from the tibial nerve between the heads of gastrocnemius. It usually joins the fibular communicating branch to form the sural nerve.",
+"f": "Carries calf sensation and contributes fibers to the sural nerve"
+}
+},
+"Median nerve": {
+"en": "Median nerve",
+"t": {
+"d": "Two brachial plexus roots join in the axilla. It runs between the heads of pronator teres and enters the hand via the carpal tunnel.",
+"f": "Drives many flexors and thumb muscles and gives palmar sensation to three and a half digits"
+}
+},
+"Meningeal branch of maxillary nerve": {
+"en": "Meningeal branch of maxillary nerve",
+"t": {
+"d": "It leaves the maxillary nerve before it exits via the foramen rotundum. It runs in the dura of the middle cranial fossa near meningeal vessels.",
+"f": "Sensation from part of the cranial dura"
+}
+},
+"Mental nerve": {
+"en": "Mental nerve",
+"t": {
+"d": "It exits the mandible through an opening usually near the premolar roots. It is a terminal branch of the inferior alveolar nerve.",
+"f": "Sensation from the skin of the chin, lower lip and nearby gum"
+}
+},
+"Middle trunk of brachial plexus": {
+"en": "Middle trunk of brachial plexus",
+"t": {
+"d": "It continues the anterior ramus of C7 between the superior and inferior trunks. It splits into two divisions as it passes behind the clavicle.",
+"f": "Distributes C7 fibers to the lateral and posterior cords of the brachial plexus"
+}
+},
+"Motor root of trigeminal nerve": {
+"en": "Motor root of trigeminal nerve",
+"t": {
+"d": "The smaller root of the fifth cranial nerve passes under the trigeminal ganglion. It joins the mandibular nerve on exiting the foramen ovale.",
+"f": "Activates chewing muscles, mylohyoid, anterior belly of digastric and tensor muscles"
+}
+},
+"Muscular branches of axillary nerve": {
+"en": "Muscular branches of axillary nerve",
+"t": {
+"d": "These axillary nerve branches send impulses to deltoid and teres minor. They also receive signals from receptors that sense muscle length and tension.",
+"f": "Allow arm abduction and outward rotation"
+}
+},
+"Muscular branches of deep fibular nerve": {
+"en": "Muscular branches of deep fibular nerve",
+"t": {
+"d": "These deep fibular nerve branches send impulses to the anterior leg muscles. They also receive signals from receptors that sense muscle length and tension.",
+"f": "Allow foot dorsiflexion and toe extension"
+}
+},
+"Muscular branches of median nerve": {
+"en": "Muscular branches of median nerve",
+"t": {
+"d": "These median nerve branches send impulses to the forearm flexors and pronators. They also receive signals from receptors that sense muscle length and tension.",
+"f": "Allow the palm to turn down and the fingers to bend"
+}
+},
+"Muscular branches of radial nerve": {
+"en": "Muscular branches of radial nerve",
+"t": {
+"d": "These radial nerve branches send impulses to triceps and the upper limb extensors. They also receive signals from receptors that sense muscle length and tension.",
+"f": "Allow elbow, wrist and finger extension"
+}
+},
+"Muscular branches of ulnar nerve": {
+"en": "Muscular branches of ulnar nerve",
+"t": {
+"d": "These ulnar nerve branches send impulses to flexor carpi ulnaris and part of flexor digitorum profundus. They also receive signals from receptors that sense muscle length and tension.",
+"f": "Allow flexion of the wrist and the tips of the last two fingers"
+}
+},
+"Musculocutaneous nerve": {
+"en": "Musculocutaneous nerve",
+"t": {
+"d": "It leaves the lateral cord of the brachial plexus and pierces coracobrachialis. It runs between biceps and brachialis to become the lateral antebrachial cutaneous nerve.",
+"f": "Elbow flexion, assistance with supination and outer forearm sensation"
+}
+},
+"Nerve to mylohyoid muscle": {
+"en": "Nerve to mylohyoid",
+"t": {
+"d": "It leaves the inferior alveolar nerve before it enters the mandibular canal. It follows a groove on the inner mandibular ramus to the floor of the mouth.",
+"f": "Activates mylohyoid and the anterior belly of digastric"
+}
+},
+"Nerve to piriformis muscle": {
+"en": "Nerve to piriformis",
+"t": {
+"d": "It leaves the sacral plexus on the front of piriformis. Its short branches enter the muscle directly before it crosses the greater sciatic foramen.",
+"f": "Activates piriformis to rotate the thigh and steady the hip"
+}
+},
+"Nerve to quadratus femoris muscle": {
+"en": "Nerve to quadratus femoris",
+"t": {
+"d": "It passes in front of the sciatic nerve and gemelli to reach the deep surface of quadratus femoris. It also sends a branch to the hip joint.",
+"f": "Activates quadratus femoris and inferior gemellus and carries hip sensation"
+}
+},
+"Obturator nerve": {
+"en": "Obturator nerve",
+"t": {
+"d": "It arises from L2 to L4 and enters the thigh through the obturator canal. Its anterior and posterior divisions usually flank adductor brevis.",
+"f": "Activates most adductors and carries sensation from a variable area of the inner thigh"
+}
+},
+"Oculomotor nerve (III)": {
+"en": "Oculomotor nerve (III)",
+"t": {
+"d": "The third cranial nerve leaves the midbrain and enters the orbit via the superior orbital fissure. Motor fibers reach eye muscles and parasympathetic fibers synapse in the ciliary ganglion.",
+"f": "Moves four eye muscles, lifts the eyelid, constricts the pupil and allows near focus"
+}
+},
+"Olfactory nerve (I)": {
+"en": "Olfactory nerve (I)",
+"t": {
+"d": "The first cranial nerve consists of small bundles of axons from the olfactory epithelium in the nasal roof. They cross the ethmoid bone and end in the olfactory bulb.",
+"f": "Carries signals from receptors that detect odor molecules"
+}
+},
+"Ophthalmic nerve": {
+"en": "Ophthalmic nerve",
+"t": {
+"d": "The first trigeminal division runs toward the orbit in the cavernous sinus wall. It splits into frontal, lacrimal and nasociliary nerves.",
+"f": "Sensation from the cornea, forehead, upper lid, bridge of the nose and part of the scalp"
+}
+},
+"Optic chiasm": {
+"en": "Optic chiasm",
+"t": {
+"d": "Above the pituitary gland, fibers from both optic nerves meet. Those from the nasal half of each retina cross to the opposite side.",
+"f": "Groups signals from both eyes for the same half of the visual field"
+}
+},
+"Optic nerve (II)": {
+"en": "Optic nerve (II)",
+"t": {
+"d": "Retinal ganglion cell axons form the second cranial nerve. It crosses the orbit and passes through the optic canal to the chiasm.",
+"f": "Carries visual signals and provides sensory input for the pupillary light reflex"
+}
+},
+"Optic tract": {
+"en": "Optic tract",
+"t": {
+"d": "It leaves the chiasm and curves around the cerebral peduncle. It carries fibers from both retinas, most of them to the lateral geniculate body.",
+"f": "Relays signals from the opposite half of the visual field"
+}
+},
+"Palmar branch of median nerve": {
+"en": "Palmar branch of median nerve",
+"t": {
+"d": "It leaves the median nerve above the wrist and passes over the flexor retinaculum. It reaches the palm without entering the carpal tunnel.",
+"f": "Sensation from skin over the thenar eminence and central palm"
+}
+},
+"Palmar branch of ulnar nerve": {
+"en": "Palmar branch of ulnar nerve",
+"t": {
+"d": "It arises in the distal forearm and pierces the fascia near the wrist. It reaches the base of the palm on the little finger side.",
+"f": "Sensation from skin over the hypothenar eminence"
+}
+},
+"Posterior antebrachial cutaneous nerve": {
+"en": "Posterior antebrachial cutaneous nerve",
+"t": {
+"d": "This radial nerve branch becomes superficial near the elbow. It descends over the extensor muscles without supplying motor fibers to them.",
+"f": "Sensation from the back of the forearm down to the wrist"
+}
+},
+"Posterior branch of medial antebrachial cutaneous nerve": {
+"en": "Posterior branch of medial antebrachial cutaneous nerve",
+"t": {
+"d": "It runs backward near the medial edge of the elbow. Its fibers continue through the skin of the inner forearm and join nearby branches.",
+"f": "Sensation from the posteromedial forearm"
+}
+},
+"Posterior branch of obturator nerve": {
+"en": "Posterior branch of obturator nerve",
+"t": {
+"d": "It crosses obturator externus and descends between adductors brevis and magnus. A joint branch may reach the back of the knee capsule.",
+"f": "Activates obturator externus and the adductor part of adductor magnus, among others"
+}
+},
+"Posterior cord of brachial plexus": {
+"en": "Posterior cord of brachial plexus",
+"t": {
+"d": "The posterior divisions of all three trunks join behind the axillary artery. This cord gives rise to the axillary and radial nerves, among others.",
+"f": "Supplies shoulder and back muscles and the extensor compartments of the upper limb"
+}
+},
+"Posterior division of inferior trunk of brachial plexus": {
+"en": "Posterior division of inferior trunk of brachial plexus",
+"t": {
+"d": "It arises from the inferior trunk behind the clavicle. Its C8 and T1 fibers continue in the posterior cord behind the axillary artery.",
+"f": "Carries fibers to the extensor compartments of the upper limb"
+}
+},
+"Posterior division of mandibular nerve": {
+"en": "Posterior division of mandibular nerve",
+"t": {
+"d": "The larger mandibular nerve division gives rise to the lingual, auriculotemporal and inferior alveolar nerves. It also carries some motor fibers.",
+"f": "Jaw, tongue and temple sensation and activation of muscles in the floor of the mouth"
+}
+},
+"Posterior division of middle trunk of brachial plexus": {
+"en": "Posterior division of middle trunk of brachial plexus",
+"t": {
+"d": "It arises from the middle trunk behind the clavicle. Its C7 fibers continue in the posterior cord behind the axillary artery.",
+"f": "Carries fibers to the extensor compartments of the upper limb"
+}
+},
+"Posterior division of superior trunk of brachial plexus": {
+"en": "Posterior division of superior trunk of brachial plexus",
+"t": {
+"d": "It arises from the superior trunk behind the clavicle. Its C5 and C6 fibers continue in the posterior cord behind the axillary artery.",
+"f": "Carries fibers to the extensor compartments of the upper limb"
+}
+},
+"Posterior femoral cutaneous nerve": {
+"en": "Posterior femoral cutaneous nerve",
+"t": {
+"d": "It usually leaves the sacral plexus below piriformis with the sciatic nerve. It descends under the thigh fascia and gives off gluteal and perineal branches.",
+"f": "Sensation from the back of the thigh, gluteal fold and part of the perineum"
+}
+},
+"Posterior interosseous nerve of forearm": {
+"en": "Posterior interosseous nerve of forearm",
+"t": {
+"d": "It continues the deep radial branch after it passes through supinator. It runs between the posterior muscle layers of the forearm to the wrist.",
+"f": "Activates most finger and thumb extensors and carries joint sensation"
+}
+},
+"Posterior root of posterior femoral cutaneous nerve": {
+"en": "Posterior root of posterior femoral cutaneous nerve",
+"t": {
+"d": "Fibers from the posterior divisions of the sacral plexus join the posterior femoral cutaneous nerve. They accompany anterior root fibers through the gluteal region.",
+"f": "Sensation from skin below the buttock and behind the thigh"
+}
+},
+"Posterior root of spinal nerve": {
+"en": "Posterior root of spinal nerve",
+"t": {
+"d": "It enters the back of the spinal cord and has a ganglion containing sensory neuron cell bodies. It joins the anterior root to form a mixed nerve.",
+"f": "Carries signals from skin, muscles, joints and organs to the spinal cord"
+}
+},
+"Proper palmar digital branches of median nerve": {
+"en": "Proper palmar digital branches of median nerve",
+"t": {
+"d": "These terminal median nerve branches run along the sides of the fingers. They follow the digital arteries to the fingertips and spread under the skin.",
+"f": "Sensation in digits 1 to 3 and the radial half of digit 4"
+}
+},
+"Proper palmar digital branches of ulnar nerve": {
+"en": "Proper palmar digital branches of ulnar nerve",
+"t": {
+"d": "These terminal ulnar nerve branches run along the sides of the fingers. They follow the digital arteries to the fingertips and spread under the skin.",
+"f": "Sensation in digit 5 and ulnar half of digit 4"
+}
+},
+"Proper plantar digital branches of lateral plantar nerve": {
+"en": "Proper plantar digital branches of lateral plantar nerve",
+"t": {
+"d": "These terminal lateral plantar nerve branches run along the sides of the toes. They follow the digital arteries to the toe pads and spread under the skin.",
+"f": "Sensation from the fifth toe and lateral half of the fourth"
+}
+},
+"Proper plantar digital branches of medial plantar nerve": {
+"en": "Proper plantar digital branches of medial plantar nerve",
+"t": {
+"d": "These terminal medial plantar nerve branches run along the sides of the toes. They follow the digital arteries to the toe pads and spread under the skin.",
+"f": "Sensation from the first three toes and medial half of the fourth"
+}
+},
+"Pudendal nerve": {
+"en": "Pudendal nerve",
+"t": {
+"d": "It arises mainly from S2 to S4. It exits via the greater sciatic foramen, rounds the ischial spine and enters the perineum via the lesser sciatic foramen.",
+"f": "Perineal and external genital sensation and voluntary control of external sphincters"
+}
+},
+"Radial nerve": {
+"en": "Radial nerve",
+"t": {
+"d": "This large terminal branch of the posterior cord follows a groove on the back of the humerus. It splits into superficial and deep branches near the elbow.",
+"f": "Elbow, wrist and finger extension and sensation from the posterior limb and part of the hand dorsum"
+}
+},
+"Roots of brachial plexus": {
+"en": "Roots of brachial plexus",
+"t": {
+"d": "These anterior rami of C5 to T1 pass between the anterior and middle scalenes. They join to form three trunks before passing behind the clavicle.",
+"f": "Connect the cervical and upper thoracic cord to upper limb nerves"
+}
+},
+"Saphenous nerve": {
+"en": "Saphenous nerve",
+"t": {
+"d": "The longest sensory branch of the femoral nerve crosses the adductor canal. It emerges at the inner knee and descends near the great saphenous vein.",
+"f": "Sensation from the inner knee, medial leg and inner edge of the foot"
+}
+},
+"Sciatic nerve": {
+"en": "Sciatic nerve",
+"t": {
+"d": "It carries L4 to S3 fibers and usually leaves the pelvis below piriformis. Its tibial and common fibular divisions may separate at different levels of the thigh.",
+"f": "Activates posterior thigh muscles and carries motor and sensory signals for the leg and foot"
+}
+},
+"Sensory root of trigeminal nerve": {
+"en": "Sensory root of trigeminal nerve",
+"t": {
+"d": "This large trigeminal root links its ganglion to the side of the pons. It gathers fibers from the ophthalmic, maxillary and mandibular regions.",
+"f": "Touch, pain and temperature from the face, mouth and nasal cavity"
+}
+},
+"Spinal ganglion": {
+"en": "Dorsal root ganglion",
+"t": {
+"d": "This swelling on the posterior root lies near the intervertebral foramen. It houses sensory neurons whose axons branch toward the periphery and the spinal cord.",
+"f": "Houses the cell bodies of neurons that carry sensation to the central nervous system"
+}
+},
+"Subclavian nerve": {
+"en": "Nerve to subclavius",
+"t": {
+"d": "This short branch of the superior trunk of the brachial plexus descends in front of the subclavian vessels. It reaches the deep surface of subclavius.",
+"f": "Activates subclavius to steady the clavicle against the first rib"
+}
+},
+"Superficial branch of radial nerve": {
+"en": "Superficial branch of radial nerve",
+"t": {
+"d": "It descends under brachioradialis near the radial artery. Distally it passes under the tendon to the back of the hand and gives off digital branches.",
+"f": "Sensation from the thumb side of the back of the hand and proximal parts of several digits"
+}
+},
+"Superficial branch of ulnar nerve": {
+"en": "Superficial branch of ulnar nerve",
+"t": {
+"d": "It usually arises near the pisiform within the ulnar canal at the wrist. It sends a small motor branch to palmaris brevis before dividing.",
+"f": "Palmar sensation in digit 5 and adjacent half of digit 4 and control of palmaris brevis"
+}
+},
+"Superficial fibular nerve": {
+"en": "Superficial fibular nerve",
+"t": {
+"d": "It runs between the fibular muscles in the lateral leg compartment. It becomes superficial in the distal leg and branches over the top of the foot.",
+"f": "Activates fibularis longus and brevis and carries sensation from most of the top of the foot"
+}
+},
+"Superior gluteal nerve": {
+"en": "Superior gluteal nerve",
+"t": {
+"d": "It leaves the pelvis above piriformis and runs between gluteus medius and minimus. Its branches steady the pelvis when one foot lifts off the ground.",
+"f": "Activates gluteus medius, minimus and tensor fasciae latae"
+}
+},
+"Superior lateral brachial cutaneous nerve": {
+"en": "Superior lateral brachial cutaneous nerve",
+"t": {
+"d": "This sensory branch of the axillary nerve curves around the back of the deltoid. It pierces the fascia to reach the skin over the lower deltoid.",
+"f": "Sensation from the outer shoulder and upper arm"
+}
+},
+"Superior subscapular nerve": {
+"en": "Superior subscapular nerve",
+"t": {
+"d": "It arises from the posterior cord of the brachial plexus and runs a short way along the back wall of the axilla before entering subscapularis.",
+"f": "Activates upper subscapularis to rotate the arm inward"
+}
+},
+"Superior trunk of brachial plexus": {
+"en": "Superior trunk of brachial plexus",
+"t": {
+"d": "C5 and C6 usually join above the clavicle. This trunk gives off the suprascapular nerve and the nerve to subclavius before dividing.",
+"f": "Distributes cervical fibers to the shoulder and lateral upper limb"
+}
+},
+"Suprascapular nerve": {
+"en": "Suprascapular nerve",
+"t": {
+"d": "It leaves the upper trunk of the brachial plexus and runs under the superior transverse scapular ligament. It rounds the scapular spine to reach infraspinatus.",
+"f": "Activates supraspinatus and infraspinatus and carries sensation from shoulder joints"
+}
+},
+"Sural communicating branch of common fibular nerve": {
+"en": "Sural communicating branch of common fibular nerve",
+"t": {
+"d": "It runs from the outer knee to the back of the calf. It usually joins the medial sural cutaneous nerve at a variable level.",
+"f": "Carries common fibular sensory fibers to the sural nerve"
+}
+},
+"Sural nerve": {
+"en": "Sural nerve",
+"t": {
+"d": "Tibial and common fibular nerve branches usually unite to form it. It runs behind the lateral malleolus with the small saphenous vein.",
+"f": "Sensation from the posterolateral calf and outer edge of the foot"
+}
+},
+"Sympathetic nerves": {
+"en": "Sympathetic nerves",
+"t": {
+"d": "These autonomic pathways link sympathetic ganglia to skin, vessels and organs. Many fibers follow arteries or join spinal nerves.",
+"f": "Regulate involuntary responses such as sweating, pupil size and vascular tone"
+}
+},
+"Sympathetic trunk": {
+"en": "Sympathetic trunk",
+"t": {
+"d": "A chain of ganglia runs along each side of the spine from the skull base to the coccyx. Its connections distribute fibers between different levels.",
+"f": "Coordinates involuntary responses such as sweating, changes in vessel diameter and a faster heart rate"
+}
+},
+"Thoracodorsal nerve": {
+"en": "Thoracodorsal nerve",
+"t": {
+"d": "It descends from the posterior cord of the brachial plexus along the rear axillary wall. It follows the thoracodorsal vessels to the deep surface of latissimus dorsi.",
+"f": "Activates latissimus dorsi to extend, adduct and turn the arm inward"
+}
+},
+"Tibial nerve": {
+"en": "Tibial nerve",
+"t": {
+"d": "The larger sciatic division crosses the popliteal fossa and descends between deep calf muscles. It passes behind the medial malleolus to the sole.",
+"f": "Controls plantar flexion and toe flexion and carries sensation from the sole"
+}
+},
+"Trigeminal nerve (V)": {
+"en": "Trigeminal nerve (V)",
+"t": {
+"d": "The fifth cranial nerve exits the pons with large sensory and small motor roots. It divides into the ophthalmic, maxillary and mandibular nerves.",
+"f": "Sensation from the face, teeth and cornea and control of chewing muscles"
+}
+},
+"Trochlear nerve (IV)": {
+"en": "Trochlear nerve (IV)",
+"t": {
+"d": "Only this cranial nerve emerges from the back of the brainstem. Its fibers cross before leaving the midbrain and reach the superior oblique muscle.",
+"f": "Rotates the eye inward on its axis and helps lower the gaze when the eye turns toward the nose"
+}
+},
+"Ulnar nerve": {
+"en": "Ulnar nerve",
+"t": {
+"d": "It leaves the medial cord of the brachial plexus and passes behind the medial epicondyle at the elbow. It enters the palm between the pisiform and hamate.",
+"f": "Controls many intrinsic hand muscles and senses the little finger and part of the ring finger"
+}
+},
+"Vagus nerve (X)": {
+"en": "Vagus nerve (X)",
+"t": {
+"d": "It descends from the medulla through neck, chest and abdomen. Its recurrent laryngeal branches loop under the subclavian artery on the right and the aortic arch on the left.",
+"f": "Swallowing, voice, visceral sensation and parasympathetic control of the heart, lungs and gut"
+}
+},
+"Vestibular nerve": {
+"en": "Vestibular nerve",
+"t": {
+"d": "This division of the eighth cranial nerve links balance receptors to the brainstem and cerebellum. Its neurons cluster in the vestibular ganglion of the inner ear.",
+"f": "Signals head acceleration and position to stabilize gaze and posture"
+}
+},
+"Vestibulocochlear nerve (VIII)": {
+"en": "Vestibulocochlear nerve (VIII)",
+"t": {
+"d": "The eighth nerve enters the brainstem near the pontomedullary junction. Its cochlear and vestibular divisions share the internal acoustic meatus with the facial nerve.",
+"f": "Carries hearing and balance signals from the inner ear"
+}
+},
+"Auditory tube": {
+"en": "Auditory tube",
+"t": {
+"d": "It connects the middle ear to the nasopharynx. It opens briefly during swallowing or yawning to equalize pressure across the eardrum."
+}
+},
+"Cochlea": {
+"en": "Cochlea",
+"t": {
+"d": "This spiral canal in the inner ear houses the organ of Corti. Vibrations move different parts of the basilar membrane depending on sound pitch."
+}
+},
+"Tympanic membrane": {
+"en": "Tympanic membrane",
+"t": {
+"d": "This thin membrane separates the ear canal from the middle ear. It vibrates as sound pressure changes and moves the handle of the malleus."
+}
+},
+"Vestibule": {
+"en": "Vestibule of the inner ear",
+"t": {
+"d": "This central cavity of the bony labyrinth lies between the cochlea and semicircular canals. It houses the utricle and saccule, which sense linear acceleration and gravity."
+}
+},
+"Ampulla of lacrimal canaliculus": {
+"en": "Ampulla of lacrimal canaliculus",
+"t": {
+"d": "This widening marks the start of the tiny channel that collects tears at the eyelid margin. The canaliculus then turns toward the lacrimal sac."
+}
+},
+"Anterior chamber of eyeball": {
+"en": "Anterior chamber of the eye",
+"t": {
+"d": "Aqueous humor enters this space between the cornea and iris through the pupil. It leaves through a drainage network at the chamber angle."
+}
+},
+"Anterior segment of eyeball": {
+"en": "Anterior segment of the eye",
+"t": {
+"d": "The region in front of the vitreous body includes the cornea, iris and lens. Its clear surfaces bend light toward the retina."
+}
+},
+"Cornea": {
+"en": "Cornea",
+"t": {
+"d": "This clear window provides much of the eye's focusing power. It has no blood vessels and gets oxygen through the tear film."
+}
+},
+"Inferior tarsus": {
+"en": "Inferior tarsal plate",
+"t": {
+"d": "This firm plate of connective tissue maintains the curve of the lower eyelid. It houses glands that add lipids to the tear film."
+}
+},
+"Iris": {
+"en": "Iris",
+"t": {
+"d": "This colored diaphragm surrounds the pupil. A circular muscle and a radial muscle control how much light passes through its central opening."
+}
+},
+"Lacrimal canaliculus": {
+"en": "Lacrimal canaliculus",
+"t": {
+"d": "It collects tears from a tiny opening near the inner edge of the eyelid. It turns horizontally before emptying into the lacrimal sac."
+}
+},
+"Lacrimal gland": {
+"en": "Lacrimal gland",
+"t": {
+"d": "It sits in the upper outer part of the orbit. Its ducts release the watery component of tears, which blinking spreads over the cornea."
+}
+},
+"Lacrimal sac": {
+"en": "Lacrimal sac",
+"t": {
+"d": "This small chamber in the orbital wall near the nose collects tears from the canaliculi. It channels them into the nasolacrimal duct."
+}
+},
+"Lens": {
+"en": "Lens",
+"t": {
+"d": "This clear lens behind the iris changes curvature to focus. For near vision, the ciliary muscle contracts and eases tension on the fibers that hold the lens."
+}
+},
+"Nasolacrimal duct": {
+"en": "Nasolacrimal duct",
+"t": {
+"d": "It runs from the lacrimal sac to the inferior nasal meatus. This connection explains why the nose may run when you cry."
+}
+},
+"Posterior segment of eyeball": {
+"en": "Posterior segment of the eye",
+"t": {
+"d": "It occupies most of the eye behind the lens. It contains the vitreous body and extends to the retina, where the image forms."
+}
+},
+"Retina": {
+"en": "Retina",
+"t": {
+"d": "This nerve layer lines the back of the eye. Its rods and cones convert light to signals that other retinal circuits process and send to the optic nerve."
+}
+},
+"Sclera": {
+"en": "Sclera",
+"t": {
+"d": "This tough white coat maintains the shape of the eye. Eye muscle tendons attach to it, and it joins the cornea at the front."
+}
+},
+"Superior tarsus": {
+"en": "Superior tarsal plate",
+"t": {
+"d": "This plate supports the upper eyelid and anchors the expansion of the muscle that lifts it. Its glands slow tear evaporation."
+}
+},
+"Suspensory ligament of eyeball": {
+"en": "Suspensory ligament of the eye",
+"t": {
+"d": "Thickened fascia in the lower orbit forms a supporting band under the eye. It spans the medial and lateral orbital walls."
+}
+},
+"Trochlea of superior oblique muscle": {
+"en": "Trochlea of superior oblique muscle",
+"t": {
+"d": "This fibrous pulley attaches to the orbital roof near the nose. It redirects the superior oblique tendon backward before it reaches the eye."
+}
+},
+"Vitreous body": {
+"en": "Vitreous body",
+"t": {
+"d": "This clear gel fills the space between the lens and retina. It lets light through and helps the eye keep its round shape."
+}
+},
+"Zonular fibres": {
+"en": "Zonular fibers",
+"t": {
+"d": "These fine fibers suspend the lens from the ciliary body. Changes in tension alter lens curvature to focus on objects at different distances."
+}
+},
+"Eyelashes": {
+"en": "Eyelashes",
+"t": {
+"d": "These short, curved hairs grow along the edges of the eyelids. Touching a lash can trigger a blink before a particle reaches the cornea."
+}
+},
+"Hairs of eyebrow": {
+"en": "Eyebrow hairs",
+"t": {
+"d": "These short, slanting hairs follow the arch above the orbit. Their angle changes from the root of the nose to the temple, helping divert moisture away from the eyes."
+}
+},
+"Hairs of head": {
+"en": "Scalp hair",
+"t": {
+"d": "Scalp follicles produce these keratin shafts. Each follicle cycles through growth and rest independently of its neighbors."
+}
+},
+"Pubic hairs": {
+"en": "Pubic hair",
+"t": {
+"d": "These coarse hairs grow over the pubis and around the external genitalia. Their growth depends on the action of androgens on the follicles."
+}
+},
+"Anal region": {
+"en": "Anal region",
+"t": {
+"d": "This back part of the perineum surrounds the anus. The skin forms radial folds over the fibers of the external anal sphincter."
+}
+},
+"Angle of mouth": {
+"en": "Angle of the mouth",
+"t": {
+"d": "The lips meet here at the side of the mouth. Several muscles converge under the skin to move this corner during speech and smiling."
+}
+},
+"Anterior notch of auricle": {
+"en": "Anterior notch of auricle",
+"t": {
+"d": "This small cleft separates the tragus from the root of the helix. It marks the transition from the front rim of the ear to the ridge over the ear canal."
+}
+},
+"Anterior region of ankle": {
+"en": "Anterior region of ankle",
+"t": {
+"d": "It covers the crease where the leg meets the top of the foot. Tendons crossing under the skin stand out when the forefoot lifts."
+}
+},
+"Anterior region of arm": {
+"en": "Anterior region of arm",
+"t": {
+"d": "It extends from the shoulder to the elbow crease. The biceps forms most of the central bulge, with superficial vessels in grooves on either side."
+}
+},
+"Anterior region of elbow": {
+"en": "Anterior region of elbow",
+"t": {
+"d": "This area folds as the elbow bends. Veins visible under the skin cross in front of a fibrous sheet that extends from the biceps tendon."
+}
+},
+"Anterior region of forearm": {
+"en": "Anterior region of forearm",
+"t": {
+"d": "It extends from the elbow to the wrist. It covers the wrist and finger flexors, whose tendons stand out near the wrist."
+}
+},
+"Anterior region of knee": {
+"en": "Anterior region of knee",
+"t": {
+"d": "It covers the patella and the ligament that joins it to the tibia. Skin glides over small bursae and stretches as the knee bends fully."
+}
+},
+"Anterior region of leg": {
+"en": "Anterior region of leg",
+"t": {
+"d": "You can feel the tibial crest between the knee and ankle. Tibialis anterior stands out beside it when you lift the forefoot."
+}
+},
+"Anterior region of thigh": {
+"en": "Anterior region of thigh",
+"t": {
+"d": "This surface extends from the groin to the knee. The contours of the quadriceps beneath it shift as the knee straightens to stand or climb a step."
+}
+},
+"Anterior region of wrist": {
+"en": "Anterior region of wrist",
+"t": {
+"d": "It links the flexor side of the forearm to the palm. Flexor tendons pass beneath the skin creases and the median nerve enters the carpal tunnel."
+}
+},
+"Antihelix": {
+"en": "Antihelix",
+"t": {
+"d": "This curved cartilage ridge follows the inner contour of the helix. Above, it splits into two crura that enclose a triangular hollow."
+}
+},
+"Antitragus": {
+"en": "Antitragus",
+"t": {
+"d": "This small cartilage projection lies above the earlobe. It faces the tragus across the notch at the entrance to the ear canal."
+}
+},
+"Apex of auricle": {
+"en": "Apex of auricle",
+"t": {
+"d": "The highest point of the outer ear lies on the curved rim of the helix. A thin layer of skin follows the shape of the elastic cartilage."
+}
+},
+"Auricular region": {
+"en": "Auricular region",
+"t": {
+"d": "It includes the auricle, which directs sound waves into the ear canal. Skin covers a frame of elastic cartilage that stops short of the earlobe."
+}
+},
+"Auricular tubercle": {
+"en": "Auricular tubercle",
+"t": {
+"d": "This small, variable thickening on the back rim of the helix is also called Darwin's tubercle. It may stand out more on one ear than the other."
+}
+},
+"Buccal region": {
+"en": "Buccal region",
+"t": {
+"d": "This cheek surface lies between the mouth and the front edge of the masseter. A fat pad beneath the skin lets the buccinator glide."
+}
+},
+"Carotid triangle": {
+"en": "Carotid triangle",
+"t": {
+"d": "It lies between sternocleidomastoid, the posterior belly of digastric and the superior belly of omohyoid. The common carotid artery usually divides deep here."
+}
+},
+"Cavity of concha": {
+"en": "Conchal cavity",
+"t": {
+"d": "This lower part of the central hollow of the ear collects sound waves. It narrows inward and leads into the external ear canal."
+}
+},
+"Concha of auricle": {
+"en": "Auricular concha",
+"t": {
+"d": "This broad hollow lies in front of the antihelix. The root of the helix divides it into a small upper area and a lower cavity leading to the ear canal."
+}
+},
+"Crura of antihelix": {
+"en": "Crura of the antihelix",
+"t": {
+"d": "The upper end of the antihelix divides into two cartilage ridges. These superior and inferior crura enclose the triangular fossa."
+}
+},
+"Cubital fossa": {
+"en": "Cubital fossa",
+"t": {
+"d": "This triangular space at the front of the elbow lies between brachioradialis and pronator teres. The biceps tendon, brachial artery and median nerve pass deep within it."
+}
+},
+"Cymba conchae": {
+"en": "Cymba of the concha",
+"t": {
+"d": "This hollow lies above the root of the helix in the concha. Its cartilage floor forms a bulge on the back of the ear."
+}
+},
+"Deltoid region": {
+"en": "Deltoid region",
+"t": {
+"d": "It covers the outer shoulder from the acromion to the arm. The deltoid gives it a rounded contour and firms up as the arm lifts sideways."
+}
+},
+"Deltopectoral triangle": {
+"en": "Deltopectoral triangle",
+"t": {
+"d": "This small space lies below the clavicle between deltoid and pectoralis major. The cephalic vein dives deep here to enter the axillary vein."
+}
+},
+"Distal transverse arch of foot": {
+"en": "Distal transverse arch of foot",
+"t": {
+"d": "This curve crosses the forefoot near the metatarsal heads. It changes under load and helps spread pressure before the toes push off."
+}
+},
+"Dorsal surfaces of digits of foot": {
+"en": "Dorsal surfaces of the toes",
+"t": {
+"d": "The skin over the tops of the toes is thinner than the skin of the sole. Tendons stand out beneath it as the toes straighten."
+}
+},
+"Dorsal surfaces of digits of hand": {
+"en": "Dorsal surfaces of the fingers",
+"t": {
+"d": "They extend along the nail side from the knuckles to the fingertips. Skin folds over the joints flatten as the hand closes into a fist."
+}
+},
+"Dorsum of foot": {
+"en": "Dorsum of the foot",
+"t": {
+"d": "Thin skin covers the top of the foot. A superficial network of veins and the extensor tendons that fan out from the ankle show through it."
+}
+},
+"Dorsum of hand": {
+"en": "Dorsum of the hand",
+"t": {
+"d": "This surface faces away from the palm. Its mobile skin reveals superficial veins and tendons that glide toward the fingers as the hand opens and closes."
+}
+},
+"Eminentia conchae": {
+"en": "Conchal eminence",
+"t": {
+"d": "This bulge on the back of the ear mirrors the concha on the front. Its shape follows the curve of the cartilage around the ear canal."
+}
+},
+"Eminentia fossae triangularis": {
+"en": "Eminence of the triangular fossa",
+"t": {
+"d": "This bulge on the back of the auricle mirrors the hollow on the front between the two upper branches of the antihelix."
+}
+},
+"Eminentia scaphae": {
+"en": "Scaphoid eminence",
+"t": {
+"d": "This long ridge on the back of the ear mirrors the scapha, the narrow groove between the helix and antihelix on the front."
+}
+},
+"Epigastric region": {
+"en": "Epigastric region",
+"t": {
+"d": "This upper central area of the abdomen lies below the sternum between the costal margins. It overlies parts of the stomach and liver."
+}
+},
+"Eyebrow": {
+"en": "Eyebrow",
+"t": {
+"d": "This arch of skin and hair sits above the orbit. Muscles in the forehead and between the brows move it, and it diverts some sweat to the sides."
+}
+},
+"Femoral triangle": {
+"en": "Femoral triangle",
+"t": {
+"d": "It lies below the inguinal ligament between sartorius and adductor longus. From lateral to medial, it contains the femoral nerve, artery and vein."
+}
+},
+"Fossa antihelica": {
+"en": "Fossa of the antihelix",
+"t": {
+"d": "This groove on the back of the ear corresponds to the antihelix on the front. Its hollow mirrors the curve of that cartilage fold."
+}
+},
+"Frontal region": {
+"en": "Frontal region",
+"t": {
+"d": "It covers the forehead between the eyebrows and scalp. The frontal belly of occipitofrontalis attaches to the skin and forms horizontal folds as it raises the brows."
+}
+},
+"Gluteal fold": {
+"en": "Gluteal fold",
+"t": {
+"d": "This curved groove marks the transition from the buttock to the back of the thigh. Attachments between skin and fascia form the fold, which changes as the hip bends."
+}
+},
+"Gluteal region": {
+"en": "Gluteal region",
+"t": {
+"d": "It covers the back of the pelvis between the iliac crest and gluteal fold. Gluteus maximus and the fat beneath the skin shape its contour."
+}
+},
+"Greater supraclavicular fossa": {
+"en": "Greater supraclavicular fossa",
+"t": {
+"d": "This hollow lies above the clavicle behind sternocleidomastoid. The brachial plexus and subclavian vessels pass beneath it toward the axilla."
+}
+},
+"Hallucial eminence": {
+"en": "Hallucial eminence",
+"t": {
+"d": "This bulge on the sole lies under the base of the big toe. Fat and sesamoid bones spread pressure over the first metatarsal head during walking."
+}
+},
+"Heel region": {
+"en": "Heel region",
+"t": {
+"d": "This area bears weight at the back of the foot. Beneath thick skin, fibrous partitions hold small pockets of fat that cushion the heel bone at ground contact."
+}
+},
+"Helix": {
+"en": "Helix",
+"t": {
+"d": "It forms the rolled outer rim of the ear. It starts in the middle of the concha, curves over the top of the ear and descends toward the lobe."
+}
+},
+"Hip region": {
+"en": "Hip region",
+"t": {
+"d": "This area lies on the side between the iliac crest and upper thigh. The greater trochanter of the femur forms a bulge that moves as the hip rotates."
+}
+},
+"Hypochondriac region": {
+"en": "Hypochondriac region",
+"t": {
+"d": "It lies beneath the ribs on each side of the upper abdomen. The right side overlies much of the liver and the left covers the spleen and part of the stomach."
+}
+},
+"Hypogastric region": {
+"en": "Hypogastric region",
+"t": {
+"d": "This central part of the lower abdomen lies between the navel and pubis. Behind the muscle wall, the bladder can rise into this area as it fills."
+}
+},
+"Infra-orbital region": {
+"en": "Infraorbital region",
+"t": {
+"d": "It lies below the lower orbital rim next to the nose. The infraorbital nerve emerges from the maxilla here and branches toward the cheek and upper lip."
+}
+},
+"Infraclavicular fossa": {
+"en": "Infraclavicular fossa",
+"t": {
+"d": "This hollow lies below the clavicle near the junction of deltoid and pectoralis major. Its depth changes with shoulder position."
+}
+},
+"Inframammary region": {
+"en": "Inframammary region",
+"t": {
+"d": "It lies below the breast where the skin of its underside meets the chest wall. Connective tissue fibers help anchor the fold at this junction."
+}
+},
+"Infrascapular region": {
+"en": "Infrascapular region",
+"t": {
+"d": "It lies below the inferior angle of the scapula. It covers part of the lower ribs and latissimus dorsi, which tightens as the arm moves backward."
+}
+},
+"Inguinal region": {
+"en": "Inguinal region",
+"t": {
+"d": "This sloping junction links the abdominal wall and thigh. Deep to the skin, the inguinal ligament marks where the external iliac vessels become the femoral vessels."
+}
+},
+"Interscapular region": {
+"en": "Interscapular region",
+"t": {
+"d": "It spans the back between the inner edges of the scapulae. Trapezius and the rhomboids change shape as the shoulders move toward the spine."
+}
+},
+"Intertragic incisure": {
+"en": "Intertragic notch",
+"t": {
+"d": "This small curved notch in the rim of the concha separates the tragus and antitragus. It lies below the ear canal entrance just above the lobe."
+}
+},
+"Labial commissure": {
+"en": "Labial commissure",
+"t": {
+"d": "This fold joins the upper and lower lips. It moves with the muscles that meet at the corner of the mouth during speech, eating and smiling."
+}
+},
+"Lateral bicipital groove": {
+"en": "Lateral bicipital groove",
+"t": {
+"d": "This groove follows the outer edge of the biceps. The cephalic vein ascends here before passing between deltoid and pectoralis major."
+}
+},
+"Lateral border of foot": {
+"en": "Lateral border of foot",
+"t": {
+"d": "It runs from the heel to the fifth toe. Midway along it, you can feel the base of the fifth metatarsal where the fibularis brevis tendon attaches."
+}
+},
+"Lateral border of forearm": {
+"en": "Lateral border of forearm",
+"t": {
+"d": "With the palm forward, this edge faces the thumb. Brachioradialis shapes its upper contour, and you can feel the end of the radius near the wrist."
+}
+},
+"Lateral malleolus": {
+"en": "Lateral malleolus",
+"t": {
+"d": "This projection of the fibula forms the outer ankle. It extends lower than the medial malleolus, and the fibular tendons run behind it."
+}
+},
+"Lateral part of longitudinal arch of foot": {
+"en": "Lateral part of longitudinal arch of foot",
+"t": {
+"d": "It forms the low curve of the outer foot. The calcaneus, cuboid and lateral metatarsals form a relatively firm base that transfers weight to the ground."
+}
+},
+"Lateral region of abdomen": {
+"en": "Lateral region of abdomen",
+"t": {
+"d": "This flank lies between the costal margin and iliac crest. The obliques and transversus abdominis overlap here to contain the abdominal organs and help turn the trunk."
+}
+},
+"Lateral region of neck": {
+"en": "Lateral region of neck",
+"t": {
+"d": "It lies between sternocleidomastoid and trapezius above the clavicle. The accessory nerve crosses this triangle on its way to trapezius."
+}
+},
+"Lateral region of thorax": {
+"en": "Lateral region of thorax",
+"t": {
+"d": "It lies below the axilla. The slips of serratus anterior stand out over the ribs as the scapula moves forward during a push."
+}
+},
+"Lateral retromalleolar region": {
+"en": "Lateral retromalleolar region",
+"t": {
+"d": "This groove lies behind the lateral malleolus. The tendons of fibularis longus and brevis glide through it as a retinaculum holds them against bone."
+}
+},
+"Lesser supraclavicular fossa": {
+"en": "Lesser supraclavicular fossa",
+"t": {
+"d": "This small hollow lies between the sternal and clavicular heads of sternocleidomastoid. The internal jugular vein runs deep to it near its end."
+}
+},
+"Lobule of auricle": {
+"en": "Earlobe",
+"t": {
+"d": "The soft lower part of the ear contains fat and connective tissue. It lacks the elastic cartilage framework that supports the rest of the auricle."
+}
+},
+"Lumbar region": {
+"en": "Lumbar region",
+"t": {
+"d": "It spans the lower back between the last rib and the pelvis. The back extensors stand out on either side of the spine beneath the thoracolumbar fascia."
+}
+},
+"Mammary region": {
+"en": "Mammary region",
+"t": {
+"d": "It covers the front of the chest around the areola and nipple. Breast tissue rests on the pectoral fascia and may extend toward the axilla."
+}
+},
+"Mastoid region": {
+"en": "Mastoid region",
+"t": {
+"d": "It lies behind the ear over the mastoid process of the temporal bone. Sternocleidomastoid attaches to this bony projection and turns and tilts the head."
+}
+},
+"Medial bicipital groove": {
+"en": "Medial bicipital groove",
+"t": {
+"d": "It follows the inner edge of the biceps toward the elbow. The brachial artery and median nerve descend under the fascia near the basilic vein."
+}
+},
+"Medial border of foot": {
+"en": "Medial border of foot",
+"t": {
+"d": "It runs along the inner foot from heel to big toe. It curves over the medial arch, where you can feel the navicular tuberosity in front of the ankle."
+}
+},
+"Medial border of forearm": {
+"en": "Medial border of forearm",
+"t": {
+"d": "This forearm edge aligns with the little finger. You can feel the back edge of the ulna under the skin from the elbow tip to the wrist."
+}
+},
+"Medial malleolus": {
+"en": "Medial malleolus",
+"t": {
+"d": "This tibial projection forms the inner ankle. The great saphenous vein passes in front of it and several flexor tendons run behind it toward the sole."
+}
+},
+"Medial part of longitudinal arch of foot": {
+"en": "Medial part of longitudinal arch of foot",
+"t": {
+"d": "It forms the higher curve between heel and forefoot. The head of the talus transfers weight to the navicular, and tissues in the sole tighten under load."
+}
+},
+"Medial retromalleolar region": {
+"en": "Medial retromalleolar region",
+"t": {
+"d": "It lies behind the medial malleolus and in front of the calcaneal tendon. The flexor tendons, posterior tibial vessels and tibial nerve pass through it toward the sole."
+}
+},
+"Mental region": {
+"en": "Mental region",
+"t": {
+"d": "This surface of the chin covers the front of the mandible. Mentalis fibers pull the skin upward and form dimples as the lower lip protrudes."
+}
+},
+"Mentolabial sulcus": {
+"en": "Mentolabial sulcus",
+"t": {
+"d": "This horizontal groove separates the lower lip from the prominence of the chin. Its depth changes as mentalis lifts the lower lip."
+}
+},
+"Metatarsal region": {
+"en": "Metatarsal region",
+"t": {
+"d": "It extends from the tarsus to the bases of the toes. The five metatarsals fan out, and their heads form the front of the weight-bearing surface."
+}
+},
+"Muscular triangle": {
+"en": "Muscular triangle of the neck",
+"t": {
+"d": "Omohyoid, sternocleidomastoid and the midline bound this triangle in the front of the neck. It covers the infrahyoid muscles, thyroid gland and trachea."
+}
+},
+"Nasal region": {
+"en": "Nasal region",
+"t": {
+"d": "It lies at the center of the face between eyes and upper lip. Skin covers bone at the bridge and mobile cartilage at the tip and wings of the nose."
+}
+},
+"Nasolabial sulcus": {
+"en": "Nasolabial sulcus",
+"t": {
+"d": "This slanting fold runs from the wing of the nose toward the corner of the mouth. It deepens as muscles lift the cheek and upper lip in a smile."
+}
+},
+"Occipital region": {
+"en": "Occipital region",
+"t": {
+"d": "It covers the back of the skull above the nape. Near the midline you can feel the external occipital protuberance, where the nuchal ligament attaches."
+}
+},
+"Oral region": {
+"en": "Oral region",
+"t": {
+"d": "It includes the lips and mouth opening. Interwoven muscle fibers beneath the skin shape the lips for speech and keep food in the mouth."
+}
+},
+"Orbital region": {
+"en": "Orbital region",
+"t": {
+"d": "It surrounds the eye along the bony rim of the orbit. The thin skin of the eyelids folds over the tarsal plates each time the eye opens."
+}
+},
+"Palm": {
+"en": "Palm",
+"t": {
+"d": "This is the gripping surface of the hand. Short fibers attach its hairless skin to the palmar aponeurosis and limit slipping during grip."
+}
+},
+"Palmar surfaces of digits of hand": {
+"en": "Palmar surfaces of the fingers",
+"t": {
+"d": "These surfaces touch objects as the hand closes. Skin ridges form fingerprints, and the fingertips contain many receptors for fine touch."
+}
+},
+"Parietal region": {
+"en": "Parietal region",
+"t": {
+"d": "It covers the upper side of the skull over the parietal bone. The skin moves with a fibrous layer that links the forehead to the nape."
+}
+},
+"Parotideomasseteric region": {
+"en": "Parotidomasseteric region",
+"t": {
+"d": "It lies in front of the ear over the mandibular ramus. It covers the parotid gland and masseter, whose front edge stands out when you clench your teeth."
+}
+},
+"Pectoral region": {
+"en": "Pectoral region",
+"t": {
+"d": "It covers pectoralis major on the upper front of the chest. Its outer edge forms part of the front axillary fold and tightens as the arms come together."
+}
+},
+"Philtrum": {
+"en": "Philtrum",
+"t": {
+"d": "This vertical groove runs from the base of the nose to the red edge of the upper lip. Two small ridges flank it and end at the lip's central double curve."
+}
+},
+"Plantar surfaces of digits of foot": {
+"en": "Plantar surfaces of the toes",
+"t": {
+"d": "These undersides of the toes touch the ground. Hairless skin and fat pads spread pressure during push-off."
+}
+},
+"Popliteal fossa": {
+"en": "Popliteal fossa",
+"t": {
+"d": "This diamond-shaped hollow lies behind the knee. The tibial nerve and popliteal vessels pass between the thigh tendons and the heads of gastrocnemius."
+}
+},
+"Posterior auricular groove": {
+"en": "Posterior auricular groove",
+"t": {
+"d": "This curved groove separates the back of the auricle from the scalp. It follows the line where the ear attaches to the mastoid region."
+}
+},
+"Posterior region of arm": {
+"en": "Posterior region of arm",
+"t": {
+"d": "It runs from the back of the shoulder to the tip of the elbow. The triceps forms most of its bulk and tightens as the hand pushes."
+}
+},
+"Posterior region of elbow": {
+"en": "Posterior region of elbow",
+"t": {
+"d": "It surrounds the olecranon, the bony tip that protrudes when the elbow bends. A bursa between bone and skin reduces friction during movement."
+}
+},
+"Posterior region of forearm": {
+"en": "Posterior region of forearm",
+"t": {
+"d": "It covers the muscles that extend the wrist and fingers. Their bellies cluster near the elbow and their tendons stand out closer to the hand."
+}
+},
+"Posterior region of knee": {
+"en": "Posterior region of knee",
+"t": {
+"d": "This flexible skin behind the knee folds as the leg bends. It covers the hollow where vessels pass from the thigh to the calf."
+}
+},
+"Posterior region of leg": {
+"en": "Posterior region of leg",
+"t": {
+"d": "This region forms the calf. The two heads of gastrocnemius stand out above, and the calf narrows below toward the tendon that reaches the heel."
+}
+},
+"Posterior region of neck": {
+"en": "Posterior region of neck",
+"t": {
+"d": "The nape lies between the skull base and upper back. Layers of muscle beneath trapezius position the head and steady the vertebrae."
+}
+},
+"Posterior region of thigh": {
+"en": "Posterior region of thigh",
+"t": {
+"d": "It runs from the gluteal fold to the hollow behind the knee. It covers the hamstrings and the sciatic nerve before it divides to supply the leg."
+}
+},
+"Posterior region of wrist": {
+"en": "Posterior region of wrist",
+"t": {
+"d": "It links the back of the forearm to the hand. A retinaculum holds extensor tendons close to the carpus as the wrist straightens."
+}
+},
+"Presternal region": {
+"en": "Presternal region",
+"t": {
+"d": "This central chest strip covers the sternum. You can feel the angle between the manubrium and body at the second costal cartilage."
+}
+},
+"Proximal transverse arch of foot": {
+"en": "Proximal transverse arch of foot",
+"t": {
+"d": "This curve crosses the distal tarsus and the bases of the metatarsals. Several wedge-shaped bones and tension in the ligaments support the arch."
+}
+},
+"Radial foveola": {
+"en": "Anatomical snuffbox",
+"t": {
+"d": "This hollow appears on the thumb side of the wrist when the thumb extends. The radial artery crosses the scaphoid between the tendons that border it."
+}
+},
+"Sacral region": {
+"en": "Sacral region",
+"t": {
+"d": "It covers the sacrum in the midline of the back of the pelvis between the gluteal regions. Small dimples lie on either side near the posterior iliac spines."
+}
+},
+"Scapha": {
+"en": "Scapha",
+"t": {
+"d": "This long, narrow groove lies between the rolled rim of the helix and the antihelix. It follows the outer curve of the ear and narrows toward the lobe."
+}
+},
+"Scapular region": {
+"en": "Scapular region",
+"t": {
+"d": "This area of the back covers the scapula. You can feel its spine as a ridge that runs toward the shoulder and changes direction as the arm rises."
+}
+},
+"Sole": {
+"en": "Sole of the foot",
+"t": {
+"d": "Thick skin covers the underside of the foot. Fibrous partitions anchor it to the plantar aponeurosis and hold fat pads in areas of high pressure."
+}
+},
+"Sternocleidomastoid region": {
+"en": "Sternocleidomastoid region",
+"t": {
+"d": "It follows the slanting band from behind the ear to the sternum and clavicle. The muscle edge stands out as the chin turns to the opposite side."
+}
+},
+"Submandibular triangle": {
+"en": "Submandibular triangle",
+"t": {
+"d": "The two bellies of digastric and the lower border of the mandible bound this space below the jaw. It contains the submandibular gland and part of the facial vessels."
+}
+},
+"Submental triangle": {
+"en": "Submental triangle",
+"t": {
+"d": "This central triangle below the chin lies between the anterior bellies of the digastric muscles and the hyoid. Mylohyoid forms its floor and supports the local lymph nodes."
+}
+},
+"Temporal region": {
+"en": "Temporal region",
+"t": {
+"d": "The temple lies above the zygomatic arch. Temporalis lies under the fascia, and the superficial temporal artery ascends in front of the ear."
+}
+},
+"Tragus": {
+"en": "Tragus",
+"t": {
+"d": "This flap of cartilage projects in front of the ear canal. It changes how sound enters the ear depending on its direction."
+}
+},
+"Triangle of auscultation": {
+"en": "Triangle of auscultation",
+"t": {
+"d": "This area of the back lies between trapezius, latissimus dorsi and the medial edge of the scapula. Its thinner muscle layer lets breathing sounds pass through clearly."
+}
+},
+"Triangular fossa": {
+"en": "Triangular fossa",
+"t": {
+"d": "This small hollow lies between the two upper branches of the antihelix. The elastic cartilage of the ear gives it its triangular shape."
+}
+},
+"Tubercle of upper lip": {
+"en": "Tubercle of upper lip",
+"t": {
+"d": "This small central bump on the red edge of the upper lip sits below the philtrum. It changes how the lips meet as they close or form certain sounds."
+}
+},
+"Umbilical region": {
+"en": "Umbilical region",
+"t": {
+"d": "This central area of the abdomen surrounds the navel. Beneath the skin lies the linea alba, where muscle aponeuroses from both sides cross."
+}
+},
+"Umbilicus": {
+"en": "Umbilicus",
+"t": {
+"d": "This scar remains on the abdominal wall after the umbilical cord falls off. The skin attaches to deeper layers at a point on the linea alba."
+}
+},
+"Urogenital region": {
+"en": "Urogenital region",
+"t": {
+"d": "This front part of the perineum lies between the pubis and ischial tuberosities. The roots of the external genitalia lie here, and the urethra passes through it."
+}
+},
+"Vertebral region": {
+"en": "Vertebral region",
+"t": {
+"d": "This strip runs down the middle of the back. You can feel the spinous processes in its groove between the raised muscles that straighten the trunk."
+}
+},
+"Zygomatic region": {
+"en": "Zygomatic region",
+"t": {
+"d": "This area forms the cheekbone prominence below and lateral to the eye. Muscles that lift the upper lip and corner of the mouth arise from the zygomatic bone."
+}
+},
+"Corpus cavernosum of penis": {
+"en": "Corpus cavernosum of penis",
+"t": {
+"d": "It forms one of two dorsal cylinders of erectile tissue in the penis. As it fills with blood, its fibrous coat limits expansion and compresses the draining veins."
+}
+},
+"Corpus spongiosum of penis": {
+"en": "Corpus spongiosum of penis",
+"t": {
+"d": "It surrounds the urethra on the underside of the penis and widens at each end to form the bulb and glans. It keeps the urethra open during erection."
+}
+},
+"Ductus deferens": {
+"en": "Ductus deferens",
+"t": {
+"d": "This muscular tube runs from the tail of the epididymis up through the inguinal canal. Its contractions move sperm toward the ejaculatory duct."
+}
+},
+"Ejaculatory duct": {
+"en": "Ejaculatory duct",
+"t": {
+"d": "The ductus deferens and the duct of the seminal vesicle join to form it. It crosses the prostate and empties into the prostatic urethra."
+}
+},
+"Epididymis": {
+"en": "Epididymis",
+"t": {
+"d": "This tightly coiled duct lies along the back of the testis. Sperm mature as they pass through it and collect mainly in the tail."
+}
+},
+"Glans penis": {
+"en": "Glans penis",
+"t": {
+"d": "The expanded end of the corpus spongiosum covers the tips of the corpora cavernosa. The urethra opens at its apex."
+}
+},
+"Prostate": {
+"en": "Prostate",
+"t": {
+"d": "It surrounds the start of the urethra below the bladder. Its glands produce part of the seminal fluid, and the ejaculatory ducts cross its posterior part."
+}
+},
+"Seminal gland": {
+"en": "Seminal vesicle",
+"t": {
+"d": "This elongated gland lies behind the bladder. Its fructose-rich fluid joins the semen where its duct meets the ductus deferens."
+}
+},
+"Testis": {
+"en": "Testis",
+"t": {
+"d": "Sperm form in the seminiferous tubules of the testis. Between the tubules, Leydig cells produce testosterone and release it into the bloodstream."
+}
+},
+"(Anteromedial basal segmental bronchus of left lung)": {
+"en": "Anteromedial basal segmental bronchus of left lung",
+"t": {
+"d": "It supplies air to the anteromedial basal segment of the left lower lobe. In this variant, the anterior and medial basal regions share a common trunk."
+}
+},
+"Anterior basal segmental bronchus of left lung (BVIII)": {
+"en": "Anterior basal segmental bronchus of left lung",
+"t": {
+"d": "It carries air to the anterior basal segment of the left lower lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Anterior basal segmental bronchus of right lung (BVIII)": {
+"en": "Anterior basal segmental bronchus of right lung",
+"t": {
+"d": "It carries air to the anterior basal segment of the right lower lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Anterior cells of ethmoid bone": {
+"en": "Anterior ethmoidal air cells",
+"t": {
+"d": "These ethmoid cavities lie between the nose and orbit. The anterior group drains into the middle meatus, usually via the ethmoidal infundibulum."
+}
+},
+"Anterior segmental bronchus of left lung (BIII)": {
+"en": "Anterior segmental bronchus of left lung",
+"t": {
+"d": "It carries air to the anterior segment of the left upper lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Anterior segmental bronchus of right lung (BIII)": {
+"en": "Anterior segmental bronchus of right lung",
+"t": {
+"d": "It carries air to the anterior segment of the right upper lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Apical segmental bronchus of right lung (BI)": {
+"en": "Apical segmental bronchus of right lung",
+"t": {
+"d": "It carries air to the apical segment of the right upper lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Apicoposterior segmental bronchus of left lung (BI+BII)": {
+"en": "Apicoposterior segmental bronchus of left lung",
+"t": {
+"d": "It carries air to the apicoposterior segment of the left upper lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Epiglottis": {
+"en": "Epiglottis",
+"t": {
+"d": "This leaf-shaped plate of elastic cartilage sits behind the tongue. It tilts over the laryngeal inlet during swallowing to help divert food."
+}
+},
+"Inferior lingular segmental bronchus of left lung (BV)": {
+"en": "Inferior lingular segmental bronchus of left lung",
+"t": {
+"d": "It carries air to the inferior lingular segment of the left upper lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Inferior lobe of left lung": {
+"en": "Inferior lobe of left lung",
+"t": {
+"d": "It forms much of the back and base of the left lung. The oblique fissure separates it from the upper lobe, and its lower surface rests on the diaphragm."
+}
+},
+"Inferior lobe of right lung": {
+"en": "Inferior lobe of right lung",
+"t": {
+"d": "It lies behind the right oblique fissure. Its superior segment extends up the back of the chest, and its basal segments rest on the diaphragm."
+}
+},
+"Intermediate bronchus": {
+"en": "Intermediate bronchus",
+"t": {
+"d": "It continues the right main bronchus beyond the upper lobe branch. After a short course, it divides into branches to the middle and lower lobes."
+}
+},
+"Laryngopharynx": {
+"en": "Laryngopharynx",
+"t": {
+"d": "This lower part of the pharynx lies behind the larynx. A piriform recess on either side of the laryngeal inlet guides food toward the esophagus."
+}
+},
+"Lateral basal segmental bronchus of left lung (BIX)": {
+"en": "Lateral basal segmental bronchus of left lung",
+"t": {
+"d": "It carries air to the lateral basal segment of the left lower lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Lateral basal segmental bronchus of right lung (BIX)": {
+"en": "Lateral basal segmental bronchus of right lung",
+"t": {
+"d": "It carries air to the lateral basal segment of the right lower lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Lateral segmental bronchus of right lung (BIV)": {
+"en": "Lateral segmental bronchus of right lung",
+"t": {
+"d": "It carries air to the lateral segment of the right middle lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Left inferior lobar bronchus": {
+"en": "Left inferior lobar bronchus",
+"t": {
+"d": "It carries air to the left lower lobe. It arises from the left main bronchus and divides into smaller branches that ventilate the bronchopulmonary segments."
+}
+},
+"Left main bronchus": {
+"en": "Left main bronchus",
+"t": {
+"d": "It passes under the aortic arch to enter the left lung. Longer and more horizontal than the right, it divides into bronchi for the upper and lower lobes."
+}
+},
+"Left superior lobar bronchus": {
+"en": "Left superior lobar bronchus",
+"t": {
+"d": "It carries air to the left upper lobe. It arises from the left main bronchus and divides into smaller branches that ventilate the bronchopulmonary segments."
+}
+},
+"Medial basal segmental bronchus of left lung (BVII)": {
+"en": "Medial basal segmental bronchus of left lung",
+"t": {
+"d": "It carries air to the medial basal segment of the left lower lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Medial basal segmental bronchus of right lung (BVII)": {
+"en": "Medial basal segmental bronchus of right lung",
+"t": {
+"d": "It carries air to the medial basal segment of the right lower lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Medial segmental bronchus of right lung (BV)": {
+"en": "Medial segmental bronchus of right lung",
+"t": {
+"d": "It carries air to the medial segment of the right middle lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Middle cells of ethmoid bone": {
+"en": "Middle ethmoidal air cells",
+"t": {
+"d": "These ethmoid cavities lie between the nose and orbit. The middle group opens onto the ethmoidal bulla in the wall of the middle meatus."
+}
+},
+"Middle lobar bronchus": {
+"en": "Middle lobar bronchus",
+"t": {
+"d": "It supplies air to the right middle lobe. It leaves the intermediate bronchus and splits into smaller branches that ventilate the bronchopulmonary segments."
+}
+},
+"Middle lobe of right lung": {
+"en": "Middle lobe of right lung",
+"t": {
+"d": "The smallest lobe of the right lung lies anteriorly between the horizontal and oblique fissures. It divides into medial and lateral segments."
+}
+},
+"Mucosa of nasal cavity": {
+"en": "Nasal mucosa",
+"t": {
+"d": "This lining of the nasal walls has vessels that warm air and olfactory receptors at the roof. Mucus traps particles that cilia move toward the pharynx."
+}
+},
+"Nasopharynx": {
+"en": "Nasopharynx",
+"t": {
+"d": "This space lies behind the nasal cavities and above the soft palate. The auditory tubes open into its side walls and connect it to the middle ears."
+}
+},
+"Pleura": {
+"en": "Pleura",
+"t": {
+"d": "One layer covers the lung and the other lines the chest wall. A thin film of fluid between them reduces friction and lets the lung move with the chest."
+}
+},
+"Posterior basal segmental bronchus of left lung (BX)": {
+"en": "Posterior basal segmental bronchus of left lung",
+"t": {
+"d": "It carries air to the posterior basal segment of the left lower lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Posterior basal segmental bronchus of right lung (BX)": {
+"en": "Posterior basal segmental bronchus of right lung",
+"t": {
+"d": "It carries air to the posterior basal segment of the right lower lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Posterior cells of ethmoid bone": {
+"en": "Posterior ethmoidal air cells",
+"t": {
+"d": "These ethmoid cavities lie between the nose and orbit. The posterior group drains into the superior meatus above the middle nasal concha."
+}
+},
+"Posterior segmental bronchus of right lung (BII)": {
+"en": "Posterior segmental bronchus of right lung",
+"t": {
+"d": "It carries air to the posterior segment of the right upper lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Right inferior lobar bronchus": {
+"en": "Right inferior lobar bronchus",
+"t": {
+"d": "It supplies air to the right lower lobe. It leaves the intermediate bronchus and splits into smaller branches that ventilate the bronchopulmonary segments."
+}
+},
+"Right main bronchus": {
+"en": "Right main bronchus",
+"t": {
+"d": "It descends from the tracheal fork to the right lung. Shorter, wider and more vertical than the left, it sends its first branch to the upper lobe."
+}
+},
+"Right superior lobar bronchus": {
+"en": "Right superior lobar bronchus",
+"t": {
+"d": "It carries air to the right upper lobe. It arises from the right main bronchus and divides into smaller branches that ventilate the bronchopulmonary segments."
+}
+},
+"Sinus of frontal bone": {
+"en": "Frontal sinus",
+"t": {
+"d": "This air cavity lies in the frontal bone above the orbit. Its mucosal lining moves secretions toward the middle nasal meatus."
+}
+},
+"Sinus of sphenoid bone": {
+"en": "Sphenoidal sinus",
+"t": {
+"d": "It lies in the body of the sphenoid below the sella turcica, which houses the pituitary. It opens into a recess above the superior nasal concha."
+}
+},
+"Superior lingular segmental bronchus of left lung (BIV)": {
+"en": "Superior lingular segmental bronchus of left lung",
+"t": {
+"d": "It carries air to the superior lingular segment of the left upper lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Superior lobe of left lung": {
+"en": "Superior lobe of left lung",
+"t": {
+"d": "It extends from the apex of the left lung to the lingula. Its front edge curves around the heart to form the cardiac notch."
+}
+},
+"Superior lobe of right lung": {
+"en": "Superior lobe of right lung",
+"t": {
+"d": "It forms the top and apex of the right lung. The horizontal fissure separates it from the middle lobe and the oblique from the lower lobe behind it."
+}
+},
+"Superior segmental bronchus of left lung (BVI)": {
+"en": "Superior segmental bronchus of left lung",
+"t": {
+"d": "It carries air to the superior segment of the left lower lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Superior segmental bronchus of right lung (BVI)": {
+"en": "Superior segmental bronchus of right lung",
+"t": {
+"d": "It carries air to the superior segment of the right lower lobe. A pulmonary artery branch runs alongside it, while veins usually run between segments."
+}
+},
+"Trachea": {
+"en": "Trachea",
+"t": {
+"d": "It carries air from the larynx to the main bronchi. Its cartilage rings open at the back, where a flexible wall lets the esophagus expand."
+}
+},
+"(Iliopectineal bursa)": {
+"en": "Iliopectineal bursa"
+},
+"Anserine bursa": {
+"en": "Anserine bursa"
+},
+"Bicipitoradial bursa": {
+"en": "Bicipitoradial bursa"
+},
+"Bursa of piriformis muscle": {
+"en": "Bursa of piriformis"
+},
+"Calcaneal tendon": {
+"en": "Calcaneal tendon",
+"t": {
+"d": "The Achilles tendon connects soleus and gastrocnemius to the heel bone. It stores elastic energy during stance and releases it at push-off."
+}
+},
+"Common flexor tendon sheath": {
+"en": "Common flexor tendon sheath"
+},
+"Common tendinous ring": {
+"en": "Common tendinous ring",
+"t": {
+"d": "This fibrous ring surrounds the optic canal and part of the superior orbital fissure. All four rectus muscles that move the eye arise from it."
+}
+},
+"Common tendon sheath of fibularis muscles": {
+"en": "Common tendon sheath of the fibular muscles"
+},
+"Coracobrachial bursa": {
+"en": "Coracobrachial bursa"
+},
+"Cruciform part of fibrous sheath of digit of hand": {
+"en": "Cruciform part of the fibrous digital sheath of the hand"
+},
+"Deep infrapatellar bursa": {
+"en": "Deep infrapatellar bursa"
+},
+"Inferior subtendinous bursa of biceps femoris muscle": {
+"en": "Inferior subtendinous bursa of biceps femoris"
+},
+"Intermediate tendon of digastric muscle": {
+"en": "Intermediate tendon of digastric",
+"t": {
+"d": "It links the two bellies of digastric under the jaw. A fibrous sling holds it near the hyoid as it glides with movements of the floor of the mouth."
+}
+},
+"Intermuscular gluteal bursae": {
+"en": "Intermuscular gluteal bursae"
+},
+"Intertubercular tendon sheath": {
+"en": "Intertubercular tendon sheath"
+},
+"Lateral subtendinous bursa of gastrocnemius muscle": {
+"en": "Lateral subtendinous bursa of gastrocnemius"
+},
+"Medial subtendinous bursa of gastrocnemius muscle": {
+"en": "Medial subtendinous bursa of gastrocnemius"
+},
+"Plantar tendon sheath of fibularis longus muscle": {
+"en": "Plantar tendon sheath of fibularis longus"
+},
+"Sciatic bursa of gluteus maximus muscle": {
+"en": "Ischial bursa of gluteus maximus"
+},
+"Sciatic bursa of obturator internus": {
+"en": "Ischial bursa of obturator internus"
+},
+"Semimembranosus bursa": {
+"en": "Semimembranosus bursa"
+},
+"Subacromial bursa": {
+"en": "Subacromial bursa"
+},
+"Subcutaneous acromial bursa": {
+"en": "Subcutaneous acromial bursa"
+},
+"Subcutaneous bursa of lateral malleolus": {
+"en": "Subcutaneous bursa of the lateral malleolus"
+},
+"Subcutaneous bursa of medial malleolus": {
+"en": "Subcutaneous bursa of the medial malleolus"
+},
+"Subcutaneous bursa of tuberosity of tibia": {
+"en": "Subcutaneous bursa of the tibial tuberosity"
+},
+"Subcutaneous calcaneal bursa": {
+"en": "Subcutaneous calcaneal bursa"
+},
+"Subcutaneous infrapatellar bursa": {
+"en": "Subcutaneous infrapatellar bursa"
+},
+"Subcutaneous prepatellar bursa": {
+"en": "Subcutaneous prepatellar bursa"
+},
+"Subcutaneous trochanteric bursa": {
+"en": "Subcutaneous trochanteric bursa"
+},
+"Subdeltoid bursa": {
+"en": "Subdeltoid bursa"
+},
+"Subfacial prepatellar bursa": {
+"en": "Subfascial prepatellar bursa"
+},
+"Subtendinous bursa of iliacus muscle": {
+"en": "Subtendinous bursa of iliacus"
+},
+"Subtendinous bursa of infraspinatus muscle": {
+"en": "Subtendinous bursa of infraspinatus"
+},
+"Subtendinous bursa of obturator internus": {
+"en": "Subtendinous bursa of obturator internus"
+},
+"Subtendinous bursa of sartorius muscle": {
+"en": "Subtendinous bursa of sartorius"
+},
+"Subtendinous bursa of teres major muscle": {
+"en": "Subtendinous bursa of teres major"
+},
+"Subtendinous bursa of tibialis anterior": {
+"en": "Subtendinous bursa of tibialis anterior"
+},
+"Subtendinous bursa of trapezius muscle": {
+"en": "Subtendinous bursa of trapezius"
+},
+"Subtendinous bursa of triceps brachii muscle": {
+"en": "Subtendinous bursa of triceps brachii"
+},
+"Subtendinous calcaneal bursa": {
+"en": "Subtendinous calcaneal bursa"
+},
+"Subtendinous prepatellar bursa": {
+"en": "Subtendinous prepatellar bursa"
+},
+"Superior bursa of biceps femoris muscle": {
+"en": "Superior bursa of biceps femoris"
+},
+"Suprapatellar bursa": {
+"en": "Suprapatellar bursa"
+},
+"Synovial sheaths of digits of hand": {
+"en": "Synovial sheaths of the fingers"
+},
+"Tendon of extensor digitorum longus": {
+"en": "Tendon of extensor digitorum longus",
+"t": {
+"d": "At the ankle it splits into four tendons that cross the top of the foot. On each of the four lateral toes, fibers spread to extend the middle and distal phalanges."
+}
+},
+"Tendon sheath - abd. pollicis longus - ext. pollicis brevis": {
+"en": "Tendon sheath of abductor pollicis longus and extensor pollicis brevis"
+},
+"Tendon sheath of extensor carpi ulnaris": {
+"en": "Tendon sheath of extensor carpi ulnaris"
+},
+"Tendon sheath of extensor digiti minimi manus": {
+"en": "Tendon sheath of extensor digiti minimi"
+},
+"Tendon sheath of extensor digitorum and extensor indicis": {
+"en": "Tendon sheath of extensor digitorum and extensor indicis"
+},
+"Tendon sheath of extensor digitorum longus": {
+"en": "Tendon sheath of extensor digitorum longus"
+},
+"Tendon sheath of extensor hallucis longus": {
+"en": "Tendon sheath of extensor hallucis longus"
+},
+"Tendon sheath of extensor pollicis longus": {
+"en": "Tendon sheath of extensor pollicis longus"
+},
+"Tendon sheath of extensors carpi radialis": {
+"en": "Tendon sheath of the radial wrist extensors"
+},
+"Tendon sheath of flexor carpi radialis": {
+"en": "Tendon sheath of flexor carpi radialis"
+},
+"Tendon sheath of flexor digitorum longus": {
+"en": "Tendon sheath of flexor digitorum longus"
+},
+"Tendon sheath of flexor hallucis longus": {
+"en": "Tendon sheath of flexor hallucis longus"
+},
+"Tendon sheath of flexor pollicis longus": {
+"en": "Tendon sheath of flexor pollicis longus"
+},
+"Tendon sheath of tibialis anterior": {
+"en": "Tendon sheath of tibialis anterior"
+},
+"Tendon sheath of tibialis posterior muscle": {
+"en": "Tendon sheath of tibialis posterior"
+},
+"Trochanteric bursa of gluteus maximus muscle": {
+"en": "Trochanteric bursa of gluteus maximus"
+},
+"Trochanteric bursa of gluteus medius muscle": {
+"en": "Trochanteric bursa of gluteus medius"
+},
+"Trochanteric bursa of gluteus minimus muscle": {
+"en": "Trochanteric bursa of gluteus minimus"
+},
+"Nail plate": {
+"en": "Fingernail plate",
+"t": {
+"d": "This hard keratin plate covers the back of each fingertip. It grows from the matrix and supports the finger pad when grasping small objects."
+}
+},
+"Nail plate (foot)": {
+"en": "Toenail plate",
+"t": {
+"d": "This rigid keratin layer protects the tip of each toe. The matrix, partly hidden under the proximal nail fold, produces the cells of the plate."
+}
+},
+"Perionyx": {
+"en": "Perionyx of the finger",
+"t": {
+"d": "This tissue surrounds the fingernail plate. The proximal and lateral folds protect the edges of the plate and guide it as it grows."
+}
+},
+"Perionyx (foot)": {
+"en": "Perionyx of the toe",
+"t": {
+"d": "It surrounds the toenail and forms grooves along the sides of the plate. The seal between skin and keratin plate keeps particles away from the matrix."
+}
+},
+"Kidney": {
+"en": "Kidney",
+"t": {
+"d": "It filters blood and adjusts how much water and salt leave in urine. Each nephron combines a capillary filter with tubules that reclaim useful substances."
+}
+},
+"Renal pelvis": {
+"en": "Renal pelvis",
+"t": {
+"d": "This funnel collects urine from the major calyces and narrows into the ureter. Waves of contraction in its muscular wall propel urine toward the bladder."
+}
+},
+"Ureter": {
+"en": "Ureter",
+"t": {
+"d": "This muscular tube descends from the renal pelvis. Waves of contraction propel urine, and its slanting path through the bladder wall helps prevent backflow."
+}
+},
+"Urethra": {
+"en": "Urethra",
+"t": {
+"d": "It carries urine from the bladder out of the body. In males it runs through the prostate, perineum and corpus spongiosum and also carries semen."
+}
+},
+"Urinary bladder": {
+"en": "Urinary bladder",
+"t": {
+"d": "This muscular reservoir lies behind the pubis. Folds in its lining flatten as it fills, and the detrusor muscle contracts to expel urine."
+}
+},
+"Accessory hemi-azygos vein": {
+"en": "Accessory hemiazygos vein"
+},
+"Angular vein": {
+"en": "Angular vein"
+},
+"Anterior circumflex humeral vein": {
+"en": "Anterior circumflex humeral vein"
+},
+"Anterior division of retromandibular vein": {
+"en": "Anterior division of the retromandibular vein"
+},
+"Anterior intercavernous sinus": {
+"en": "Anterior intercavernous sinus"
+},
+"Anterior jugular vein": {
+"en": "Anterior jugular vein"
+},
+"Anterior tibial veins": {
+"en": "Anterior tibial veins",
+"t": {
+"d": "They drain the anterior compartment of the leg. They usually run in pairs on either side of the artery, linked by small transverse branches.",
+"r": "Deep drainage to the popliteal vein"
+}
+},
+"Anterior vein of left lung": {
+"en": "Anterior vein of left lung"
+},
+"Anterior vein of right lung": {
+"en": "Anterior vein of right lung"
+},
+"Apical vein of right lung": {
+"en": "Apical vein of right lung"
+},
+"Apicoposterior vein of left lung": {
+"en": "Apicoposterior vein of left lung"
+},
+"Axillary vein": {
+"en": "Axillary vein",
+"t": {
+"d": "It collects deep and superficial venous blood from the arm. In the axilla it runs medial to the artery and receives the cephalic vein before reaching the first rib.",
+"r": "From lower edge of teres major to the subclavian vein"
+}
+},
+"Azygos vein": {
+"en": "Azygos vein",
+"t": {
+"d": "It ascends to the right of the thoracic vertebrae. It arches over the root of the right lung before entering the superior vena cava.",
+"r": "Posterior chest wall and hemiazygos veins to superior vena cava"
+}
+},
+"Basilar venous plexus": {
+"en": "Basilar venous plexus"
+},
+"Basilic vein": {
+"en": "Basilic vein",
+"t": {
+"d": "This superficial vein ascends on the little finger side and pierces the arm fascia. It joins the brachial veins near the lower edge of teres major.",
+"r": "Dorsal hand network to the origin of the axillary vein"
+}
+},
+"Brachial veins": {
+"en": "Brachial veins",
+"t": {
+"d": "Two deep veins usually accompany the brachial artery. Their connections help muscle contractions propel blood toward the axilla.",
+"r": "From radial and ulnar veins to the axillary vein"
+}
+},
+"Cavernous sinus": {
+"en": "Cavernous sinus",
+"t": {
+"d": "This venous space lies on either side of the sella turcica. The internal carotid artery and abducens nerve cross it, while other eye nerves run in its lateral wall.",
+"r": "From orbital and cerebral veins to the petrosal sinuses"
+}
+},
+"Cephalic vein": {
+"en": "Cephalic vein",
+"t": {
+"d": "It rises under the skin on the thumb side. At the shoulder it runs between deltoid and pectoralis major and pierces fascia to join the axillary vein.",
+"r": "From the dorsal hand network up the outer limb to the axillary vein"
+}
+},
+"Circumflex scapular vein": {
+"en": "Circumflex scapular vein"
+},
+"Common facial vein": {
+"en": "Common facial vein"
+},
+"Common iliac vein": {
+"en": "Common iliac vein",
+"t": {
+"d": "The internal and external iliac veins unite to form it. The two common iliac veins join to the right of the spine to form the inferior vena cava.",
+"r": "From pelvis and lower limb to the inferior vena cava"
+}
+},
+"Coronary sinus": {
+"en": "Coronary sinus",
+"t": {
+"d": "It follows the posterior groove between the left atrium and ventricle. It drains much of the heart muscle and opens into the right atrium.",
+"r": "From cardiac veins to the right atrium near the inferior vena cava opening"
+}
+},
+"Deep dorsal vein of penis": {
+"en": "Deep dorsal vein of the penis"
+},
+"Deep femoral vein": {
+"en": "Deep femoral vein"
+},
+"Deep venous palmar arch": {
+"en": "Deep palmar venous arch"
+},
+"Dorsal digital veins of foot": {
+"en": "Dorsal digital veins of the foot"
+},
+"Dorsal digital veins of hand": {
+"en": "Dorsal digital veins of the hand"
+},
+"Dorsal metatarsal veins": {
+"en": "Dorsal metatarsal veins"
+},
+"Dorsal venous arch of foot": {
+"en": "Dorsal venous arch of the foot"
+},
+"Dorsal venous network of hand": {
+"en": "Dorsal venous network of the hand"
+},
+"External iliac vein": {
+"en": "External iliac vein",
+"t": {
+"d": "It continues the femoral vein above the inguinal ligament. It drains the lower abdominal wall before joining the internal iliac vein.",
+"r": "Lower limb and abdominal wall to the common iliac vein"
+}
+},
+"External jugular vein": {
+"en": "External jugular vein",
+"t": {
+"d": "It crosses the surface of sternocleidomastoid and pierces the fascia near the clavicle. It drains the scalp and superficial areas of the face.",
+"r": "From the parotid region to the subclavian vein"
+}
+},
+"External pudendal veins": {
+"en": "External pudendal veins"
+},
+"Facial vein": {
+"en": "Facial vein",
+"t": {
+"d": "It descends from the inner corner of the eye along a straighter path than the facial artery. It connects to orbital veins and the pterygoid plexus.",
+"r": "Face to internal jugular vein, usually via the common facial vein"
+}
+},
+"Femoral vein": {
+"en": "Femoral vein",
+"t": {
+"d": "It runs up the thigh with the femoral artery. The deep femoral and great saphenous veins join it before it passes under the inguinal ligament.",
+"r": "Popliteal to external iliac vein via the adductor canal and groin"
+}
+},
+"Fibular veins": {
+"en": "Fibular veins",
+"t": {
+"d": "They drain deep tissues near the fibula. They usually run in pairs on either side of the artery, linked by small transverse branches.",
+"r": "Deep drainage toward the popliteal vein"
+}
+},
+"Genicular veins": {
+"en": "Genicular veins"
+},
+"Great cardiac vein": {
+"en": "Great cardiac vein",
+"t": {
+"d": "It starts near the apex and ascends beside the anterior interventricular artery. It turns in the coronary sulcus to reach the back of the heart and continues as the coronary sinus.",
+"r": "From the front of the heart and left ventricle to the coronary sinus"
+}
+},
+"Great saphenous vein": {
+"en": "Great saphenous vein",
+"t": {
+"d": "This long superficial vein passes in front of the medial malleolus and up the inner knee. In the groin it pierces the fascia lata to join the femoral vein.",
+"r": "From the inner foot to the femoral vein"
+}
+},
+"Hemi-azygos vein": {
+"en": "Hemiazygos vein",
+"t": {
+"d": "It ascends left of the lower thoracic vertebrae and crosses to the right behind the aorta to join the azygos vein.",
+"r": "From the lower left intercostal spaces to the azygos vein"
+}
+},
+"Hepatic portal vein": {
+"en": "Hepatic portal vein",
+"t": {
+"d": "The splenic and superior mesenteric veins usually join behind the neck of the pancreas to form it. It carries nutrients from the intestine to the liver.",
+"r": "From gut, spleen, gallbladder and pancreas to liver sinusoids"
+}
+},
+"Hepatic veins": {
+"en": "Hepatic veins",
+"t": {
+"d": "They collect blood that has passed through the liver sinusoids. The main veins run between liver sectors and empty just below the diaphragm.",
+"r": "From liver tissue to the inferior vena cava"
+}
+},
+"Iliolumbar vein": {
+"en": "Iliolumbar vein"
+},
+"Inferior basal vein of left lung": {
+"en": "Inferior basal vein of left lung"
+},
+"Inferior basal vein of right lung": {
+"en": "Inferior basal vein of right lung"
+},
+"Inferior epigastric vein": {
+"en": "Inferior epigastric vein"
+},
+"Inferior gluteal veins": {
+"en": "Inferior gluteal veins"
+},
+"Inferior labial veins": {
+"en": "Inferior labial veins"
+},
+"Inferior lingular vein of left lung": {
+"en": "Inferior lingular vein of left lung"
+},
+"Inferior mesenteric vein": {
+"en": "Inferior mesenteric vein",
+"t": {
+"d": "It ascends behind the peritoneum on the left side of the abdomen. It usually joins the splenic vein behind the pancreas before blood reaches the liver.",
+"r": "From left colon and upper rectum to the portal system"
+}
+},
+"Inferior ophthalmic vein": {
+"en": "Inferior ophthalmic vein",
+"t": {
+"d": "It forms on the orbital floor and runs near the lower eye muscles. It may link orbital veins to the pterygoid plexus through the inferior orbital fissure.",
+"r": "From lower orbit to cavernous sinus, superior ophthalmic vein or pterygoid plexus"
+}
+},
+"Inferior petrosal sinus": {
+"en": "Inferior petrosal sinus"
+},
+"Inferior sagittal sinus": {
+"en": "Inferior sagittal sinus"
+},
+"Inferior vein of left ventricle": {
+"en": "Inferior vein of left ventricle",
+"t": {
+"d": "It runs along the surface of the left ventricle that rests on the diaphragm. It ascends from the muscle wall to the groove between ventricles and atria.",
+"r": "From the underside of the left ventricle to the coronary sinus"
+}
+},
+"Inferior vein of left ventricle (//Posterior '')": {
+"en": "Posterior vein of left ventricle",
+"t": {
+"d": "It drains the back wall of the left ventricle. The number and course of veins in this region vary before they enter the coronary sinus.",
+"r": "From posterior left ventricular muscle to the coronary sinus"
+}
+},
+"Inferior vena cava (abdominal part)": {
+"en": "Abdominal part of the inferior vena cava",
+"t": {
+"d": "The common iliac veins join to form it, and it ascends to the right of the aorta. It receives the renal and hepatic veins before crossing the diaphragm.",
+"r": "From abdomen, pelvis and lower limbs to the caval opening in the diaphragm"
+}
+},
+"Inferior vena cava (thoracic part)": {
+"en": "Thoracic part of the inferior vena cava",
+"t": {
+"d": "This short segment lies above the diaphragm. It crosses the pericardium and returns blood from the lower body to the heart.",
+"r": "Central tendon of diaphragm to right atrium"
+}
+},
+"Intercapitular veins of foot": {
+"en": "Intercapitular veins of the foot"
+},
+"Internal iliac vein": {
+"en": "Internal iliac vein",
+"t": {
+"d": "It drains venous plexuses around the pelvic organs and veins from the gluteal region. It joins the external iliac vein at the pelvic brim.",
+"r": "From pelvis, buttock and perineum to common iliac vein"
+}
+},
+"Internal jugular vein": {
+"en": "Internal jugular vein",
+"t": {
+"d": "It continues the sigmoid sinus out of the skull and descends with the carotid artery in a shared sheath. It joins the subclavian vein behind the medial end of the clavicle.",
+"r": "From brain and deep face and neck tissues to the brachiocephalic vein"
+}
+},
+"Internal pudendal vein": {
+"en": "Internal pudendal vein"
+},
+"Internal thoracic veins": {
+"en": "Internal thoracic veins"
+},
+"Intrarenal veins of left kidney": {
+"en": "Intrarenal veins of left kidney"
+},
+"Intrarenal veins of right kidney": {
+"en": "Intrarenal veins of right kidney"
+},
+"Lateral circumflex femoral veins": {
+"en": "Lateral circumflex femoral veins"
+},
+"Lateral plantar veins": {
+"en": "Lateral plantar veins"
+},
+"Lateral sacral veins": {
+"en": "Lateral sacral veins"
+},
+"Lateral thoracic vein": {
+"en": "Lateral thoracic vein"
+},
+"Lateral vein of right lung": {
+"en": "Lateral vein of right lung"
+},
+"Left ascending lumbar vein": {
+"en": "Left ascending lumbar vein"
+},
+"Left brachiocephalic vein": {
+"en": "Left brachiocephalic vein",
+"t": {
+"d": "It runs diagonally to the right behind the manubrium and in front of the branches of the aortic arch. It is longer than the right vein.",
+"r": "Left internal jugular and subclavian to the superior vena cava"
+}
+},
+"Left gastro-omental vein": {
+"en": "Left gastroomental vein"
+},
+"Left inferior pulmonary vein": {
+"en": "Left inferior pulmonary vein",
+"t": {
+"d": "It drains oxygenated blood from the left lower lobe. It exits at the left lung root and enters the back wall of the left atrium.",
+"r": "From left lower lobe capillaries to the heart"
+}
+},
+"Left renal vein": {
+"en": "Left renal vein",
+"t": {
+"d": "It crosses in front of the aorta and behind the superior mesenteric artery. It usually receives the left gonadal and suprarenal veins.",
+"r": "From left kidney to inferior vena cava"
+}
+},
+"Left subclavian vein": {
+"en": "Left subclavian vein",
+"t": {
+"d": "It crosses the first rib in front of the anterior scalene. Its junction with the internal jugular forms the left venous angle, which also receives lymph.",
+"r": "From left axillary vein to left brachiocephalic vein"
+}
+},
+"Left subcostal vein": {
+"en": "Left subcostal vein"
+},
+"Left superior intercostal vein": {
+"en": "Left superior intercostal vein"
+},
+"Left superior pulmonary vein": {
+"en": "Left superior pulmonary vein",
+"t": {
+"d": "It drains oxygenated blood from the left upper lobe. It exits at the left lung root and enters the back wall of the left atrium.",
+"r": "From left upper lobe capillaries to the heart"
+}
+},
+"Left testicular vein": {
+"en": "Left testicular vein",
+"t": {
+"d": "It ascends from the pampiniform plexus of the spermatic cord. It runs farther than the right vein and drains into the left renal vein.",
+"r": "From the left testis to the left renal vein"
+}
+},
+"Lingual vein": {
+"en": "Lingual vein"
+},
+"Lingular vein of left lung": {
+"en": "Lingular vein of left lung"
+},
+"Lumbar veins": {
+"en": "Lumbar veins"
+},
+"Maxillary veins": {
+"en": "Maxillary veins"
+},
+"Medial circumflex femoral veins": {
+"en": "Medial circumflex femoral veins"
+},
+"Medial plantar veins": {
+"en": "Medial plantar veins"
+},
+"Medial vein of right lung": {
+"en": "Medial vein of right lung"
+},
+"Median antebrachial vein": {
+"en": "Median antebrachial vein"
+},
+"Median cubital vein": {
+"en": "Median cubital vein",
+"t": {
+"d": "It runs under the elbow crease and usually links the cephalic and basilic veins. The bicipital aponeurosis separates it from the brachial artery.",
+"r": "Between lateral and medial superficial elbow vein networks"
+}
+},
+"Middle cardiac vein": {
+"en": "Middle cardiac vein",
+"t": {
+"d": "It follows the posterior interventricular groove beside its artery. It ascends along the diaphragmatic surface of the heart.",
+"r": "From the apex region and lower ventricular walls to the coronary sinus"
+}
+},
+"Middle colic vein": {
+"en": "Middle colic vein"
+},
+"Musculophrenic veins": {
+"en": "Musculophrenic veins"
+},
+"Occipital sinus": {
+"en": "Occipital sinus"
+},
+"Occipital vein": {
+"en": "Occipital vein"
+},
+"Palmar digital veins": {
+"en": "Palmar digital veins"
+},
+"Perforating veins": {
+"en": "Perforating veins"
+},
+"Plantar digital veins": {
+"en": "Plantar digital veins"
+},
+"Plantar metatarsal veins": {
+"en": "Plantar metatarsal veins"
+},
+"Plantar venous arch": {
+"en": "Plantar venous arch"
+},
+"Popliteal vein": {
+"en": "Popliteal vein",
+"t": {
+"d": "Deep leg veins unite to form it, and it receives the small saphenous vein. Behind the knee it lies between the popliteal artery and the tibial nerve.",
+"r": "From leg to adductor hiatus, then on as the femoral vein"
+}
+},
+"Posterior auricular vein": {
+"en": "Posterior auricular vein"
+},
+"Posterior circumflex humeral vein": {
+"en": "Posterior circumflex humeral vein"
+},
+"Posterior division of retromandibular vein": {
+"en": "Posterior division of the retromandibular vein"
+},
+"Posterior intercavernous sinus": {
+"en": "Posterior intercavernous sinus"
+},
+"Posterior tibial veins": {
+"en": "Posterior tibial veins",
+"t": {
+"d": "They drain the sole and the back of the leg. They usually run in pairs on either side of the artery, linked by small transverse branches.",
+"r": "Deep drainage to the popliteal vein"
+}
+},
+"Posterior vein of right lung": {
+"en": "Posterior vein of right lung"
+},
+"Radial veins": {
+"en": "Radial veins",
+"t": {
+"d": "They drain the thumb side of the hand and forearm. They usually run in pairs on either side of the artery, linked by small transverse branches.",
+"r": "Deep drainage to the brachial veins"
+}
+},
+"Retromandibular vein": {
+"en": "Retromandibular vein"
+},
+"Right ascending lumbar vein": {
+"en": "Right ascending lumbar vein"
+},
+"Right brachiocephalic vein": {
+"en": "Right brachiocephalic vein",
+"t": {
+"d": "It forms behind the right sternoclavicular joint. It descends almost vertically and joins the opposite vein to form the superior vena cava.",
+"r": "Right internal jugular and subclavian to the superior vena cava"
+}
+},
+"Right colic vein": {
+"en": "Right colic vein"
+},
+"Right gastro-omental vein": {
+"en": "Right gastroomental vein"
+},
+"Right inferior pulmonary vein": {
+"en": "Right inferior pulmonary vein",
+"t": {
+"d": "It drains oxygenated blood from the right lower lobe. It exits at the right lung root and enters the back wall of the left atrium.",
+"r": "From right lower lobe capillaries to the heart"
+}
+},
+"Right renal vein": {
+"en": "Right renal vein",
+"t": {
+"d": "It is short because the inferior vena cava lies near the right renal hilum. It passes in front of the renal artery to enter the side of the vena cava.",
+"r": "From right kidney to inferior vena cava"
+}
+},
+"Right subclavian vein": {
+"en": "Right subclavian vein",
+"t": {
+"d": "It crosses the first rib in front of the anterior scalene. Its junction with the internal jugular forms the right venous angle, which also receives lymph.",
+"r": "From right axillary vein to right brachiocephalic vein"
+}
+},
+"Right subcostal vein": {
+"en": "Right subcostal vein"
+},
+"Right superior intercostal vein": {
+"en": "Right superior intercostal vein"
+},
+"Right superior phrenic vein": {
+"en": "Right superior phrenic vein"
+},
+"Right superior pulmonary vein": {
+"en": "Right superior pulmonary vein",
+"t": {
+"d": "It drains oxygenated blood from the right upper and middle lobes. It exits at the right lung root and enters the back wall of the left atrium.",
+"r": "From right upper and middle lobe capillaries to the heart"
+}
+},
+"Right testicular vein": {
+"en": "Right testicular vein",
+"t": {
+"d": "It arises from the veins around the testicular artery in the spermatic cord. It usually drains directly into the inferior vena cava.",
+"r": "From right testis to inferior vena cava"
+}
+},
+"Sigmoid sinus": {
+"en": "Sigmoid sinus",
+"t": {
+"d": "It follows an S-shaped groove inside the skull. Blood passes through the jugular foramen into the neck via the internal jugular vein.",
+"r": "From transverse sinus to internal jugular"
+}
+},
+"Sigmoid veins": {
+"en": "Sigmoid veins"
+},
+"Small saphenous vein": {
+"en": "Small saphenous vein",
+"t": {
+"d": "It starts at the outer edge of the foot and passes behind the lateral malleolus. It ascends the back of the calf and usually empties behind the knee.",
+"r": "From dorsal venous arch of foot to popliteal vein"
+}
+},
+"Splenic vein": {
+"en": "Splenic vein",
+"t": {
+"d": "It runs from the splenic hilum behind the pancreas. It joins the superior mesenteric vein to form the portal vein that carries blood to the liver.",
+"r": "From spleen, pancreas and part of stomach to portal system"
+}
+},
+"Straight sinus": {
+"en": "Straight sinus"
+},
+"Submental vein": {
+"en": "Submental vein"
+},
+"Subscapular vein": {
+"en": "Subscapular vein"
+},
+"Superficial dorsal veins of penis": {
+"en": "Superficial dorsal veins of the penis"
+},
+"Superficial epigastric vein": {
+"en": "Superficial epigastric vein"
+},
+"Superficial temporal veins": {
+"en": "Superficial temporal veins"
+},
+"Superficial venous palmar arch": {
+"en": "Superficial palmar venous arch"
+},
+"Superior basal vein of left lung": {
+"en": "Superior basal vein of left lung"
+},
+"Superior basal vein of right lung": {
+"en": "Superior basal vein of right lung"
+},
+"Superior epigastric veins": {
+"en": "Superior epigastric veins"
+},
+"Superior gluteal veins": {
+"en": "Superior gluteal veins"
+},
+"Superior labial vein": {
+"en": "Superior labial vein"
+},
+"Superior lingular vein of left lung": {
+"en": "Superior lingular vein of left lung"
+},
+"Superior mesenteric vein": {
+"en": "Superior mesenteric vein",
+"t": {
+"d": "It ascends through the mesentery to the right of its artery. It joins the splenic vein behind the pancreas and carries newly absorbed nutrients to the liver.",
+"r": "From small intestine and right colon to the portal vein"
+}
+},
+"Superior ophthalmic vein": {
+"en": "Superior ophthalmic vein",
+"t": {
+"d": "It forms near the inner corner of the eye and crosses the upper orbit. It connects to facial veins in front and enters the cavernous sinus via the superior orbital fissure.",
+"r": "From the eye and orbit to the cavernous sinus"
+}
+},
+"Superior petrosal sinus": {
+"en": "Superior petrosal sinus"
+},
+"Superior sagittal sinus": {
+"en": "Superior sagittal sinus",
+"t": {
+"d": "It runs in the upper edge of the falx cerebri. Cerebral veins drain into it, and arachnoid granulations deliver cerebrospinal fluid.",
+"r": "From frontal region to the confluence of dural sinuses"
+}
+},
+"Superior thyroid vein": {
+"en": "Superior thyroid vein",
+"t": {
+"d": "It arises in the venous plexus of the upper thyroid. It ascends with the vessels of the upper pole and receives small veins from the larynx.",
+"r": "From upper thyroid to internal jugular vein"
+}
+},
+"Superior vein of left lung": {
+"en": "Superior vein of left lung"
+},
+"Superior vein of right lung": {
+"en": "Superior vein of right lung"
+},
+"Superior vena cava": {
+"en": "Superior vena cava",
+"t": {
+"d": "The brachiocephalic veins join to form it. It runs right of the ascending aorta and receives the azygos vein just before entering the pericardium.",
+"r": "From head, neck, upper limbs and part of chest to right atrium"
+}
+},
+"Suprascapular vein": {
+"en": "Suprascapular vein"
+},
+"Thoracodorsal vein": {
+"en": "Thoracodorsal vein"
+},
+"Transverse sinus": {
+"en": "Transverse sinus",
+"t": {
+"d": "It runs where the tentorium cerebelli meets the occipital bone. It curves downward near the petrous temporal bone and continues as the sigmoid sinus.",
+"r": "From confluence of sinuses to sigmoid sinus"
+}
+},
+"Ulnar veins": {
+"en": "Ulnar veins",
+"t": {
+"d": "They drain the little finger side of the hand and forearm. They usually run in pairs on either side of the artery, linked by small transverse branches.",
+"r": "Deep drainage to the brachial veins"
+}
+},
+"Vertebral vein": {
+"en": "Vertebral vein"
+}
+}
