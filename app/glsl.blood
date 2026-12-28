@@ -43,7 +43,7 @@ pub fn glsl_geo_v() -> str {
       if (c.z > 1.475) {
 
         vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.075 + 0.028 * (capa - 6.0) + r * 0.45;
+        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
         return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
       }
       float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;
@@ -154,7 +154,7 @@ pub fn glsl_geo_f() -> str {
       if (c.z > 1.475) {
 
         vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.075 + 0.028 * (capa - 6.0) + r * 0.45;
+        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
         return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
       }
       float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;
@@ -191,9 +191,9 @@ pub fn glsl_geo_f() -> str {
       if (uRopa > 0.5 && ficha.y > 1.5 && ficha.y < 5.5 && p.z < 0.93 && p.z > 0.70 && p.y < -0.055 && abs(p.x) < 0.075 && !(uMitad.z > 0.5 && uMitad.y < 8.0 && p.x > uMitad.x)) return -1.0;
       if (uRopa > 0.5 && ficha.y > 4.5 && ficha.y < 5.5 && p.z < 0.84 && p.z > 0.62 && p.y < 0.015 && !(uMitad.z > 0.5 && uMitad.y < 8.0 && p.x > uMitad.x)) return -1.0;
       float v = est.x; if (v > 0.997) return 1.0;
-      vec3 c = celdas(p * 230.0); float grano = c.z * 0.75 + ruido(p * 60.0) * 0.25;
+      vec3 a = p * 88.0 + sin(p.yzx * 41.0) * 1.3, b = p.zxy * 233.0 + a * 0.6; float grano = clamp(0.5 + dot(sin(a), cos(a.zxy)) * 0.26 + dot(sin(b), cos(b.zxy)) * 0.10, 0.0, 1.0);
       float frente = est.w > 0.5 ? clamp(length(p - info.xyz) / max(info.w, 0.001), 0.0, 1.0) : clamp((p.z + abs(p.x) * 0.25) / 1.8, 0.0, 1.0);
-      float t = frente * 0.72 + grano * 0.26 + 0.01;
+      float t = frente * 0.74 + grano * 0.24 + 0.01;
       return v - t;
     }
     in vec3 vP; in vec3 vN; in vec3 vT; in vec3 vQ; in vec2 vA;
@@ -319,7 +319,7 @@ pub fn glsl_sombra_f() -> str {
       if (c.z > 1.475) {
 
         vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.075 + 0.028 * (capa - 6.0) + r * 0.45;
+        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
         return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
       }
       float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;
@@ -356,9 +356,9 @@ pub fn glsl_sombra_f() -> str {
       if (uRopa > 0.5 && ficha.y > 1.5 && ficha.y < 5.5 && p.z < 0.93 && p.z > 0.70 && p.y < -0.055 && abs(p.x) < 0.075 && !(uMitad.z > 0.5 && uMitad.y < 8.0 && p.x > uMitad.x)) return -1.0;
       if (uRopa > 0.5 && ficha.y > 4.5 && ficha.y < 5.5 && p.z < 0.84 && p.z > 0.62 && p.y < 0.015 && !(uMitad.z > 0.5 && uMitad.y < 8.0 && p.x > uMitad.x)) return -1.0;
       float v = est.x; if (v > 0.997) return 1.0;
-      vec3 c = celdas(p * 230.0); float grano = c.z * 0.75 + ruido(p * 60.0) * 0.25;
+      vec3 a = p * 88.0 + sin(p.yzx * 41.0) * 1.3, b = p.zxy * 233.0 + a * 0.6; float grano = clamp(0.5 + dot(sin(a), cos(a.zxy)) * 0.26 + dot(sin(b), cos(b.zxy)) * 0.10, 0.0, 1.0);
       float frente = est.w > 0.5 ? clamp(length(p - info.xyz) / max(info.w, 0.001), 0.0, 1.0) : clamp((p.z + abs(p.x) * 0.25) / 1.8, 0.0, 1.0);
-      float t = frente * 0.72 + grano * 0.26 + 0.01;
+      float t = frente * 0.74 + grano * 0.24 + 0.01;
       return v - t;
     }
     in vec3 vP; in vec3 vN; in vec3 vT; in vec3 vQ; in vec2 vA;
@@ -419,7 +419,7 @@ pub fn glsl_pelo_v() -> str {
       if (c.z > 1.475) {
 
         vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.075 + 0.028 * (capa - 6.0) + r * 0.45;
+        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
         return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
       }
       float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;
@@ -520,7 +520,7 @@ pub fn glsl_pelo_f() -> str {
       if (c.z > 1.475) {
 
         vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.075 + 0.028 * (capa - 6.0) + r * 0.45;
+        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
         return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
       }
       float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;
@@ -557,9 +557,9 @@ pub fn glsl_pelo_f() -> str {
       if (uRopa > 0.5 && ficha.y > 1.5 && ficha.y < 5.5 && p.z < 0.93 && p.z > 0.70 && p.y < -0.055 && abs(p.x) < 0.075 && !(uMitad.z > 0.5 && uMitad.y < 8.0 && p.x > uMitad.x)) return -1.0;
       if (uRopa > 0.5 && ficha.y > 4.5 && ficha.y < 5.5 && p.z < 0.84 && p.z > 0.62 && p.y < 0.015 && !(uMitad.z > 0.5 && uMitad.y < 8.0 && p.x > uMitad.x)) return -1.0;
       float v = est.x; if (v > 0.997) return 1.0;
-      vec3 c = celdas(p * 230.0); float grano = c.z * 0.75 + ruido(p * 60.0) * 0.25;
+      vec3 a = p * 88.0 + sin(p.yzx * 41.0) * 1.3, b = p.zxy * 233.0 + a * 0.6; float grano = clamp(0.5 + dot(sin(a), cos(a.zxy)) * 0.26 + dot(sin(b), cos(b.zxy)) * 0.10, 0.0, 1.0);
       float frente = est.w > 0.5 ? clamp(length(p - info.xyz) / max(info.w, 0.001), 0.0, 1.0) : clamp((p.z + abs(p.x) * 0.25) / 1.8, 0.0, 1.0);
-      float t = frente * 0.72 + grano * 0.26 + 0.01;
+      float t = frente * 0.74 + grano * 0.24 + 0.01;
       return v - t;
     }
     in vec3 vP; in vec3 vT; in vec2 vK; in float vR; in float vL;
@@ -618,7 +618,7 @@ pub fn glsl_toque_f() -> str {
       if (c.z > 1.475) {
 
         vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.075 + 0.028 * (capa - 6.0) + r * 0.45;
+        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
         return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
       }
       float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;
@@ -688,7 +688,7 @@ pub fn glsl_luz_f() -> str {
       if (c.z > 1.475) {
 
         vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.075 + 0.028 * (capa - 6.0) + r * 0.45;
+        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
         return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
       }
       float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;
@@ -936,9 +936,10 @@ pub fn glsl_luz_f() -> str {
         if (tej == 26) { float bor = pow(1.0 - nv, 3.5); c += vec3(0.40, 0.19, 0.17) * bor * max(dot(uRim, normalize(Nr - V * 0.6)), 0.0) * s1 * 0.55; }
         if (tej == 28 && ao > 0.0) { float pe = smoothstep(0.0, 0.0075, 1.5972 - p.z); c *= mix(0.42, 1.0, pe); }
       }
+      float re = 1.0; if (tej == 26 && es.y > 0.0) { vec4 inf = texelFetch(uInfo, celda(id), 0); re = 0.62 * smoothstep(0.95, 0.10, length(p - inf.xyz) / max(inf.w, 0.001)); }
 
       float gris = dot(c, vec3(0.25, 0.6, 0.15)); c = mix(c, mix(vec3(gris), fd * 2.0, 0.35) * 0.42, es.z); float nv2 = 1.0 - max(dot(tej == 31 ? t.N : N, V), 0.0);
-      c += (vec3(0.150, 0.030, 0.034) * (0.25 + 2.6 * nv2 * nv2) * smoothstep(0.2, 0.35, es.y) + c * 0.38) * es.y * (tej == 26 ? 0.18 : 1.0);
+      c += (vec3(0.150, 0.030, 0.034) * (0.25 + 2.6 * nv2 * nv2) * smoothstep(0.2, 0.35, es.y) + c * 0.38) * es.y * re;
       if (uLupa.w > 0.5) { float d = length(gl_FragCoord.xy - uLupa.xy) / uLupa.z; c *= mix(1.0, 0.72, smoothstep(0.86, 1.0, d) * step(d, 1.0)); }
       if (uSilueta > 0.0) c += vec3(0.62, 0.085, 0.11) * texelFetch(uFan, k, 0).r * uSilueta * 0.5;
       o = vec4(max(c, vec3(0.0)) * uFoco.x, 1.0);
@@ -989,7 +990,7 @@ pub fn glsl_luz_ligera_f() -> str {
       if (c.z > 1.475) {
 
         vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.075 + 0.028 * (capa - 6.0) + r * 0.45;
+        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
         return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
       }
       float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;
@@ -1237,9 +1238,10 @@ pub fn glsl_luz_ligera_f() -> str {
         if (tej == 26) { float bor = pow(1.0 - nv, 3.5); c += vec3(0.40, 0.19, 0.17) * bor * max(dot(uRim, normalize(Nr - V * 0.6)), 0.0) * s1 * 0.55; }
         if (tej == 28 && ao > 0.0) { float pe = smoothstep(0.0, 0.0075, 1.5972 - p.z); c *= mix(0.42, 1.0, pe); }
       }
+      float re = 1.0; if (tej == 26 && es.y > 0.0) { vec4 inf = texelFetch(uInfo, celda(id), 0); re = 0.62 * smoothstep(0.95, 0.10, length(p - inf.xyz) / max(inf.w, 0.001)); }
 
       float gris = dot(c, vec3(0.25, 0.6, 0.15)); c = mix(c, mix(vec3(gris), fd * 2.0, 0.35) * 0.42, es.z); float nv2 = 1.0 - max(dot(tej == 31 ? t.N : N, V), 0.0);
-      c += (vec3(0.150, 0.030, 0.034) * (0.25 + 2.6 * nv2 * nv2) * smoothstep(0.2, 0.35, es.y) + c * 0.38) * es.y * (tej == 26 ? 0.18 : 1.0);
+      c += (vec3(0.150, 0.030, 0.034) * (0.25 + 2.6 * nv2 * nv2) * smoothstep(0.2, 0.35, es.y) + c * 0.38) * es.y * re;
       if (uLupa.w > 0.5) { float d = length(gl_FragCoord.xy - uLupa.xy) / uLupa.z; c *= mix(1.0, 0.72, smoothstep(0.86, 1.0, d) * step(d, 1.0)); }
       if (uSilueta > 0.0) c += vec3(0.62, 0.085, 0.11) * texelFetch(uFan, k, 0).r * uSilueta * 0.5;
       o = vec4(max(c, vec3(0.0)) * uFoco.x, 1.0);
@@ -1289,7 +1291,7 @@ pub fn glsl_fantasma_f() -> str {
       if (c.z > 1.475) {
 
         vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.075 + 0.028 * (capa - 6.0) + r * 0.45;
+        float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
         return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
       }
       float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;
@@ -1343,14 +1345,16 @@ pub fn glsl_acumular_f() -> str {
       ivec2 k = ivec2(gl_FragCoord.xy), lim = ivec2(uRes.xy) - 1; vec4 c = texelFetch(uAct, k, 0);
       if (uMez.y < 0.5) { vec4 h = texelFetch(uHist, k, 0); o = uMez.x >= 1.0 ? c : vec4(mix(h.rgb, min(c.rgb, vec3(24.0)), uMez.x), mix(h.a, c.a, uMez.x)); return; }
 
-      vec2 P = vUV * uRes.xy; k = ivec2(floor(P + uJit.xy)); float z = 1.0; ivec2 km = k; vec3 a = vec3(1e9), b = vec3(-1e9), me = vec3(0.0), m2 = vec3(0.0), su = vec3(0.0); float sw = 0.0, wm = 0.0, sa = 0.0;
-      for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { ivec2 q = clamp(k + ivec2(i, j), ivec2(0), lim); float d = texelFetch(uProf, q, 0).r; if (d < z) { z = d; km = q; } vec4 cu = texelFetch(uAct, q, 0); vec3 t = tono(cu.rgb), s = yc(t); me += s; m2 += s * s; a = min(a, s); b = max(b, s); vec2 e = vec2(q) + 0.5 - uJit.xy - P; float w = exp(-2.6 * dot(e, e)); su += t * w; sa += cu.a * w; sw += w; wm = max(wm, w); }
+      vec2 P = vUV * uRes.xy; k = ivec2(floor(P + uJit.xy)); float z = 1.0; ivec2 km = k; vec3 a = vec3(1e9), b = vec3(-1e9), me = vec3(0.0), m2 = vec3(0.0), su = vec3(0.0), an = vec3(0.0); float aw = 0.0, sw = 0.0, wm = 0.0, sa = 0.0;
+      for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { ivec2 q = clamp(k + ivec2(i, j), ivec2(0), lim); float d = texelFetch(uProf, q, 0).r; if (d < z) { z = d; km = q; } vec4 cu = texelFetch(uAct, q, 0); vec3 t = tono(cu.rgb), s = yc(t); me += s; m2 += s * s; a = min(a, s); b = max(b, s); vec2 e = vec2(q) + 0.5 - uJit.xy - P; float w = exp(-2.6 * dot(e, e)); su += t * w; float wa = exp(-0.95 * dot(e, e)); an += t * wa; aw += wa; sa += cu.a * w; sw += w; wm = max(wm, w); }
       vec3 act = su / max(sw, 1e-4); me /= 9.0; vec3 sd = sqrt(max(m2 / 9.0 - me * me, 0.0)); a = max(a, me - sd * 1.3); b = min(b, me + sd * 1.3);
       vec2 uv = (vec2(km) + 0.5 - uJit.xy) / uRes.xy; vec4 w = uInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec4 q = uPrev * vec4(w.xyz / w.w, 1.0); vec2 pu = q.xy / q.w * 0.5 + 0.5 + vUV - uv;
       if (any(lessThan(pu, vec2(0.0))) || any(greaterThan(pu, vec2(1.0)))) { o = vec4(dest(act), sa / max(sw, 1e-4)); return; }
       vec4 hi = cubica(uHist, pu); 
 
-      vec3 dv = yc(tono(hi.rgb)) - me, ma = max(b - me, 0.0), mi = min(a - me, 0.0), kt = mix(mi, ma, step(0.0, dv)) / (abs(dv) + 1e-5) * sign(dv); vec3 hh = me + dv * clamp(min(kt.x, min(kt.y, kt.z)), 0.0, 1.0); vec3 r = mix(cy(hh), act, mix(0.05 + uMez.z * 0.05, 0.17 + uMez.z * 0.13, wm * wm)); o = vec4(dest(max(r, 0.0)), mix(hi.a, sa / max(sw, 1e-4), 0.25));
+      vec3 dv = yc(tono(hi.rgb)) - me, ma = max(b - me, 0.0), mi = min(a - me, 0.0), kt = mix(mi, ma, step(0.0, dv)) / (abs(dv) + 1e-5) * sign(dv); float qu = clamp(min(kt.x, min(kt.y, kt.z)), 0.0, 1.0); vec3 hh = me + dv * qu;
+
+      float fu = 1.0 - smoothstep(0.15, 0.75, qu); vec3 r = mix(cy(hh), mix(act, an / aw, fu), max(mix(0.05 + uMez.z * 0.05, 0.17 + uMez.z * 0.13, wm * wm), fu * 0.75)); o = vec4(dest(max(r, 0.0)), mix(hi.a, sa / max(sw, 1e-4), 0.25));
     }
     """
 }

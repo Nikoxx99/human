@@ -20,6 +20,10 @@ pub fn atender(r: web.WorkerReq) -> web.WorkerAction {
         h.push(web.Header.new("Allow", "GET, HEAD"))
         return web.WorkerAction.Reply { status: 405u16, headers: move h, body: "" }
     }
+    // sin HTTPS el navegador no permite el sintetizador de sonido
+    if r.url.starts_with("http://") && r.host == r.canonical_host {
+        return web.WorkerAction.redirect(301u16, "https://${r.host}${r.path}")
+    }
     if r.path == "/index.html" { return web.WorkerAction.redirect(301u16, "/") }
     web.WorkerAction.asset_with(cabeceras(), !r.canonical_host.is_empty() && r.host != r.canonical_host)
 }

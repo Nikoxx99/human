@@ -206,6 +206,9 @@ def dome(s, p, r, i, wall, cap, pneu, secret, blood, duct, start):
 
         def latitude(a, j=j, base=base):
             amplitude = 0.55 + 0.45 * cos(base)
+            # Rings shrink toward the pole; damp the waves so they stay round cells.
+            if not hero and base > 0:
+                amplitude *= min(1, cos(base) / 0.62) ** 1.6
             return base + amplitude * (
                 0.062 * sin(5 * a + 0.53 * j + i)
                 + 0.049 * cos(a * 9 + j * 0.6)
@@ -242,12 +245,15 @@ def dome(s, p, r, i, wall, cap, pneu, secret, blood, duct, start):
             )
     if not hero:
         # Continue the mesh over the dome rather than ending at a polar ring.
+        hub = 0.06 * np.array([cos(i * 2.1), sin(i * 2.1)])
         for h in range(3):
-            a = h * tau / 6 + i * 0.672
-            q = line(latitude(a), tau / 2 - latitude(a + tau / 2), 19)
-            s.tube(
-                cap, surface(a + 0.059 * sin(19 * q), q, 1.005), r * 0.019, "853d4c", 6
-            )
+            a = h * tau / 3 + i * 0.672 + 0.35 * sin(3.7 * h + i)
+            rim = (tau / 4 - latitude(a)) * np.array([cos(a), sin(a)])
+            t = line(0, 1, 9)[:, None]
+            bend = 0.03 * sin(t * tau / 2) * np.array([-sin(a), cos(a)])
+            x, y = (rim * (1 - t) + hub * t + bend).T
+            q = tau / 4 - np.hypot(x, y)
+            s.tube(cap, surface(np.arctan2(y, x), q, 1.005), r * 0.020, "8b3c49", 6)
         return
     for j in range(84):
         a = rng.uniform(0, tau)
