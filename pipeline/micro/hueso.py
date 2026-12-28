@@ -154,7 +154,7 @@ def make(s):
             y * (0.957 + 0.126 * x)
             + 0.011 * sin(7 * z + 4 * x)
             + 0.005 * sin(29 * x + 13 * z),
-            z + 0.008 * sin(15 * x + 9 * y) + 0.004 * sin(43 * y + 5 * x),
+            z + 0.005 * sin(15 * x + 9 * y) + 0.002 * sin(43 * y + 5 * x),
         )
 
     s.warp = warp
@@ -166,10 +166,16 @@ def make(s):
             (x0 + x1) / 2 + (x1 - x0) * 0.5 * np.sign(cos(a)) * abs(cos(a)) ** 0.25,
             (y0 + y1) / 2 + (y1 - y0) * 0.5 * np.sign(sin(a)) * abs(sin(a)) ** 0.25,
         )
-        s.capped(k, stack(*contour.T, line(base, h, 24)[:, None]), c, [0, 0, 1])
+        s.capped(
+            k,
+            stack(*contour.T, line(base, h, 24)[:, None]),
+            c,
+            [0, 0, 1] if k == peri else 0,
+            bevel=True,
+        )
 
     rectangle(peri, -1.015, -0.945, -0.556, 0.555, 0.487, "dab496")
-    rectangle(compact, -0.942, 0.058, -0.549, 0.549, 0.354, "d7b892")
+    rectangle(compact, -0.942, 0.058, -0.549, 0.549, 0.354, "c8a985")
     for i in range(28):
         z = line(base, 0.483, 19)
         y = -0.512 + i * 0.038 + 0.012 * sin(12 * z + i * 0.6)
@@ -189,14 +195,19 @@ def make(s):
             o = np.array([-0.772 + 0.326 * i, -0.355 + 0.349 * j]) + rng.uniform(
                 -0.012, 0.012, 2
             )
-            top = 0.397 + 0.024 * j + rng.uniform(-0.026, 0.029)
+            top = 0.416 + 0.019 * j + rng.uniform(-0.017, 0.022)
             if i == 1 and j == 0:
                 top = 0.744
 
-            def ring(z, r, n=42, i=i, j=j, o=o):
+            width = rng.uniform(0.86, 1.01) if j else 1.0
+            shift = 0.035 * sin(3 * i + 5 * j)
+            o[1] += shift if j else 0
+
+            def ring(z, r, n=42, i=i, j=j, o=o, width=width):
                 a = np.arange(n) * tau / n
                 return polar(
                     r
+                    * width
                     * (
                         1
                         + 0.035 * sin(3 * a + i)
@@ -209,18 +220,20 @@ def make(s):
 
             for l in range(6):
                 r = 0.048 + l * 0.018
-                h = top - 0.021 * l if i == 1 and j == 0 else top - 0.003 * l
+                h = top - 0.026 * l if i == 1 and j == 0 else top - 0.0016 * l
                 z = line(0.342, h, 7)[:, None]
                 s.wall(
                     lam,
                     ring(z, r + 0.0178),
                     ring(z, r),
-                    ["ecd3ac", "d4b288", "f3d9b6", "e4c098"][l % 4],
+                    ["f0dcb7", "bb936b", "e1c297", "c9a576", "f6deb0", "af825b"][l],
                 )
+                offset = rng.uniform(0, tau)
                 for m in range(3 + l):
-                    a = m * tau / (3 + l) + rng.uniform(-0.22, 0.22) + 0.51 * l
+                    a = (m + rng.uniform(-0.21, 0.21)) * tau / (3 + l) + offset
                     p = polar(
-                        (r + 0.01)
+                        width
+                        * (r + 0.009)
                         * (1 + 0.035 * sin(3 * a + i) + 0.024 * cos(5 * a + j)),
                         a,
                         h,
@@ -231,8 +244,8 @@ def make(s):
                     s.ball(
                         lac,
                         p,
-                        [0.0042, 0.0037, 0.011],
-                        "774438",
+                        [0.0054, 0.0046, rng.uniform(0.011, 0.016)],
+                        "502d29",
                         7,
                         4,
                         axis=polar(1, a + tau / 4),
@@ -243,12 +256,12 @@ def make(s):
                             lac,
                             p
                             + polar(sign * 0.014 * u, a + 0.17 * sin(5 * u), 0.001 * u),
-                            0.00084,
-                            "996549",
+                            0.0012,
+                            "8f5740",
                             4,
                         )
             z = line(0.342, top + 0.004, 9)[:, None]
-            s.wall(hav, ring(z, 0.0478), ring(z, 0.039), "9e5f4a")
+            s.wall(hav, ring(z, 0.0478), ring(z, 0.039), "804333")
             for offset, k, c, r in [
                 (-0.016, art, red, 0.012),
                 (0.014, ven, blue, 0.015),
@@ -256,17 +269,22 @@ def make(s):
                 z = line(
                     0.263 if j == 0 else 0.346, top + rng.uniform(0.031, 0.068), 22
                 )
-                s.tube(
-                    k,
-                    stack(
-                        o[0] + offset + 0.004 * sin(18 * z),
-                        o[1] + 0.008 * cos(21 * z),
-                        z,
-                    ),
-                    r,
-                    c,
-                    10,
+                # The blood column ends below the rim of the cut vessel.
+                a = np.arange(12) * tau / 12
+                center = stack(
+                    o[0] + offset + 0.005 * sin(18 * z + j),
+                    o[1] + 0.008 * cos(21 * z + i),
+                    z,
                 )
+                rr = r * (1 + 0.09 * sin(23 * z + j + 70 * offset))
+                s.wall(
+                    k,
+                    center[:, None] + polar(rr[:, None], a),
+                    center[:, None] + polar(0.67 * rr[:, None], a),
+                    c,
+                    [0, 0, 1],
+                )
+                s.tube(k, center[:-1], 0.72 * rr[:-1], "52182a", 9)
     for i in range(3):
         x = -0.772 + 0.326 * i
         # Longitudinal window through the cortex. The vessels turn into
@@ -282,14 +300,22 @@ def make(s):
         s.channel(hav, section + stack(x, -0.579, z), "af7257", [0, 0, 1])
         for k, c, dx in [(art, red, -0.017), (ven, blue, 0.018)]:
             z = line(base + 0.012, 0.263, 31)
-            p = stack(x + dx + 0.005 * sin(21 * z), -0.584 + 0.004 * sin(14 * z), z)
+            p = stack(
+                x + dx + 0.009 * sin(16 * z + i),
+                -0.587 + 0.008 * sin(14 * z + 60 * dx),
+                z,
+            )
             t = line(0.05, 1, 20)
             turn = stack(
                 x + dx,
                 -0.584 + 0.228 * (1 - cos(tau * t / 4)),
                 0.263 + 0.028 * sin(tau * t / 2),
             )
-            s.tube(k, np.vstack([p, turn]), 0.014, c, 10)
+            vessel = np.vstack([p, turn])
+            caliber = (0.012 if k == art else 0.015) * (
+                1 + 0.10 * sin(vessel[:, 2] * 24 + i)
+            )
+            s.tube(k, vessel, caliber, c, 12)
     for level in [-0.416, 0.013]:
         x = line(-1.01, 0.048, 42)
         z = level + 0.094 * sin(4 * x + level * 6) + 0.014 * cos(13 * x + level)
@@ -298,8 +324,22 @@ def make(s):
         section = stack(section[:, 2], section[:, 1], -section[:, 0])
         s.channel(vol, stack(x, -0.595, z)[:, None] + section, "c29470", [1, 0, 0])
         for k, c, shift in [(art, red, -0.016), (ven, blue, 0.016)]:
-            p = stack(x, -0.604, z + shift)
-            s.tube(k, p, 0.012, c, 12)
+            p = stack(
+                x,
+                -0.607 + 0.007 * sin(20 * x + 80 * shift),
+                z + shift + 0.006 * cos(17 * x + 64 * shift),
+            )
+            s.tube(
+                k, p, (0.011 if k == art else 0.014) * (1 + 0.12 * sin(21 * x)), c, 12
+            )
+            for index in (8, 19, 33):
+                u = line(0, 1, 14)
+                branch = p[index] + stack(
+                    0.068 * sin(2.6 * u) + 0.014 * sin(9 * u),
+                    0.11 * u**2,
+                    np.sign(shift) * (0.15 * u + 0.009 * sin(11 * u)),
+                )
+                s.tube(k, branch, 0.008 - 0.005 * u, c, 7)
     trabeculae(s, net)
     for i in range(165):
         p = rng.uniform([0.104, -0.421, -0.603], [0.838, 0.451, -0.143])
@@ -310,5 +350,5 @@ def make(s):
             rng.choice(["92362f", "9a3b36", "bd6848", "d19960"]),
             10,
             7,
-            rough=0.13,
+            rough=0.075,
         )

@@ -1,9 +1,37 @@
-// Muestras de microscopio: el color llega por vértice en `t.color`; m.a dice cuánto sigue la fibra a T.
+// Each surface carries a constant finish in its alignment byte.
 #ifndef LIGERA
 void tejidoMicro(inout Mat t, vec3 p, vec3 N, vec3 T, vec3 c, vec4 m, float px) {
-  vec4 e = ruidoF(p - T * dot(p, T) * 0.8 * m.a, 5200.0), e2 = ruidoF(p, 1400.0); vec4 e3 = ruidoF(p - T * dot(p, T) * 0.9 * m.a, 15000.0); float g0 = dot(t.color, vec3(0.25, 0.6, 0.15)); t.color = max(mix(vec3(g0), t.color, 1.28), 0.0) * mix(0.62, 1.05, smoothstep(0.0, 0.5, g0));
-      t.N = relieve(relieve(relieve(N, e, 0.20 * visible(5200.0, px)), e2, 0.10), e3, 0.16 * visible(15000.0, px)); t.color *= (0.80 + 0.40 * e2.x) * (0.82 + 0.36 * mix(0.5, e.x, visible(5200.0, px))) * (0.88 + 0.24 * mix(0.5, e3.x, visible(15000.0, px))); t.paso = vec3(0.24, 0.09, 0.08);
-      // estrías de las fibras musculares
-      if (uFoco.z > 0.5 && uFoco.z < 1.5 && m.a > 0.3 && c.r > c.g * 1.7) { float es = sin(dot(p - vec3(0.0, 0.0, 1.0), T) * 9500.0 + e2.x * 1.2); t.color *= 1.0 - 0.30 * smoothstep(0.1, 0.9, es) * (1.0 - smoothstep(0.00012, 0.00030, px)); }
+  float align = step(0.5, m.a);
+  float finish = floor(min(m.a, 1.0 - m.a) * 255.0 + 0.5);
+  float wet = mod(finish, 8.0) / 7.0, wrap = floor(finish / 8.0) / 3.0;
+  // Fixed specimen axes from pipeline/micro. Never use the eight-bit tangent
+  // as a texture coordinate, even when projecting the fiber direction.
+  vec3 axis = vec3(0.0, 0.0, 1.0);
+  if (uFoco.z == 1.0) axis = vec3(0.54208, -0.33785, 0.76942);
+  if (uFoco.z == 4.0) axis = vec3(-0.48027, -0.42262, 0.76859);
+  if (uFoco.z == 5.0) axis = vec3(-0.44697, -0.50187, 0.74050);
+  vec3 q = p - vec3(0.0, 0.0, 1.0);
+  float fiber = align * step(0.5, finish) * (1.0 - smoothstep(0.48, 0.90, abs(dot(N, axis))));
+  float stretch = fiber * smoothstep(0.45, 0.92, abs(dot(T, axis)));
+  vec3 along = q - axis * dot(q, axis) * 0.94;
+  vec4 broad = ruidoF(q, 1160.0);
+  float lo = visible(1160.0, px), mid = visible(2050.0, px) * stretch;
+  float hi = visible(6700.0, px);
+  vec4 meanNoise = vec4(0.5, 0.0, 0.0, 0.0);
+  vec4 strand = mid > 0.0 ? ruidoF(along + broad.x * 0.00012, 2050.0) : meanNoise;
+  vec4 grain = hi > 0.0 ? ruidoF(q, 6700.0) : meanNoise;
+  float relief = mix(1.0, 0.31, wet);
+  vec3 slope = broad.yzw * (0.105 * lo) + grain.yzw * (0.21 * hi);
+  slope += (strand.yzw - axis * dot(strand.yzw, axis)) * (0.41 * mid);
+  t.N = normalize(N - (slope - N * dot(slope, N)) * relief);
+  float stain = (broad.x - 0.5) * lo, ridges = (strand.x - 0.5) * mid;
+  float grit = (grain.x - 0.5) * hi;
+  t.color = c * (1.0 + (0.37 * stain + 0.68 * ridges + 0.46 * grit) * relief);
+  t.paso = vec3(0.065, 0.040, 0.025) + wrap * vec3(0.44, 0.225, 0.160);
+  t.fibra = fiber * mix(0.74, 0.14, wet);
+  t.f0 = mix(0.036, 0.026, wet);
+  // Broaden and attenuate the film highlight as its relief becomes subpixel.
+  t.rugoso = mix(0.56, 0.28, wet) + 0.065 * stain + 0.075 * wet * (1.0 - hi);
+  t.barniz = wet * wet * (0.21 * lo + 0.39 * hi);
 }
 #endif

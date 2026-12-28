@@ -176,10 +176,10 @@ def make(s):
             b = q + d
             xy = o + b * radius(np.arctan2(b[:, 1], b[:, 0]))[:, None] * 0.905
             origin = xy.mean(0)
-            h = end + rng.uniform(0.045, 0.097) + (0.168 if main else 0)
+            h = end + rng.uniform(0.028, 0.086) + (0.153 + 0.073 * q[1] if main else 0)
             if special:
                 h = 0.285
-            z = line(base + 0.009, h, 55 if main else 11)[:, None]
+            z = line(base + 0.009, h, 55 if main else 9)[:, None]
             az = np.arange(14)[None, :] * tau / 14
             xy = (
                 origin
@@ -188,9 +188,14 @@ def make(s):
                     ..., None
                 ]
             )
-            v = stack(xy[:, :, 0], xy[:, :, 1], z + 0.0025 * cos(az * 3))
+            v = stack(xy[:, :, 0], xy[:, :, 1], z + 0.001 * cos(az * 3 + i))
             c = color(rng.choice(["a34037", "ae4037", "b3463b", "98352f", "b95647"]))
-            value = 1 + 0.106 * sin(114 * z + 0.6 * cos(az)) + 0.06 * cos(3 * az)
+            # Keep the striation in object space, phase locked across adjacent fibers.
+            value = 1 + 0.05 * cos(3 * az + j) + 0.035 * sin(5 * az + i)
+            if main:
+                value = value + 0.17 * sin(88 * z + 0.38 * cos(az + i)) * np.clip(
+                    (z + 0.235) * 18, 0, 1
+                )
             s.capped(
                 cell if main else fasc, v, value[..., None] * c, [0, 0, 1], bevel=True
             )
@@ -250,16 +255,23 @@ def detail(s, o, h, sarc, nuc, myo, zline, aband, iband, thick, thin, unit, mlin
     pts, poly = pack(43, 0.096, 27)
     chosen = np.argmin(np.linalg.norm(pts - [0.018, -0.06], axis=1))
     for j, p in enumerate(pts):
-        z = line(0.27, 0.675 if j == chosen else s.rng.uniform(0.574, 0.646), 34)[
+        z = line(0.27, 0.669 if j == chosen else s.rng.uniform(0.558, 0.652), 43)[
             :, None
         ]
         multiplier = 0.325 + 0.675 * np.clip((z - h) / 0.235, 0, 1) ** 1.15
         x, y = (o + multiplier[..., None] * (p + poly(j, 10) * 0.92)).transpose(2, 0, 1)
+        # Alternating I and A bands, with a narrow Z disc through each light band.
+        phase = tau * (z - 0.666) / 0.055 + 0.23 * sin(j)
+        disc = np.maximum(0, cos(phase)) ** 8
+        intensity = 1.0 + np.clip((z - 0.48) * 31, 0, 1) * (
+            0.42 * cos(phase) - 0.62 * disc + 0.082 * cos(2 * phase)
+        )
         s.capped(
             myo,
             stack(x, y, z),
-            color("b55544") * (1 + 0.28 * cos(199 * z))[..., None],
+            color("b54d41") * intensity[..., None],
             [0, 0, 1],
+            noise=0.009,
             bevel=True,
         )
     o = o + pts[chosen]
@@ -267,25 +279,25 @@ def detail(s, o, h, sarc, nuc, myo, zline, aband, iband, thick, thin, unit, mlin
 
     def band(k, start, end, c):
         z = line(start, end, 5)[:, None]
-        r = 0.014 + 0.033 * np.clip((z - 0.66) / 0.09, 0, 1) ** 1.5
+        r = 0.014 + 0.038 * np.clip((z - 0.66) / 0.09, 0, 1) ** 1.5
         v = polar(
-            r * (1 + 0.028 * sin(a * 7) + 0.019 * cos(a * 11 + 2 * z)),
+            r * (1 + 0.035 * sin(a * 7 + 8 * z) + 0.019 * cos(a * 11 + 2 * z)),
             a,
-            z + 0.0014 * sin(a * 3),
+            z + 0.0012 * sin(a * 3 + 8 * z),
         )
         s.capped(unit if end < 0.767 else k, v + [*o, 0], c, [0, 0, 1], bevel=True)
 
     for j in range(3):
         z = 0.666 + 0.1 * j
-        band(zline, z, z + 0.005, "6e3038")
-        band(iband, z + 0.0047, z + 0.019, "efaa81")
-        band(aband, z + 0.0187, z + 0.044, "ad4534")
-        band(aband, z + 0.0437, z + 0.051, "ce6750")
+        band(zline, z, z + 0.005, "542335")
+        band(iband, z + 0.0047, z + 0.019, "eaa37b")
+        band(aband, z + 0.0187, z + 0.044, "99332e")
+        band(aband, z + 0.0437, z + 0.051, "cd6351")
         band(mline, z + 0.0507, z + 0.054, "8c352e")
-        band(aband, z + 0.0537, z + 0.061, "ce6750")
-        band(aband, z + 0.0607, z + 0.086, "ad4534")
-        band(iband, z + 0.0857, z + 0.1003, "efaa81")
-    band(zline, 0.966, 0.972, "6e3038")
+        band(aband, z + 0.0537, z + 0.061, "cd6351")
+        band(aband, z + 0.0607, z + 0.086, "99332e")
+        band(iband, z + 0.0857, z + 0.1003, "eaa37b")
+    band(zline, 0.966, 0.972, "542335")
     lattice = (
         np.array([(i + 0.5 * j, 0.866 * j) for i in range(-3, 4) for j in range(-3, 4)])
         * 0.017
@@ -293,9 +305,9 @@ def detail(s, o, h, sarc, nuc, myo, zline, aband, iband, thick, thin, unit, mlin
     for p in lattice:
         if np.linalg.norm(p) < 0.039:
             z = line(1.006, 1.082, 14)
-            s.tube(thick, stack(*(o + p), z), 0.0037, "b54538", 9, soft=0.48)
+            s.tube(thick, stack(*(o + p), z), 0.0037, "a73533", 9, soft=0.48)
             for i in range(10):
-                a = i * 2.4
+                a = i * 2.4 + 127 * p[0] - 81 * p[1]
                 u = line(0, 1, 5)
                 s.tube(
                     thick,

@@ -110,7 +110,9 @@ class Specimen:
         rgb = np.broadcast_to(color(c), v.shape).reshape(-1, 3)
         t = np.broadcast_to(t, v.shape).reshape(-1, 3)
         v = v.reshape(-1, 3)
-        gain = 1 + noise * (self.rng.normal(size=(len(v), 1)) + 0.6 * self.rng.normal())
+        gain = 1 + noise * (
+            0.45 * self.rng.normal(size=(len(v), 1)) + 0.7 * self.rng.normal()
+        )
         self.pieces.append((v, f, k, t, rgb * gain))
 
     def grid(self, k, v, c, t=0, loop=False, wrap=True, flip=False, noise=0.035):
@@ -159,13 +161,15 @@ class Specimen:
                 center = v[i].mean(0)
                 distance = np.linalg.norm(v[i] - center, axis=1).mean() * 0.036
                 pad.append(
-                    0.915 * v[i]
-                    + 0.085 * center
+                    0.937 * v[i]
+                    + 0.063 * center
                     + distance * unit(center - v[j].mean(0))
                 )
-            v = np.concatenate([[pad[0]], v, [pad[1]]])
             if not isinstance(c, str) and np.ndim(c) == 3:
-                c = np.pad(c, ((1, 1), (0, 0), (0, 0)), mode="edge")
+                c = np.pad(
+                    np.broadcast_to(c, v.shape), ((1, 1), (0, 0), (0, 0)), mode="edge"
+                )
+            v = np.concatenate([[pad[0]], v, [pad[1]]])
         h, n = v.shape[:2]
         j = np.arange(n)
         f = np.concatenate(
@@ -221,7 +225,7 @@ class Specimen:
         v = np.vstack([polar(cos(b), a, sin(b)).reshape(-1, 3), [0, 0, -1], [0, 0, 1]])
         if rbc:
             d = (v[:, :2] ** 2).sum(1)
-            v[:, 2] *= 0.42 + 2.1 * d - 0.86 * d * d
+            v[:, 2] *= 0.32 + 2.32 * d - 0.97 * d * d
         v *= 1 + rough * self.rng.normal(size=(len(v), 1))
         j = np.arange(n)
         f = np.concatenate(
@@ -250,9 +254,9 @@ class Specimen:
         x, y, z = v.T
         c *= (
             1
-            + 0.036 * sin(20 * x + 7 * sin(4 * y) + 18 * z)
-            + 0.029 * cos(51 * y + 34 * z + sin(18 * x))
-            + 0.017 * sin(101 * x + 44 * z + 3 * sin(9 * y))
+            + 0.026 * sin(20 * x + 7 * sin(4 * y) + 18 * z)
+            + 0.017 * cos(51 * y + 34 * z + sin(18 * x))
+            + 0.011 * sin(101 * x + 44 * z + 3 * sin(9 * y))
         )[:, None]
         np.savez(
             base,

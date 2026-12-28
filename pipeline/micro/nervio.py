@@ -136,21 +136,22 @@ def make(s):
             theta = np.arctan2(*p[::-1])
             origin = o + 0.873 * p * radius(theta)
             r = np.linalg.norm(poly(i, 16), axis=1).min() * radius(theta) * 0.81
-            tip = end + rng.uniform(0.037, 0.095)
+            r *= rng.uniform(0.74, 1.07)
+            tip = end + rng.uniform(0.021, 0.081)
             if main:
-                tip += 0.17 + 0.17 * (p[1] + 0.4) + rng.uniform(0, 0.14)
+                tip += 0.13 + 0.23 * (p[1] + 0.4) + rng.uniform(0.015, 0.156)
             if main and i == lead:
                 large(s, origin, r, axon, myelin, schwann, node)
                 continue
             z = line(base + 0.012, tip, 15 if main else 6)[:, None]
             a = np.arange(10) * tau / 10
-            gap = rng.uniform(0.47, 0.69)
+            gap = rng.uniform(0.48, 0.74)
             ax = r * gap
 
             def strand(z, origin=origin, r=r, i=i, j=j):
                 return stack(
-                    origin[0] + 0.085 * r * cos(z * 16 + i),
-                    origin[1] + 0.11 * r * sin(z * 12 + j),
+                    origin[0] + 0.19 * r * cos(z * 14 + i),
+                    origin[1] + 0.17 * r * sin(z * 12 + j + i),
                     z,
                 )
 
@@ -158,9 +159,9 @@ def make(s):
                 u = strand(z)
                 s.wall(
                     myelin,
-                    u + polar(r * (1 + 0.025 * sin(z * 21 + 2 * a)), a),
+                    u + polar(r * (1 + 0.061 * sin(z * 17 + 2 * a + j)), a),
                     u + polar(ax * 0.99, a),
-                    "f5dfab",
+                    rng.choice(["edcf98", "f1deac", "e8d8b9", "ebd2af"]),
                     [0, 0, 1],
                 )
                 if main:
@@ -176,8 +177,15 @@ def make(s):
                     )
             else:
                 ax *= 0.74
-            zz = line(base, tip + rng.uniform(0.008, 0.04), 14 if main else 5)
-            s.tube(axon, strand(zz), ax, "dc883b", 9, soft=0.1)
+            zz = line(base, tip + rng.uniform(0.002, 0.028), 14 if main else 5)
+            s.tube(
+                axon,
+                strand(zz),
+                ax * (1 + 0.062 * cos(17 * zz + i)),
+                "cb7939",
+                9,
+                soft=0.08,
+            )
             if i % 3 == 0:
                 s.tube(
                     endo,
@@ -199,35 +207,47 @@ def large(s, o, r, axon, myelin, schwann, node):
     def radius(z):
         return r + (0.077 - r) * np.clip((z - 0.345) / 0.216, 0, 1)
 
-    for j, (start, end) in enumerate([(-0.05, 0.535), (0.567, 0.824), (0.856, 1.083)]):
+    intervals = [(-0.05, 0.522), (0.549, 0.812), (0.851, 1.083)]
+    for j, (start, end) in enumerate(intervals):
         z = line(start, end, 22)[:, None]
-        a = line(0, 5 * tau, 201)
-        profile = 0.35 + 0.65 * np.clip(np.minimum(z - start, end - z) / 0.035, 0, 1)
+        a = line(0, 5 * tau, 171)
+        profile = 0.19 + 0.81 * np.sin(
+            np.clip(np.minimum(z - start, end - z) / 0.061, 0, 1) * tau / 4
+        )
         if j == 2:
-            profile = 0.35 + 0.65 * np.clip((z - start) / 0.032, 0, 1)
+            profile = 0.25 + 0.75 * np.sin(np.clip((z - start) / 0.049, 0, 1) * tau / 4)
         w = z - 0.089 * (a / (tau * 5)) * np.clip((z - 0.935) / 0.148, 0, 1)
-        rr = radius(w) * (1 + 0.009 * sin(5 * a + 12 * w))
+        rr = radius(w) * (
+            1 + profile * (0.027 * sin(3 * a + 15 * w) + 0.023 * cos(2 * a - 22 * w))
+        )
         outer = center(w) + polar(rr * (0.602 + (0.071 + 0.071 * a / tau) * profile), a)
         inner = center(w) + polar(rr * (0.602 + (0.004 + 0.071 * a / tau) * profile), a)
         layers = np.concatenate([outer, inner[:, ::-1]], axis=1)
-        rgb = color("ecd19a") * (1 + 0.083 * sin(a * 0.5))[:, None]
+        rgb = (
+            color("ead4ad")
+            * (1 + 0.11 * sin(a * 0.5 + j) - 0.09 * cos(a * 0.2))[:, None]
+        )
         s.channel(myelin, layers, np.vstack([rgb, rgb[::-1] * 0.88]), [0, 0, 1])
-        mid = end - 0.104
-        a = -1.37 + j * 0.29
-        if j == 2:
-            mid -= 0.037
-        pos = center(mid) + polar(radius(mid) * 0.95, a)
+        mid = end - [0.092, 0.14, 0.129][j]
+        a = [-1.74, -0.56, -1.37][j]
+        pos = center(mid) + polar(radius(mid) * 0.907, a)
         s.ball(
-            schwann, pos, [0.034, 0.022, 0.078], "ddb383", 17, 10, axis=(0.12, 0.05, 1)
+            schwann,
+            pos,
+            [0.029, 0.020, 0.082],
+            "d2a17b",
+            17,
+            10,
+            axis=center(mid + 0.01) - center(mid - 0.01),
         )
         s.ball(
             schwann,
-            pos + polar(0.019, a),
-            [0.019, 0.016, 0.05],
-            "896057",
+            pos + polar(0.015, a),
+            [0.016, 0.013, 0.038 + 0.006 * j],
+            "764552",
             15,
             9,
-            axis=(0.12, 0.05, 1),
+            axis=center(mid + 0.01) - center(mid - 0.01),
         )
         zz = line(start, end, 18)
 
@@ -243,7 +263,12 @@ def large(s, o, r, axon, myelin, schwann, node):
 
         core(axon, zz, 0.58, "c7742b")
         if j < 2:
-            zz = line(end - 0.001, end + 0.033, 8)
-            core(node, zz, 0.585, "b35b29")
+            zz = line(end - 0.001, intervals[j + 1][0] + 0.001, 8)
+            core(node, zz, 0.585, "ad5127")
     z = line(1.082, 1.174, 8)
     core(axon, z, 0.58, "c7742b")
+    # Expose small longitudinal bundles in the axoplasm at the final cut.
+    pts, _ = pack(21, 0.038, 44)
+    for offset in pts:
+        z = line(1.169, s.rng.uniform(1.177, 1.183), 3)
+        s.tube(axon, center(z) + [*offset, 0], 0.0041, "ecac58", 7, soft=0.24)

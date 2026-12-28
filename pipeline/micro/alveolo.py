@@ -109,18 +109,29 @@ def make(s):
         if k == terminal:
             for i in range(12):
                 a = line(0, tau, 42)
-                z = start + 0.033 * (i + 1) + 0.016 * sin(2 * a + i * 0.2)
+                z = (
+                    start
+                    + 0.033 * (i + 1)
+                    + 0.014 * sin(2 * a + i * 0.2)
+                    + 0.006 * cos(3 * a - i * 0.5)
+                )
                 r = (r1 + (z - start) / (end - start) * (r2 - r1)) * (
                     1 + 0.034 * sin(5 * a + 6 * z)
                 )
-                s.tube(smooth, airway(z) + polar(r, a, z * 0), 0.009, "b66354", 7)
+                s.tube(
+                    smooth,
+                    airway(z) + polar(r, a, z * 0),
+                    0.008 * (1 + 0.21 * cos(4 * a + i)),
+                    "b66354",
+                    7,
+                )
     for sign, k, c in [(-1, art, blue), (1, ven, red)]:
         z = line(-0.27, 0.973, 44)
         s.tube(
             k,
             airway(z)
             + stack(sign * (0.141 + 0.059 * z), -0.087 + 0.063 * sin(z * 7), 0),
-            0.034 + 0.012 * z,
+            (0.034 + 0.012 * z) * (1 + 0.073 * sin(12 * z + sign)),
             c,
             12,
         )
@@ -172,9 +183,9 @@ def dome(s, p, r, i, wall, cap, pneu, secret, blood, duct, start):
         u, v, w = np.moveaxis(d, -1, 0)
         ampl = (
             1
-            + 0.042 * sin(u * 6 + v * 3 + i)
-            + 0.039 * cos(4 * v + 4 * w)
-            + 0.024 * sin(7 * w + 3 * u + i)
+            + 0.054 * sin(u * 6 + v * 3 + i)
+            + 0.045 * cos(4 * v + 4 * w)
+            + 0.028 * sin(7 * w + 3 * u + i)
         )
         return p + (d * (ampl * gain * r)[..., None]) @ basis
 
@@ -239,7 +250,7 @@ def dome(s, p, r, i, wall, cap, pneu, secret, blood, duct, start):
             s.tube(
                 cap,
                 surface(theta, b, gain),
-                r * 0.021,
+                r * 0.021 * (1 + 0.13 * sin(5 * t + l)),
                 "a23942" if sin(a) > 0 else "763b54",
                 6,
             )
