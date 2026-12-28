@@ -598,13 +598,27 @@ function laneFor(ex) {
 
 const moduleCache = new Map();
 
+// Right after a deploy an edge node can serve the new page and still answer 404 for its files, so a miss is retried past the cache.
+async function fetchFresh(url) {
+  for (const wait of [300, 900, 2000, 4000, 0]) {
+    try {
+      const res = await fetch(url, wait === 300 ? undefined : { cache: "reload" });
+      if (res.ok) return res;
+      if (!wait || (res.status < 500 && res.status !== 404 && res.status !== 429)) throw new Error(`blood-dom: ${url} answered ${res.status}`, { cause: "final" });
+    } catch (err) {
+      if (!wait || err.cause === "final") throw err;
+    }
+    await new Promise((r) => setTimeout(r, wait));
+  }
+}
+
 async function loadModule(srcOrBytes) {
   if (typeof srcOrBytes !== "string") {
     return srcOrBytes instanceof WebAssembly.Module ? srcOrBytes : WebAssembly.compile(srcOrBytes);
   }
   if (!moduleCache.has(srcOrBytes)) {
     const p = (async () => {
-      const res = await fetch(srcOrBytes);
+      const res = await fetchFresh(srcOrBytes);
       if (WebAssembly.compileStreaming) {
         try { return await WebAssembly.compileStreaming(res.clone()); } catch {}
       }
