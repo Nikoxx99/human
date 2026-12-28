@@ -4,7 +4,9 @@
 @font-face{font-family:"OpenMono";src:url(/fuentes/openmono-brand-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"OpenMono Cond";src:url(/fuentes/openmono-cond-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Anton";src:url(/fuentes/anton.woff2) format("woff2");font-display:swap}
-:root{--suelo:#0a0a0a;--placa:#11100f;--placa-2:#1b1918;--linea:#2a2827;--rojo:#dc1f3a;--rojo-2:#f23652;--rojo-t:#f4475f;--tinta:#f2f2f2;--tinta-2:#a8a5a2;--tinta-3:#8a8784;--mono:"OpenMono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--cond:"OpenMono Cond",var(--mono);color-scheme:dark;font:400 14px/1.6 var(--mono);color:var(--tinta)}
+@font-face{font-family:"Anton Fallback";src:local("Impact"),local("Arial Narrow"),local("Arial");size-adjust:94.2%;ascent-override:125.3%;descent-override:35%;line-gap-override:0%}
+@font-face{font-family:"OpenMono Fallback";src:local("Courier New"),local("Menlo"),local("DejaVu Sans Mono"),local("Liberation Mono");size-adjust:100%;ascent-override:97%;descent-override:29%;line-gap-override:0%}
+:root{--suelo:#0a0a0a;--placa:#11100f;--placa-2:#1b1918;--linea:#2a2827;--rojo:#dc1f3a;--rojo-2:#f23652;--rojo-t:#f4475f;--tinta:#f2f2f2;--tinta-2:#a8a5a2;--tinta-3:#8a8784;--mono:"OpenMono","OpenMono Fallback","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--cond:"OpenMono Cond",var(--mono);color-scheme:dark;font:400 14px/1.6 var(--mono);color:var(--tinta)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 h1,h2,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
@@ -14,7 +16,7 @@ button{cursor:pointer}a{color:var(--rojo-t);text-decoration:none}a:hover{color:#
 ::selection{background:var(--rojo);color:var(--suelo)}
 .tintas{position:absolute;width:0;height:0}
 .espera{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;color:var(--tinta-2)}
-.espera h1{font:400 clamp(60px,12vw,150px)/1 "Anton",Impact,sans-serif;color:var(--rojo)}
+.espera h1{font:400 clamp(60px,12vw,150px)/1 "Anton","Anton Fallback",Impact,sans-serif;color:var(--rojo)}
 #lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;opacity:0;transition:opacity .9s ease-out}
 #lienzo:active{cursor:grabbing}
 .en-portada #lienzo{pointer-events:none}
@@ -30,7 +32,7 @@ button{cursor:pointer}a{color:var(--rojo-t);text-decoration:none}a:hover{color:#
 .portada{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,7vw,128px)}
 .portada button,.portada a{pointer-events:auto}
 .titular{max-width:min(680px,50vw);display:grid;justify-items:start}
-.titular h1{font:400 clamp(110px,16.5vw,300px)/.86 "Anton",Impact,sans-serif;color:var(--rojo);letter-spacing:.004em;margin:0 0 .19em -.035em;padding-top:.1em;filter:url(#tinta-0);user-select:none;-webkit-user-select:none}
+.titular h1{font:400 clamp(110px,16.5vw,300px)/.86 "Anton","Anton Fallback",Impact,sans-serif;color:var(--rojo);letter-spacing:.004em;margin:0 0 .19em -.035em;padding-top:.1em;filter:url(#tinta-0);user-select:none;-webkit-user-select:none}
 .lema{font-size:clamp(16px,1.18vw,20px);line-height:1.75;color:#fff;max-width:48ch;text-wrap:pretty}
 .nota-t{margin-top:18px;color:var(--tinta-2);max-width:56ch}
 .arranque{display:flex;align-items:center;gap:26px;margin-top:34px;min-height:52px}
@@ -59,7 +61,7 @@ button{cursor:pointer}a{color:var(--rojo-t);text-decoration:none}a:hover{color:#
 .en-armado .ui{opacity:0}.en-armado .ui *{pointer-events:none!important}
 .barra{position:absolute;top:0;left:0;right:0;height:68px;padding:0 24px;display:flex;align-items:center}
 .barra>*{pointer-events:auto}
-.marca{font:400 34px/1 "Anton",Impact,sans-serif;color:var(--rojo);letter-spacing:.01em}.marca:hover{color:var(--rojo-2)}
+.marca{font:400 34px/1 "Anton","Anton Fallback",Impact,sans-serif;color:var(--rojo);letter-spacing:.01em}.marca:hover{color:var(--rojo-2)}
 .volver{display:flex;align-items:center;gap:10px;height:40px;font-weight:500}.volver .ic{color:var(--rojo-t)}.volver:hover{color:var(--rojo-t)}
 .busca{position:absolute;left:50%;top:15px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:min(420px,36vw);height:40px;padding:0 12px 0 14px;background:var(--placa)}
 .busca .ic{width:16px;height:16px;color:var(--tinta-3)}
