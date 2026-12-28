@@ -1,0 +1,113 @@
+"""Convierte la piel densa en piezas por región y crea la prenda, los ojos y las uñas."""
+import pickle, re, time, numpy as np
+from scipy.spatial import cKDTree
+import piel as K, malla as G, seleccion as S
+Z = dict(np.load(S.D + 'piel_densa.npz')); nom = [str(x) for x in Z['nom']]
+R = pickle.load(open(S.D + 'geom.pkl', 'rb')); N = {r['name']: r for r in R}; P = []
+v, f, n, reg = Z['v'], Z['f'], Z['n'], Z['reg']
+
+
+def pieza(name, tej, v, n, q, ten, f0, f1, t=None, espejo=True, capa='piel'):
+    f0, o, r = G.ordenar(len(v), f0); f1 = r[f1]; f1 = f1[(f1 >= 0).all(1)]
+    if len(f1) == 0: f1 = f0
+    base = re.sub(r'\.l$', '', name)
+    g = lambda x: np.nan_to_num(x[o]).astype('f4')
+    P.append(dict(name=name, base=base, lado='l' if name.endswith('.l') else '', espejo=espejo, tej=tej, capa=capa, v=g(v), n=g(n), t=g(t if t is not None else np.cross(n, [0, 0, 1.]) + [1e-6, 0, 0]),
+                  q=g(q), ten=g(ten), f0=f0.astype('u4'), f1=f1.astype('u4'), src=len(f0)))
+
+
+# prenda: pantalón corto ajustado sobre la malla base
+bv, bf, br = Z['base_v'], Z['base_f'], Z['base_r'] % len(nom)
+def en_prenda(p, m=0.): return (p[:, 2] < .955 - m) & (p[:, 2] > .762 + m) & (np.abs(p[:, 0]) < .205)
+uro = np.zeros(len(bv), bool); uro[np.unique(bf[np.isin(br, [i for i, x in enumerate(nom) if re.search('Urogenital|Anal', x)])])] = True
+e_ = np.concatenate([bf[:, [0, 1]], bf[:, [1, 2]], bf[:, [2, 0]]]); e_ = np.concatenate([e_, e_[:, ::-1]])
+from scipy.sparse import coo_matrix, diags
+from scipy.sparse.linalg import splu
+B = coo_matrix((np.ones(len(e_)), (e_[:, 0], e_[:, 1])), shape=(len(bv),) * 2).tocsr(); B.data[:] = 1; uro = (B @ uro.astype(float)) > 0
+LL = diags(np.ones(len(bv))) - diags(1 / np.maximum(np.asarray(B.sum(1)).ravel(), 1)) @ B; L2 = (LL.T @ LL).tocsr(); tv = bv.copy()
+tv[uro] = splu(L2[uro][:, uro].tocsc()).solve(-(L2[uro][:, ~uro] @ bv[~uro]))
+# volumen del tronco con la tela por encima: distancia con signo, suavizada para que la tela salte los huecos
+import open3d as o3d
+from scipy.ndimage import gaussian_filter
+from skimage.measure import marching_cubes
+HX, HZ, h = .205, (.735, .985), .0035
+gx, gy, gz = np.arange(-HX, HX, h), np.arange(-.17, .17, h), np.arange(HZ[0], HZ[1], h)
+X = np.stack(np.meshgrid(gx, gy, gz, indexing='ij'), -1)
+brazo = np.isin(br, [i for i, x in enumerate(nom) if re.search(r'hand|Palm|wrist|forearm|elbow|arm|Radial|digits of hand', x)])
+es_ = o3d.t.geometry.RaycastingScene(); es_.add_triangles(o3d.core.Tensor(tv.astype('f4')), o3d.core.Tensor(bf[~brazo].astype('u4')))
+sd = es_.compute_signed_distance(o3d.core.Tensor(X.astype('f4')), nsamples=5).numpy()
+frente = np.linalg.norm((X - [0, -.062, .848]) / [1., .9, 1.15], axis=-1) - .036
+sm = lambda a, b, k: -np.log(np.exp(-a / k) + np.exp(-b / k)) * k
+sd = np.minimum(gaussian_filter(sm(sd, frente, .012), 2.6), gaussian_filter(sd, .8)); sd = gaussian_filter(sd, 1.1)
+grueso = .0026 + .0008 * ((gz > .925) | (gz < .786))
+cv, cf, _, _ = marching_cubes(sd - grueso, 0, spacing=(h,) * 3); cv = cv + [gx[0], gy[0], gz[0]]; cf = cf.astype(np.int64)
+if G.volumen(cv, cf) < 0: cf = cf[:, ::-1]
+cv = K.relajar(cv, cf, np.ones(len(cv)), 10, .39)
+def recorte(v, f, val, mayor):
+    """Corta la malla por un plano horizontal, partiendo los triángulos que lo cruzan."""
+    d = (v[:, 2] - val) * (1 if mayor else -1); d[np.abs(d) < 1e-6] = 1e-6; s = d[f] > 0; k = s.sum(1); F = [f[k == 3]]; V = [v]; n = len(v); cache = {}
+    def corte(a, b):
+        nonlocal n
+        q = (min(a, b), max(a, b))
+        if q not in cache: t = d[a] / (d[a] - d[b]); V.append((v[a] + (v[b] - v[a]) * t)[None]); cache[q] = n; n += 1
+        return cache[q]
+    N = []
+    for c in np.where((k == 1) | (k == 2))[0]:
+        i = int(np.where(s[c] == (k[c] == 1))[0][0]); a, b, e = (int(f[c, (i + x) % 3]) for x in range(3)); ab, ae = corte(a, b), corte(a, e)
+        N += [[a, ab, ae]] if k[c] == 1 else [[ab, b, e], [ab, e, ae]]
+    return np.concatenate(V), np.concatenate(F + [np.array(N)])
+cv, cf = recorte(cv, cf, .945, False); cv, cf = recorte(cv, cf, .772, True); cv, cf = G.compactar(cv, cf)
+nc, lab = G.islas(len(cv), cf); cf = cf[lab[cf[:, 0]] == np.argmax(np.bincount(lab))]; cv, cf = G.compactar(cv, cf)
+# dobladillo: grosor hacia adentro
+E = K.dirigidas(cf, set(np.unique(K.bordes(cf)).tolist())); nn = G.normales(cv, cf); b = np.array(E); u = np.unique(b); r = np.full(len(cv), -1); r[u] = np.arange(len(u)) + len(cv)
+cf = np.concatenate([cf, np.stack([b[:, 1], b[:, 0], r[b[:, 0]]], 1), np.stack([b[:, 1], r[b[:, 0]], r[b[:, 1]]], 1)]); cv = np.concatenate([cv, cv[u] - nn[u] * .003])
+nn = np.concatenate([nn, nn[u]]); f0 = G.simplificar(cv, cf, .0001, nn, [.0006] * 3); f1 = G.simplificar(cv, f0, .0009, nn, [.0012] * 3)
+pieza('Prenda', 'tela', cv, nn, cv * 0, np.clip((cv[:, 2] - .92) * 200, 0, 1) + 0., f0, f1, espejo=False)
+print('prenda', len(f0), len(f1))
+
+# piel por regiones; se quita lo que tapa la prenda
+urof = np.isin(reg, [i for i, x in enumerate(nom) if re.search('Urogenital|Anal', x)])
+oculto = (en_prenda(v, .012)[f].all(1) & (np.abs(v[f][:, :, 0]).max(1) < .19)) | urof
+f, reg = f[~oculto], reg[~oculto]
+at = np.concatenate([n, np.stack([Z['vena'], Z['rosa'], Z['pl'], Z['ten']], 1)], 1)
+lock = np.zeros(len(v), np.uint8); lock[(v[:, 0] == 0)] = 1
+fr = v[:, 2]; t = time.time()
+f0 = G.simplificar(v, f, .00009, at, [.00045] * 3 + [.0002] * 2 + [.0003] * 2, bloqueo=lock)
+f1 = G.simplificar(v, f0, .0008, at, [.0012] * 3 + [.0002] * 4)
+print('piel', len(f), len(f0), len(f1), round(time.time() - t, 1))
+# región de cada cara: la de la cara densa que contiene su centro
+sc = o3d.t.geometry.RaycastingScene(); sc.add_triangles(o3d.core.Tensor(v.astype('f4')), o3d.core.Tensor(f.astype('u4')))
+de = lambda F: reg[sc.compute_closest_points(o3d.core.Tensor(v[F].mean(1).astype('f4')))['primitive_ids'].numpy().astype(np.int64)]
+r0, r1 = de(f0), de(f1); q = np.clip(np.stack([Z['vena'], Z['rosa'], Z['pl']], 1), 0, 1)
+for i, x in enumerate(nom):
+    a, b_ = f0[r0 == i], f1[r1 == i]
+    if len(a): pieza(x + '.l', 'piel', v, n, q, Z['ten'], a, b_)
+
+# ojos: esfera con córnea, mirada al frente; q guarda la posición local
+es, ir = N['Sclera.l']['v'], N['Iris.l']['v']; M = np.c_[2 * es, np.ones(len(es))]; s = np.linalg.lstsq(M, (es ** 2).sum(1), rcond=None)[0]; c = s[:3]; rad = float(np.sqrt(s[3] + (c ** 2).sum()))
+bo = Z['ojo']; print('ojo', c.round(4), 'radio', round(rad, 4), 'iris', ir.mean(0).round(4), 'párpado', bo.min(0).round(4), bo.max(0).round(4))
+a, b_ = np.meshgrid(np.linspace(0, np.pi, 40), np.linspace(0, 2 * np.pi, 65)); L = np.stack([np.sin(a) * np.cos(b_), np.sin(a) * np.sin(b_), np.cos(a)], -1).reshape(-1, 3)
+corn = np.maximum(L[:, 2] - .855, 0); Lp = L * (1 + .42 * corn * (L[:, 2] > .855))[:, None]
+i = np.arange(64 * 39).reshape(64, 39); i = (np.arange(64)[:, None] * 40 + np.arange(39)[None]).reshape(-1)
+F = np.concatenate([np.stack([i, i + 1, i + 41], 1), np.stack([i, i + 41, i + 40], 1)])
+fw = np.array([0, -1., 0]); ex = np.array([1., 0, 0]); up = np.array([0, 0, 1.]); w = c + rad * (Lp[:, :1] * ex + Lp[:, 1:2] * up + Lp[:, 2:] * fw)
+w, F, _ = G.soldar(w, F); lo = (w - c) / rad; Q = np.stack([lo @ ex, lo @ up, lo @ fw], 1) * .4 + .5
+if G.volumen(w, F) < 0: F = F[:, ::-1]
+pieza('Eyeball.l', 'esclera', w, G.normales(w, F), Q, np.zeros(len(w)), F, F, capa='organos')
+
+# uñas
+from scipy.spatial import cKDTree
+arbol = cKDTree(v)
+V, Fz, Mz, J = S.cargar()
+for o in J:
+    if re.match(r'(Nail plate|Perionyx).*\.l$', o['name']):
+        a, b_, _ = G.soldar(V[o['v0']:o['v0'] + o['vn']], Fz[o['f0']:o['f0'] + o['fn']])
+        if 'Perionyx' in o['name']: continue
+        a, b_ = G.loop(a, b_); nn = G.normales(a, b_); f0 = G.simplificar(a, b_, .00004, nn, [.0002] * 3)
+        nc, lab = G.islas(len(a), b_); q = np.zeros((len(a), 3)); 
+        for k in range(nc):
+            m = lab == k; dd, jj = arbol.query(a[m]); giro = np.sign((nn[m] * n[jj]).sum()); nn[m] *= giro; alt = ((a[m] - v[jj]) * n[jj]).sum(1); a[m] += nn[m] * np.maximum(.00035, .0008 - np.clip(alt, -.0012, 1))[:, None]  # la lámina mira hacia afuera y sobresale del lecho
+            if giro < 0: gira = m[b_].all(1); b_[gira] = b_[gira][:, ::-1]; gira = m[f0].all(1); f0[gira] = f0[gira][:, ::-1]
+            y = a[m] - a[m].mean(0); U = np.linalg.svd(y.T @ y)[0][:, 0]; U *= -np.sign(U[2]) if 'foot' not in o['name'] else -np.sign(U[1]); s = y @ U; q[m, 0] = (s - s.min()) / np.ptp(s)
+        pieza(o['name'], 'una', a, nn, q, np.zeros(len(a)), f0, f0)
+pickle.dump(P, open(S.D + 'piel.pkl', 'wb')); print(len(P), 'piezas', sum(len(p['f0']) for p in P), sum(len(p['v']) for p in P))

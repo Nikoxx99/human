@@ -1,0 +1,3443 @@
+{
+"Patella": {
+"en": "Patella",
+"t": {
+"d": "The kneecap lies within the quadriceps tendon. It glides over the femur and increases the muscle's leverage as the knee straightens."
+}
+},
+"Pisiform bone": {
+"en": "Pisiform",
+"t": {
+"d": "This small, round bone lies in the flexor carpi ulnaris tendon. You can feel it at the base of the palm on the little finger side."
+}
+},
+"Proximal phalanx of fifth finger of foot": {
+"en": "Proximal phalanx of the fifth toe",
+"t": {
+"d": "It links the metatarsal head to the middle phalanx of the fifth toe. Its base helps support the forefoot and pivots on the metatarsal head as the heel lifts."
+}
+},
+"Proximal phalanx of fifth finger of hand": {
+"en": "Proximal phalanx of the little finger",
+"t": {
+"d": "It links the metacarpal head to the middle phalanx of the little finger. Its base forms part of the knuckle and lets the digit bend to fit the shape of an object."
+}
+},
+"Proximal phalanx of first finger of foot": {
+"en": "Proximal phalanx of the great toe",
+"t": {
+"d": "It links the metatarsal head to the distal phalanx of the great toe. Its base helps support the forefoot and pivots on the metatarsal head as the heel lifts."
+}
+},
+"Proximal phalanx of first finger of hand": {
+"en": "Proximal phalanx of the thumb",
+"t": {
+"d": "It links the metacarpal head to the distal phalanx of the thumb. Its base forms part of the knuckle and lets the digit bend to fit the shape of an object."
+}
+},
+"Proximal phalanx of fourth finger of foot": {
+"en": "Proximal phalanx of the fourth toe",
+"t": {
+"d": "It links the metatarsal head to the middle phalanx of the fourth toe. Its base helps support the forefoot and pivots on the metatarsal head as the heel lifts."
+}
+},
+"Proximal phalanx of fourth finger of hand": {
+"en": "Proximal phalanx of the ring finger",
+"t": {
+"d": "It links the metacarpal head to the middle phalanx of the ring finger. Its base forms part of the knuckle and lets the digit bend to fit the shape of an object."
+}
+},
+"Proximal phalanx of second finger of foot": {
+"en": "Proximal phalanx of the second toe",
+"t": {
+"d": "It links the metatarsal head to the middle phalanx of the second toe. Its base helps support the forefoot and pivots on the metatarsal head as the heel lifts."
+}
+},
+"Proximal phalanx of second finger of hand": {
+"en": "Proximal phalanx of the index finger",
+"t": {
+"d": "It links the metacarpal head to the middle phalanx of the index finger. Its base forms part of the knuckle and lets the digit bend to fit the shape of an object."
+}
+},
+"Proximal phalanx of third finger of foot": {
+"en": "Proximal phalanx of the third toe",
+"t": {
+"d": "It links the metatarsal head to the middle phalanx of the third toe. Its base helps support the forefoot and pivots on the metatarsal head as the heel lifts."
+}
+},
+"Proximal phalanx of third finger of hand": {
+"en": "Proximal phalanx of the middle finger",
+"t": {
+"d": "It links the metacarpal head to the middle phalanx of the middle finger. Its base forms part of the knuckle and lets the digit bend to fit the shape of an object."
+}
+},
+"Radius": {
+"en": "Radius",
+"t": {
+"d": "This forearm bone lies on the thumb side. It crosses in front of the ulna, carrying the hand with it as the palm turns down."
+}
+},
+"Sacrum": {
+"en": "Sacrum",
+"t": {
+"d": "Five fused vertebrae form this wedge between the hip bones. It transfers trunk weight to the pelvis, and sacral nerves pass through paired openings."
+}
+},
+"Scaphoid bone": {
+"en": "Scaphoid",
+"t": {
+"d": "It lies on the thumb side of the proximal carpal row. It articulates with the radius and links the two rows of wrist bones as the hand moves."
+}
+},
+"Scapula": {
+"en": "Scapula",
+"t": {
+"d": "This flat bone glides over the ribs. Its glenoid cavity holds the head of the humerus, and its spine extends to the shoulder as the acromion."
+}
+},
+"Second metacarpal bone": {
+"en": "Second metacarpal",
+"t": {
+"d": "In the palm, its base meets the trapezoid and its head supports the proximal phalanx of the index finger. Its firm base steadies the hand during a pinch."
+}
+},
+"Second metatarsal bone": {
+"en": "Second metatarsal",
+"t": {
+"d": "In the sole, its base meets all three cuneiforms and its head supports the proximal phalanx of the second toe. Its wedged base stabilizes the junction of the tarsus and forefoot."
+}
+},
+"Second rib": {
+"en": "Second rib",
+"t": {
+"d": "The second rib meets T2 at the back and moves with the chest during breathing. Its cartilage reaches the sternal angle, a landmark for counting ribs."
+}
+},
+"Sesamoid bones of foot": {
+"en": "Sesamoid bones of the foot",
+"t": {
+"d": "They lie in tendons under the first metatarsal head. They spread pressure at push-off and form a groove between them for the flexor hallucis longus tendon."
+}
+},
+"Seventh rib": {
+"en": "Seventh rib",
+"t": {
+"d": "The seventh rib meets T7 at the back and moves with the chest during breathing. It is usually the last rib to attach directly to the sternum via its own cartilage."
+}
+},
+"Sixth rib": {
+"en": "Sixth rib",
+"t": {
+"d": "The sixth rib meets T6 at the back and moves with the chest during breathing. Its cartilage attaches to the sternum and gives the front of the chest wall flexibility."
+}
+},
+"Sphenoid bone": {
+"en": "Sphenoid",
+"t": {
+"d": "It spans the center of the skull base and forms part of both orbits. A hollow in its body, the sella turcica, houses the pituitary gland."
+}
+},
+"Stapes": {
+"en": "Stapes",
+"t": {
+"d": "The smallest bone in the body has a base that fits into the oval window. It transmits vibrations from the incus to inner ear fluid."
+}
+},
+"Talus": {
+"en": "Talus",
+"t": {
+"d": "It distributes weight from the tibia to the calcaneus and navicular. Its upper part fits between the two malleoli at the ankle."
+}
+},
+"Temporal bone": {
+"en": "Temporal bone",
+"t": {
+"d": "It forms part of the base and side of the skull. It houses the middle and inner ear and provides a surface for the mandibular condyle to move on."
+}
+},
+"Tenth rib": {
+"en": "Tenth rib",
+"t": {
+"d": "The tenth rib meets T10 at the back and moves with the chest during breathing. Its cartilage usually joins the costal margin but sometimes ends freely."
+}
+},
+"Third metacarpal bone": {
+"en": "Third metacarpal",
+"t": {
+"d": "In the palm, its base meets the capitate and its head supports the proximal phalanx of the middle finger. Its central shaft steadies the closed fist."
+}
+},
+"Third metatarsal bone": {
+"en": "Third metatarsal",
+"t": {
+"d": "In the sole, its base meets the lateral cuneiform and its head supports the proximal phalanx of the third toe. It helps transfer weight to the center of the forefoot."
+}
+},
+"Third rib": {
+"en": "Third rib",
+"t": {
+"d": "The third rib meets T3 at the back and moves with the chest during breathing. Its cartilage attaches to the sternum and gives the front of the chest wall flexibility."
+}
+},
+"Tibia": {
+"en": "Tibia",
+"t": {
+"d": "It bears most of the weight in the leg. You can feel its front edge under the skin, and its lower end forms the medial malleolus."
+}
+},
+"Trapezium bone": {
+"en": "Trapezium",
+"t": {
+"d": "It lies beneath the base of the thumb. Its saddle-shaped surface lets the first metacarpal rotate as the thumb moves to meet the fingers."
+}
+},
+"Trapezoid bone": {
+"en": "Trapezoid",
+"t": {
+"d": "It fits between the trapezium and capitate. It meets the second metacarpal and steadies the base of the index finger during a pinch."
+}
+},
+"Triquetrum bone": {
+"en": "Triquetrum",
+"t": {
+"d": "It lies on the ulnar side of the proximal carpal row. Its palmar surface has a facet for the pisiform, and its lateral side meets the lunate."
+}
+},
+"Twelfth rib": {
+"en": "Twelfth rib",
+"t": {
+"d": "This short, floating rib meets T12 at the back and moves with the chest during breathing. It supports the quadratus lumborum and anchors the diaphragm."
+}
+},
+"Ulna": {
+"en": "Ulna",
+"t": {
+"d": "Its olecranon forms the tip of the elbow. Its notch wraps around the humeral trochlea and guides elbow flexion and extension."
+}
+},
+"Vertebra C3": {
+"en": "C3 vertebra",
+"t": {
+"d": "The arch of C3 surrounds the spinal cord in the neck, and each transverse process has an opening. It is the first vertebra with a disc both above and below it."
+}
+},
+"Vertebra C4": {
+"en": "C4 vertebra",
+"t": {
+"d": "The arch of C4 surrounds the spinal cord in the neck, and each transverse process has an opening. Its sloping facets couple rotation with side bending."
+}
+},
+"Vertebra C5": {
+"en": "C5 vertebra",
+"t": {
+"d": "The arch of C5 surrounds the spinal cord in the neck, and each transverse process has an opening. Its sloping facets couple rotation with side bending."
+}
+},
+"Vertebra C6": {
+"en": "C6 vertebra",
+"t": {
+"d": "The arch of C6 surrounds the spinal cord in the neck, and each transverse process has an opening. The vertebral artery usually enters the series of transverse foramina here."
+}
+},
+"Vertebra C7": {
+"en": "C7 vertebra",
+"t": {
+"d": "The C7 arch surrounds the spinal cord in the neck. Each transverse process has an opening, and the spine often protrudes at the neck base."
+}
+},
+"Vertebra L1": {
+"en": "L1 vertebra",
+"t": {
+"d": "The broad body of L1 bears weight in the lower back, and its joints allow flexion while limiting rotation. This first lumbar vertebra lies just below the last pair of ribs."
+}
+},
+"Vertebra L2": {
+"en": "L2 vertebra",
+"t": {
+"d": "The broad body of L2 bears weight in the lower back, and its joints allow flexion while limiting rotation. The spinal canal usually contains the roots of the cauda equina at this level."
+}
+},
+"Vertebra L3": {
+"en": "L3 vertebra",
+"t": {
+"d": "The broad body of L3 bears weight in the lower back, and its joints allow flexion while limiting rotation. Its transverse processes anchor psoas major and quadratus lumborum."
+}
+},
+"Vertebra L4": {
+"en": "L4 vertebra",
+"t": {
+"d": "The broad body of L4 bears weight in the lower back, and its joints allow flexion while limiting rotation. Its spinous process usually lies near the line between the iliac crests."
+}
+},
+"Vertebra L5": {
+"en": "L5 vertebra",
+"t": {
+"d": "The broad body of L5 bears weight in the lower back, and its joints allow flexion while limiting rotation. It rests on the sloping base of the sacrum."
+}
+},
+"Vertebra T1": {
+"en": "T1 vertebra",
+"t": {
+"d": "T1 articulates with the first rib and forms part of the back wall of the chest. It has a full facet for the first rib and a partial facet for the second."
+}
+},
+"Vertebra T10": {
+"en": "T10 vertebra",
+"t": {
+"d": "T10 articulates with the tenth rib and forms part of the back wall of the chest. Its joints guide rotation, and its bony arch protects the spinal cord."
+}
+},
+"Vertebra T11": {
+"en": "T11 vertebra",
+"t": {
+"d": "T11 articulates with the eleventh rib and forms part of the back wall of the chest. Its transverse process lacks a facet for the floating rib."
+}
+},
+"Vertebra T12": {
+"en": "T12 vertebra",
+"t": {
+"d": "T12 articulates with the twelfth rib and forms part of the back wall of the chest. Its lower joints face the same way as those of the lumbar spine."
+}
+},
+"Vertebra T2": {
+"en": "T2 vertebra",
+"t": {
+"d": "T2 articulates with the second rib and forms part of the back wall of the chest. Its joints guide rotation, and its bony arch protects the spinal cord."
+}
+},
+"Vertebra T3": {
+"en": "T3 vertebra",
+"t": {
+"d": "T3 articulates with the third rib and forms part of the back wall of the chest. Its joints guide rotation, and its bony arch protects the spinal cord."
+}
+},
+"Vertebra T4": {
+"en": "T4 vertebra",
+"t": {
+"d": "T4 articulates with the fourth rib and forms part of the back wall of the chest. Its joints guide rotation, and its bony arch protects the spinal cord."
+}
+},
+"Vertebra T5": {
+"en": "T5 vertebra",
+"t": {
+"d": "T5 articulates with the fifth rib and forms part of the back wall of the chest. Its joints guide rotation, and its bony arch protects the spinal cord."
+}
+},
+"Vertebra T6": {
+"en": "T6 vertebra",
+"t": {
+"d": "T6 articulates with the sixth rib and forms part of the back wall of the chest. Its joints guide rotation, and its bony arch protects the spinal cord."
+}
+},
+"Vertebra T7": {
+"en": "T7 vertebra",
+"t": {
+"d": "T7 articulates with the seventh rib and forms part of the back wall of the chest. Its joints guide rotation, and its bony arch protects the spinal cord."
+}
+},
+"Vertebra T8": {
+"en": "T8 vertebra",
+"t": {
+"d": "T8 articulates with the eighth rib and forms part of the back wall of the chest. Its joints guide rotation, and its bony arch protects the spinal cord."
+}
+},
+"Vertebra T9": {
+"en": "T9 vertebra",
+"t": {
+"d": "T9 articulates with the ninth rib and forms part of the back wall of the chest. Its joints guide rotation, and its bony arch protects the spinal cord."
+}
+},
+"Vomer": {
+"en": "Vomer",
+"t": {
+"d": "This thin midline plate forms the lower back part of the nasal septum. Its free edge separates the two openings at the back of the nose."
+}
+},
+"Xiphoid process": {
+"en": "Xiphoid process",
+"t": {
+"d": "This small projection at the lower end of the sternum varies in shape and may retain cartilage for years. It anchors fibers of the diaphragm and rectus abdominis."
+}
+},
+"Zygomatic bone": {
+"en": "Zygomatic bone",
+"t": {
+"d": "It forms the cheek prominence and part of the outer orbital rim. Its posterior process joins the temporal bone to complete the arch over the masseter."
+}
+},
+"Acromioclavicular ligament": {
+"en": "Acromioclavicular ligament",
+"t": {
+"d": "It reinforces the joint between the clavicle and acromion at the top of the shoulder. It limits how far the bones slide as the scapula moves."
+}
+},
+"Annular ligament of radius": {
+"en": "Annular ligament of the radius",
+"t": {
+"d": "It encircles the radial head and attaches to the ulna at both ends. It holds the radius in place while letting it rotate as the palm turns."
+}
+},
+"Anterior cruciate ligament": {
+"en": "Anterior cruciate ligament",
+"t": {
+"d": "It crosses the center of the knee from the tibia to the lateral femoral condyle. It limits forward motion of the tibia and helps control rotation."
+}
+},
+"Anterior ligament of fibular head": {
+"en": "Anterior ligament of the head of the fibula"
+},
+"Anterior longitudinal ligament": {
+"en": "Anterior longitudinal ligament",
+"t": {
+"d": "It runs along the front of the vertebral bodies and attaches to the discs. It tightens as the trunk arches backward, limiting excess extension."
+}
+},
+"Anterior meniscotibial ligament (Lateral meniscus)": {
+"en": "Anterior meniscotibial ligament of the lateral meniscus"
+},
+"Anterior meniscotibial ligament (Medial meniscus)": {
+"en": "Anterior meniscotibial ligament of the medial meniscus"
+},
+"Anterior sacro-iliac ligament": {
+"en": "Anterior sacroiliac ligament",
+"t": {
+"d": "It links the front of the sacrum to the ilium and reinforces the sacroiliac capsule. It helps align the pelvis as weight shifts to the legs."
+}
+},
+"Anterior sternoclavicular ligament": {
+"en": "Anterior sternoclavicular ligament"
+},
+"Anterior talocalcaneal ligament": {
+"en": "Anterior talocalcaneal ligament"
+},
+"Anterior talofibular ligament": {
+"en": "Anterior talofibular ligament",
+"t": {
+"d": "It links the lateral malleolus to the front of the talus. It tightens as the foot points down and limits talar advance relative to the leg."
+}
+},
+"Anterior tibiofibular ligament": {
+"en": "Anterior tibiofibular ligament",
+"t": {
+"d": "It links the tibia and fibula at the front of the ankle. It helps hold the malleoli together as the wide part of the talus fits between them in dorsiflexion."
+}
+},
+"Arcuate popliteal ligament": {
+"en": "Arcuate popliteal ligament"
+},
+"Calcaneocuboid ligament": {
+"en": "Calcaneocuboid ligament"
+},
+"Calcaneofibular ligament": {
+"en": "Calcaneofibular ligament",
+"t": {
+"d": "It runs down from the lateral malleolus to the calcaneus across two joints. It limits inward tilting of the sole, especially with the foot in neutral."
+}
+},
+"Calcaneonavicular ligament": {
+"en": "Calcaneonavicular ligament"
+},
+"Capitohamate interosseous ligament": {
+"en": "Interosseous capitohamate ligament"
+},
+"Collateral interphalangeal ligaments of foot": {
+"en": "Collateral ligaments of the interphalangeal joints of the foot"
+},
+"Collateral interphalangeal ligaments of hand": {
+"en": "Collateral ligaments of the interphalangeal joints of the hand"
+},
+"Collateral metacarpophalangeal ligaments": {
+"en": "Collateral ligaments of the metacarpophalangeal joints"
+},
+"Collateral metatarsophalangeal ligaments": {
+"en": "Collateral ligaments of the metatarsophalangeal joints"
+},
+"Conoid ligament": {
+"en": "Conoid ligament",
+"t": {
+"d": "This medial part of the coracoclavicular ligament rises from the base of the coracoid process to the clavicle. It helps suspend the scapula."
+}
+},
+"Coraco-acromial ligament": {
+"en": "Coracoacromial ligament",
+"t": {
+"d": "It spans the coracoid process and acromion. It forms a roof over the humeral head and supraspinatus tendon and limits upward movement of the head."
+}
+},
+"Coracohumeral ligament": {
+"en": "Coracohumeral ligament",
+"t": {
+"d": "It runs from the coracoid process to the humeral tubercles. It reinforces the top of the shoulder capsule and helps support the arm at rest."
+}
+},
+"Costoclavicular ligament": {
+"en": "Costoclavicular ligament",
+"t": {
+"d": "It links the first rib and its cartilage to the underside of the clavicle. It limits how far the clavicle rises as the shoulder lifts."
+}
+},
+"Costotransverse ligament": {
+"en": "Costotransverse ligament"
+},
+"Cricopharyngeal ligament": {
+"en": "Cricopharyngeal ligament",
+"t": {
+"d": "This fibrous band descends from near the corniculate cartilages to the back of the cricoid cartilage. Its fibers continue beneath the pharyngeal mucosa."
+}
+},
+"Cuneocuboid interosseous ligament": {
+"en": "Interosseous cuneocuboid ligament"
+},
+"Cuneometatarsal interosseous ligaments": {
+"en": "Interosseous cuneometatarsal ligaments"
+},
+"Deep part of tibial collateral ligament": {
+"en": "Deep part of the tibial collateral ligament",
+"t": {
+"d": "Its deep fibers attach to the capsule and medial meniscus. They link the femur and tibia at the inner knee and help control rotation."
+}
+},
+"Deep transverse metacarpal ligament": {
+"en": "Deep transverse metacarpal ligament"
+},
+"Deep transverse metatarsal ligament": {
+"en": "Deep transverse metatarsal ligament"
+},
+"Descending part of iliofemoral ligament": {
+"en": "Descending part of the iliofemoral ligament",
+"t": {
+"d": "It runs from the ilium to the lower intertrochanteric line. It tightens as the hip extends and helps support the trunk during standing."
+}
+},
+"Dorsal calcaneocuboid ligament": {
+"en": "Dorsal calcaneocuboid ligament"
+},
+"Dorsal carpometacarpal ligaments": {
+"en": "Dorsal carpometacarpal ligaments"
+},
+"Dorsal cuboideonavicular ligament": {
+"en": "Dorsal cuboideonavicular ligament"
+},
+"Dorsal cuneocuboid ligament": {
+"en": "Dorsal cuneocuboid ligament"
+},
+"Dorsal cuneonavicular ligaments": {
+"en": "Dorsal cuneonavicular ligaments"
+},
+"Dorsal intercarpal ligaments": {
+"en": "Dorsal intercarpal ligaments"
+},
+"Dorsal intercuneiform ligaments": {
+"en": "Dorsal intercuneiform ligaments"
+},
+"Dorsal metacarpal ligaments": {
+"en": "Dorsal metacarpal ligaments"
+},
+"Dorsal metatarsal ligaments": {
+"en": "Dorsal metatarsal ligaments"
+},
+"Dorsal radio-ulnar ligament": {
+"en": "Dorsal radioulnar ligament",
+"t": {
+"d": "It reinforces the back of the joint between the radius and ulna near the wrist. With the palmar band, it keeps the bones aligned as the forearm turns."
+}
+},
+"Dorsal radiocarpal ligament": {
+"en": "Dorsal radiocarpal ligament"
+},
+"Dorsal scaphotriquetral ligament": {
+"en": "Dorsal scaphotriquetral ligament"
+},
+"Dorsal tarsometatarsal ligaments": {
+"en": "Dorsal tarsometatarsal ligaments"
+},
+"Dorsal ulnocarpal ligament": {
+"en": "Dorsal ulnocarpal ligament"
+},
+"External intercostal membrane": {
+"en": "External intercostal membrane"
+},
+"Fibular collateral ligament": {
+"en": "Fibular collateral ligament",
+"t": {
+"d": "This cord runs from the femur to the fibular head, separate from the lateral meniscus. It limits widening of the outer knee joint."
+}
+},
+"Frenula capsulae": {
+"en": "Frenula of the hip joint capsule"
+},
+"Iliolumbar ligament": {
+"en": "Iliolumbar ligament",
+"t": {
+"d": "It links the last lumbar vertebra to the iliac crest. Its fibers limit side bending and help stabilize the junction of the spine and pelvis."
+}
+},
+"Inferior glenohumeral ligament": {
+"en": "Inferior glenohumeral ligament",
+"t": {
+"d": "It forms a sling at the bottom of the shoulder capsule. It supports the humeral head and limits its movement as the arm lifts out to the side."
+}
+},
+"Inferior pubic ligament": {
+"en": "Inferior pubic ligament"
+},
+"Inferior transverse scapular ligament": {
+"en": "Inferior transverse scapular ligament"
+},
+"Inguinal ligament": {
+"en": "Inguinal ligament",
+"t": {
+"d": "It runs from the anterior superior iliac spine to the pubic tubercle. This folded lower edge of the external oblique passes over the femoral nerve and vessels."
+}
+},
+"Interclavicular ligament": {
+"en": "Interclavicular ligament"
+},
+"Intercornual ligament": {
+"en": "Intercornual ligament"
+},
+"Intercuneiform interosseous ligaments": {
+"en": "Interosseous intercuneiform ligaments"
+},
+"Internal intercostal membrane": {
+"en": "Internal intercostal membrane"
+},
+"Interosseous membrane of forearm": {
+"en": "Interosseous membrane of the forearm",
+"t": {
+"d": "This fibrous sheet links the facing edges of the radius and ulna. It transfers some load from the hand to the ulna and anchors deep muscles."
+}
+},
+"Interosseous membrane of leg": {
+"en": "Interosseous membrane of the leg",
+"t": {
+"d": "It links the tibial and fibular shafts and separates muscle groups in the leg. The anterior tibial vessels pass through an upper opening."
+}
+},
+"Interosseous metacarpal ligaments": {
+"en": "Interosseous metacarpal ligaments"
+},
+"Interosseous sacro-iliac ligament": {
+"en": "Interosseous sacroiliac ligament",
+"t": {
+"d": "Short, tough fibers link the rough surfaces of the sacrum and ilium behind the joint. They resist separation of the two bones."
+}
+},
+"Intersesamoid ligament": {
+"en": "Intersesamoid ligament"
+},
+"Interspinous ligaments": {
+"en": "Interspinous ligaments",
+"t": {
+"d": "They fill the gaps between adjacent spinous processes. They tighten as the trunk bends forward and limit separation of the processes."
+}
+},
+"Intertransverse ligaments": {
+"en": "Intertransverse ligaments"
+},
+"Intra-articular ligament of head of rib": {
+"en": "Intra-articular ligament of the head of the rib"
+},
+"Ischiofemoral ligament": {
+"en": "Ischiofemoral ligament",
+"t": {
+"d": "It reinforces the back of the hip capsule. Its fibers run from the ischium and wind around the femoral neck as the thigh extends and rotates inward."
+}
+},
+"Lateral talocalcaneal ligament": {
+"en": "Lateral talocalcaneal ligament"
+},
+"Lateral temporomandibular ligament": {
+"en": "Lateral temporomandibular ligament",
+"t": {
+"d": "It reinforces the outer jaw joint. It runs from the temporal bone to the mandibular neck and limits backward condylar motion during chewing."
+}
+},
+"Lateral thyrohyoid ligament": {
+"en": "Lateral thyrohyoid ligament",
+"t": {
+"d": "It links the greater hyoid horn to the upper horn of the thyroid cartilage. It thickens the rear edge of the membrane suspending the larynx."
+}
+},
+"Ligament of head of femur": {
+"en": "Ligament of the head of the femur",
+"t": {
+"d": "It links the acetabular notch to a small pit in the femoral head. It may carry an artery that supplies the head, especially in childhood."
+}
+},
+"Ligamenta flava": {
+"en": "Ligamenta flava",
+"t": {
+"d": "They join adjacent vertebral laminae along the back wall of the spinal canal. Their many elastic fibers help straighten the back after it bends forward."
+}
+},
+"Long plantar ligament": {
+"en": "Long plantar ligament",
+"t": {
+"d": "It runs from the heel bone along the sole to the cuboid and metatarsal bases. It supports the lateral arch and encloses the fibularis longus tendon."
+}
+},
+"Lunotriquetral interosseous ligament": {
+"en": "Interosseous lunotriquetral ligament"
+},
+"Medial talocalcaneal ligament": {
+"en": "Medial talocalcaneal ligament"
+},
+"Median cricothyroid ligament": {
+"en": "Median cricothyroid ligament",
+"t": {
+"d": "This midline thickening lies between the cricoid and thyroid cartilages. It closes the front of the larynx just below the laryngeal prominence."
+}
+},
+"Median thyrohyoid ligament": {
+"en": "Median thyrohyoid ligament",
+"t": {
+"d": "It reinforces the midline of the membrane linking the hyoid to the thyroid cartilage. It lets the larynx rise with the hyoid during swallowing."
+}
+},
+"Meniscopatellar ligament": {
+"en": "Meniscopatellar ligament"
+},
+"Metatarsal interosseous ligaments": {
+"en": "Interosseous metatarsal ligaments"
+},
+"Middle glenohumeral ligament": {
+"en": "Middle glenohumeral ligament",
+"t": {
+"d": "This band runs from the glenoid to the humerus at the front of the shoulder capsule. It limits forward motion of the humeral head in slight arm abduction."
+}
+},
+"Nuchal ligament": {
+"en": "Nuchal ligament",
+"t": {
+"d": "This sheet links the occipital bone to the cervical spines at the back of the neck. It separates the muscles on each side and resists forward head flexion."
+}
+},
+"Oblique cord": {
+"en": "Oblique cord"
+},
+"Oblique popliteal ligament": {
+"en": "Oblique popliteal ligament",
+"t": {
+"d": "It extends the semimembranosus tendon diagonally across the back of the knee. It reinforces the capsule and tightens as the leg straightens."
+}
+},
+"Obturator membrane": {
+"en": "Obturator membrane",
+"t": {
+"d": "This fibrous sheet covers most of the obturator foramen of the hip bone. A canal at its upper edge carries the obturator nerve and vessels."
+}
+},
+"Palmar capitohamate ligament": {
+"en": "Palmar capitohamate ligament"
+},
+"Palmar carpometacarpal ligaments": {
+"en": "Palmar carpometacarpal ligaments"
+},
+"Palmar interphalangeal ligaments": {
+"en": "Palmar interphalangeal ligaments"
+},
+"Palmar lunotriquetral ligament": {
+"en": "Palmar lunotriquetral ligament"
+},
+"Palmar metacarpal ligaments": {
+"en": "Palmar metacarpal ligaments"
+},
+"Palmar radio-ulnar ligament": {
+"en": "Palmar radioulnar ligament"
+},
+"Palmar scaphotriquetral ligament": {
+"en": "Palmar scaphotriquetral ligament"
+},
+"Palmar trapezoideocapitate ligament": {
+"en": "Palmar trapezoideocapitate ligament"
+},
+"Pisohamate ligament": {
+"en": "Pisohamate ligament"
+},
+"Pisometacarpal ligament": {
+"en": "Pisometacarpal ligament"
+},
+"Pisotriquetral ligament": {
+"en": "Pisotriquetral ligament"
+},
+"Plantar calcaneocuboid ligament": {
+"en": "Plantar calcaneocuboid ligament"
+},
+"Plantar calcaneonavicular ligament": {
+"en": "Plantar calcaneonavicular ligament",
+"t": {
+"d": "It forms a springy support under the talar head between the calcaneus and navicular. It limits how far the head drops as the medial arch bears weight."
+}
+},
+"Plantar cuboideonavicular ligament": {
+"en": "Plantar cuboideonavicular ligament"
+},
+"Plantar cuneocuboid ligament": {
+"en": "Plantar cuneocuboid ligament"
+},
+"Plantar cuneonavicular ligaments": {
+"en": "Plantar cuneonavicular ligaments"
+},
+"Plantar intercuneiform ligaments": {
+"en": "Plantar intercuneiform ligaments"
+},
+"Plantar interphalangeal ligaments": {
+"en": "Plantar interphalangeal ligaments"
+},
+"Plantar metatarsal ligaments": {
+"en": "Plantar metatarsal ligaments"
+},
+"Plantar metatarsophalangeal ligaments": {
+"en": "Plantar metatarsophalangeal ligaments"
+},
+"Plantar tarsometatarsal ligaments": {
+"en": "Plantar tarsometatarsal ligaments"
+},
+"Popliteofibular ligament": {
+"en": "Popliteofibular ligament"
+},
+"Posterior cruciate ligament": {
+"en": "Posterior cruciate ligament",
+"t": {
+"d": "It runs behind the anterior cruciate ligament from the tibia to the medial femoral condyle. It limits backward motion of the tibia when the knee bends."
+}
+},
+"Posterior ligament of fibular head": {
+"en": "Posterior ligament of the head of the fibula"
+},
+"Posterior longitudinal ligament": {
+"en": "Posterior longitudinal ligament",
+"t": {
+"d": "It runs along the back of the vertebral bodies inside the spinal canal. It widens over the discs and helps limit forward bending of the spine."
+}
+},
+"Posterior meniscotibial ligament (Lateral meniscus)": {
+"en": "Posterior meniscotibial ligament of the lateral meniscus"
+},
+"Posterior meniscotibial ligament (Medial meniscus)": {
+"en": "Posterior meniscotibial ligament of the medial meniscus"
+},
+"Posterior sacro-iliac ligament": {
+"en": "Posterior sacroiliac ligament",
+"t": {
+"d": "Several bands link the back of the ilium to the sacrum. They limit motion between these bones as weight shifts from the trunk to one leg."
+}
+},
+"Posterior sternoclavicular ligament": {
+"en": "Posterior sternoclavicular ligament"
+},
+"Posterior talocalcaneal ligament": {
+"en": "Posterior talocalcaneal ligament"
+},
+"Posterior talofibular ligament": {
+"en": "Posterior talofibular ligament",
+"t": {
+"d": "It links the lateral malleolar fossa to the back of the talus. This rear band of the lateral ligament complex tightens as the foot flexes upward."
+}
+},
+"Posterior tibiofibular ligament": {
+"en": "Posterior tibiofibular ligament"
+},
+"Posterior tibiotalar ligament": {
+"en": "Posterior tibiotalar ligament"
+},
+"Pterygospinous ligament": {
+"en": "Pterygospinous ligament"
+},
+"Pubofemoral ligament": {
+"en": "Pubofemoral ligament",
+"t": {
+"d": "It reinforces the hip capsule from the pubis toward the femur. It limits excessive thigh abduction, especially when the hip extends."
+}
+},
+"Quadrangular membrane": {
+"en": "Quadrangular membrane",
+"t": {
+"d": "This flexible sheet runs from the epiglottis to the arytenoid cartilage in the larynx. Its thick lower edge forms the vestibular ligament."
+}
+},
+"Quadrate ligament": {
+"en": "Quadrate ligament"
+},
+"Radial collateral ligament": {
+"en": "Radial collateral ligament of the elbow",
+"t": {
+"d": "It runs from the lateral epicondyle of the humerus to the annular ligament of the radius. It reinforces the outer elbow while letting the radius turn."
+}
+},
+"Radial collateral ligament of wrist joint": {
+"en": "Radial collateral ligament of the wrist"
+},
+"Radiate carpal ligament": {
+"en": "Radiate carpal ligament"
+},
+"Radiate ligament of head of rib": {
+"en": "Radiate ligament of the head of the rib"
+},
+"Radiocapitate ligament": {
+"en": "Radiocapitate ligament"
+},
+"Radioscaphocapitate ligament": {
+"en": "Radioscaphocapitate ligament"
+},
+"Sacrospinous ligament": {
+"en": "Sacrospinous ligament",
+"t": {
+"d": "It links the sacrum and coccyx to the ischial spine. Together with the sacrotuberous ligament, it turns the pelvic notches into the sciatic foramina."
+}
+},
+"Sacrotuberous ligament": {
+"en": "Sacrotuberous ligament",
+"t": {
+"d": "It runs from the back of the pelvis to the ischial tuberosity. It limits forward tilt of the sacrum under the weight of the trunk."
+}
+},
+"Scaphocapitate ligament": {
+"en": "Scaphocapitate ligament"
+},
+"Scapholunate interosseous ligament": {
+"en": "Interosseous scapholunate ligament",
+"t": {
+"d": "It links the scaphoid and lunate and coordinates their rotation as the wrist moves. Its dorsal part offers the most resistance to separation."
+}
+},
+"Scaphotrapeziotrapezoidal ligament": {
+"en": "Scaphotrapeziotrapezoidal ligament"
+},
+"Sphenomandibular ligament": {
+"en": "Sphenomandibular ligament"
+},
+"Stylohyoid ligament": {
+"en": "Stylohyoid ligament",
+"t": {
+"d": "It runs from the styloid process of the temporal bone to the lesser horn of the hyoid. It helps suspend this mobile bone as the tongue and larynx move."
+}
+},
+"Stylomandibular ligament": {
+"en": "Stylomandibular ligament"
+},
+"Superficial part of tibial collateral ligament": {
+"en": "Superficial part of the tibial collateral ligament",
+"t": {
+"d": "It links the medial femoral epicondyle to the tibia below the knee. It keeps the inner side of the joint from opening under load."
+}
+},
+"Superficial transverse metacarpal ligament": {
+"en": "Superficial transverse metacarpal ligament"
+},
+"Superficial transverse metatarsal ligament": {
+"en": "Superficial transverse metatarsal ligament"
+},
+"Superior glenohumeral ligament": {
+"en": "Superior glenohumeral ligament",
+"t": {
+"d": "It runs from the upper glenoid to the humerus near the biceps tendon. It limits downward motion of the humeral head when the arm rests at the side."
+}
+},
+"Superior pubic ligament": {
+"en": "Superior pubic ligament"
+},
+"Superior transverse scapular ligament": {
+"en": "Superior transverse scapular ligament"
+},
+"Supraspinous ligament": {
+"en": "Supraspinous ligament",
+"t": {
+"d": "It links the tips of the spinous processes along the back. It tightens as the spine bends forward and continues into the neck as the nuchal ligament."
+}
+},
+"Talocalcaneal interosseous ligament": {
+"en": "Interosseous talocalcaneal ligament",
+"t": {
+"d": "It fills the canal between the talus and calcaneus. Its fibers hold the bones together and guide the small rotations that let the foot adapt to slopes."
+}
+},
+"Talonavicular ligament": {
+"en": "Talonavicular ligament"
+},
+"Tibiocalcaneal ligament": {
+"en": "Tibiocalcaneal ligament"
+},
+"Tibionavicular ligament": {
+"en": "Tibionavicular ligament"
+},
+"Transverse acetabular ligament": {
+"en": "Transverse acetabular ligament"
+},
+"Transverse humeral ligament": {
+"en": "Transverse humeral ligament"
+},
+"Transverse ligament of knee": {
+"en": "Transverse ligament of the knee"
+},
+"Transverse part of iliofemoral ligament": {
+"en": "Transverse part of the iliofemoral ligament",
+"t": {
+"d": "It runs almost horizontally from the ilium to the upper intertrochanteric line. It helps limit hip extension and external rotation."
+}
+},
+"Transverse tibiofibular ligament": {
+"en": "Transverse tibiofibular ligament"
+},
+"Trapeziotrapezoidal interosseous ligament": {
+"en": "Interosseous trapeziotrapezoidal ligament"
+},
+"Trapezoid ligament": {
+"en": "Trapezoid ligament",
+"t": {
+"d": "It links the coracoid process to the underside of the clavicle. This lateral band of the coracoclavicular ligament resists movement between the bones."
+}
+},
+"Trapezoideocapitate interosseous ligament": {
+"en": "Interosseous trapezoideocapitate ligament"
+},
+"Triquetrocapitate ligament": {
+"en": "Triquetrocapitate ligament"
+},
+"Triquetrohamate ligament": {
+"en": "Triquetrohamate ligament"
+},
+"Ulnar collateral ligament": {
+"en": "Ulnar collateral ligament of the elbow",
+"t": {
+"d": "It runs from the medial humeral epicondyle to the ulna. Its bands support the inner elbow and resist joint opening during a throw."
+}
+},
+"Ulnar collateral ligament of wrist joint": {
+"en": "Ulnar collateral ligament of the wrist"
+},
+"Ulnocapitate ligament": {
+"en": "Ulnocapitate ligament"
+},
+"Ulnolunate ligament": {
+"en": "Ulnolunate ligament"
+},
+"Ulnopisiform ligament": {
+"en": "Ulnopisiform ligament"
+},
+"Ulnotriquetral ligament": {
+"en": "Ulnotriquetral ligament"
+},
+"Zona orbicularis": {
+"en": "Zona orbicularis"
+},
+"(Anterior tibial node)": {
+"en": "Anterior tibial lymph node"
+},
+"(Fibular node)": {
+"en": "Fibular lymph node"
+},
+"(Intermediate deep inguinal node)": {
+"en": "Intermediate deep inguinal lymph node"
+},
+"(Intermediate lacunar node)": {
+"en": "Intermediate lacunar lymph node"
+},
+"(Lateral lacunar node)": {
+"en": "Lateral lacunar lymph node"
+},
+"(Medial lacunar node)": {
+"en": "Medial lacunar lymph node"
+},
+"(Posterior tibial node)": {
+"en": "Posterior tibial lymph node"
+},
+"(Proximal deep inguinal node)": {
+"en": "Proximal deep inguinal lymph node"
+},
+"(Retropyloric nodes)": {
+"en": "Retropyloric lymph nodes"
+},
+"(Subpyloric nodes)": {
+"en": "Subpyloric lymph nodes"
+},
+"(Suprapyloric node)": {
+"en": "Suprapyloric lymph node"
+},
+"Anterior axillary nodes": {
+"en": "Anterior axillary lymph nodes",
+"t": {
+"d": "They cluster along the lateral thoracic vessels at the lower edge of pectoralis minor. They filter lymph from the front of the chest wall and much of the breast."
+}
+},
+"Anterior inferior jugular nodes": {
+"en": "Anteroinferior jugular lymph nodes"
+},
+"Apical axillary nodes": {
+"en": "Apical axillary lymph nodes",
+"t": {
+"d": "They lie at the apex of the armpit by the axillary vein. They drain other axillary groups, and their vessels help form the subclavian lymph trunk."
+}
+},
+"Appendicular nodes": {
+"en": "Appendicular lymph nodes"
+},
+"Brachial nodes": {
+"en": "Brachial lymph nodes"
+},
+"Brachiocephalic nodes": {
+"en": "Brachiocephalic lymph nodes"
+},
+"Bucinator node": {
+"en": "Buccinator lymph node"
+},
+"Central axillary nodes": {
+"en": "Central axillary lymph nodes",
+"t": {
+"d": "They lie in the fat at the center of the armpit. They collect lymph from the pectoral, subscapular and humeral groups and send it to the apical nodes."
+}
+},
+"Central superior mesenteric nodes": {
+"en": "Central superior mesenteric lymph nodes"
+},
+"Coeliac nodes": {
+"en": "Celiac lymph nodes"
+},
+"Cubital nodes": {
+"en": "Cubital lymph nodes"
+},
+"Cystic node": {
+"en": "Cystic lymph node"
+},
+"Deep popliteal nodes": {
+"en": "Deep popliteal lymph nodes",
+"t": {
+"d": "They surround the vessels behind the knee. They receive lymph from deep structures of the leg and direct it to the deep inguinal nodes."
+}
+},
+"Ileocolic nodes": {
+"en": "Ileocolic lymph nodes"
+},
+"Inferior deep lateral cervical nodes": {
+"en": "Inferior deep lateral cervical lymph nodes"
+},
+"Inferior diaphragmatic nodes": {
+"en": "Inferior diaphragmatic lymph nodes"
+},
+"Inferior epigastric nodes": {
+"en": "Inferior epigastric lymph nodes"
+},
+"Inferior gluteal nodes": {
+"en": "Inferior gluteal lymph nodes"
+},
+"Inferior pancreatic nodes": {
+"en": "Inferior pancreatic lymph nodes"
+},
+"Inferior superficial inguinal nodes": {
+"en": "Inferior superficial inguinal lymph nodes",
+"t": {
+"d": "They form a chain along the end of the great saphenous vein in the groin. They collect much of the superficial lymph from the lower limb before it flows deeper."
+}
+},
+"Inferior tracheobronchial nodes": {
+"en": "Inferior tracheobronchial lymph nodes",
+"t": {
+"d": "They lie below the fork of the trachea, between the main bronchi. They receive lymph from the lungs and can direct it to the opposite side of the chest."
+}
+},
+"Infra-auricular nodes": {
+"en": "Infraauricular lymph nodes"
+},
+"Infraclavicular nodes": {
+"en": "Infraclavicular lymph nodes"
+},
+"Intercostal nodes": {
+"en": "Intercostal lymph nodes"
+},
+"Intermediate common iliac nodes": {
+"en": "Intermediate common iliac lymph nodes"
+},
+"Intermediate external iliac nodes": {
+"en": "Intermediate external iliac lymph nodes"
+},
+"Intermediate lumbar nodes": {
+"en": "Intermediate lumbar lymph nodes"
+},
+"Interpectoral nodes": {
+"en": "Interpectoral lymph nodes"
+},
+"Intraglandular parotid nodes": {
+"en": "Intraglandular parotid lymph nodes"
+},
+"Intrapulmonary nodes": {
+"en": "Intrapulmonary lymph nodes"
+},
+"Jugulodigastric node": {
+"en": "Jugulodigastric lymph node",
+"t": {
+"d": "It lies beside the internal jugular vein below the posterior belly of the digastric. It drains the palatine tonsil and part of the pharynx."
+}
+},
+"Juxta-intestinal mesenteric nodes": {
+"en": "Juxtaintestinal mesenteric lymph nodes"
+},
+"Juxta-oesophageal nodes": {
+"en": "Juxtaesophageal lymph nodes"
+},
+"Lateral aortic nodes": {
+"en": "Lateral aortic lymph nodes"
+},
+"Lateral axillary nodes": {
+"en": "Lateral axillary lymph nodes",
+"t": {
+"d": "They follow the axillary vein along the outer wall of the armpit. They filter most of the lymph from the upper limb and direct it to the central and apical groups."
+}
+},
+"Lateral caval nodes": {
+"en": "Lateral caval lymph nodes"
+},
+"Lateral common iliac nodes": {
+"en": "Lateral common iliac lymph nodes"
+},
+"Lateral pericardial nodes": {
+"en": "Lateral pericardial lymph nodes"
+},
+"Lateral sacral nodes": {
+"en": "Lateral sacral lymph nodes"
+},
+"Lateral superior jugular node": {
+"en": "Superolateral jugular lymph node"
+},
+"Lateral vesical nodes": {
+"en": "Lateral vesical lymph nodes"
+},
+"Left colic nodes": {
+"en": "Left colic lymph nodes"
+},
+"Left lobe of thymus": {
+"en": "Left lobe of the thymus",
+"t": {
+"d": "It lies behind the sternum, in front of the great vessels. T cells mature in its lobules and learn to recognize the body's own tissues."
+}
+},
+"Mandibular node": {
+"en": "Mandibular lymph node"
+},
+"Mastoid nodes": {
+"en": "Mastoid lymph nodes"
+},
+"Medial common iliac nodes": {
+"en": "Medial common iliac lymph nodes"
+},
+"Medial external iliac nodes": {
+"en": "Medial external iliac lymph nodes"
+},
+"Median sacral nodes": {
+"en": "Median sacral lymph nodes"
+},
+"Middle colic nodes": {
+"en": "Middle colic lymph nodes"
+},
+"Nasolabial node": {
+"en": "Nasolabial lymph node"
+},
+"Node of arch of azygos vein": {
+"en": "Lymph node of the arch of the azygos vein"
+},
+"Node of ligamentum arteriosum": {
+"en": "Lymph node of the ligamentum arteriosum"
+},
+"Obturator nodes": {
+"en": "Obturator lymph nodes"
+},
+"Occipital nodes": {
+"en": "Occipital lymph nodes"
+},
+"Palatine tonsil": {
+"en": "Palatine tonsil",
+"t": {
+"d": "This mass of lymphoid tissue lies between the arches of the soft palate. Surface crypts bring immune cells into contact with material entering the mouth."
+}
+},
+"Paracolic superior mesenteric nodes": {
+"en": "Paracolic superior mesenteric lymph nodes"
+},
+"Pararectal nodes": {
+"en": "Pararectal lymph nodes"
+},
+"Parasternal nodes": {
+"en": "Parasternal lymph nodes"
+},
+"Paratracheal cervical nodes": {
+"en": "Cervical paratracheal lymph nodes"
+},
+"Paratracheal thoracic nodes": {
+"en": "Thoracic paratracheal lymph nodes"
+},
+"Posterior axillary nodes": {
+"en": "Posterior axillary lymph nodes"
+},
+"Postvesical nodes": {
+"en": "Postvesical lymph nodes"
+},
+"Pre-aortic nodes": {
+"en": "Preaortic lymph nodes"
+},
+"Pre-auricular nodes": {
+"en": "Preauricular lymph nodes"
+},
+"Precaecal nodes": {
+"en": "Prececal lymph nodes"
+},
+"Precaval nodes": {
+"en": "Precaval lymph nodes"
+},
+"Prepericardial nodes": {
+"en": "Prepericardial lymph nodes"
+},
+"Pretracheal nodes": {
+"en": "Pretracheal lymph nodes"
+},
+"Prevertebral nodes": {
+"en": "Prevertebral lymph nodes"
+},
+"Prevesical nodes": {
+"en": "Prevesical lymph nodes"
+},
+"Retro-aortic nodes": {
+"en": "Retroaortic lymph nodes"
+},
+"Retrocaecal nodes": {
+"en": "Retrocecal lymph nodes"
+},
+"Retrocaval nodes": {
+"en": "Retrocaval lymph nodes"
+},
+"Retropharyngeal nodes": {
+"en": "Retropharyngeal lymph nodes",
+"t": {
+"d": "They lie behind the pharynx, in front of the prevertebral muscles. They drain the back of the nose and the nasopharynx and send lymph to the deep cervical nodes."
+}
+},
+"Right colic nodes": {
+"en": "Right colic lymph nodes"
+},
+"Right gastric nodes": {
+"en": "Right gastric lymph nodes"
+},
+"Right gastro-omental nodes": {
+"en": "Right gastro-omental lymph nodes"
+},
+"Right lobe of thymus": {
+"en": "Right lobe of the thymus",
+"t": {
+"d": "It forms the right half of the thymus in the upper chest. Its cortex contains many immature T cells, and its medulla helps select those cells."
+}
+},
+"Sigmoid nodes": {
+"en": "Sigmoid lymph nodes"
+},
+"Spleen": {
+"en": "Spleen",
+"t": {
+"d": "It lies under the left ribs beside the stomach. Its red pulp removes aging red blood cells, and its white pulp organizes responses to bloodborne antigens."
+}
+},
+"Splenic nodes": {
+"en": "Splenic lymph nodes"
+},
+"Subaortic nodes": {
+"en": "Subaortic lymph nodes"
+},
+"Submandibular nodes": {
+"en": "Submandibular lymph nodes",
+"t": {
+"d": "They cluster around the submandibular gland below the jaw. They collect lymph from the cheek, gums and part of the tongue and send it to the deep cervical nodes."
+}
+},
+"Submental nodes": {
+"en": "Submental lymph nodes",
+"t": {
+"d": "They lie on the mylohyoid between the anterior bellies of the digastric muscles. They drain the chin, the center of the lower lip and the tip of the tongue."
+}
+},
+"Superficial anterior cervical nodes": {
+"en": "Superficial anterior cervical lymph nodes"
+},
+"Superficial lateral cervical nodes": {
+"en": "Superficial lateral cervical lymph nodes"
+},
+"Superficial parotid nodes": {
+"en": "Superficial parotid lymph nodes"
+},
+"Superficial popliteal nodes": {
+"en": "Superficial popliteal lymph nodes"
+},
+"Superior diaphragmatic nodes": {
+"en": "Superior diaphragmatic lymph nodes"
+},
+"Superior gluteal nodes": {
+"en": "Superior gluteal lymph nodes"
+},
+"Superior pancreatic nodes": {
+"en": "Superior pancreatic lymph nodes"
+},
+"Superior pancreaticoduodenal nodes": {
+"en": "Superior pancreaticoduodenal lymph nodes"
+},
+"Superior tracheobronchial nodes": {
+"en": "Superior tracheobronchial lymph nodes"
+},
+"Superolateral superficial inguinal nodes": {
+"en": "Superolateral superficial inguinal lymph nodes"
+},
+"Superomedial superficial inguinal nodes": {
+"en": "Superomedial superficial inguinal lymph nodes"
+},
+"Supraclavicular nodes": {
+"en": "Supraclavicular lymph nodes",
+"t": {
+"d": "These groups lie above the clavicle at the base of the neck. They receive lymphatic vessels from the neck and lie near the pathways that return lymph to the veins."
+}
+},
+"Supratrochlear nodes": {
+"en": "Supratrochlear lymph nodes"
+},
+"Thyroid nodes": {
+"en": "Thyroid lymph nodes",
+"t": {
+"d": "They lie near the thyroid gland and drain its tissue. Their vessels connect with groups around the trachea and with the deep cervical chain."
+}
+},
+"(Abdominal part of pectoralis major muscle)": {
+"en": "Abdominal part of pectoralis major",
+"t": {
+"d": "Its fibers run up from the abdomen to the front fold of the armpit. It adducts the arm and helps lower it from a raised position.",
+"o": "External oblique aponeurosis and rectus sheath",
+"n": "Medial and lateral pectoral",
+"a": "Adducts the arm and helps lower it from a raised position",
+"i": "Lateral lip of the humeral intertubercular groove"
+}
+},
+"(Adductor minimus)": {
+"en": "Adductor minimus",
+"t": {
+"d": "It sometimes forms a separate band at the top of adductor magnus. It draws the thigh to the midline.",
+"o": "Inferior pubic ramus",
+"n": "Obturator",
+"a": "Draws the thigh to the midline",
+"i": "Gluteal tuberosity of femur"
+}
+},
+"(Opponens digiti minimi muscle of foot)": {
+"en": "Opponens digiti minimi of the foot",
+"t": {
+"d": "This variable muscle lies deep along the outer edge of the foot. It draws the fifth metatarsal inward and toward the sole.",
+"o": "Fibularis longus sheath and long plantar ligament",
+"n": "Lateral plantar",
+"a": "Draws the fifth metatarsal inward and toward the sole",
+"i": "Lateral edge of the fifth metatarsal"
+}
+},
+"Abductor digiti minimi of foot": {
+"en": "Abductor digiti minimi of the foot",
+"t": {
+"d": "It runs along the outer sole from the heel to the base of the little toe. It abducts the fifth toe and helps flex it.",
+"o": "Calcaneal tuberosity and plantar aponeurosis",
+"n": "Lateral plantar",
+"a": "Abducts the fifth toe and helps flex it",
+"i": "Lateral base of the fifth proximal phalanx"
+}
+},
+"Abductor digiti minimi of hand": {
+"en": "Abductor digiti minimi of the hand",
+"t": {
+"d": "It lies outermost on the hypothenar mound by the little finger. It draws that finger away from the ring finger and helps flex it.",
+"o": "Pisiform and flexor carpi ulnaris tendon",
+"n": "Deep branch of ulnar",
+"a": "Spreads the little finger and helps flex it",
+"i": "Medial base of the fifth proximal phalanx"
+}
+},
+"Abductor hallucis": {
+"en": "Abductor hallucis",
+"t": {
+"d": "It forms the inner foot ridge and supports the medial longitudinal arch. It draws the great toe away from the second and helps flex it.",
+"o": "Medial calcaneal tubercle and plantar aponeurosis",
+"n": "Medial plantar",
+"a": "Abducts the great toe and helps flex it",
+"i": "Medial base of the great toe's proximal phalanx"
+}
+},
+"Abductor pollicis brevis": {
+"en": "Abductor pollicis brevis",
+"t": {
+"d": "It lies near the surface of the thenar eminence and helps grasp wide objects. It lifts the thumb away from the palm.",
+"o": "Flexor retinaculum, scaphoid, trapezium",
+"n": "Recurrent branch of median",
+"a": "Lifts the thumb away from the palm",
+"i": "Lateral base of the thumb's proximal phalanx"
+}
+},
+"Abductor pollicis longus": {
+"en": "Abductor pollicis longus",
+"t": {
+"d": "Its tendon runs beside that of extensor pollicis brevis at the radial wrist. It abducts the first metacarpal and helps extend it.",
+"o": "Posterior radius and ulna and interosseous membrane",
+"n": "Posterior interosseous",
+"a": "Abducts the first metacarpal and helps extend it",
+"i": "Base of first metacarpal"
+}
+},
+"Acromial part of deltoid muscle": {
+"en": "Acromial part of deltoid",
+"t": {
+"d": "Its oblique rows of fibers between tendinous septa give the shoulder its rounded shape. It raises the arm to the side.",
+"o": "Acromion",
+"n": "Axillary",
+"a": "Raises the arm to the side",
+"i": "Deltoid tuberosity of humerus"
+}
+},
+"Adductor brevis": {
+"en": "Adductor brevis",
+"t": {
+"d": "The divisions of the obturator nerve usually run on opposite sides of this muscle. It adducts the thigh and helps flex the hip.",
+"o": "Body and inferior ramus of pubis",
+"n": "Obturator",
+"a": "Adducts the thigh and helps flex the hip",
+"i": "Pectineal line and proximal linea aspera of femur"
+}
+},
+"Adductor longus": {
+"en": "Adductor longus",
+"t": {
+"d": "Its medial edge borders the femoral triangle below the groin. It draws the thigh to the midline and helps flex the hip.",
+"o": "Body of pubis",
+"n": "Obturator",
+"a": "Draws the thigh to the midline and helps flex the hip",
+"i": "Middle third of femoral linea aspera"
+}
+},
+"Adductor magnus": {
+"en": "Adductor magnus",
+"t": {
+"d": "The femoral vessels pass between its insertions to reach the back of the knee. It adducts the thigh, and its posterior part extends the hip.",
+"o": "Pubic and ischial rami and ischial tuberosity",
+"n": "Obturator, tibial division of sciatic",
+"a": "Adducts the thigh, with hip extension by the rear part",
+"i": "Linea aspera, medial supracondylar line and adductor tubercle of femur"
+}
+},
+"Anconeus muscle": {
+"en": "Anconeus",
+"t": {
+"d": "This small triangular muscle lies on the posterolateral elbow. It helps the triceps extend the elbow and steadies the joint.",
+"o": "Lateral epicondyle of humerus",
+"n": "Radial",
+"a": "Helps the triceps extend the elbow and steadies the joint",
+"i": "Olecranon and back of proximal ulna"
+}
+},
+"Anterior belly of digastric muscle": {
+"en": "Anterior belly of digastric",
+"t": {
+"d": "The two anterior bellies border the submental triangle beneath the chin. It raises the hyoid or lowers the jaw if the hyoid is fixed.",
+"o": "Digastric fossa of mandible",
+"n": "Mylohyoid from mandibular (V3)",
+"a": "Raises the hyoid or lowers the jaw if the hyoid is fixed",
+"i": "Intermediate tendon with a fibrous loop to the hyoid"
+}
+},
+"Ary-epiglottic part of oblique arytenoid muscle": {
+"en": "Aryepiglottic part of oblique arytenoid",
+"t": {
+"d": "It continues the oblique arytenoid fibers into the aryepiglottic fold. It narrows the laryngeal inlet during swallowing.",
+"o": "Apex of arytenoid cartilage",
+"n": "Recurrent laryngeal (X)",
+"a": "Narrows the laryngeal inlet during swallowing",
+"i": "Lateral edge of epiglottis"
+}
+},
+"Ascending part of trapezius muscle": {
+"en": "Ascending part of trapezius",
+"t": {
+"d": "Its fibers run diagonally upward and work with the upper fibers to lift the arm overhead. It lowers the scapula and helps rotate it upward.",
+"o": "Lower thoracic spinous processes",
+"n": "Accessory (XI), sensory input from C3–C4",
+"a": "Lowers the scapula and helps rotate it upward",
+"i": "Medial end of scapular spine"
+}
+},
+"Brachialis muscle": {
+"en": "Brachialis",
+"t": {
+"d": "It lies under the biceps and pulls on the ulna, which stays in place as the palm turns down. It flexes the elbow in any palm position.",
+"o": "Front of distal half of humerus",
+"n": "Musculocutaneous, radial to lateral part",
+"a": "Flexes the elbow in any palm position",
+"i": "Ulnar tuberosity and coronoid process"
+}
+},
+"Brachioradialis muscle": {
+"en": "Brachioradialis",
+"t": {
+"d": "It borders the cubital fossa laterally and stands out when lifting an object with the thumb up. It flexes the elbow with the forearm in neutral.",
+"o": "Lateral supracondylar ridge of humerus",
+"n": "Radial",
+"a": "Flexes the elbow with the forearm in neutral",
+"i": "Distal radius near styloid process"
+}
+},
+"Bucinator": {
+"en": "Buccinator",
+"t": {
+"d": "The parotid duct passes through this muscle before opening into the mouth. It compresses the cheek and keeps food between the teeth.",
+"o": "Alveolar processes of maxilla and mandible and pterygomandibular raphe",
+"n": "Facial (VII)",
+"a": "Compresses the cheek and keeps food between the teeth",
+"i": "Corner of mouth and orbicularis oris fibers"
+}
+},
+"Clavicular head of pectoralis major muscle": {
+"en": "Clavicular part of pectoralis major",
+"t": {
+"d": "Its fibers descend from the clavicle and form the medial edge of the deltopectoral groove. It moves the arm forward, adducts it and rotates it inward.",
+"o": "Medial half of clavicle",
+"n": "Lateral and medial pectoral",
+"a": "Moves the arm forward, adducts it and rotates it inward",
+"i": "Lateral lip of the humeral intertubercular groove"
+}
+},
+"Clavicular part of deltoid muscle": {
+"en": "Clavicular part of deltoid",
+"t": {
+"d": "It covers the front of the shoulder and contracts when reaching forward. It flexes the shoulder and rotates the arm inward.",
+"o": "Lateral third of clavicle",
+"n": "Axillary",
+"a": "Flexes the shoulder and rotates the arm inward",
+"i": "Deltoid tuberosity of humerus"
+}
+},
+"Coccygeus muscle": {
+"en": "Coccygeus",
+"t": {
+"d": "It forms the back of the pelvic diaphragm and rests on the sacrospinous ligament. It supports the pelvic organs and draws the coccyx forward.",
+"o": "Ischial spine and sacrospinous ligament",
+"n": "Anterior rami of S4 and S5",
+"a": "Supports the pelvic organs and draws the coccyx forward",
+"i": "Edge of coccyx and lower sacrum"
+}
+},
+"Coracobrachialis muscle": {
+"en": "Coracobrachialis",
+"t": {
+"d": "It shares an origin with the short head of the biceps, and its nerve usually pierces it. It flexes the shoulder and adducts the arm.",
+"o": "Coracoid process of scapula",
+"n": "Musculocutaneous",
+"a": "Flexes the shoulder and adducts the arm",
+"i": "Medial middle third of humerus"
+}
+},
+"Corrugator supercilii": {
+"en": "Corrugator supercilii",
+"t": {
+"d": "Its deep fibers pull on the skin above the orbit, forming vertical creases between the brows. It draws the brows together and down.",
+"o": "Medial end of superciliary arch",
+"n": "Facial (VII)",
+"a": "Draws the brows together and down",
+"i": "Skin of eyebrow"
+}
+},
+"Deep head of flexor pollicis brevis": {
+"en": "Deep head of flexor pollicis brevis",
+"t": {
+"d": "It lies beside the flexor pollicis longus tendon in the thenar eminence. It may receive fibers from both the ulnar and median nerves.",
+"o": "Trapezoid and capitate",
+"n": "Deep branch of ulnar, variable median input",
+"a": "Flexes the thumb at its base and aids opposition",
+"i": "Lateral base of the thumb's proximal phalanx"
+}
+},
+"Deep head of pronator teres": {
+"en": "Deep head of pronator teres",
+"t": {
+"d": "The median nerve usually enters the forearm between this ulnar head and the superficial head. It turns the forearm to face the palm down.",
+"o": "Coronoid process of ulna",
+"n": "Median",
+"a": "Turns the forearm to face the palm down",
+"i": "Lateral middle third of radius"
+}
+},
+"Deep part of masseter": {
+"en": "Deep part of masseter",
+"t": {
+"d": "Its fibers run more vertically than the superficial fibers and lie close to the jaw joint. It raises the jaw and helps retract it.",
+"o": "Medial surface and rear of zygomatic arch",
+"n": "Masseteric (V3)",
+"a": "Raises the jaw and helps retract it",
+"i": "Lateral mandibular ramus"
+}
+},
+"Depressor anguli oris": {
+"en": "Depressor anguli oris",
+"t": {
+"d": "It fans out along the jaw and meets several other muscles at the corner of the mouth. It pulls the corner of the mouth down.",
+"o": "Oblique line of mandible",
+"n": "Facial (VII)",
+"a": "Pulls the corner of the mouth down",
+"i": "Corner of mouth"
+}
+},
+"Depressor labii inferioris": {
+"en": "Depressor labii inferioris",
+"t": {
+"d": "The depressor anguli oris partly covers this muscle, which exposes the lower incisors. It lowers the lower lip and turns it outward.",
+"o": "Oblique line of mandible",
+"n": "Facial (VII)",
+"a": "Lowers the lower lip and turns it outward",
+"i": "Skin and mucosa of lower lip"
+}
+},
+"Depressor septi nasi": {
+"en": "Depressor septi nasi",
+"t": {
+"d": "Its fibers rise behind the upper lip and may pull the tip of the nose down during a smile. It lowers the mobile part of the nasal septum.",
+"o": "Incisive fossa of maxilla",
+"n": "Facial (VII)",
+"a": "Lowers the mobile part of the nasal septum",
+"i": "Mobile nasal septum and alar area"
+}
+},
+"Descending part of trapezius muscle": {
+"en": "Descending part of trapezius",
+"t": {
+"d": "Its fibers form the slope from the nape to the shoulder and shorten during a shrug. It raises the shoulder girdle and helps rotate the scapula upward.",
+"o": "Occiput and nuchal ligament",
+"n": "Accessory (XI), sensory input from C3–C4",
+"a": "Raises the shoulder girdle and helps rotate the scapula upward",
+"i": "Lateral third of clavicle"
+}
+},
+"Diaphragm": {
+"en": "Diaphragm",
+"t": {
+"d": "The inferior vena cava crosses the central tendon of this double dome separating chest and abdomen. It descends as it contracts, increasing chest volume.",
+"o": "Xiphoid process, lower six ribs and lumbar vertebrae",
+"n": "Phrenic (C3–C5)",
+"a": "Descends as it contracts, increasing chest volume",
+"i": "Central tendon of diaphragm"
+}
+},
+"Dorsal interossei muscles of foot": {
+"en": "Dorsal interossei of the foot",
+"t": {
+"d": "A muscle on each side lets the second toe move either way. They spread the toes away from the axis of the second toe and flex their bases.",
+"o": "Facing surfaces of metatarsals",
+"n": "Lateral plantar",
+"a": "Spread the toes from the second toe's axis and flex their bases",
+"i": "Proximal phalanges of toes 2–4"
+}
+},
+"Dorsal interossei muscles of hand": {
+"en": "Dorsal interossei of the hand",
+"t": {
+"d": "The first forms a mound between the thumb and index finger in the open hand. They spread the fingers from the middle finger and flex their bases.",
+"o": "Facing surfaces of metacarpals",
+"n": "Deep branch of ulnar",
+"a": "Spread the fingers from the middle finger and flex their bases",
+"i": "Proximal phalanges and extensor expansions of digits 2–4"
+}
+},
+"Dorsal parts of lateral intertransversarii lumborum muscles": {
+"en": "Dorsal parts of the lateral lumbar intertransversarii",
+"t": {
+"d": "These short bundles lie at the back of the lateral group between adjacent vertebrae. They help bend and stabilize the lumbar spine.",
+"o": "Lumbar transverse processes",
+"n": "Branches of lumbar spinal nerves",
+"a": "Help bend and stabilize the lumbar spine",
+"i": "Adjacent lumbar transverse processes"
+}
+},
+"Extensor carpi radialis brevis": {
+"en": "Extensor carpi radialis brevis",
+"t": {
+"d": "It steadies the wrist as the finger flexors contract for a firm grip. It extends the wrist and bends it toward the thumb.",
+"o": "Lateral epicondyle of humerus",
+"n": "Deep branch of radial",
+"a": "Extends the wrist and tilts it radially",
+"i": "Dorsal base of third metacarpal"
+}
+},
+"Extensor carpi radialis longus": {
+"en": "Extensor carpi radialis longus",
+"t": {
+"d": "Its tendon shares a sheath with extensor carpi radialis brevis on the back of the wrist. It extends the wrist and tilts it toward the radius.",
+"o": "Lateral supracondylar ridge of humerus",
+"n": "Radial",
+"a": "Extends the wrist and tilts it radially",
+"i": "Dorsal base of second metacarpal"
+}
+},
+"Extensor digiti minimi": {
+"en": "Extensor digiti minimi",
+"t": {
+"d": "It has its own compartment on the back of the wrist and lets the little finger lift alone. It extends that finger and aids wrist extension.",
+"o": "Lateral epicondyle of humerus",
+"n": "Posterior interosseous",
+"a": "Extends little finger and aids wrist extension",
+"i": "Extensor expansion of digit 5"
+}
+},
+"Extensor digitorum": {
+"en": "Extensor digitorum",
+"t": {
+"d": "Bands between its tendons on the back of the hand limit independent finger motion. It extends the four fingers and helps extend the wrist.",
+"o": "Lateral epicondyle of humerus",
+"n": "Posterior interosseous",
+"a": "Extends the four fingers and helps extend the wrist",
+"i": "Extensor expansions of digits 2–5"
+}
+},
+"Extensor digitorum brevis": {
+"en": "Extensor digitorum brevis",
+"t": {
+"d": "Its fleshy belly shows on top of the foot just in front of the lateral malleolus. It helps extend the middle three toes.",
+"o": "Superolateral calcaneus",
+"n": "Deep fibular",
+"a": "Helps extend the middle three toes",
+"i": "Extensor tendons of toes 2–4"
+}
+},
+"Extensor digitorum longus": {
+"en": "Extensor digitorum longus",
+"t": {
+"d": "Its tendons fan out beneath the retinacula at the front of the ankle. It extends the four lateral toes and lifts the forefoot.",
+"o": "Lateral tibial condyle, fibula and interosseous membrane",
+"n": "Deep fibular",
+"a": "Extends the four lateral toes and lifts the forefoot",
+"i": "Middle and distal phalanges of toes 2–5"
+}
+},
+"Extensor hallucis brevis": {
+"en": "Extensor hallucis brevis",
+"t": {
+"d": "This innermost part of the short extensor on top of the foot ends before the distal phalanx. It extends the great toe at the metatarsophalangeal joint.",
+"o": "Superolateral calcaneus",
+"n": "Deep fibular",
+"a": "Extends the great toe at the metatarsophalangeal joint",
+"i": "Dorsal base of great toe's proximal phalanx"
+}
+},
+"Extensor hallucis longus": {
+"en": "Extensor hallucis longus",
+"t": {
+"d": "Its tendon stands out as the toe lifts, marking the location of the dorsalis pedis artery. It extends the great toe and helps lift the foot.",
+"o": "Anterior fibula and interosseous membrane",
+"n": "Deep fibular",
+"a": "Extends the great toe and helps lift the foot",
+"i": "Dorsal base of great toe's distal phalanx"
+}
+},
+"Extensor indicis": {
+"en": "Extensor indicis",
+"t": {
+"d": "Its tendon runs with extensor digitorum at the wrist, allowing pointing with the other fingers bent. It extends the index finger independently.",
+"o": "Distal posterior ulna and interosseous membrane",
+"n": "Posterior interosseous",
+"a": "Extends the index finger independently",
+"i": "Extensor expansion of index"
+}
+},
+"Extensor pollicis brevis": {
+"en": "Extensor pollicis brevis",
+"t": {
+"d": "Its tendon and that of abductor pollicis longus form one side of the anatomical snuffbox. It extends the thumb at the knuckle.",
+"o": "Posterior radius and interosseous membrane",
+"n": "Posterior interosseous",
+"a": "Extends the thumb at the metacarpophalangeal joint",
+"i": "Dorsal base of thumb's proximal phalanx"
+}
+},
+"Extensor pollicis longus": {
+"en": "Extensor pollicis longus",
+"t": {
+"d": "Its tendon turns around the dorsal tubercle of the radius and crosses the wrist diagonally. It straightens the thumb tip.",
+"o": "Posterior ulna and interosseous membrane",
+"n": "Posterior interosseous",
+"a": "Straightens the thumb tip",
+"i": "Dorsal base of thumb's distal phalanx"
+}
+},
+"External abdominal oblique muscle": {
+"en": "External abdominal oblique",
+"t": {
+"d": "The lower edge of this outermost muscle layer of the flank forms the inguinal ligament. It compresses the abdomen and turns the trunk to the opposite side.",
+"o": "Outer surfaces of ribs 5–12",
+"n": "Thoracoabdominal and subcostal",
+"a": "Compresses the abdomen and turns the trunk contralaterally",
+"i": "Linea alba, pubis and iliac crest"
+}
+},
+"External anal sphincter": {
+"en": "External anal sphincter",
+"t": {
+"d": "Its rings of striated muscle surround the involuntary smooth muscle of the internal sphincter. It closes the anal canal voluntarily.",
+"o": "Perineal body and anococcygeal ligament",
+"n": "Inferior rectal branches of pudendal and S4 input",
+"a": "Closes the anal canal voluntarily",
+"i": "Fibers encircling anal canal and joining in perineum"
+}
+},
+"External intercostal muscles": {
+"en": "External intercostals",
+"t": {
+"d": "Their fibers run down and forward and continue as a membrane near the costal cartilages. They raise the ribs during inhalation.",
+"o": "Lower edge of rib above",
+"n": "Intercostal",
+"a": "Raise the ribs during inhalation",
+"i": "Upper edge of next rib"
+}
+},
+"External part of thyro-arytenoid muscle": {
+"en": "External part of thyroarytenoid",
+"t": {
+"d": "Its fibers run beside the vocal ligament and draw the arytenoids toward the front of the larynx. It shortens and relaxes the vocal folds.",
+"o": "Inner surface of thyroid cartilage",
+"n": "Recurrent laryngeal (X)",
+"a": "Shortens and relaxes the vocal folds",
+"i": "Anterolateral surface of arytenoid cartilage"
+}
+},
+"Fibularis brevis muscle": {
+"en": "Fibularis brevis",
+"t": {
+"d": "Its tendon passes behind the lateral malleolus in front of the fibularis longus tendon. It turns the sole outward and aids plantar flexion.",
+"o": "Lower half of lateral fibula",
+"n": "Superficial fibular",
+"a": "Turns the sole outward and aids plantar flexion",
+"i": "Tuberosity at base of fifth metatarsal"
+}
+},
+"Fibularis longus muscle": {
+"en": "Fibularis longus",
+"t": {
+"d": "Its tendon rounds the lateral malleolus and crosses the sole diagonally in a cuboid groove. It everts the foot and supports the transverse arch.",
+"o": "Head and proximal lateral surface of fibula",
+"n": "Superficial fibular",
+"a": "Turns the sole outward and supports the transverse arch",
+"i": "Base of first metatarsal and medial cuneiform"
+}
+},
+"Fibularis tertius muscle": {
+"en": "Fibularis tertius",
+"t": {
+"d": "Its tendon may be absent and is the only fibularis tendon to cross the front of the ankle. It lifts the top of the foot and turns the sole outward.",
+"o": "Distal third of fibula, interosseous membrane",
+"n": "Deep fibular",
+"a": "Lifts the top of the foot and turns the sole outward",
+"i": "Dorsal base of fifth metatarsal"
+}
+},
+"Flexor carpi radialis": {
+"en": "Flexor carpi radialis",
+"t": {
+"d": "Its tendon runs in a groove in the trapezium apart from the carpal tunnel contents. It flexes the wrist and tilts it toward the thumb.",
+"o": "Medial epicondyle of humerus",
+"n": "Median",
+"a": "Flexes the wrist and bends it toward the thumb",
+"i": "Base of second metacarpal with a slip to the third"
+}
+},
+"Flexor digiti minimi of foot": {
+"en": "Flexor digiti minimi brevis of the foot",
+"t": {
+"d": "It lies under the fifth metatarsal beside the little toe abductor on the outer edge of the sole. It flexes the fifth toe at its base.",
+"o": "Base of fifth metatarsal and fibularis longus sheath",
+"n": "Lateral plantar",
+"a": "Flexes the fifth toe at its base",
+"i": "Base of fifth proximal phalanx"
+}
+},
+"Flexor digiti minimi of hand": {
+"en": "Flexor digiti minimi brevis of the hand",
+"t": {
+"d": "It lies in the hypothenar eminence and contracts when gripping a handle. It flexes the little finger at the knuckle.",
+"o": "Hook of hamate and flexor retinaculum",
+"n": "Deep branch of ulnar",
+"a": "Flexes the little finger at the knuckle",
+"i": "Base of fifth proximal phalanx"
+}
+},
+"Flexor digitorum brevis": {
+"en": "Flexor digitorum brevis",
+"t": {
+"d": "Each tendon splits to let a long flexor tendon pass through to the tip of the toe. It flexes the proximal interphalangeal joints of the toes.",
+"o": "Calcaneal tuberosity and plantar aponeurosis",
+"n": "Medial plantar",
+"a": "Flexes the proximal interphalangeal joints of the toes",
+"i": "Middle phalanges of toes 2–5"
+}
+},
+"Flexor digitorum longus": {
+"en": "Flexor digitorum longus",
+"t": {
+"d": "Its tendon passes behind the medial malleolus and splits into four after crossing the sole. It flexes the four lateral toes and aids plantar flexion.",
+"o": "Posterior tibia",
+"n": "Tibial",
+"a": "Flexes the four lateral toes and aids plantar flexion",
+"i": "Distal phalanges of toes 2–5"
+}
+},
+"Flexor digitorum profundus": {
+"en": "Flexor digitorum profundus",
+"t": {
+"d": "Its tendons pass through splits in the superficial flexor tendons to reach the distal phalanges. It flexes the joints closest to the fingertips.",
+"o": "Proximal ulna, interosseous membrane",
+"n": "Anterior interosseous to index and middle, ulnar to ring and little",
+"a": "Flexes the joints closest to the fingertips",
+"i": "Bases of distal phalanges of digits 2–5"
+}
+},
+"Flexor hallucis longus": {
+"en": "Flexor hallucis longus",
+"t": {
+"d": "Its tendon passes under a bony shelf of the calcaneus and between the sesamoids of the great toe. It flexes the great toe and aids push-off in walking.",
+"o": "Posterior fibula and interosseous membrane",
+"n": "Tibial",
+"a": "Flexes the great toe and aids push-off in walking",
+"i": "Plantar base of great toe's distal phalanx"
+}
+},
+"Flexor pollicis longus": {
+"en": "Flexor pollicis longus",
+"t": {
+"d": "Its tendon crosses the carpal tunnel in its own sheath and helps pinch small objects against the index finger. It bends the thumb tip.",
+"o": "Anterior radius and interosseous membrane",
+"n": "Anterior interosseous",
+"a": "Bends the thumb tip",
+"i": "Base of thumb's distal phalanx"
+}
+},
+"Frontalis muscle": {
+"en": "Frontal belly of occipitofrontalis",
+"t": {
+"d": "Its fibers link the skin between the brows to a fibrous sheet that glides over the skull. They form horizontal forehead wrinkles as they raise the brows.",
+"o": "Epicranial aponeurosis",
+"n": "Facial (VII)",
+"a": "Raises brows and wrinkles forehead",
+"i": "Skin of brows and nasal root"
+}
+},
+"Genioglossus muscle": {
+"en": "Genioglossus",
+"t": {
+"d": "Its fibers fan out from the chin and help keep the airway open behind the tongue. It protrudes the tongue and lowers its center.",
+"o": "Superior mental spine",
+"n": "Hypoglossal (XII)",
+"a": "Protrudes the tongue and lowers its center",
+"i": "Tongue and body of hyoid"
+}
+},
+"Geniohyoid muscle": {
+"en": "Geniohyoid",
+"t": {
+"d": "It runs above the mylohyoid, parallel to its partner across the floor of the mouth. It draws the hyoid forward and up during swallowing.",
+"o": "Inferior mental spine",
+"n": "C1 via hypoglossal (XII)",
+"a": "Draws the hyoid forward and up during swallowing",
+"i": "Body of hyoid"
+}
+},
+"Gluteus maximus muscle": {
+"en": "Gluteus maximus",
+"t": {
+"d": "This outermost layer of the buttock powers rising from a chair or climbing stairs. It extends the hip and rotates the thigh outward.",
+"o": "Posterior ilium, sacrum, coccyx, sacrotuberous ligament",
+"n": "Inferior gluteal",
+"a": "Extends the hip and rotates the thigh outward",
+"i": "Iliotibial tract, gluteal tuberosity"
+}
+},
+"Gluteus medius muscle": {
+"en": "Gluteus medius",
+"t": {
+"d": "When one foot bears weight, it limits pelvic drop on the unsupported side. It abducts the thigh and steadies the pelvis.",
+"o": "Outer ilium between anterior and posterior gluteal lines",
+"n": "Superior gluteal",
+"a": "Abducts thigh and steadies pelvis",
+"i": "Lateral greater trochanter"
+}
+},
+"Gluteus minimus muscle": {
+"en": "Gluteus minimus",
+"t": {
+"d": "It lies under gluteus medius and helps it level the pelvis during walking. It abducts the thigh and aids inward rotation.",
+"o": "Outer ilium between anterior and inferior gluteal lines",
+"n": "Superior gluteal",
+"a": "Abducts the thigh and aids inward rotation",
+"i": "Front of greater trochanter"
+}
+},
+"Gracilis muscle": {
+"en": "Gracilis",
+"t": {
+"d": "This thin band runs down the inner thigh across both the hip and knee. It adducts the thigh, bends the knee and rotates the leg inward.",
+"o": "Body and inferior ramus of pubis",
+"n": "Obturator",
+"a": "Adducts the thigh, bends the knee and rotates the leg inward",
+"i": "Medial proximal tibia at pes anserinus"
+}
+},
+"Humeral head of extensor carpi ulnaris": {
+"en": "Humeral head of extensor carpi ulnaris",
+"t": {
+"d": "It shares an origin with other forearm extensors and steadies the wrist during a grip. It extends the wrist and tilts it toward the ulna.",
+"o": "Lateral epicondyle of humerus",
+"n": "Posterior interosseous",
+"a": "Extends the wrist and tilts it toward the ulna",
+"i": "Dorsal base of fifth metacarpal"
+}
+},
+"Humeral head of flexor carpi ulnaris": {
+"en": "Humeral head of flexor carpi ulnaris",
+"t": {
+"d": "A fibrous arch links it to the ulnar head over the ulnar nerve near the elbow. It flexes the wrist and tilts it toward the little finger.",
+"o": "Medial epicondyle of humerus",
+"n": "Ulnar",
+"a": "Flexes the wrist and tilts it toward the ulna",
+"i": "Pisiform and, via ligaments, hamate and fifth metacarpal"
+}
+},
+"Humero-ulnar head of flexor digitorum superficialis": {
+"en": "Humeroulnar head of flexor digitorum superficialis",
+"t": {
+"d": "It covers much of the deep flexor, and each muscle sends four tendons into the carpal tunnel. It flexes the proximal interphalangeal joints of the fingers.",
+"o": "Medial humeral epicondyle and ulnar coronoid process",
+"n": "Median",
+"a": "Flexes the proximal interphalangeal joints of the fingers",
+"i": "Middle phalanges of digits 2–5"
+}
+},
+"Hyoglossus muscle": {
+"en": "Hyoglossus",
+"t": {
+"d": "The lingual artery runs deep to this thin sheet at the root of the tongue. It lowers and retracts the tongue.",
+"o": "Body and greater horn of hyoid",
+"n": "Hypoglossal (XII)",
+"a": "Lowers and retracts tongue",
+"i": "Side of tongue"
+}
+},
+"Iliacus muscle": {
+"en": "Iliacus",
+"t": {
+"d": "It fills the hollow of the ilium and runs under the inguinal ligament with psoas major. It flexes the hip, drawing the thigh to the abdomen.",
+"o": "Iliac fossa",
+"n": "Femoral",
+"a": "Flexes hip, drawing the thigh to the abdomen",
+"i": "Lesser trochanter with psoas major tendon"
+}
+},
+"Iliococcygeus muscle": {
+"en": "Iliococcygeus",
+"t": {
+"d": "This thin posterolateral sheet of levator ani meets its counterpart behind the rectum. It lifts and supports the pelvic floor.",
+"o": "Tendinous arch of levator ani and ischial spine",
+"n": "Nerve to levator ani (S3–S4)",
+"a": "Lifts and supports pelvic floor",
+"i": "Anococcygeal raphe, coccyx"
+}
+},
+"Iliocostalis colli muscle": {
+"en": "Iliocostalis colli",
+"t": {
+"d": "Its fibers rise from the upper ribs to the cervical vertebrae. They line the outer edge of the muscles that hold the back upright.",
+"o": "Angles of ribs 3–6",
+"n": "Posterior rami of spinal nerves",
+"a": "Extends the neck and bends it to the same side",
+"i": "Transverse processes of C4–C6"
+}
+},
+"Iliocostalis lumborum muscle": {
+"en": "Iliocostalis lumborum",
+"t": {
+"d": "Its bundles rise from the pelvis along the outer edge of the deep back muscles. It extends the trunk and bends it to the same side.",
+"o": "Common erector spinae tendon on sacrum and iliac crest",
+"n": "Posterior rami of spinal nerves",
+"a": "Extends trunk and bends it to the same side",
+"i": "Angles of lower ribs and lumbar transverse processes"
+}
+},
+"Iliocostalis thoracis muscle": {
+"en": "Iliocostalis thoracis",
+"t": {
+"d": "Its bundles span several intercostal spaces to link the angles of the ribs. It straightens the chest and bends it to the same side.",
+"o": "Angles of lower six ribs",
+"n": "Posterior rami of spinal nerves",
+"a": "Straightens chest and bends it to the same side",
+"i": "Upper six ribs and transverse process of C7"
+}
+},
+"Inferior gemellus muscle": {
+"en": "Inferior gemellus",
+"t": {
+"d": "It runs along the lower edge of the obturator internus tendon deep in the buttock. It rotates the thigh outward and abducts it with the hip flexed.",
+"o": "Ischial tuberosity",
+"n": "Nerve to quadratus femoris",
+"a": "Rotates the thigh outward and abducts it with the hip flexed",
+"i": "Medial greater trochanter with obturator internus"
+}
+},
+"Inferior head of lateral pterygoid muscle": {
+"en": "Inferior head of lateral pterygoid",
+"t": {
+"d": "When one side contracts during chewing, the chin moves to the opposite side. It protracts the jaw and helps open the mouth.",
+"o": "Lateral surface of lateral pterygoid plate",
+"n": "Lateral pterygoid (V3)",
+"a": "Protracts the jaw and helps open the mouth",
+"i": "Pterygoid fovea of mandibular neck"
+}
+},
+"Inferior oblique muscle": {
+"en": "Inferior oblique of the eye",
+"t": {
+"d": "It runs from the front of the orbit under the eye, lifting it best in inward gaze. It turns the upper pole outward, elevates the eye and abducts it.",
+"o": "Anterior orbital floor of maxilla",
+"n": "Oculomotor (III)",
+"a": "Turns the upper pole outward, elevates the eye and abducts it",
+"i": "Lower posterolateral sclera"
+}
+},
+"Inferior pharyngeal constrictor": {
+"en": "Inferior pharyngeal constrictor",
+"t": {
+"d": "Its lower cricopharyngeal fibers relax as food passes. It pushes food into the esophagus and regulates entry.",
+"o": "Thyroid and cricoid cartilages",
+"n": "Pharyngeal plexus, laryngeal branches of vagus (X)",
+"a": "Pushes food into esophagus and controls entry",
+"i": "Pharyngeal raphe and esophageal junction"
+}
+},
+"Inferior rectus muscle": {
+"en": "Inferior rectus of the eye",
+"t": {
+"d": "It runs over the orbital floor and lowers the eye most effectively in outward gaze. It lowers the eye, draws it toward the nose and rotates it outward.",
+"o": "Common tendinous ring of orbit",
+"n": "Oculomotor (III)",
+"a": "Depresses, adducts and externally rotates the eye",
+"i": "Inferior sclera in front of equator"
+}
+},
+"Infraspinatus muscle": {
+"en": "Infraspinatus",
+"t": {
+"d": "This rotator cuff muscle lies on the back of the scapula below its spine. It rotates the arm outward and centers the humeral head.",
+"o": "Infraspinous fossa of scapula",
+"n": "Suprascapular",
+"a": "Rotates the arm outward and centers the humeral head",
+"i": "Middle facet of greater humeral tubercle"
+}
+},
+"Innermost intercostal muscles": {
+"en": "Innermost intercostals",
+"t": {
+"d": "Intercostal vessels and nerves pass between these muscles and the internal intercostals. The innermost layer helps lower the ribs in forced exhalation.",
+"o": "Inner surface of rib above",
+"n": "Intercostal",
+"a": "Help lower the ribs during forced exhalation",
+"i": "Inner surface of rib below"
+}
+},
+"Internal abdominal oblique muscle": {
+"en": "Internal abdominal oblique",
+"t": {
+"d": "Its fibers cross the external oblique fibers and work with those opposite to turn the trunk. It compresses the abdomen and turns the trunk to the same side.",
+"o": "Thoracolumbar fascia, iliac crest and inguinal ligament",
+"n": "Thoracoabdominal, subcostal, iliohypogastric and ilioinguinal",
+"a": "Compresses abdomen and turns trunk ipsilaterally",
+"i": "Lower ribs, linea alba and pubis"
+}
+},
+"Internal intercostal muscles": {
+"en": "Internal intercostals",
+"t": {
+"d": "Their fibers cross the external intercostals and reach the sternum in front. The interosseous part lowers the ribs and the interchondral part raises them.",
+"o": "Costal groove of rib above",
+"n": "Intercostal",
+"a": "Interosseous part lowers ribs, interchondral part raises them",
+"i": "Upper edge of rib below"
+}
+},
+"Interspinales colli muscles": {
+"en": "Interspinales colli",
+"t": {
+"d": "These small paired muscles link adjacent vertebral spines and help sense neck position. They extend and stabilize the neck.",
+"o": "Cervical spinous processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Extend and stabilize the neck",
+"i": "Spinous process of vertebra above"
+}
+},
+"Interspinales lumborum muscles": {
+"en": "Interspinales lumborum",
+"t": {
+"d": "Their short fibers flank the ligaments linking the lumbar spines. They help extend and stabilize the lower back.",
+"o": "Lumbar spinous processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Help extend and stabilize the lower back",
+"i": "Spinous process of vertebra above"
+}
+},
+"Interspinales thoracis muscles": {
+"en": "Interspinales thoracis",
+"t": {
+"d": "These muscles occur at intervals, most often near the ends of the thoracic spine. They help extend individual segments of the back.",
+"o": "Thoracic spinous processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Help extend individual segments of the back",
+"i": "Spinous process of vertebra above"
+}
+},
+"Lateral crico-arytenoid muscle": {
+"en": "Lateral cricoarytenoid",
+"t": {
+"d": "It pulls the muscular process forward, rotating the arytenoid and bringing the vocal processes together. It brings the vocal folds together for speech.",
+"o": "Upper edge of cricoid arch",
+"n": "Recurrent laryngeal (X)",
+"a": "Brings the vocal folds together for speech",
+"i": "Muscular process of arytenoid"
+}
+},
+"Lateral head of flexor hallucis brevis": {
+"en": "Lateral head of flexor hallucis brevis",
+"t": {
+"d": "The long flexor tendon passes between this head and the medial head to reach the distal phalanx. It flexes the base of the great toe.",
+"o": "Cuboid and lateral cuneiform",
+"n": "Medial plantar with variable lateral input",
+"a": "Flexes the base of the great toe",
+"i": "Lateral base of great toe's proximal phalanx via lateral sesamoid"
+}
+},
+"Lateral head of gastrocnemius": {
+"en": "Lateral head of gastrocnemius",
+"t": {
+"d": "It forms the outer bulge of the calf, and its upper edge borders the popliteal fossa below and laterally. It raises the heel and helps bend the knee.",
+"o": "Outer surface of lateral femoral condyle",
+"n": "Tibial",
+"a": "Raises the heel and helps bend the knee",
+"i": "Back of calcaneus via calcaneal tendon"
+}
+},
+"Lateral head of triceps brachii": {
+"en": "Lateral head of triceps brachii",
+"t": {
+"d": "It lies on the outer back of the upper arm and covers part of the radial nerve. It extends the elbow against resistance.",
+"o": "Posterior humerus above radial groove",
+"n": "Radial",
+"a": "Extends elbow against resistance",
+"i": "Olecranon of ulna"
+}
+},
+"Lateral rectus muscle": {
+"en": "Lateral rectus of the eye",
+"t": {
+"d": "It runs along the outer orbital wall and works with the other eye's medial rectus in side gaze. It turns the eye toward the temple.",
+"o": "Common tendinous ring of orbit",
+"n": "Abducens (VI)",
+"a": "Turns eye toward the temple",
+"i": "Lateral sclera in front of equator"
+}
+},
+"Latissimus dorsi muscle": {
+"en": "Latissimus dorsi",
+"t": {
+"d": "This broad back muscle forms the rear fold of the armpit and helps lift the body when climbing. It extends, adducts and rotates the arm inward.",
+"o": "Lower thoracic vertebrae, thoracolumbar fascia, iliac crest and lower ribs",
+"n": "Thoracodorsal",
+"a": "Extends, adducts and rotates the arm inward",
+"i": "Floor of humeral intertubercular groove"
+}
+},
+"Levator anguli oris": {
+"en": "Levator anguli oris",
+"t": {
+"d": "It runs from the corner of the mouth to the maxilla beneath levator labii superioris. It raises the corner of the mouth.",
+"o": "Canine fossa of maxilla",
+"n": "Facial (VII)",
+"a": "Raises the mouth corner",
+"i": "Corner of mouth"
+}
+},
+"Levator labii superioris": {
+"en": "Levator labii superioris",
+"t": {
+"d": "Its fibers descend from the orbital rim and help expose the upper incisors during facial expressions. It raises the upper lip and turns it outward.",
+"o": "Infraorbital margin of maxilla",
+"n": "Facial (VII)",
+"a": "Raises the upper lip and turns it outward",
+"i": "Skin and muscle of upper lip"
+}
+},
+"Levator nasolabialis": {
+"en": "Levator labii superioris alaeque nasi",
+"t": {
+"d": "It descends beside the nose and splits into two bands that move the nasal ala and lip together. It raises the upper lip and widens the nostril.",
+"o": "Frontal process of maxilla",
+"n": "Facial (VII)",
+"a": "Raises the upper lip and widens the nostril",
+"i": "Nasal ala and upper lip"
+}
+},
+"Levator palpebrae superioris": {
+"en": "Levator palpebrae superioris",
+"t": {
+"d": "It passes over the superior rectus and broadens into a tendinous sheet near the front of the orbit. It raises the upper eyelid.",
+"o": "Lesser wing of sphenoid",
+"n": "Oculomotor (III)",
+"a": "Raises the upper eyelid",
+"i": "Upper tarsus and eyelid skin"
+}
+},
+"Levator scapulae": {
+"en": "Levator scapulae",
+"t": {
+"d": "It links the upper cervical vertebrae to the upper angle of the scapula under trapezius. It raises the scapula and tilts its glenoid cavity downward.",
+"o": "Transverse processes of C1–C4",
+"n": "Dorsal scapular and cervical branches C3–C4",
+"a": "Raises the scapula and tilts its glenoid cavity downward",
+"i": "Medial edge of scapula above spine"
+}
+},
+"Levatores breves costarum": {
+"en": "Levatores costarum breves",
+"t": {
+"d": "They form a row of small, deep fans along the thoracic spine. They lift the ribs and help bend the chest to the side.",
+"o": "Transverse processes of C7–T11",
+"n": "Posterior rami of spinal nerves",
+"a": "Lift the ribs and help bend the chest to the side",
+"i": "Rib below, between tubercle and angle"
+}
+},
+"Levatores longi costarum": {
+"en": "Levatores costarum longi",
+"t": {
+"d": "These extensions of the short rib elevators skip one rib to attach to the next. They help lift the lower ribs.",
+"o": "Lower thoracic transverse processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Help lift the lower ribs",
+"i": "Second rib below each origin"
+}
+},
+"Long head of biceps brachii": {
+"en": "Long head of biceps brachii",
+"t": {
+"d": "Its tendon runs inside the shoulder capsule and down the groove between the humeral tubercles. It turns the palm up and flexes the elbow.",
+"o": "Supraglenoid tubercle and superior glenoid labrum",
+"n": "Musculocutaneous",
+"a": "Turns the palm up and flexes the elbow",
+"i": "Radial tuberosity and forearm fascia via bicipital aponeurosis"
+}
+},
+"Long head of biceps femoris": {
+"en": "Long head of biceps femoris",
+"t": {
+"d": "Only the long head crosses the hip, and both heads form the outer border of the popliteal fossa. It extends the hip, bends the knee and rotates the leg outward.",
+"o": "Ischial tuberosity",
+"n": "Tibial division of sciatic",
+"a": "Extends the hip, bends the knee and rotates the leg outward",
+"i": "Head of fibula"
+}
+},
+"Long head of triceps brachii": {
+"en": "Long head of triceps brachii",
+"t": {
+"d": "This is the only triceps head to cross the shoulder, passing between teres major and teres minor. It extends the elbow and helps extend and adduct the arm.",
+"o": "Infraglenoid tubercle of scapula",
+"n": "Radial",
+"a": "Extends the elbow and helps extend and adduct the arm",
+"i": "Olecranon of ulna"
+}
+},
+"Longissimus capitis muscle": {
+"en": "Longissimus capitis",
+"t": {
+"d": "It runs under splenius capitis to the temporal bone behind the ear. When one side contracts, it turns the face to that side.",
+"o": "Upper thoracic transverse and lower cervical articular processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Extends the head and turns it to the same side",
+"i": "Temporal mastoid process"
+}
+},
+"Longissimus colli muscle": {
+"en": "Longissimus colli",
+"t": {
+"d": "It continues the middle column of erector spinae into the neck between iliocostalis and spinalis. It extends the neck and bends it to the same side.",
+"o": "Upper thoracic transverse processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Extends the neck and bends it to the same side",
+"i": "Transverse processes of C2–C6"
+}
+},
+"Longissimus thoracis muscle": {
+"en": "Longissimus thoracis",
+"t": {
+"d": "Its medial bundles reach the vertebrae and its lateral bundles reach the ribs between tubercle and angle. It extends the trunk and bends it sideways.",
+"o": "Common erector spinae tendon and lumbar processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Extends the trunk and bends it sideways",
+"i": "Thoracic transverse processes and ribs"
+}
+},
+"Longus capitis muscle": {
+"en": "Longus capitis",
+"t": {
+"d": "It lies deep between the cervical spine and the back wall of the pharynx. It flexes the head on the neck.",
+"o": "Anterior tubercles of transverse processes of C3–C6",
+"n": "Anterior rami of cervical nerves",
+"a": "Flexes the head on the neck",
+"i": "Basilar occiput"
+}
+},
+"Longus colli muscle": {
+"en": "Longus colli",
+"t": {
+"d": "Its three groups of fibers run along the front of the spine from the upper chest to the atlas. It flexes and stabilizes the cervical spine.",
+"o": "Cervical and upper thoracic vertebral bodies and cervical transverse processes",
+"n": "Anterior rami of cervical nerves",
+"a": "Flexes and stabilizes the cervical spine",
+"i": "Atlas, cervical bodies and transverse processes"
+}
+},
+"Lumbrical muscles of foot": {
+"en": "Lumbricals of the foot",
+"t": {
+"d": "They arise from mobile tendons in the sole and wrap around each toe's medial side to reach the top. They flex the toe bases and extend the more distal phalanges.",
+"o": "Flexor digitorum longus tendons",
+"n": "Medial plantar to first, lateral plantar to the rest",
+"a": "Flex the toe bases and extend the more distal phalanges",
+"i": "Medial edges of extensor expansions of toes 2–5"
+}
+},
+"Lumbrical muscles of hand": {
+"en": "Lumbricals of the hand",
+"t": {
+"d": "They connect flexor tendons to extensor expansions to coordinate fine movements. They flex the knuckles and extend the interphalangeal joints.",
+"o": "Flexor digitorum profundus tendons",
+"n": "Median to lateral two, ulnar to medial two",
+"a": "Flex the knuckles and extend the interphalangeal joints",
+"i": "Radial edges of extensor expansions of digits 2–5"
+}
+},
+"Medial head of flexor hallucis brevis": {
+"en": "Medial head of flexor hallucis brevis",
+"t": {
+"d": "It joins abductor hallucis along the inner foot and supports the first metatarsal head. It flexes the first metatarsophalangeal joint.",
+"o": "Cuboid and lateral cuneiform",
+"n": "Medial plantar",
+"a": "Flexes the first metatarsophalangeal joint",
+"i": "Medial base of great toe's proximal phalanx via medial sesamoid"
+}
+},
+"Medial head of gastrocnemius": {
+"en": "Medial head of gastrocnemius",
+"t": {
+"d": "It forms the inner calf bulge and usually reaches farther toward the calcaneal tendon than the lateral head. It raises the heel and helps bend the knee.",
+"o": "Femur above medial condyle",
+"n": "Tibial",
+"a": "Raises the heel and helps bend the knee",
+"i": "Back of calcaneus via calcaneal tendon"
+}
+},
+"Medial head of triceps brachii": {
+"en": "Medial head of triceps brachii",
+"t": {
+"d": "This deep triceps head shows on either side of the common tendon near the elbow. It extends the elbow even against light resistance.",
+"o": "Posterior humerus below radial groove",
+"n": "Radial",
+"a": "Extends elbow even against light resistance",
+"i": "Olecranon of ulna"
+}
+},
+"Medial pterygoid muscle": {
+"en": "Medial pterygoid",
+"t": {
+"d": "It forms a muscular sling with the masseter around the angle of the jaw. It raises and protracts the jaw and helps move it sideways.",
+"o": "Medial face of lateral pterygoid plate, palatine bone and maxillary tuberosity",
+"n": "Medial pterygoid (V3)",
+"a": "Raises and protracts the jaw and helps move it sideways",
+"i": "Inner surface of mandibular angle"
+}
+},
+"Medial rectus muscle": {
+"en": "Medial rectus of the eye",
+"t": {
+"d": "It runs along the inner orbital wall and works with its partner to focus both eyes on a near object. It turns the eye toward the nose.",
+"o": "Common tendinous ring of orbit",
+"n": "Oculomotor (III)",
+"a": "Turns eye toward the nose",
+"i": "Medial sclera in front of equator"
+}
+},
+"Mentalis muscle": {
+"en": "Mentalis",
+"t": {
+"d": "Its short fibers descend from the jaw to the skin and dimple the chin as they contract. It raises and protrudes the lower lip.",
+"o": "Incisive fossa of mandible",
+"n": "Facial (VII)",
+"a": "Raises and protrudes the lower lip",
+"i": "Skin of chin"
+}
+},
+"Middle pharyngeal constrictor": {
+"en": "Middle pharyngeal constrictor",
+"t": {
+"d": "Its fibers wrap around the side of the pharynx from the hyoid. They contract after the superior constrictor to move food toward the esophagus.",
+"o": "Hyoid horns and stylohyoid ligament",
+"n": "Vagus (X) via pharyngeal plexus",
+"a": "Narrows the pharynx and moves food downward",
+"i": "Median pharyngeal raphe"
+}
+},
+"Multifidus colli muscle": {
+"en": "Multifidus colli",
+"t": {
+"d": "Its oblique bundles lie beneath semispinalis and control small movements between vertebrae. It steadies the neck and helps turn it to the opposite side.",
+"o": "Lower cervical articular processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Steadies the neck and helps turn it to the opposite side",
+"i": "Cervical spinous processes two to four levels above"
+}
+},
+"Multifidus lumborum muscle": {
+"en": "Multifidus lumborum",
+"t": {
+"d": "It is thickest near the sacrum, where its bundles overlap on either side of the spinous processes. It stabilizes the lower back and aids extension.",
+"o": "Sacrum, ilium, lumbar mammillary processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Stabilizes the lower back and aids extension",
+"i": "Spinous processes two to four levels above"
+}
+},
+"Multifidus thoracis muscle": {
+"en": "Multifidus thoracis",
+"t": {
+"d": "Its bundles run up and inward between the rotatores and semispinalis. It steadies the chest and helps turn it to the opposite side.",
+"o": "Thoracic transverse processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Steadies the chest and helps turn it to the opposite side",
+"i": "Spinous processes two to four levels above"
+}
+},
+"Mylohyoid muscle": {
+"en": "Mylohyoid",
+"t": {
+"d": "The two sheets meet beneath the tongue and largely separate the sublingual and submandibular spaces. It lifts the mouth floor and hyoid during swallowing.",
+"o": "Mylohyoid line of mandible",
+"n": "Mylohyoid from mandibular (V3)",
+"a": "Lifts mouth floor and hyoid during swallowing",
+"i": "Median raphe and body of hyoid"
+}
+},
+"Nasalis muscle": {
+"en": "Nasalis",
+"t": {
+"d": "Its fibers span the bridge of the nose and the wings around the nostrils. The transverse part compresses the nose and the alar part widens the nostril.",
+"o": "Maxilla beside nasal opening",
+"n": "Facial (VII)",
+"a": "Transverse part compresses nose, alar part widens nostril",
+"i": "Dorsal nasal aponeurosis and alar cartilage"
+}
+},
+"Oblique head of adductor hallucis": {
+"en": "Oblique head of adductor hallucis",
+"t": {
+"d": "It crosses the sole diagonally to join the transverse head by the lateral sesamoid. It draws the great toe to the second and supports the transverse arch.",
+"o": "Bases of metatarsals 2–4 and fibularis longus sheath",
+"n": "Deep branch of lateral plantar",
+"a": "Adducts the great toe and supports the transverse arch",
+"i": "Lateral base of great toe's proximal phalanx"
+}
+},
+"Oblique head of adductor pollicis": {
+"en": "Oblique head of adductor pollicis",
+"t": {
+"d": "Its deep fibers fan from the wrist to the thumb, and the radial artery passes between the two heads. It draws the thumb to the palm and strengthens key pinch.",
+"o": "Capitate and bases of second and third metacarpals",
+"n": "Deep branch of ulnar",
+"a": "Draws the thumb to the palm and strengthens key pinch",
+"i": "Medial base of thumb's proximal phalanx"
+}
+},
+"Oblique part of cricothyroid muscle": {
+"en": "Oblique part of cricothyroid",
+"t": {
+"d": "Its fibers run upward and backward and help the cricothyroid joint glide. It tenses and lengthens the vocal folds to raise pitch.",
+"o": "Anterolateral surface of cricoid arch",
+"n": "External superior laryngeal branch (X)",
+"a": "Tenses and lengthens the vocal folds to raise pitch",
+"i": "Inferior horn of thyroid cartilage"
+}
+},
+"Obliquus inferior capitis muscle": {
+"en": "Obliquus capitis inferior",
+"t": {
+"d": "This is the only suboccipital muscle that links two vertebrae without attaching to the skull. It turns the atlas and head to the same side.",
+"o": "Spinous process of axis",
+"n": "Suboccipital (C1)",
+"a": "Turns atlas and head to the same side",
+"i": "Transverse process of atlas"
+}
+},
+"Obliquus superior capitis muscle": {
+"en": "Obliquus capitis superior",
+"t": {
+"d": "Its medial edge borders the suboccipital triangle, which the vertebral artery crosses. It extends the head and tilts it to the same side.",
+"o": "Transverse process of atlas",
+"n": "Suboccipital (C1)",
+"a": "Extends the head and tilts it to the same side",
+"i": "Occiput between nuchal lines"
+}
+},
+"Obturator externus": {
+"en": "Obturator externus",
+"t": {
+"d": "Its tendon wraps around the back of the femoral neck to reach the inner surface of the greater trochanter. It rotates the thigh outward and steadies the hip.",
+"o": "Outer surface of obturator membrane and rim of obturator foramen",
+"n": "Obturator",
+"a": "Rotates the thigh outward and steadies the hip",
+"i": "Trochanteric fossa of femur"
+}
+},
+"Obturator internus": {
+"en": "Obturator internus",
+"t": {
+"d": "Its tendon leaves the pelvis through the lesser sciatic foramen and turns between the two gemelli. It rotates the thigh outward and abducts it with the hip flexed.",
+"o": "Pelvic surface of obturator membrane and nearby bone",
+"n": "Nerve to obturator internus",
+"a": "Rotates the thigh outward and abducts it with the hip flexed",
+"i": "Medial greater trochanter"
+}
+},
+"Occipitalis muscle": {
+"en": "Occipital belly of occipitofrontalis",
+"t": {
+"d": "A tendinous sheet that glides over the skull links this posterior belly to the frontal belly. It draws the scalp backward.",
+"o": "Superior nuchal line of occiput and mastoid region",
+"n": "Facial (VII)",
+"a": "Draws the scalp backward",
+"i": "Epicranial aponeurosis"
+}
+},
+"Omohyoid muscle": {
+"en": "Omohyoid",
+"t": {
+"d": "Its two bellies meet at an intermediate tendon that a fascial band holds near the clavicle. It lowers and steadies the hyoid after swallowing.",
+"o": "Upper border of scapula",
+"n": "Ansa cervicalis",
+"a": "Lowers and fixes the hyoid after swallowing",
+"i": "Body of hyoid"
+}
+},
+"Opponens digiti minimi muscle of hand": {
+"en": "Opponens digiti minimi of the hand",
+"t": {
+"d": "This deep layer of the hypothenar eminence helps cup the palm around an object. It moves the fifth metacarpal forward and rotates it.",
+"o": "Hook of hamate and flexor retinaculum",
+"n": "Deep branch of ulnar",
+"a": "Moves the fifth metacarpal forward and rotates it",
+"i": "Medial edge of fifth metacarpal"
+}
+},
+"Opponens pollicis muscle": {
+"en": "Opponens pollicis",
+"t": {
+"d": "It crosses the joint of the trapezium and first metacarpal, turning the thumb pad toward the fingers. It flexes and rotates the first metacarpal for opposition.",
+"o": "Trapezium tubercle and flexor retinaculum",
+"n": "Recurrent branch of median",
+"a": "Rotates and flexes the first metacarpal to oppose the thumb",
+"i": "Lateral edge of first metacarpal"
+}
+},
+"Orbicularis oris muscle": {
+"en": "Orbicularis oris",
+"t": {
+"d": "Its fibers interlace at the corners of the mouth to adjust its opening for speech, whistling or drinking. It closes and protrudes the lips.",
+"o": "Maxilla, mandible and muscles at mouth corners",
+"n": "Facial (VII)",
+"a": "Closes and protrudes lips",
+"i": "Skin and mucosa of both lips"
+}
+},
+"Orbital part of orbicularis oculi": {
+"en": "Orbital part of orbicularis oculi",
+"t": {
+"d": "It circles the bony orbital rim and forms radiating folds at the outer corner of the eye as it contracts. It closes the eyelids tightly.",
+"o": "Medial orbital rim and medial palpebral ligament",
+"n": "Facial (VII)",
+"a": "Closes the eyelids tightly",
+"i": "Skin around orbit and fibers on medial side"
+}
+},
+"Palatopharyngeus muscle": {
+"en": "Palatopharyngeus",
+"t": {
+"d": "It forms the back arch of the soft palate, visible behind the tonsil on each side of the throat. It raises the pharynx and larynx as you swallow.",
+"o": "Hard palate, palatine aponeurosis",
+"n": "Vagus (X) via pharyngeal plexus",
+"a": "Lifts pharynx and larynx on swallowing",
+"i": "Thyroid cartilage, pharyngeal wall"
+}
+},
+"Palmar interossei muscles": {
+"en": "Palmar interossei",
+"t": {
+"d": "They lie between the metacarpals on the palm side and bring straight fingers together. They draw the fingers toward the middle finger and help extend the phalanges.",
+"o": "Second, fourth and fifth metacarpals",
+"n": "Deep branch of ulnar",
+"a": "Draw fingers toward the middle finger and help extend phalanges",
+"i": "Proximal phalanges and extensor expansions of digits 2, 4 and 5"
+}
+},
+"Palmaris longus muscle": {
+"en": "Palmaris longus",
+"t": {
+"d": "If present, its long superficial tendon shows when thumb and little finger meet with the wrist bent slightly. It tenses the palmar aponeurosis and aids wrist flexion.",
+"o": "Medial epicondyle of humerus",
+"n": "Median",
+"a": "Tenses the palmar aponeurosis and helps flex the wrist",
+"i": "Flexor retinaculum, palmar aponeurosis"
+}
+},
+"Palpebral part of orbicularis oculi": {
+"en": "Palpebral part of orbicularis oculi",
+"t": {
+"d": "Its thin fibers span both eyelids and help spread the tear film over the cornea. It gently closes the eyelids during blinking.",
+"o": "Medial palpebral ligament",
+"n": "Facial (VII)",
+"a": "Gently closes the eyelids during blinking",
+"i": "Lateral palpebral raphe"
+}
+},
+"Pectineus muscle": {
+"en": "Pectineus",
+"t": {
+"d": "It forms part of the floor of the femoral triangle between iliopsoas and adductor longus. It flexes the hip and draws the thigh to the midline.",
+"o": "Pecten pubis",
+"n": "Femoral with variable obturator input",
+"a": "Flexes the hip and draws the thigh to the midline",
+"i": "Pectineal line of femur"
+}
+},
+"Pectoralis minor muscle": {
+"en": "Pectoralis minor",
+"t": {
+"d": "It lies beneath pectoralis major and marks the three parts of the axillary artery. It draws the scapula forward and down against the chest.",
+"o": "Ribs 3–5 near their cartilages",
+"n": "Medial pectoral",
+"a": "Draws the scapula forward and down against the chest",
+"i": "Coracoid process of scapula"
+}
+},
+"Piriformis muscle": {
+"en": "Piriformis",
+"t": {
+"d": "It exits the pelvis through the greater sciatic foramen, usually above the sciatic nerve. It rotates the extended thigh outward and abducts the flexed thigh.",
+"o": "Anterior sacrum",
+"n": "Nerve to piriformis",
+"a": "Rotates the extended thigh outward and abducts the flexed thigh",
+"i": "Upper edge of greater trochanter"
+}
+},
+"Plantar interossei muscles": {
+"en": "Plantar interossei",
+"t": {
+"d": "They lie deep in the sole and each arises from one metatarsal. They draw the outer three toes toward the second toe and flex their bases.",
+"o": "Medial surfaces of metatarsals 3–5",
+"n": "Deep branch of lateral plantar",
+"a": "Draw the outer three toes to the second and flex their bases",
+"i": "Medial bases of corresponding proximal phalanges"
+}
+},
+"Plantaris muscle": {
+"en": "Plantaris",
+"t": {
+"d": "Its small belly gives way to a long, thin tendon that descends between gastrocnemius and soleus. It helps bend the knee and lift the heel.",
+"o": "Lateral supracondylar line of femur",
+"n": "Tibial",
+"a": "Helps bend the knee and lift the heel",
+"i": "Back of calcaneus"
+}
+},
+"Platysma": {
+"en": "Platysma",
+"t": {
+"d": "This thin sheet just under the skin runs from the chest over the clavicle to the face. It tightens the skin of the neck and helps lower the lower lip.",
+"o": "Superficial fascia over pectoralis major and deltoid",
+"n": "Facial (VII)",
+"a": "Tenses neck skin and helps depress the lower lip",
+"i": "Mandible and skin of lower face"
+}
+},
+"Popliteus muscle": {
+"en": "Popliteus",
+"t": {
+"d": "With the foot planted, it turns the femur outward on the tibia to unlock the straight knee. It initiates knee flexion by rotating the tibia inward.",
+"o": "Lateral femoral condyle, lateral meniscus",
+"n": "Tibial",
+"a": "Initiates knee flexion by rotating the tibia inward",
+"i": "Posterior tibia above soleal line"
+}
+},
+"Posterior belly of digastric muscle": {
+"en": "Posterior belly of digastric",
+"t": {
+"d": "It runs forward from the skull base and forms the back edge of the submandibular triangle. It raises the hyoid and draws it backward.",
+"o": "Mastoid notch of temporal bone",
+"n": "Facial (VII)",
+"a": "Raises the hyoid and draws it backward",
+"i": "Intermediate digastric tendon"
+}
+},
+"Posterior crico-arytenoid muscle": {
+"en": "Posterior cricoarytenoid",
+"t": {
+"d": "The only intrinsic muscle on each side to open the glottis, it rotates the arytenoids on inhalation. It spreads the vocal folds to let air through.",
+"o": "Back of cricoid lamina",
+"n": "Recurrent laryngeal (X)",
+"a": "Spreads the vocal folds to let air through",
+"i": "Muscular process of arytenoid"
+}
+},
+"Procerus muscle": {
+"en": "Procerus",
+"t": {
+"d": "Its fibers run up the root of the nose and form horizontal creases over the bridge during a frown. It lowers the inner ends of the eyebrows.",
+"o": "Nasal bones and lateral nasal cartilages",
+"n": "Facial (VII)",
+"a": "Lowers the inner ends of the eyebrows",
+"i": "Skin between brows"
+}
+},
+"Pronator quadratus": {
+"en": "Pronator quadratus",
+"t": {
+"d": "This deep sheet near the wrist holds the forearm bones together during rotation. It rotates the radius over the ulna to turn the palm down.",
+"o": "Distal quarter of anterior ulna",
+"n": "Anterior interosseous",
+"a": "Rotates the radius over the ulna to turn the palm down",
+"i": "Distal quarter of anterior radius"
+}
+},
+"Psoas major": {
+"en": "Psoas major",
+"t": {
+"d": "It descends beside the lumbar spine and joins iliacus before passing under the inguinal ligament. It flexes the hip and can bend the trunk forward.",
+"o": "T12–L5 bodies and discs and lumbar transverse processes",
+"n": "Anterior rami of L1–L3",
+"a": "Flexes the hip and can bend the trunk forward",
+"i": "Femoral lesser trochanter"
+}
+},
+"Pubo-analis muscle": {
+"en": "Puboanalis",
+"t": {
+"d": "Its fibers loop around the anorectal junction and relax during defecation. It maintains the anorectal angle and helps preserve continence.",
+"o": "Posterior pubis",
+"n": "Nerve to levator ani with variable pudendal input",
+"a": "Maintains the anorectal angle and helps preserve continence",
+"i": "Muscular sling behind anorectal junction"
+}
+},
+"Pubococcygeus muscle": {
+"en": "Pubococcygeus",
+"t": {
+"d": "Its fibers flank the perineal openings and help resist increases in abdominal pressure. It raises the pelvic floor and supports the organs.",
+"o": "Posterior pubis and tendinous arch of levator ani",
+"n": "Nerve to levator ani (S3–S4)",
+"a": "Lifts pelvic floor and supports the organs",
+"i": "Perineal body, anococcygeal raphe, coccyx"
+}
+},
+"Pyramidalis muscle": {
+"en": "Pyramidalis",
+"t": {
+"d": "This small triangular muscle in front of the lower end of rectus abdominis may be absent on one or both sides. It tenses the linea alba.",
+"o": "Pubic crest and symphysis",
+"n": "Subcostal",
+"a": "Tenses linea alba",
+"i": "Lower linea alba"
+}
+},
+"Quadratus femoris muscle": {
+"en": "Quadratus femoris",
+"t": {
+"d": "Its horizontal fibers run behind the hip between inferior gemellus and adductor magnus. It rotates the thigh outward and helps adduct it.",
+"o": "Lateral edge of ischial tuberosity",
+"n": "Nerve to quadratus femoris",
+"a": "Turns thigh outward and aids adduction",
+"i": "Quadrate tubercle of intertrochanteric crest"
+}
+},
+"Quadratus lumborum muscle": {
+"en": "Quadratus lumborum",
+"t": {
+"d": "It forms part of the back wall of the abdomen, just behind the kidney. It bends the trunk sideways and fixes the last rib during inhalation.",
+"o": "Iliac crest and iliolumbar ligament",
+"n": "Subcostal and upper lumbar anterior rami",
+"a": "Bends the trunk sideways and fixes the last rib during inhalation",
+"i": "Twelfth rib and transverse processes of L1–L4"
+}
+},
+"Quadratus plantae muscle": {
+"en": "Quadratus plantae",
+"t": {
+"d": "Its two heads meet on the long flexor tendon and offset its diagonal pull on the toes. It helps flex the four lateral toes.",
+"o": "Medial and lateral calcaneus",
+"n": "Lateral plantar",
+"a": "Helps flex the four lateral toes",
+"i": "Flexor digitorum longus tendon"
+}
+},
+"Radial head of flexor digitorum superficialis": {
+"en": "Radial head of flexor digitorum superficialis",
+"t": {
+"d": "The ulnar artery and median nerve pass beneath the arch linking the superficial flexor's two heads. It flexes the proximal interphalangeal joints of the fingers.",
+"o": "Anterior edge of radius",
+"n": "Median",
+"a": "Flexes the proximal interphalangeal joints of the fingers",
+"i": "Middle phalanges of digits 2–5"
+}
+},
+"Rectus abdominis muscle": {
+"en": "Rectus abdominis",
+"t": {
+"d": "Tendinous intersections divide its vertical fibers into visible segments on either side of the linea alba. It flexes the trunk and compresses the abdominal organs.",
+"o": "Pubic crest and symphysis",
+"n": "Thoracoabdominal and subcostal",
+"a": "Flexes the trunk and compresses the abdominal organs",
+"i": "Xiphoid process and costal cartilages 5–7"
+}
+},
+"Rectus anterior capitis muscle": {
+"en": "Rectus capitis anterior",
+"t": {
+"d": "This short, deep muscle lies in front of the joint between the skull and first cervical vertebra. It flexes the head on the atlas.",
+"o": "Atlas lateral mass and transverse process",
+"n": "Anterior rami of C1 and C2",
+"a": "Flexes the head on the atlas",
+"i": "Basilar occiput"
+}
+},
+"Rectus femoris muscle": {
+"en": "Rectus femoris",
+"t": {
+"d": "The only part of the quadriceps to arise from the pelvis and cross two joints, it contracts during a kick. It extends the knee and flexes the hip.",
+"o": "Anterior inferior iliac spine and groove above acetabulum",
+"n": "Femoral",
+"a": "Extends the knee and flexes the hip",
+"i": "Patella and tibial tuberosity via patellar ligament"
+}
+},
+"Rectus lateralis capitis muscle": {
+"en": "Rectus capitis lateralis",
+"t": {
+"d": "It links C1 to the skull base beside the occipital condyle. It tilts the head to the same side and steadies the joint with the atlas.",
+"o": "Transverse process of atlas",
+"n": "Anterior rami of C1 and C2",
+"a": "Tilts head to same side and steadies the joint with the atlas",
+"i": "Occipital jugular process"
+}
+},
+"Rectus posterior major capitis muscle": {
+"en": "Rectus capitis posterior major",
+"t": {
+"d": "It rises diagonally from C2 and forms the upper medial border of the suboccipital triangle. It extends the head and turns it to the same side.",
+"o": "Spinous process of axis",
+"n": "Suboccipital (C1)",
+"a": "Extends the head and turns it to the same side",
+"i": "Lateral part of inferior nuchal line"
+}
+},
+"Rectus posterior minor capitis muscle": {
+"en": "Rectus capitis posterior minor",
+"t": {
+"d": "It forms a small fan on each side of the midline beneath the superficial muscles at the back of the neck. It extends and steadies the head on the atlas.",
+"o": "Posterior tubercle of atlas",
+"n": "Suboccipital (C1)",
+"a": "Extends and steadies the head on the atlas",
+"i": "Medial part of inferior nuchal line"
+}
+},
+"Rhomboid major muscle": {
+"en": "Rhomboid major",
+"t": {
+"d": "Its fibers slope down beneath trapezius and help hold the scapula against the chest. It draws the scapula toward the spine and rotates it downward.",
+"o": "Spinous processes of T2–T5",
+"n": "Dorsal scapular",
+"a": "Draws scapula to spine and rotates it downward",
+"i": "Medial edge of scapula below spine"
+}
+},
+"Rhomboid minor muscle": {
+"en": "Rhomboid minor",
+"t": {
+"d": "This narrow band lies between levator scapulae and rhomboid major. It retracts the scapula and helps rotate it downward.",
+"o": "Nuchal ligament and C7–T1 spinous processes",
+"n": "Dorsal scapular",
+"a": "Retracts the scapula and helps rotate it downward",
+"i": "Medial edge of scapula at level of spine"
+}
+},
+"Risorius muscle": {
+"en": "Risorius",
+"t": {
+"d": "Its superficial fibers run horizontally across the cheek and widen the mouth during a smile. It pulls the mouth corner sideways.",
+"o": "Parotid and masseteric fascia",
+"n": "Facial (VII)",
+"a": "Pulls the mouth corner sideways",
+"i": "Corner of mouth"
+}
+},
+"Rotatores": {
+"en": "Rotatores",
+"t": {
+"d": "These deepest bundles of the transversospinalis group stand out most in the thoracic region. They stabilize the vertebrae and aid rotation to the opposite side.",
+"o": "Vertebral transverse processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Stabilize the vertebrae and aid rotation to the opposite side",
+"i": "Vertebral lamina one or two levels above"
+}
+},
+"Sartorius muscle": {
+"en": "Sartorius",
+"t": {
+"d": "It runs diagonally across the thigh from the outer hip to the inner knee. Its combined actions let you rest one ankle on the opposite knee.",
+"o": "Anterior superior iliac spine",
+"n": "Femoral",
+"a": "Flexes, abducts and rotates the thigh outward and bends the knee",
+"i": "Medial proximal tibia at pes anserinus"
+}
+},
+"Scalenus anterior muscle": {
+"en": "Anterior scalene",
+"t": {
+"d": "The subclavian vein runs in front of it and the subclavian artery behind it. It raises the first rib and bends the neck to the same side.",
+"o": "Anterior tubercles of transverse processes of C3–C6",
+"n": "Anterior cervical rami",
+"a": "Raises the first rib and bends the neck to the same side",
+"i": "Scalene tubercle of first rib"
+}
+},
+"Scalenus medius muscle": {
+"en": "Middle scalene",
+"t": {
+"d": "The subclavian artery and brachial plexus roots run between it and the anterior scalene. It raises the first rib and helps bend the neck sideways.",
+"o": "Cervical transverse processes",
+"n": "Anterior cervical rami",
+"a": "Raises the first rib and helps bend the neck sideways",
+"i": "First rib behind groove for subclavian artery"
+}
+},
+"Scalenus posterior muscle": {
+"en": "Posterior scalene",
+"t": {
+"d": "The rearmost scalene extends farther down the chest than the other two. It raises the second rib and bends the neck to the same side.",
+"o": "Lower cervical transverse processes",
+"n": "Anterior cervical rami",
+"a": "Raises the second rib and bends the neck to the same side",
+"i": "Outer surface of second rib"
+}
+},
+"Scapular spinal part of deltoid muscle": {
+"en": "Spinal part of deltoid",
+"t": {
+"d": "It forms the back contour of the shoulder and contracts as the elbow pulls back during rowing. It draws the arm back and rotates it outward.",
+"o": "Spine of scapula",
+"n": "Axillary",
+"a": "Draws the arm back and rotates it outward",
+"i": "Deltoid tuberosity of humerus"
+}
+},
+"Semimembranosus muscle": {
+"en": "Semimembranosus",
+"t": {
+"d": "Its tendon widens near the knee and sends a slip to reinforce the back of the capsule. It extends the hip, flexes the knee and rotates the leg inward.",
+"o": "Ischial tuberosity",
+"n": "Tibial division of sciatic",
+"a": "Extends the hip, flexes the knee and rotates the leg inward",
+"i": "Back of medial tibial condyle"
+}
+},
+"Semispinalis colli muscle": {
+"en": "Semispinalis colli",
+"t": {
+"d": "Its bundles span several levels and converge firmly on the spinous process of the axis. It extends the neck and turns it to the opposite side.",
+"o": "Upper thoracic transverse processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Extends the neck and turns it to the opposite side",
+"i": "Spinous processes of C2–C5"
+}
+},
+"Semispinalis thoracis muscle": {
+"en": "Semispinalis thoracis",
+"t": {
+"d": "Its long fibers rise toward the midline, partly covering the shorter bundles of multifidus. It extends the chest and turns it to the opposite side.",
+"o": "Middle and lower thoracic transverse processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Extends chest and turns it contralaterally",
+"i": "Lower cervical and upper thoracic spinous processes"
+}
+},
+"Semitendinosus muscle": {
+"en": "Semitendinosus",
+"t": {
+"d": "Its long, rounded tendon reaches the tibia alongside the sartorius and gracilis tendons. It extends the hip, flexes the knee and rotates the leg inward.",
+"o": "Ischial tuberosity",
+"n": "Tibial division of sciatic",
+"a": "Extends the hip, flexes the knee and rotates the leg inward",
+"i": "Medial proximal tibia at pes anserinus"
+}
+},
+"Serratus anterior muscle": {
+"en": "Serratus anterior",
+"t": {
+"d": "Its slips show on the side of the chest as you push with your hand. It lets the arm rise above the shoulder by moving the scapula forward, holding it to the chest and rotating it up.",
+"o": "Outer surfaces of first eight or nine ribs",
+"n": "Long thoracic",
+"a": "Draws the scapula forward, holds it to the chest and rotates it upward",
+"i": "Front of medial border of scapula"
+}
+},
+"Serratus posterior inferior muscle": {
+"en": "Serratus posterior inferior",
+"t": {
+"d": "It lies beneath latissimus dorsi and may sense changes in chest wall position. It may help lower and stabilize the lower ribs.",
+"o": "Spinous processes of T11–L2 and thoracolumbar fascia",
+"n": "Lower intercostal and subcostal",
+"a": "May help lower and stabilize the lower ribs",
+"i": "Lower edges of last four ribs"
+}
+},
+"Serratus posterior superior muscle": {
+"en": "Serratus posterior superior",
+"t": {
+"d": "Receptors in this thin sheet beneath the rhomboids may sense chest movements. It may help raise the upper ribs.",
+"o": "Nuchal ligament and spinous processes of C7–T3",
+"n": "Upper intercostal nerves",
+"a": "May help raise the upper ribs",
+"i": "Upper edges of ribs 2–5"
+}
+},
+"Short head of biceps brachii": {
+"en": "Short head of biceps brachii",
+"t": {
+"d": "It shares a tendon of origin with coracobrachialis and descends along the inner side of the long head of the biceps. It flexes the elbow and turns the palm up.",
+"o": "Coracoid process of scapula",
+"n": "Musculocutaneous",
+"a": "Flexes the elbow and turns the palm up",
+"i": "Radial tuberosity and forearm fascia via bicipital aponeurosis"
+}
+},
+"Short head of biceps femoris": {
+"en": "Short head of biceps femoris",
+"t": {
+"d": "It arises from the femur and acts on the knee without crossing the hip. It flexes the knee and rotates the bent leg outward.",
+"o": "Linea aspera and lateral supracondylar line of femur",
+"n": "Common fibular division of sciatic",
+"a": "Flexes the knee and rotates the bent leg outward",
+"i": "Head of fibula"
+}
+},
+"Soleus muscle": {
+"en": "Soleus",
+"t": {
+"d": "It lies beneath gastrocnemius, works even with the knee bent and helps maintain standing balance. It lifts the heel and controls forward tibial motion over the foot.",
+"o": "Proximal fibula, tibial soleal line and tendinous arch",
+"n": "Tibial",
+"a": "Lifts heel and controls tibial advance over the foot",
+"i": "Back of calcaneus via calcaneal tendon"
+}
+},
+"Spinalis capitis muscle": {
+"en": "Spinalis capitis",
+"t": {
+"d": "This variable upper extension of the spinalis column often blends with semispinalis capitis. It helps extend the head.",
+"o": "Lower cervical and upper thoracic spinous processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Helps extend the head",
+"i": "Occiput between nuchal lines"
+}
+},
+"Spinalis colli muscle": {
+"en": "Spinalis colli",
+"t": {
+"d": "Its narrow bundles rise near the midline at the back of the neck and may be poorly developed. It helps extend the neck.",
+"o": "Nuchal ligament and spinous processes of C7–T2",
+"n": "Posterior rami of spinal nerves",
+"a": "Helps extend the neck",
+"i": "Upper cervical spinous processes, especially that of axis"
+}
+},
+"Spinalis thoracis muscle": {
+"en": "Spinalis thoracis",
+"t": {
+"d": "This innermost band of erector spinae links spinous processes several levels apart. It straightens the thoracic spine.",
+"o": "Lower thoracic and upper lumbar spinous processes",
+"n": "Posterior rami of spinal nerves",
+"a": "Extends the thoracic spine",
+"i": "Upper thoracic spinous processes"
+}
+},
+"Splenius capitis muscle": {
+"en": "Splenius capitis",
+"t": {
+"d": "Its fibers fan outward from the midline at the back of the neck to the skull behind the ear. It extends the head and turns it to the same side.",
+"o": "Nuchal ligament and spinous processes of C7–T3 or T4",
+"n": "Posterior rami of spinal nerves",
+"a": "Extends the head and turns it to the same side",
+"i": "Mastoid process and superior nuchal line"
+}
+},
+"Splenius colli muscle": {
+"en": "Splenius colli",
+"t": {
+"d": "It runs diagonally from the upper chest to the atlas and neighboring cervical vertebrae. It extends the neck and turns it to the same side.",
+"o": "Spinous processes of T3–T6",
+"n": "Posterior rami of spinal nerves",
+"a": "Extends neck and turns it to the same side",
+"i": "Transverse processes of upper cervical vertebrae"
+}
+},
+"Sternocleidomastoid muscle": {
+"en": "Sternocleidomastoid",
+"t": {
+"d": "It stands out as the head turns and divides each side of the neck into front and back triangles. It tilts the head to one side and turns the chin to the other.",
+"o": "Sternal manubrium and medial third of clavicle",
+"n": "Accessory (XI), sensory input from C2–C3",
+"a": "Tilts the head to one side and turns the chin to the other",
+"i": "Mastoid process and superior nuchal line"
+}
+},
+"Sternocostal head of pectoralis major muscle": {
+"en": "Sternocostal part of pectoralis major",
+"t": {
+"d": "Its bundles converge from the front of the chest and lower the arm in swimming or climbing. It adducts and internally rotates the arm and extends the flexed shoulder.",
+"o": "Sternum and upper costal cartilages",
+"n": "Medial and lateral pectoral",
+"a": "Adducts and rotates arm inward and extends the flexed shoulder",
+"i": "Lateral lip of the humeral intertubercular groove"
+}
+},
+"Sternohyoid muscle": {
+"en": "Sternohyoid",
+"t": {
+"d": "This superficial band at the front of the neck partly covers sternothyroid and the thyroid gland. It lowers the hyoid after swallowing.",
+"o": "Manubrium and medial end of clavicle",
+"n": "Ansa cervicalis",
+"a": "Lowers the hyoid after swallowing",
+"i": "Body of hyoid"
+}
+},
+"Sternothyroid muscle": {
+"en": "Sternothyroid",
+"t": {
+"d": "It lies behind sternohyoid and ends on the thyroid cartilage where thyrohyoid begins. It lowers the larynx after swallowing.",
+"o": "Back of manubrium and first costal cartilage",
+"n": "Ansa cervicalis",
+"a": "Lowers the larynx after swallowing",
+"i": "Oblique line of thyroid cartilage"
+}
+},
+"Straight part of cricothyroid muscle": {
+"en": "Straight part of cricothyroid",
+"t": {
+"d": "Its nearly vertical fibers draw the cartilages together in front and lengthen the vocal folds for high notes. It tilts the thyroid cartilage and tenses the vocal folds.",
+"o": "Anterior arch of cricoid",
+"n": "External superior laryngeal branch (X)",
+"a": "Tilts the thyroid cartilage and tenses the vocal folds",
+"i": "Lower edge of thyroid cartilage"
+}
+},
+"Stylohyoid muscle": {
+"en": "Stylohyoid",
+"t": {
+"d": "Its lower end usually splits into two bundles to let the intermediate digastric tendon pass. It raises and retracts the hyoid during swallowing.",
+"o": "Temporal styloid process",
+"n": "Facial (VII)",
+"a": "Raises and retracts hyoid during swallowing",
+"i": "Hyoid body near greater horn"
+}
+},
+"Stylopharyngeus muscle": {
+"en": "Stylopharyngeus",
+"t": {
+"d": "It enters the pharynx with the glossopharyngeal nerve between the upper and middle constrictors. It lifts and widens the pharynx as you swallow.",
+"o": "Temporal styloid process",
+"n": "Glossopharyngeal (IX)",
+"a": "Lifts and widens pharynx on a swallow",
+"i": "Pharyngeal wall, thyroid cartilage"
+}
+},
+"Subclavius muscle": {
+"en": "Subclavius",
+"t": {
+"d": "It lies between the first rib and clavicle, in front of the subclavian vessels. It steadies and lowers the clavicle.",
+"o": "First rib and its cartilage",
+"n": "Nerve to subclavius",
+"a": "Fixes and lowers the clavicle",
+"i": "Subclavian groove on underside of clavicle"
+}
+},
+"Subscapularis muscle": {
+"en": "Subscapularis",
+"t": {
+"d": "It covers the rib-facing surface of the scapula and forms the front of the rotator cuff. It rotates the arm inward and steadies the humeral head.",
+"o": "Subscapular fossa",
+"n": "Upper and lower subscapular",
+"a": "Rotates the arm inward and steadies the humeral head",
+"i": "Lesser tubercle of humerus"
+}
+},
+"Superficial head of flexor pollicis brevis": {
+"en": "Superficial head of flexor pollicis brevis",
+"t": {
+"d": "It lies by the short thumb abductor in the thenar eminence, with a small sesamoid in its tendon. It flexes the thumb base and aids opposition.",
+"o": "Flexor retinaculum and trapezium tubercle",
+"n": "Recurrent branch of median",
+"a": "Flexes the thumb base and aids opposition",
+"i": "Lateral base of thumb's proximal phalanx"
+}
+},
+"Superficial head of pronator teres": {
+"en": "Superficial head of pronator teres",
+"t": {
+"d": "Its outer edge forms the inner border of the cubital fossa, and its fibers cross the forearm obliquely. It turns the palm down and aids elbow flexion.",
+"o": "Medial epicondyle of humerus",
+"n": "Median",
+"a": "Turns the palm down and helps flex the elbow",
+"i": "Lateral middle third of radius"
+}
+},
+"Superficial part of masseter": {
+"en": "Superficial part of masseter",
+"t": {
+"d": "Its oblique bundles form the bulge you can feel over the angle of the jaw when clenching your teeth. It raises the jaw and helps move it forward.",
+"o": "Lower edge of anterior zygomatic arch",
+"n": "Masseteric (V3)",
+"a": "Raises the jaw and helps move it forward",
+"i": "Mandibular angle and lateral ramus"
+}
+},
+"Superior gemellus muscle": {
+"en": "Superior gemellus",
+"t": {
+"d": "It lies deep in the buttock between piriformis and the obturator internus tendon. It rotates the thigh outward and abducts the flexed thigh.",
+"o": "Ischial spine",
+"n": "Nerve to obturator internus",
+"a": "Rotates the thigh outward and abducts the flexed thigh",
+"i": "Medial greater trochanter with obturator internus"
+}
+},
+"Superior head of lateral pterygoid muscle": {
+"en": "Superior head of lateral pterygoid",
+"t": {
+"d": "Its nearly horizontal fibers coordinate movement of the disc and condyle during chewing. It helps steady the disc as the jaw closes.",
+"o": "Infratemporal face of greater sphenoid wing",
+"n": "Lateral pterygoid (V3)",
+"a": "Helps steady the disc as the jaw closes",
+"i": "Temporomandibular disc and capsule and mandibular neck"
+}
+}
+}
