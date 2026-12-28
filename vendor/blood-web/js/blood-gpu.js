@@ -75,6 +75,18 @@ void main() {
 const td = new TextDecoder("utf-8");
 const CONTEXT_OPTS = { antialias: false, depth: false, premultipliedAlpha: true, powerPreference: "high-performance" };
 const states = new WeakMap();
+const tmpMat4 = new Float32Array(16);
+const tmpUi4 = new Uint32Array(4);
+let tmpCounts = new Int32Array(64);
+let tmpOffs = new Int32Array(64);
+function ensureMultiScratch(n) {
+  if (n > tmpCounts.length) {
+    let cap = tmpCounts.length;
+    while (cap < n) cap *= 2;
+    tmpCounts = new Int32Array(cap);
+    tmpOffs = new Int32Array(cap);
+  }
+}
 
 function createGpuState(canvas, gl, onContextEvent) {
   const st = {
@@ -93,6 +105,8 @@ function createGpuState(canvas, gl, onContextEvent) {
     currentProgram: null,
     currentFbo: 0,
     emptyVAO: null,
+    curBlend: -1,
+    curState: -1,
   };
   resetObjects(st);
   canvas.addEventListener("webglcontextlost", (e) => {
@@ -107,6 +121,8 @@ function createGpuState(canvas, gl, onContextEvent) {
     st.currentProgram = null;
     st.currentFbo = 0;
     st.emptyVAO = null;
+    st.curBlend = -1;
+    st.curState = -1;
     st.onContextEvent?.(true);
   });
   canvas.addEventListener("webglcontextrestored", () => {
@@ -127,6 +143,8 @@ function resetObjects(st) {
   st.fbos.clear();
   st.currentProgram = null;
   st.currentFbo = 0;
+  st.curBlend = -1;
+  st.curState = -1;
   st.vaos.clear();
   st.reads = [];
   if (st.gl) {
@@ -289,7 +307,20 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
   const opsEnd = 16 + opsLen;
   if (opsEnd + dataLen > bytes.byteLength) throw new Error("blood-gpu: truncated frame");
   const data = bytes.subarray(opsEnd, opsEnd + dataLen);
-  const str = (off, len) => (len === 0 ? "" : td.decode(data.subarray(off, off + len)));
+  const str = (off, len) => {
+    if (len === 0) return "";
+    if (len <= 24) {
+      let s = "";
+      let ascii = true;
+      for (let k = 0; k < len; k++) {
+        const b = data[off + k];
+        if (b >= 128) { ascii = false; break; }
+        s += String.fromCharCode(b);
+      }
+      if (ascii) return s;
+    }
+    return td.decode(data.subarray(off, off + len));
+  };
   const blob = (off, len) => data.subarray(off, off + len);
 
   let p = 16;
@@ -319,16 +350,18 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       const frag = strRef();
       const old = st.programs.get(id);
       if (old) gl.deleteProgram(old.prog);
-      st.programs.set(id, { gl, id, ...linkProgram(st, gl, vert, frag), checked: false, ok: false, uniforms: new Map() });
+      st.programs.set(id, { gl, id, ...linkProgram(st, gl, vert, frag), checked: false, ok: false, uniforms: new Map(), samplers: new Map() });
       if (st.currentProgram === id) st.currentProgram = null;
     } else if (op === OP_USE_PROGRAM) {
       const id = u();
-      const entry = st.programs.get(id);
-      if (entry && checkProgram(gl, entry)) {
-        st.currentProgram = id;
-        gl.useProgram(entry.prog);
-      } else {
-        st.currentProgram = null;
+      if (st.currentProgram !== id) {
+        const entry = st.programs.get(id);
+        if (entry && checkProgram(gl, entry)) {
+          st.currentProgram = id;
+          gl.useProgram(entry.prog);
+        } else {
+          st.currentProgram = null;
+        }
       }
     } else if (op === OP_CREATE_BUFFER) {
       const id = u();
@@ -391,7 +424,10 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       gl.bindTexture(gl.TEXTURE_3D, entry ? entry.tex : null);
       if (name) {
         const e = currentEntry(st);
-        if (e) gl.uniform1i(uniformLoc(e, name), unit);
+        if (e && e.samplers.get(name) !== unit) {
+          gl.uniform1i(uniformLoc(e, name), unit);
+          e.samplers.set(name, unit);
+        }
       }
     } else if (op === OP_UPDATE_TEXTURE_RGBA) {
       const id = u(), w = u(), h = u();
@@ -432,7 +468,8 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       gl.clearColor(f(), f(), f(), f());
       gl.clear(gl.COLOR_BUFFER_BIT);
     } else if (op === OP_SET_BLEND) {
-      setBlend(gl, bytes[p++]);
+      const mode = bytes[p++];
+      if (st.curBlend !== mode) { setBlend(gl, mode); st.curBlend = mode; }
     } else if (op === OP_UNIFORM_1F) {
       const name = strRef(); const x = f();
       const e = currentEntry(st);
@@ -455,10 +492,9 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       if (e) gl.uniform1i(uniformLoc(e, name), v);
     } else if (op === OP_UNIFORM_MAT4) {
       const name = strRef();
-      const vals = new Float32Array(16);
-      for (let k = 0; k < 16; k++) vals[k] = f();
+      for (let k = 0; k < 16; k++) tmpMat4[k] = f();
       const e = currentEntry(st);
-      if (e) gl.uniformMatrix4fv(uniformLoc(e, name), false, vals);
+      if (e) gl.uniformMatrix4fv(uniformLoc(e, name), false, tmpMat4);
     } else if (op === OP_BIND_TEXTURE) {
       const unit = u(), texId = u();
       const name = strRef();
@@ -467,7 +503,10 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       gl.bindTexture(gl.TEXTURE_2D, entry ? entry.tex : null);
       if (name) {
         const e = currentEntry(st);
-        if (e) gl.uniform1i(uniformLoc(e, name), unit);
+        if (e && e.samplers.get(name) !== unit) {
+          gl.uniform1i(uniformLoc(e, name), unit);
+          e.samplers.set(name, unit);
+        }
       }
     } else if (op === OP_BIND_ATTRIB) {
       const bufId = u(), loc = u(), size = u(), stride = u(), offset = u();
@@ -584,20 +623,25 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
     } else if (op === OP_CLEAR_ALL) {
       const flags = u();
       gl.clearColor(f(), f(), f(), f());
-      if (flags & 2) gl.depthMask(true);
+      if (flags & 2) { gl.depthMask(true); st.curState = -1; }
       gl.clear(((flags & 1) ? gl.COLOR_BUFFER_BIT : 0) | ((flags & 2) ? gl.DEPTH_BUFFER_BIT : 0));
     } else if (op === OP_CLEAR_UI) {
       const idx = u();
-      gl.clearBufferuiv(gl.COLOR, idx, new Uint32Array([u(), u(), u(), u()]));
+      tmpUi4[0] = u(); tmpUi4[1] = u(); tmpUi4[2] = u(); tmpUi4[3] = u();
+      gl.clearBufferuiv(gl.COLOR, idx, tmpUi4);
     } else if (op === OP_STATE) {
       const depth = u(), write = u(), cull = u(), mask = u();
-      if (depth === 0) gl.disable(gl.DEPTH_TEST);
-      else { gl.enable(gl.DEPTH_TEST); gl.depthFunc([0, gl.LESS, gl.LEQUAL, gl.EQUAL, gl.GREATER][depth]); }
-      gl.depthMask(write === 1);
-      if (cull === 0) gl.disable(gl.CULL_FACE);
-      else { gl.enable(gl.CULL_FACE); gl.cullFace(cull === 1 ? gl.BACK : gl.FRONT); }
-      const m = mask === 1;
-      gl.colorMask(m, m, m, m);
+      const key = depth | (write << 3) | (cull << 4) | (mask << 6);
+      if (st.curState !== key) {
+        st.curState = key;
+        if (depth === 0) gl.disable(gl.DEPTH_TEST);
+        else { gl.enable(gl.DEPTH_TEST); gl.depthFunc([0, gl.LESS, gl.LEQUAL, gl.EQUAL, gl.GREATER][depth]); }
+        gl.depthMask(write === 1);
+        if (cull === 0) gl.disable(gl.CULL_FACE);
+        else { gl.enable(gl.CULL_FACE); gl.cullFace(cull === 1 ? gl.BACK : gl.FRONT); }
+        const m = mask === 1;
+        gl.colorMask(m, m, m, m);
+      }
     } else if (op === OP_INDEX_BUFFER) {
       const id = u();
       const dataBytes = blobRef();
@@ -637,9 +681,9 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       const ok = vao && st.currentProgram;
       if (ok) gl.bindVertexArray(vao);
       if (n > 1 && st.ext.multi) {
-        const counts = new Int32Array(n), offs = new Int32Array(n);
-        for (let k = 0; k < n; k++) { offs[k] = u() * size; counts[k] = u(); }
-        if (ok) st.ext.multi.multiDrawElementsWEBGL(mode, counts, 0, type, offs, 0, n);
+        ensureMultiScratch(n);
+        for (let k = 0; k < n; k++) { tmpOffs[k] = u() * size; tmpCounts[k] = u(); }
+        if (ok) st.ext.multi.multiDrawElementsWEBGL(mode, tmpCounts, 0, type, tmpOffs, 0, n);
       } else {
         for (let k = 0; k < n; k++) { const first = u(), cnt = u(); if (ok) gl.drawElements(mode, cnt, type, first * size); }
       }

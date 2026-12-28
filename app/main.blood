@@ -251,6 +251,7 @@ pub fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>) 
             }
         }
     }
+    s.estado_sucio = true
     s.despertar(mut cmds)
     true
 }
@@ -338,10 +339,17 @@ priv fn al_aviso(mut s: S, tipo: u32, req: u32, datos: [u8], mut cmds: web.Cmds<
     if tipo == web.HOST_AUDIO_MSG.to_u32() { s.oir(t); return false }
     if tipo == web.HOST_WINDOW_KEY.to_u32() { return s.tecla(web.KeyEvent.parse(t), mut cmds) }
     if tipo == web.HOST_WINDOW_RESIZE.to_u32() { s.despertar(mut cmds); return false }
-    if tipo == web.HOST_WINDOW_BLUR.to_u32() || tipo == web.HOST_VISIBILITY_CHANGE.to_u32() {
+    if tipo == web.HOST_WINDOW_BLUR.to_u32() {
         let cambio = s.hov != 0
         s.cancelar_gesto()
         s.despertar(mut cmds)
+        return cambio
+    }
+    if tipo == web.HOST_VISIBILITY_CHANGE.to_u32() {
+        let cambio = s.hov != 0
+        s.tab_oculta = t == "0"
+        s.cancelar_gesto()
+        if !s.tab_oculta { s.despertar(mut cmds) }
         return cambio
     }
     if tipo == web.HOST_POPSTATE.to_u32() { s.navegando = true; s.cambiar_idioma(t.starts_with("/es/"), mut cmds); return true }

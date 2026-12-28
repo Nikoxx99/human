@@ -51,7 +51,7 @@ pub enum Msg {
 }
 
 pub fn S.armar(mut s: S, mut cmds: web.Cmds<Msg>) {
-    if s.raf { return }
+    if s.raf || s.tab_oculta { return }
     s.raf = true
     cmds.raf(REQ_CUADRO)
 }
@@ -258,6 +258,7 @@ pub fn S.terminar_armado(mut s: S) {
 /// Un cuadro. Devuelve si la interfaz debe redibujarse.
 pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     s.raf = false
+    if s.tab_oculta { return false }
     let f = web.FrameEvent.parse(ev)
     let dtm = entre(f.dt_ms.to_f32(), 1.0, 120.0)
     let dt = std.num.min(dtm, 50.0f32) * 0.001f32
@@ -345,20 +346,22 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     s.piel_entera = entera
     if entera { s.piel_vista = true }
     if forma || anima { s.sombra_sucia = true }
+    if forma || luz { s.estado_sucio = true }
     if luz && s.acum > 10 { s.acum = 10; s.reposo = std.num.min(s.reposo, 12u32) }
     let activo = mueve || forma || anima
+    let sen_sucio = activo || s.estado_sucio || s.tablas_sucias || s.cuadro <= 2u32
     if s.compilado && s.fab_lista {
-        if activo || s.vivo || luz || s.tablas_sucias || s.sombra_sucia || s.acum < MAX_ACUM || w * h < 1.0f32 {
-            s.dibujar(mut g, mueve || anima, forma || (s.vivo && !mueve))
+        if activo || s.vivo || luz || s.tablas_sucias || s.estado_sucio || s.sombra_sucia || s.acum < MAX_ACUM || w * h < 1.0f32 {
+            s.dibujar(mut g, mueve || anima, forma || (s.vivo && !mueve), forma)
             if s.cuadro == 2u32 { cmds.set_style_sel("#lienzo", "opacity", "1") }
             if activo { s.ritmo(dtm) }
         }
         if s.pide_toque && !s.espera_toque && !(s.dedos.len() > 0 && s.toque_accion == 0) { s.tocar(mut g, 5) }
     }
     if !g.is_empty() { cmds.gpu_owned("#lienzo", g.to_vec()) }
-    s.senalar(mut cmds)
+    if s.sel != 0 && sen_sucio { s.senalar(mut cmds) }
     s.ambiente(mut cmds)
-    if activo || s.vivo || luz || s.cargas.len() > 0 || !s.compilado || s.acum < MAX_ACUM || s.etapa != .Libre || s.pide_toque { s.armar(mut cmds) }
+    if activo || s.vivo || luz || s.cargas.len() > 0 || !s.compilado || !s.fab_lista || s.acum < MAX_ACUM || s.etapa == .Armado || (s.etapa == .Portada && !s.reducido) || s.pide_toque { s.armar(mut cmds) }
     sucio
 }
 
@@ -430,6 +433,7 @@ priv fn S.transiciones(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
             s.velo_meta = 1.0
             s.traba = s.ahora + 0.6f32
             s.limpiar_punto()
+            s.estado_sucio = true
             a = true
         } else if s.pide_micro > 0 && s.micro_listo && s.velo_meta < 1.0f32 {
             s.velo_meta = 1.0
@@ -449,6 +453,7 @@ priv fn S.transiciones(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
             s.velo_meta = 1.0
             s.traba = s.ahora + 0.6f32
             s.limpiar_punto()
+            s.estado_sucio = true
             a = true
         }
     }
@@ -520,6 +525,7 @@ priv fn S.gemela(s: S, id: u32) -> u32 {
 pub fn S.elegir(mut s: S, id: u32, par: u32, mut cmds: web.Cmds<Msg>) {
     s.sel = id
     s.sel_par = par
+    s.estado_sucio = true
     if id == 0 { return }
     s.gesto(EV_SEL, familia(s.tejido[id.to_u64()].to_u32()), mut cmds)
     let t = s.tejido[id.to_u64()].to_u32()

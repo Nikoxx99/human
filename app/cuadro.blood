@@ -79,6 +79,7 @@ pub fn S.iniciar_gpu(mut s: S, mut g: web.GpuBuf) {
     s.pw = 0
     s.sombra_sucia = true
     s.tablas_sucias = true
+    s.estado_sucio = true
 }
 
 /// Empieza a compilar el programa de luz completa aparte para no frenar los programas ligeros.
@@ -139,7 +140,9 @@ priv fn S.tablas(mut s: S, mut g: web.GpuBuf) {
         g.update_tex(T_INFO, 0, 0, 64, 64, b.view_of())
         g.update_tex(T_FICHA, 0, 0, 64, 64, f.view_of())
         s.tablas_sucias = false
+        s.estado_sucio = true
     }
+    if !s.estado_sucio { return }
     let e = std.bytes.Bytes.with_capacity(16384)
     // la piel es una sola superficie: su región se señala con un tinte, sin apagar las vecinas
     let enfoca = s.sel != 0 && s.aislado.len() == 0 && s.tejido[s.sel.to_u64()] != 26u8
@@ -150,15 +153,20 @@ priv fn S.tablas(mut s: S, mut g: web.GpuBuf) {
         e.push_byte(if s.modo[i] != 0 { 255u8 } else { 0u8 })
     }
     g.update_tex(T_ESTADO, 0, 0, 64, 64, e.view_of())
+    s.estado_sucio = false
 }
 
-priv fn S.comunes(s: S, mut g: web.GpuBuf) {
+priv fn S.comunes_base(s: S, mut g: web.GpuBuf) {
     g.bind_texture(0, T_INFO, "uInfo")
     g.bind_texture(1, T_FICHA, "uFicha")
     g.bind_texture(2, T_ESTADO, "uEstado")
+    g.uniform_1f("uSeparar", if s.en_micro() { 0.0f32 } else { suave(s.separar) })
+}
+
+priv fn S.comunes(s: S, mut g: web.GpuBuf) {
+    s.comunes_base(mut g)
     g.bind_texture_3d(9, T_RUIDO, "uRuido")
     g.bind_texture_3d(10, T_CELDA, "uCeldas")
-    g.uniform_1f("uSeparar", if s.en_micro() { 0.0f32 } else { suave(s.separar) })
 }
 
 priv fn S.recortes(s: S, mut g: web.GpuBuf, sombra: bool) {
@@ -359,9 +367,16 @@ priv fn poner_tanda(mut g: web.GpuBuf, a: u32, b: u32, c: u32) {
 
 /// Llena la profundidad. Las piezas completas no necesitan evaluar cortes y van con el programa vacío.
 priv fn S.profundidad(s: S, mut g: web.GpuBuf, tandas: Vec<Tanda>, orden: [u64; 8], vp: [f32; 16], pega: f32, ojo: V3, sombra: bool) {
+    let hay0 = false
+    let hay1 = false
+    for k in 0u64..8u64 {
+        if tandas[k].enteras.len() > 0 { hay0 = true }
+        if tandas[k].partidas.len() > 0 { hay1 = true }
+    }
     for fase in 0u32..2u32 {
+        if (fase == 0 && !hay0) || (fase == 1 && !hay1) { continue }
         g.use_program(if fase == 0 { P_LISO } else { P_SOMBRA })
-        s.comunes(mut g)
+        s.comunes_base(mut g)
         if fase == 1 { s.recortes(mut g, sombra) }
         s.caja(mut g)
         g.uniform_mat4("uVP", vp)
@@ -394,11 +409,12 @@ priv fn S.sombra(s: S, mut g: web.GpuBuf, k: u32, l: V3, ce: V3, r: f32) -> [f32
     vp
 }
 
-/// Dibuja un cuadro completo. `mueve` indica que la cámara o la forma cambiaron.
-pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool) {
+/// Dibuja un cuadro completo. `mueve` indica movimiento de cámara o transición; `forma` indica cambio de geometría; `forma_capa` indica disolución de capas.
+pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool, forma_capa: bool) {
     s.medir(mut g)
     // por escalones, para que la rejilla no cambie en cada cuadro
-    let sc: f32 = if mueve { std.f32.floor(s.escala * 16.0f32 + 0.01f32) / 16.0f32 } else { 1.0f32 }
+    let sc_base = if forma_capa && !s.en_micro() { std.num.min(s.escala, 0.75f32) } else { s.escala }
+    let sc: f32 = if (mueve || forma_capa) && !s.en_micro() { std.f32.floor(sc_base * 16.0f32 + 0.01f32) / 16.0f32 } else { 1.0f32 }
     let uw = std.num.max(2.0f32, std.f32.floor(s.pw.to_f32() * sc)).to_u32()
     let uh = std.num.max(2.0f32, std.f32.floor(s.ph.to_f32() * sc)).to_u32()
     let previo = s.uw
@@ -440,8 +456,8 @@ pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool) {
     let rs: f32 = if s.en_micro() { 0.088f32 } else { entre(cam.dist * 0.42f32, 0.05, 1.0) + s.separar * 0.35f32 }
     let ce: V3 = if s.en_micro() { v3(0.0, 0.0, MICRO_Z) } else { v3(0.0, 0.0, 0.88).hacia(cam.t, suave((1.0f32 - rs) / 0.35f32)) }
     if s.sombra_sucia || mueve || forma {
-        // en movimiento se renueva una por cuadro; las luces acompañan a la cámara y la diferencia no se nota
-        let todas = !mueve && !forma || previo == 0
+        // en movimiento se renueva una por cuadro en el cuerpo; en microscopio son pocos triángulos y ambas van al día para evitar parpadeo
+        let todas = !mueve && !forma || previo == 0 || s.en_micro()
         if todas || s.cuadro % 2u32 == 0 { s.m0 = s.sombra(mut g, 0, lk, ce, rs) }
         if todas || s.cuadro % 2u32 == 1 { s.m1 = s.sombra(mut g, 1, lr2, ce, rs) }
         // al detenerse falta poner al día la que no tocó en el último cuadro
@@ -460,8 +476,8 @@ pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool) {
     }
     // geometría: primero solo profundidad, después el material de lo que quedó a la vista
     let pega: f32 = if s.en_micro() || s.separar > 0.001f32 { 0.0f32 } else { PEGA }
-    // en movimiento, los equipos modestos usan la malla ligera a distancia de cuerpo entero
-    let lejania: f32 = if mueve && s.escala < 0.95f32 { 0.9f32 } else { 9.0f32 }
+    // en movimiento o cambio de capa, los equipos modestos usan la malla ligera a distancia de cuerpo entero
+    let lejania: f32 = if (forma_capa && !s.en_micro()) || (mueve && s.escala < 0.95f32) { 0.9f32 } else { 9.0f32 }
     // de afuera hacia adentro, para que lo cubierto se descarte por profundidad
     let orden: [u64; 8] = [5, 6, 4, 1, 0, 2, 3, 7]
     let tandas: Vec<Tanda> = []
@@ -562,7 +578,7 @@ priv fn S.contorno_piel(s: S, mut g: web.GpuBuf, vp: [f32; 16], ojo: V3, uw: u32
     g.clear_color(0.0, 0.0, 0.0, 0.0)
     g.set_blend(web.GPU_BLEND_MAX)
     g.use_program(P_FAN)
-    s.comunes(mut g)
+    s.comunes_base(mut g)
     s.recortes(mut g, false)
     s.caja(mut g)
     g.uniform_mat4("uVP", vp)
@@ -573,8 +589,7 @@ priv fn S.contorno_piel(s: S, mut g: web.GpuBuf, vp: [f32; 16], ojo: V3, uw: u32
         let i = id.to_u64()
         if s.tejido[i] != 26u8 && s.tejido[i] != 32u8 { continue }
         let q = s.rangos[i]
-        r.push(q.f0)
-        r.push(q.n0)
+        sumar(mut r, q.f0, q.n0)
     }
     g.draw_elements(1u32 + G_PIEL, web.GPU_TRIANGLES, true, r.view_of())
     g.set_blend(web.GPU_BLEND_NONE)

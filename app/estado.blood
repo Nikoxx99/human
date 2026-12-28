@@ -133,6 +133,8 @@ pub struct S {
     pub piel_entera: bool
     pub sombra_sucia: bool
     pub tablas_sucias: bool
+    pub estado_sucio: bool = true
+    pub tab_oculta: bool = false
     pub movio: bool
     pub raf: bool
     pub quieto: f32
