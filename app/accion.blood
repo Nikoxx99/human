@@ -629,7 +629,8 @@ pub fn S.puntero(mut s: S, m: Msg, v: str, mut cmds: web.Cmds<Msg>) -> bool {
             } else { s.arrastro = 99.0; s.pinza = s.abertura() }
             s.despertar(mut cmds)
             let salta = s.etapa == .Armado
-            if salta { s.terminar_armado() }
+            // el toque que salta la entrada no elige nada
+            if salta { s.terminar_armado(); s.arrastro = 99.0 }
             let nota = s.ayuda || s.hov != 0 || s.panel != .Nada
             s.hov = 0
             s.panel = .Nada

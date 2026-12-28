@@ -257,7 +257,7 @@ pub fn separa(c: V3, capa: f32) -> V3 {
     if c.z > 1.515f32 {
         let vault = entre((c.z - 1.585f32) * 18.0f32, 0.0, 1.0)
         let span = if capa < 0.5f32 { 0.28f32 + 1.15f32 * vault } else { 0.16f32 }
-        return v3(c.x * span + sx * fuera, (c.y - 0.005f32) * (span + fuera * 4.0f32), 0.148f32 + (c.z - 1.59f32) * span)
+        return v3(c.x * (span + fuera * 5.5f32), (c.y - 0.005f32) * (span + fuera * 6.0f32), 0.148f32 + (c.z - 1.59f32) * span)
     }
     if ax > 0.155f32 && c.z > 0.68f32 {
         if c.z < 0.865f32 {

@@ -42,7 +42,7 @@ vec3 separacion(int id) {
     // Keep the jaw and teeth together. Lift the vault above the brain.
     float vault = clamp((c.z - 1.585) * 18.0, 0.0, 1.0);
     float span = capa < 0.5 ? 0.28 + 1.15 * vault : 0.16;
-    return vec3(c.x * span + sx * fuera, (c.y - 0.005) * (span + fuera * 4.0),
+    return vec3(c.x * (span + fuera * 5.5), (c.y - 0.005) * (span + fuera * 6.0),
                 0.148 + (c.z - 1.59) * span) * uSeparar;
   }
   if (ax > 0.155 && c.z > 0.68) {
