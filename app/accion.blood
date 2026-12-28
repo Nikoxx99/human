@@ -55,10 +55,47 @@ pub fn S.despertar(mut s: S, mut cmds: web.Cmds<Msg>) {
     s.armar(mut cmds)
 }
 
-pub fn S.comenzar(mut s: S, mut cmds: web.Cmds<Msg>) {
+priv fn S.traer(s: S, mut cmds: web.Cmds<Msg>) {
     s.pedir(REQ_INDICE, mut cmds)
     for g in [G_HUESOS, G_MUSCULOS, G_PIEL, G_ORGANOS, G_VASOS, G_NERVIOS, G_FASCIAS] { s.pedir(REQ_GRUPO + g, mut cmds) }
     s.pedir(REQ_PELO, mut cmds)
+}
+
+/// Olvida lo que vivía en la memoria de video.
+pub fn S.soltar_gpu(mut s: S) {
+    s.gl = false
+    s.compilado = false
+    s.luz_lista = false
+    s.fab = fabrica_nueva()
+    s.fab_lista = false
+    s.pelo_listo = false
+    s.pelo_crudo = []
+    s.listo = [false; 8]
+    s.micro_en_gpu = 0
+    s.cargas = []
+    s.recibido = 0
+    s.espera_toque = false
+}
+
+/// Con el contexto de vuelta, trae otra vez el cuerpo y la muestra que estaba a la vista.
+pub fn S.recuperar(mut s: S, mut cmds: web.Cmds<Msg>) {
+    s.soltar_gpu()
+    s.sin_contexto = false
+    s.traer(mut cmds)
+    let k = s.pide_micro
+    if k > 0 {
+        s.micro_listo = false
+        s.micro_en_gpu = k
+        s.micro_pide = k
+        s.velo = 0.0
+        s.velo_meta = 0.0
+        s.pedir(REQ_MICRO + k, mut cmds)
+    }
+    s.despertar(mut cmds)
+}
+
+pub fn S.comenzar(mut s: S, mut cmds: web.Cmds<Msg>) {
+    s.traer(mut cmds)
     cmds.subscribe(2, "keydown")
     cmds.subscribe(3, "visibility")
     cmds.match_media(4, "(prefers-reduced-motion: reduce)")
@@ -150,7 +187,7 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     }
     s.pasos += 1
     let g = web.GpuBuf.new()
-    if s.sin_gl { return sucio }
+    if s.sin_gl || s.sin_contexto { return sucio }
     if !s.gl { s.iniciar_gpu(mut g) }
     if !s.fab_lista { if s.fab.avanzar(9) { s.fab.subir(mut g); s.fab_lista = true } }
     if s.pelo_crudo.len() > 0 {
@@ -275,6 +312,9 @@ priv fn S.transiciones(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
             s.velo_meta = 1.0
             s.traba = s.ahora + 0.6f32
             s.limpiar_punto()
+            a = true
+        } else if s.pide_micro > 0 && s.micro_listo && s.velo_meta < 1.0f32 {
+            s.velo_meta = 1.0
             a = true
         } else if s.pide_micro == 0 && s.en_micro() {
             s.micro = 0

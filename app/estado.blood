@@ -101,6 +101,7 @@ pub struct S {
     pub compilado: bool
     /// Ya está compilada la luz con todo el detalle de los tejidos.
     pub luz_lista: bool
+    pub sin_contexto: bool
     pub flota: bool
     pub sin_gl: bool
     pub cuadro: u32
@@ -208,7 +209,7 @@ pub fn s_nuevo(estado: str) -> S {
         version: version.clone(), es, ind: Indice.vacio(), cargas: [], cola: [], rangos: Vec.filled(n, Rango {}), listas: move listas, listo: [false; 8], pelo: [0u32; 4], pelo_listo: false, recibido: 0,
         pres: Vec.filled(n, 0.0f32), modo: Vec.filled(n, 0u8), oculto: Vec.filled(n, false), aislado: [], realce: Vec.filled(n, 0.0f32), centro: Vec.filled(n, V3 {}), radio: Vec.filled(n, 0.0f32), tejido: Vec.filled(n, 0u8), capa: Vec.filled(n, 0u8),
         etapa: .Portada, t_etapa: 0.0, capas: [true, true, true, true, true, true, true, true, false, true, true], cam, meta: cam, guardada: cam, vel_y: 0.0, vel_p: 0.0,
-        w: 0.0, h: 0.0, dpr: 1.0, pw: 0, ph: 0, uw: 0, uh: 0, escala: 0.7, tope: 2300000.0, medio: 16.0, gl: false, compilado: false, luz_lista: false, flota: true, sin_gl: false,
+        w: 0.0, h: 0.0, dpr: 1.0, pw: 0, ph: 0, uw: 0, uh: 0, escala: 0.7, tope: 2300000.0, medio: 16.0, gl: false, compilado: false, luz_lista: false, sin_contexto: false, flota: true, sin_gl: false,
         cuadro: 0, acum: 0, par: 0, vp: [0.0f32; 16], vp_ant: [0.0f32; 16], inv_toque: [0.0f32; 16], ojo: V3 {}, der: V3 {}, arr: V3 {}, atras: V3 {}, luz_k: V3 {}, luz_r: V3 {}, m0: [0.0f32; 16], m1: [0.0f32; 16], m2: [0.0f32; 16], toque_uv: (0.0f32, 0.0f32), piel_entera: false,
         sombra_sucia: true, tablas_sucias: true, movio: true, raf: false, quieto: 0.0, ahora: 0.0,
         dedos: [], arrastro: 0.0, baja_t: 0.0, toque_t: -9.0, toque_p: (0.0f32, 0.0f32), pinza: 0.0, cursor: (-1.0f32, -1.0f32), pide_toque: false, espera_toque: false, toque_accion: 0, hov: 0, ancla: V3 {}, hay_ancla: false, pan: false, mano: false,
