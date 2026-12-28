@@ -417,8 +417,9 @@ priv fn S.sombra(s: S, mut g: web.GpuBuf, k: u32, l: V3, ce: V3, r: f32) -> [f32
 pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool, forma_capa: bool) {
     s.medir(mut g)
     // por escalones, para que la rejilla no cambie en cada cuadro
-    let sc_base = if forma_capa && !s.en_micro() { std.num.min(s.escala, 0.75f32) } else { s.escala }
-    let sc: f32 = if (mueve || forma_capa) && !s.en_micro() { std.f32.floor(sc_base * 16.0f32 + 0.01f32) / 16.0f32 } else { 1.0f32 }
+    // con la cámara quieta la imagen conserva su nitidez al cambiar de capa: bajarla y subirla se ve como un parpadeo.
+    // solo cede en equipos que ya bajaron mucho por ritmo
+    let sc: f32 = if (mueve || (forma_capa && s.escala < 0.66f32)) && !s.en_micro() { std.f32.floor(s.escala * 16.0f32 + 0.01f32) / 16.0f32 } else { 1.0f32 }
     let uw = std.num.max(2.0f32, std.f32.floor(s.pw.to_f32() * sc)).to_u32()
     let uh = std.num.max(2.0f32, std.f32.floor(s.ph.to_f32() * sc)).to_u32()
     let previo = s.uw
@@ -480,8 +481,8 @@ pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool, forma_ca
     }
     // geometría: primero solo profundidad, después el material de lo que quedó a la vista
     let pega: f32 = if s.en_micro() || s.separar > 0.001f32 { 0.0f32 } else { PEGA }
-    // en movimiento o cambio de capa, los equipos modestos usan la malla ligera a distancia de cuerpo entero
-    let lejania: f32 = if (forma_capa && !s.en_micro()) || (mueve && s.escala < 0.95f32) { 0.9f32 } else { 9.0f32 }
+    // en movimiento, los equipos modestos usan la malla ligera a distancia de cuerpo entero
+    let lejania: f32 = if mueve && s.escala < 0.95f32 { 0.9f32 } else { 9.0f32 }
     // de afuera hacia adentro, para que lo cubierto se descarte por profundidad
     let orden: [u64; 8] = [5, 6, 4, 1, 0, 2, 3, 7]
     let tandas: Vec<Tanda> = []
