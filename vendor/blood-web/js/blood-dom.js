@@ -82,7 +82,7 @@ const EVENTS = {
   1: "click", 2: "input", 3: "submit", 4: "change", 5: "keydown", 6: "focus", 7: "blur",
   8: "keyup", 9: "pointerdown", 10: "pointermove", 11: "pointerup", 12: "pointercancel",
   13: "pointerenter", 14: "pointerleave", 15: "lostpointercapture", 16: "wheel",
-  17: "scroll", 18: "copy", 19: "select",
+  17: "scroll", 18: "copy", 19: "select", 20: "contextmenu",
 };
 const CAPTURE_EVENTS = new Set([6, 7, 13, 14, 17]);
 const RAW_TEXT_TAG = /^(textarea|title|option|style|script)$/i;

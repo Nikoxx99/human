@@ -35,6 +35,7 @@ pub fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>) 
             return r
         },
         .Rueda => return s.rueda(ev.value, mut cmds),
+        .Menu(lienzo) => return s.menu(lienzo, mut cmds),
         .FueraBusca => {
             if s.panel != .Buscar { return false }
             s.panel = .Nada

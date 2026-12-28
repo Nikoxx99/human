@@ -16,6 +16,7 @@ pub enum Msg {
     Rueda
     Fuera
     PierdeCaptura
+    Menu(bool)
     Ajustando(bool)
     TeclaBusca(u64)
     FueraBusca
@@ -645,6 +646,7 @@ pub fn S.puntero(mut s: S, m: Msg, v: str, mut cmds: web.Cmds<Msg>) -> bool {
             s.dedos.push(Dedo { id: e.pointer_id, x, y })
             cmds.pointer_capture_sel("#lienzo", e.pointer_id, true)
             s.pan = e.buttons != 1 || (e.mods & 1u32) != 0
+            s.sin_menu = e.buttons != 1
             s.cursor = (x, y)
             s.vel_y = 0.0
             s.vel_p = 0.0
@@ -723,6 +725,13 @@ pub fn S.puntero(mut s: S, m: Msg, v: str, mut cmds: web.Cmds<Msg>) -> bool {
             false
         }
     }
+}
+
+/// El botón derecho mueve el cuerpo, así que el menú del navegador no sale sobre el lienzo ni al soltar ese arrastre encima de un panel.
+pub fn S.menu(mut s: S, lienzo: bool, mut cmds: web.Cmds<Msg>) -> bool {
+    if lienzo || s.sin_menu { cmds.prevent_default() }
+    s.sin_menu = false
+    false
 }
 
 priv fn S.abertura(s: S) -> f32 {
