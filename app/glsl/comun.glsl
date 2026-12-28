@@ -40,7 +40,7 @@ vec3 separacion(int id) {
   if (c.z > 1.475) {
     // cabeza: el cráneo se abre en todas direcciones y el encéfalo queda al centro
     vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-    float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.075 + 0.028 * (capa - 6.0) + r * 0.45;
+    float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
     return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
   }
   float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;

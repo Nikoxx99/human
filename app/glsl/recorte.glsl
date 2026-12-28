@@ -14,8 +14,8 @@ float presente(vec3 p, vec4 est, vec4 info, vec4 ficha, vec2 px) {
   if (uRopa > 0.5 && ficha.y > 1.5 && ficha.y < 5.5 && p.z < 0.93 && p.z > 0.70 && p.y < -0.055 && abs(p.x) < 0.075 && !(uMitad.z > 0.5 && uMitad.y < 8.0 && p.x > uMitad.x)) return -1.0;
   if (uRopa > 0.5 && ficha.y > 4.5 && ficha.y < 5.5 && p.z < 0.84 && p.z > 0.62 && p.y < 0.015 && !(uMitad.z > 0.5 && uMitad.y < 8.0 && p.x > uMitad.x)) return -1.0;
   float v = est.x; if (v > 0.997) return 1.0;
-  vec3 c = celdas(p * 230.0); float grano = c.z * 0.75 + ruido(p * 60.0) * 0.25;
+  vec3 a = p * 88.0 + sin(p.yzx * 41.0) * 1.3, b = p.zxy * 233.0 + a * 0.6; float grano = clamp(0.5 + dot(sin(a), cos(a.zxy)) * 0.26 + dot(sin(b), cos(b.zxy)) * 0.10, 0.0, 1.0);
   float frente = est.w > 0.5 ? clamp(length(p - info.xyz) / max(info.w, 0.001), 0.0, 1.0) : clamp((p.z + abs(p.x) * 0.25) / 1.8, 0.0, 1.0);
-  float t = frente * 0.72 + grano * 0.26 + 0.01;
+  float t = frente * 0.74 + grano * 0.24 + 0.01;
   return v - t;
 }

@@ -5,7 +5,7 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 ## Piezas
 
 - `app/` isla principal: `estado` (datos), `accion` (entrada y pasos), `main` (mensajes), `camara`, `cuadro` (render), `vista` (interfaz), `malla` (decodificador). `app/glsl.blood` se genera desde `app/glsl/` con `scripts/glsl.py`; no se edita.
-- `audio/` sintetizador. `borde/` worker de Cloudflare. `sitio/` generador, estilos y archivos públicos. `arte/` tarjeta para compartir e icono.
+- `audio/` sintetizador. `borde/` worker de Cloudflare. `sitio/` generador, estilos y archivos públicos. `arte/` tarjeta para compartir e icono. La tarjeta parte de dos capturas de la portada a 1600×900 y densidad 2, con `arte/capturar.js` inyectado: `work/cap/og_cuerpo.png` y, con `?mascara`, `work/cap/og_mascara.png`; luego `node arte/foto.mjs arte/card.html 1200 630 sitio/public/card.png`.
 - `pipeline/` convierte los atlas en `assets/datos/`; los pasos están en `pipeline/README.md`. Se corre a mano y los resultados se versionan.
 - `vendor/blood-web` parte del commit c5a0403 con nuestras ampliaciones de WebGL2, audio y `hreflang`.
 
@@ -22,5 +22,7 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 - Estética del sitio de Blood: fondo `#0a0a0a`, rojo `#dc1f3a`, OpenMono en minúscula para controles, condensada en mayúscula para títulos, Anton solo para HUMAN, sellos de tinta para lo activo, placas planas sin radios. El rojo es de la interfaz; la luz del cuerpo es neutra.
 - En los shaders, nada de `flat` en variables entre etapas: en ANGLE sobre D3D11 multiplica por diez el costo del vértice. Los ids viajan en `float`.
 - Las tangentes llegan con 8 bits: un patrón periódico a lo largo de la fibra (`sin(dot(p, T) * f)`) produce moiré. Usa ruido estirado.
+- La luz tiene dos programas del mismo archivo: `luz_ligera_f` (con `#define LIGERA`) dibuja mientras compila `luz_f`. Los parámetros de cada tejido están en `app/tejidos.blood` y llegan como textura; no se escriben en el shader porque duplican el tiempo de compilación.
+- Todo lo que vive en la GPU se puede perder: lo que se suba nuevo debe volver a pedirse en `recuperar` y olvidarse en `soltar_gpu`.
 - `separa` (Blood) y `separacion` (GLSL) son la misma función y se cambian juntas.
 - El rendimiento se mide en una gráfica integrada: 60 cuadros por segundo en movimiento a 1600×900.
