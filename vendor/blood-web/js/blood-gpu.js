@@ -542,6 +542,10 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       const lin = filter === 0 ? gl.NEAREST : gl.LINEAR;
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, lin);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter === 2 ? gl.LINEAR_MIPMAP_LINEAR : lin);
+      if ((fmt === 5 || fmt === 6) && filter === 1) {
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+      }
       const wr = wrap === 1 ? gl.REPEAT : gl.CLAMP_TO_EDGE;
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wr);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wr);

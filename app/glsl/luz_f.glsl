@@ -1,25 +1,22 @@
 //@ comun
 //@ estudio
 //@ tejido
+precision highp sampler2DShadow;
 in vec2 vUV; out vec4 o;
-uniform usampler2D uG0; uniform sampler2D uG1, uProf, uSom0, uSom1, uSom2;
+uniform usampler2D uG0; uniform sampler2D uG1, uProf; uniform sampler2DShadow uSom0, uSom1, uSom2;
 uniform mat4 uInv, uLM0, uLM1, uLM2; uniform vec3 uOjo; uniform vec4 uRes; // ancho, alto, cuadro, escala de píxel
 uniform vec4 uTex; // tamaño del texel de sombra en metros y en uv, sesgo, radio de penumbra
 uniform vec4 uDomo; // dirección de la muestra del cielo y su peso
 uniform vec4 uCorte; uniform vec4 uLupa; uniform vec4 uFoco; // atenuación general, suelo, microscopio, sombras activas
 uniform float uPega, uSilueta; uniform sampler2D uFan;
 
-float sombra(sampler2D t, mat4 M, vec3 p, vec3 N, vec3 L, float radio, int n, vec2 giro) {
+float sombra(sampler2DShadow t, mat4 M, vec3 p, vec3 N, vec3 L, float radio, int n, vec2 giro) {
   float nl = dot(N, L); vec4 q = M * vec4(p + N * uTex.x * (1.4 + 2.2 * (1.0 - clamp(nl, 0.0, 1.0))) + L * uTex.x * 0.8, 1.0); vec3 c = q.xyz * 0.5 + 0.5;
   if (any(lessThan(c, vec3(0.002))) || any(greaterThan(c, vec3(0.998)))) return 1.0;
   // pendiente de la superficie vista desde la luz: evita rayas al muestrear lejos del punto
   vec3 X = vec3(M[0].x, M[1].x, M[2].x), Y = vec3(M[0].y, M[1].y, M[2].y), Z = vec3(M[0].z, M[1].z, M[2].z); vec3 pn = vec3(dot(X, N) / dot(X, X), dot(Y, N) / dot(Y, Y), dot(Z, N) / dot(Z, Z)); vec2 pe = -pn.xy / (abs(pn.z) < 1e-5 ? 1e-5 : pn.z);
   float a = giro.x * 6.2831, s = 0.0; mat2 R = mat2(cos(a), sin(a), -sin(a), cos(a));
-#ifdef LIGERA
-  for (int i = 0; i < n; i++) { float f = (float(i) + giro.y) / float(n); float an = float(i) * 2.39996; vec2 d = R * vec2(cos(an), sin(an)) * sqrt(f) * radio; vec2 u = c.xy + d; s += step(c.z + clamp(dot(d, pe), -0.004, 0.004) - uTex.y, textureLod(t, u, 0.0).r); }
-#else
-  for (int i = 0; i < n; i++) { float f = (float(i) + giro.y) / float(n); float an = float(i) * 2.39996; vec2 d = R * vec2(cos(an), sin(an)) * sqrt(f) * radio; vec2 u = c.xy + d; vec2 g = u * uTex.z - 0.5, w = fract(g); vec4 z = vec4(textureLod(t, (floor(g) + vec2(0.5, 0.5)) / uTex.z, 0.0).r, textureLod(t, (floor(g) + vec2(1.5, 0.5)) / uTex.z, 0.0).r, textureLod(t, (floor(g) + vec2(0.5, 1.5)) / uTex.z, 0.0).r, textureLod(t, (floor(g) + vec2(1.5, 1.5)) / uTex.z, 0.0).r); vec4 k = step(vec4(c.z + clamp(dot(d, pe), -0.004, 0.004) - uTex.y), z); s += mix(mix(k.x, k.y, w.x), mix(k.z, k.w, w.x), w.y); }
-#endif
+  for (int i = 0; i < n; i++) { float f = (float(i) + giro.y) / float(n); float an = float(i) * 2.39996; vec2 d = R * vec2(cos(an), sin(an)) * sqrt(f) * radio; s += texture(t, vec3(c.xy + d, c.z + clamp(dot(d, pe), -0.004, 0.004) - uTex.y)); }
   return s / float(n);
 }
 float D_ggx(float nh, float a) { float a2 = a * a, d = nh * nh * (a2 - 1.0) + 1.0; return a2 / (PI * d * d); }

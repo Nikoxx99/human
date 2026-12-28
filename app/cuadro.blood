@@ -69,7 +69,7 @@ pub fn S.iniciar_gpu(mut s: S, mut g: web.GpuBuf) {
     g.tex(T_FICHA, 64, 64, web.GPU_FMT_RGBA8, web.GPU_NEAREST, false, nada)
     g.tex(T_ESTADO, 64, 64, web.GPU_FMT_RGBA8, web.GPU_NEAREST, false, nada)
     for k in 0u32..3u32 {
-        g.tex(T_SOM + k, LADO_SOM, LADO_SOM, web.GPU_FMT_DEPTH24, web.GPU_NEAREST, false, nada)
+        g.tex(T_SOM + k, LADO_SOM, LADO_SOM, web.GPU_FMT_DEPTH24, web.GPU_LINEAR, false, nada)
         let nc: [u32; 0] = []
         g.fbo(F_SOM + k, nc, T_SOM + k)
     }
