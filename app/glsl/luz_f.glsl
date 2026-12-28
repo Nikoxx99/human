@@ -50,7 +50,7 @@ vec3 cabello(vec3 c, vec3 T, vec3 V, vec3 L, vec3 color, float som, float azaros
 }
 void main() {
   ivec2 k = ivec2(gl_FragCoord.xy); float z = texelFetch(uProf, k, 0).r; vec2 uv = gl_FragCoord.xy / uRes.xy; vec3 fd = fondo(uv, uRes.x / uRes.y) * mix(1.0, 0.72, min(uFoco.z, 1.0));
-  vec2 giro = ico(gl_FragCoord.xy + mod(uRes.z, 64.0) * vec2(5.588, 3.17)); vec4 h = uInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 pw = h.xyz / h.w, V = normalize(uOjo - pw);
+  vec2 giro = fract(ico(gl_FragCoord.xy) + mod(uRes.z, 256.0) * vec2(0.7548777, 0.5698403)); vec4 h = uInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 pw = h.xyz / h.w, V = normalize(uOjo - pw);
   // el suelo es una superficie más: comparte las lecturas de sombra con el cuerpo
   bool vacio = z >= 1.0; float af = 0.0; vec3 Nq = vec3(0, 0, 1);
   if (vacio) { vec3 rd = -V; if (uFoco.y > 0.0 && rd.z < -0.001) { pw = uOjo + rd * (-uOjo.z / rd.z); af = smoothstep(1.35, 0.12, length(pw.xy)) * uFoco.y * smoothstep(0.0, 0.08, -rd.z); } }
@@ -86,7 +86,7 @@ void main() {
   vec3 c;
   if (tej == 31) {
     vec3 cen = pw.z > 1.5 ? vec3(0.0, 0.005, 1.61) : vec3(sign(pw.x) * 0.1 * step(0.05, abs(pw.x)), 0.0, pw.z); vec3 Nh = normalize(pw - cen);
-    vec3 b = mix(vec3(0.020, 0.0115, 0.0072), vec3(0.052, 0.029, 0.016), m.z) * mix(0.75, 1.25, m.y); if (id == 3106) b = vec3(0.085, 0.046, 0.029); float a = mix(0.35, 1.0, ao);
+    vec3 b = mix(vec3(0.020, 0.0115, 0.0072), vec3(0.052, 0.029, 0.016), m.z) * mix(0.75, 1.25, m.y); if (id == 3106) b = vec3(0.085, 0.046, 0.029); if (id == 3105) b *= 0.35; if (id == 3104) b *= 0.7; float a = mix(0.35, 1.0, ao);
     c = cabello(b, T, V, uKey, luzK, s0 * a, m.z, Nh) + cabello(b, T, V, uRim, luzR, s1 * a, m.z, Nh) + b * irradiancia(Nh) * 2.6 * a; c += b * 2.6 * estudio(reflect(-V, normalize(Nh + N * 0.5)), 0.7) * 0.10 * a; t.N = Nh;
   } else {
     N = t.N; c = lampara(t, N, Nr, T, V, uKey, luzK, s0) + lampara(t, N, Nr, T, V, uRim, luzR, s1);

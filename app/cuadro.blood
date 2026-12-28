@@ -323,9 +323,9 @@ priv fn S.pelo(s: S, mut g: web.GpuBuf, vp: [f32; 16], ojo: V3, px: f32, sombra:
         let p = s.pres[i]
         let lejos = d > (match k { 0 => 9.0f32, 1 => 3.0f32, 2 => 1.6f32, _ => 0.75f32 })
         if p > 0.002f32 && n > 0 && !(lejos || (sombra && k == 3)) {
-            let heb: u32 = if k != 0 { 1u32 } else if sombra { 4u32 } else if d > 2.2f32 { 9u32 } else if d > 0.9f32 { 16u32 } else { 26u32 }
-            let gro: f32 = match k { 0 => if sombra { 0.00022f32 } else if d > 2.2f32 { 0.00016f32 } else { 0.000085f32 }, 1 => 0.00011f32, 2 => 0.00006f32, _ => 0.000022f32 }
-            let dis: f32 = if k == 0 { 0.0042f32 } else { 0.0f32 }
+            let heb: u32 = if k == 1 { 4u32 } else if k != 0 { 1u32 } else if sombra { 4u32 } else if d > 2.2f32 { 9u32 } else if d > 0.9f32 { 16u32 } else { 26u32 }
+            let gro: f32 = match k { 0 => if sombra { 0.00022f32 } else if d > 2.2f32 { 0.00016f32 } else { 0.000085f32 }, 1 => 0.000062f32, 2 => 0.00005f32, _ => 0.000022f32 }
+            let dis: f32 = match k { 0 => 0.0042f32, 1 => 0.0011f32, _ => 0.0f32 }
             let ond: f32 = match k { 0 => 0.0052f32, 1 => 0.0007f32, 2 => 0.0f32, _ => 0.0012f32 }
             g.uniform_4f("uHebra", gro, dis, ond, if k == 0 { 0.26f32 } else { 0.8f32 })
             g.uniform_4f("uPresencia", p, s.realce[i], 0.0, 0.0)
