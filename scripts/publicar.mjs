@@ -30,15 +30,19 @@ const desplegar = () => {
   const r = spawnSync("pnpm exec wrangler deploy", { stdio: "inherit", shell: true });
   if (r.status !== 0) throw new Error("wrangler no pudo desplegar");
 };
-/** Espera a que todo responda bien tres rondas seguidas. */
+/** Espera a que todo responda bien dos minutos seguidos: durante varios minutos, algunos nodos del borde siguen sin los archivos nuevos. */
 const comprobar = async (rutas) => {
-  for (let bien = 0, vuelta = 0; bien < 3; vuelta++) {
-    if (vuelta > 40) throw new Error("los archivos nuevos no terminan de llegar al borde");
+  const inicio = Date.now();
+  for (let desde = inicio, n = 0; Date.now() - desde < 120_000; n++) {
+    if (Date.now() - inicio > 900_000) throw new Error("los archivos nuevos no terminan de llegar al borde");
     await espera(3000);
-    const r = await Promise.all(rutas.map((x) =>
-      fetch(`${SITIO}/${x}`, { method: "HEAD", signal: AbortSignal.timeout(20_000) }).then((y) => y.ok, () => false)));
-    bien = r.every(Boolean) ? bien + 1 : 0;
+    // la consulta distinta evita que responda la caché; las repeticiones tocan más nodos
+    const r = await Promise.all(rutas.flatMap((x) => [0, 1, 2, 3].map((k) =>
+      fetch(`${SITIO}/${x}?p=${inicio}.${n}.${k}`, { method: "HEAD", signal: AbortSignal.timeout(20_000) }).then((y) => y.ok, () => false))));
+    const fallos = r.filter((x) => !x).length;
+    if (fallos) { desde = Date.now(); console.log(`${fallos} de ${r.length} respuestas sin el archivo; sigo esperando`); }
   }
+  console.log(`archivos nuevos en todo el borde tras ${Math.round((Date.now() - inicio) / 1000)} s`);
 };
 
 // lo propio de esta versión; lo conservado de una publicación anterior no se vuelve a arrastrar
