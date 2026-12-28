@@ -57,6 +57,8 @@ priv fn pagina(t: Textos, css: str, js: [str], wasm: str, version: str) -> web.D
     h.links.push(web.LinkTag { rel: "icon", href: "/favicon.svg" })
     h.links.push(web.LinkTag { rel: "apple-touch-icon", href: "/icono-180.png" })
     h.preload_font("/fuentes/openmono-kinky-400.woff2")
+    h.preload_font("/fuentes/openmono-brand-700.woff2")
+    h.preload_font("/fuentes/openmono-cond-500.woff2")
     h.preload_font("/fuentes/anton.woff2")
     h.meta("twitter:card", "summary_large_image")
     h.og = web.OgMeta {
