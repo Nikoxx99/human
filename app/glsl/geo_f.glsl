@@ -68,18 +68,22 @@ void main() {
     N = normalize(N - B * (dot(f.yzw, B) * mix(0.39, 0.20, t)));
     mat = vec4(vA.x * (1.0 - hueco * 0.35), t, h, 0.5 + h2.x * 0.60 + h3.x * 0.72 + h4.x * 0.7);
   } else if (tej == 26) {
-    vec3 Ng = N; float s = (vA.y - 0.5) * 0.018, pl = vQ.z;
-    float fuerza = pl < 0.004 ? 0.0 : abs(pl - 0.5) * 2.0;
-    if (fuerza > 0.01 && px < 0.0012) {
-      vec3 G = gradSup(dFdx(vA.y), dFdy(vA.y), dpx, dpy, N) * 0.018; float gl = length(G);
-      if (gl > 0.2 && gl < 4.0) {
-        G /= gl; float w = (ruido(vP * 420.0) - 0.5) * 0.0016, d = 0.0;
-        if (pl < 0.5) { for (int i = 0; i < 3; i++) { float c = float(i - 1) * 0.0026 + w, x = (s - c) / 0.00034; d += -2.0 * x * exp(-x * x) * (i == 1 ? 1.0 : 0.55); } d *= -0.55; }
-        else { float x = s + w * 1.5; d = cos(x * 5200.0) * 0.28 * smoothstep(0.35, 0.75, ruido(vP * 300.0 + 4.0)) + cos(x * 2600.0 + 1.0) * 0.26; }
-        N = normalize(N - G * d * fuerza * (1.0 - smoothstep(0.0003, 0.0012, px)));
-      }
+    vec3 Ng = N;
+    float s = (vA.y - 0.5) * 0.018, pl = vQ.z, ao = vA.x;
+    vec2 ds = vec2(dFdx(s), dFdy(s));
+    if (pl > 0.004 && px < 0.0011) {
+      vec3 G = gradSup(ds.x, ds.y, dpx, dpy, N);
+      float gl = length(G);
+      float weight = pl * smoothstep(0.1, 0.45, gl) * (1.0 - smoothstep(1.5, 2.5, gl));
+      weight *= 1.0 - smoothstep(0.00025, 0.0011, max(px, length(ds)));
+      float w = (ruido(vP * 195.0) - 0.5) * 0.0012;
+      vec3 x = (s + vec3(-0.0022 + w, w * 0.64, 0.00185 + w)) / vec3(0.00042, 0.00057, 0.00036);
+      vec3 bands = exp(-x * x) * vec3(0.42, 1.0, 0.54);
+      N = normalize(N - G * (weight * 0.64 * dot(x, bands) / max(gl, 0.1)));
+      ao *= 1.0 - weight * dot(bands, vec3(0.23));
     }
-    mat = vec4(vA.x, fuerza > 0.0 ? 0.0 : vA.y, vQ.x, vQ.y); cuarto = aOcta(Ng);
+    mat = vec4(ao, vP.z > 1.5 ? vA.y : 0.0, vQ.x, vQ.y);
+    cuarto = aOcta(Ng);
   } else if (tej == 28) {
     vec2 e = (vQ.xy - 0.5) * 2.5; float z = (vQ.z - 0.5) * 2.5, br = 0.0;
     // refracción aproximada: el iris queda por debajo de la córnea
@@ -87,9 +91,22 @@ void main() {
     vec3 ci = iris(ei, 0.0, br); float r = length(e);
     float ven = smoothstep(0.60, 0.72, ruido(vec3(e * 7.0, 2.0)) + (ruido(vec3(e * 21.0, 5.0)) - 0.5) * 0.5) * smoothstep(0.5, 1.0, r);
     vec3 blanco = mix(vec3(0.46, 0.41, 0.37), vec3(0.50, 0.20, 0.16), ven * 0.35 + smoothstep(0.75, 1.1, r) * 0.25);
-    vec3 col = mix(blanco, ci, z > 0.0 ? br : 0.0); mat = vec4(sqrt(col), z > 0.0 ? br : 0.0);
+    float inner = 1.0 - smoothstep(0.017, 0.024, abs(vP.x));
+    blanco = mix(blanco, vec3(0.57, 0.24, 0.19), inner * 0.55);
+    vec3 col = mix(blanco, ci, z > 0.0 ? br : 0.0);
+    // Corneal reflection of the softbox, anchored to the viewing direction.
+    vec3 reflected = reflect(-V, N);
+    vec3 light = normalize(V + vec3(0.42, 0.0, 0.52));
+    float shine = 1.0 - smoothstep(0.045, 0.16, length(reflected - light));
+    col += vec3(0.75, 0.71, 0.65) * shine * smoothstep(0.53, 0.89, z) * (1.0 - smoothstep(0.00028, 0.00093, px));
+    mat = vec4(sqrt(min(col, vec3(1.0))), z > 0.0 ? br : 0.0);
   } else if (tej == 40) mat = vec4(sqrt(max(vQ, 0.0)), vA.y);
-  else if (tej == 27) mat = vec4(vA.x, 0.0, vQ.x, 0.5);
+  else if (tej == 27) {
+    float side = abs(2.0 * vQ.y - 1.0);
+    float bed = vQ.x + (0.13 - 0.20 * vQ.x) * side * side;
+    float fold = smoothstep(0.78, 1.0, side) + 1.0 - smoothstep(0.0, 0.12, vQ.x);
+    mat = vec4(vA.x * (1.0 - 0.19 * fold), 0.0, bed, 0.5);
+  }
   else if (tej < 26 && (marcas & 1u) != 0u) {
     // Approximate distance from the slice to the outer wall along its normal.
     if (tej == 4) {

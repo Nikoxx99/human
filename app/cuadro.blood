@@ -320,6 +320,7 @@ priv fn S.pelo(s: S, mut g: web.GpuBuf, vp: [f32; 16], ojo: V3, px: f32, sombra:
     g.uniform_3f("uOjo", ojo.x, ojo.y, ojo.z)
     g.uniform_1f("uPx", px)
     g.uniform_1f("uParpado", s.parpado())
+    g.uniform_1f("uHairCount", if sombra { 4.0f32 } else { 26.0f32 - 10.0f32 * entre((d - 0.56f32) / 0.34f32, 0.0, 1.0) - 7.0f32 * entre((d - 1.55f32) / 0.65f32, 0.0, 1.0) })
     g.uniform_1f("uPega", if sombra || s.separar > 0.001f32 { 0.0f32 } else { PEGA })
     g.bind_texture(3, T_GUIAS, "uGuias")
     let ini: u32 = 0
@@ -331,8 +332,8 @@ priv fn S.pelo(s: S, mut g: web.GpuBuf, vp: [f32; 16], ojo: V3, px: f32, sombra:
         if p > 0.002f32 && n > 0 && !(lejos || (sombra && k == 3)) {
             let heb: u32 = if k == 1 { 4u32 } else if k != 0 { 1u32 } else if sombra { 4u32 } else if d > 2.2f32 { 9u32 } else if d > 0.9f32 { 16u32 } else { 26u32 }
             let gro: f32 = match k { 0 => if sombra { 0.00022f32 } else if d > 2.2f32 { 0.00016f32 } else { 0.000085f32 }, 1 => 0.000062f32, 2 => 0.00005f32, _ => 0.000022f32 }
-            let dis: f32 = match k { 0 => 0.0042f32, 1 => 0.0011f32, _ => 0.0f32 }
-            let ond: f32 = match k { 0 => 0.0052f32, 1 => 0.0007f32, 2 => 0.0f32, _ => 0.0012f32 }
+            let dis: f32 = match k { 0 => 0.0038f32, 1 => 0.0011f32, _ => 0.0f32 }
+            let ond: f32 = match k { 0 => 0.0024f32, 1 => 0.0007f32, 2 => 0.0f32, _ => 0.0012f32 }
             g.uniform_4f("uHebra", gro, dis, ond, if k == 0 { 0.26f32 } else { 0.8f32 })
             g.uniform_4f("uPresencia", p, s.realce[i], 0.0, 0.0)
             let tramos: u32 = if sombra || d > 2.2f32 { 7u32 } else { 13u32 }
