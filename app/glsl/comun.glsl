@@ -37,20 +37,37 @@ vec3 separacion(int id) {
   if (uSeparar <= 0.0) return vec3(0.0);
   vec4 c = texelFetch(uInfo, celda(id), 0); float capa = texelFetch(uFicha, celda(id), 0).y * 255.0;
   float sx = clamp(c.x / 0.02, -1.0, 1.0), ax = abs(c.x);
-  if (c.z > 1.475) {
-    // cabeza: el cráneo se abre en todas direcciones y el encéfalo queda al centro
-    vec3 d = c.xyz - vec3(0.0, 0.005, 1.600); float r = length(d); d /= max(r, 0.02);
-    float k = capa < 0.5 ? 0.24 * r + 0.018 : capa < 5.5 ? r * 0.45 : 0.030 + 0.012 * (capa - 6.0) + r * 0.30;
-    return (d * k + vec3(0.0, 0.0, 0.17)) * uSeparar;
-  }
   float fuera = capa < 3.5 ? 0.0 : capa < 4.5 ? 0.03 : capa < 5.5 ? 0.0 : capa < 6.5 ? 0.055 : capa < 7.5 ? 0.115 : 0.19;
-  if (ax > 0.185 && c.z > 0.70) {
-    vec2 d = vec2(ax - mix(0.300, 0.205, clamp((c.z - 0.78) / 0.62, 0.0, 1.0)), c.y - 0.01); float r = length(d); d /= max(r, 0.008);
-    return vec3(sx * (d.x * fuera + 0.21), d.y * fuera, 0.0) * uSeparar;
+  if (c.z > 1.515) {
+    // Keep the jaw and teeth together. Lift the vault above the brain.
+    float vault = clamp((c.z - 1.585) * 18.0, 0.0, 1.0);
+    float span = capa < 0.5 ? 0.28 + 1.15 * vault : 0.16;
+    return vec3(c.x * span + sx * fuera, (c.y - 0.005) * (span + fuera * 4.0),
+                0.148 + (c.z - 1.59) * span) * uSeparar;
+  }
+  if (ax > 0.155 && c.z > 0.68) {
+    // Fan the digits in the plane of the palm, without scattering the phalanges.
+    if (c.z < 0.865) {
+      return vec3(sx * (0.345 + (ax - 0.27) * 0.48), c.y * 0.19 - fuera * 0.32,
+                  (c.z - 0.85) * 0.18) * uSeparar;
+    }
+    float arm = clamp((c.z - 0.865) / 0.40, 0.0, 1.0);
+    float x = ax - mix(0.265, 0.195, arm);
+    float y = c.y - mix(-0.014, 0.028, arm);
+    return vec3(sx * (0.345 + clamp(x * 23.0, -0.85, 0.95) * fuera),
+                clamp(y * 33.0, -1.0, 1.0) * fuera, 0.0) * uSeparar;
   }
   if (c.z < 0.90 && ax > 0.035) {
-    vec2 d = vec2(ax - 0.092, c.y - 0.005); float r = length(d); d /= max(r, 0.010);
-    return vec3(sx * (d.x * fuera * 1.15 + 0.075), d.y * fuera * 1.15, -0.06) * uSeparar;
+    if (c.z < 0.09) {
+      return vec3(sx * (0.158 + (ax - 0.092) * 0.45), c.y * 0.23,
+                  -0.075 + (c.z - 0.05) * 0.24 - fuera * 0.15) * uSeparar;
+    }
+    // Widen each compartment around its own axis, preserving depth within it.
+    float thigh = clamp((c.z - 0.40) * 6.0, 0.0, 1.0);
+    float x = (ax - mix(0.081, 0.089, thigh)) * mix(39.0, 30.0, thigh);
+    float y = (c.y - mix(0.028, 0.016, thigh)) * 27.0;
+    return vec3(sx * (0.158 + clamp(x, -1.25, 1.35) * fuera),
+                clamp(y, -1.15, 1.15) * fuera, -0.065) * uSeparar;
   }
   // tronco: la pared se abre como un libro y los órganos avanzan
   if (capa > 4.5 && capa < 5.5) return vec3(c.x * 0.55, -0.20 - 0.35 * max(-c.y, 0.0), (c.z - 1.15) * 0.30) * uSeparar;

@@ -253,24 +253,29 @@ priv fn S.rangos_de(s: S, g: u64, foco: V3, lejania: f32, vp: [f32; 16], recorta
 pub fn separa(c: V3, capa: f32) -> V3 {
     let sx = entre(c.x / 0.02f32, -1.0, 1.0)
     let ax = absol(c.x)
-    if c.z > 1.475f32 {
-        let d = v3(c.x, c.y - 0.005f32, c.z - 1.600f32)
-        let r = d.largo()
-        let k = if capa < 0.5f32 { 0.24f32 * r + 0.018f32 } else if capa < 5.5f32 { r * 0.45f32 } else { 0.030f32 + 0.012f32 * (capa - 6.0f32) + r * 0.30f32 }
-        return d.por(k / std.num.max(r, 0.02f32)).mas(v3(0.0, 0.0, 0.17))
-    }
     let fuera: f32 = if capa < 3.5f32 { 0.0f32 } else if capa < 4.5f32 { 0.03f32 } else if capa < 5.5f32 { 0.0f32 } else if capa < 6.5f32 { 0.055f32 } else if capa < 7.5f32 { 0.115f32 } else { 0.19f32 }
-    if ax > 0.185f32 && c.z > 0.70f32 {
-        let x = ax - mezcla(0.300, 0.205, entre((c.z - 0.78f32) / 0.62f32, 0.0, 1.0))
-        let y = c.y - 0.01f32
-        let k = fuera / std.num.max(std.f32.sqrt(x * x + y * y), 0.008f32)
-        return v3(sx * (x * k + 0.21f32), y * k, 0.0)
+    if c.z > 1.515f32 {
+        let vault = entre((c.z - 1.585f32) * 18.0f32, 0.0, 1.0)
+        let span = if capa < 0.5f32 { 0.28f32 + 1.15f32 * vault } else { 0.16f32 }
+        return v3(c.x * span + sx * fuera, (c.y - 0.005f32) * (span + fuera * 4.0f32), 0.148f32 + (c.z - 1.59f32) * span)
+    }
+    if ax > 0.155f32 && c.z > 0.68f32 {
+        if c.z < 0.865f32 {
+            return v3(sx * (0.345f32 + (ax - 0.27f32) * 0.48f32), c.y * 0.19f32 - fuera * 0.32f32, (c.z - 0.85f32) * 0.18f32)
+        }
+        let arm = entre((c.z - 0.865f32) / 0.40f32, 0.0, 1.0)
+        let x = ax - mezcla(0.265, 0.195, arm)
+        let y = c.y - mezcla(-0.014, 0.028, arm)
+        return v3(sx * (0.345f32 + entre(x * 23.0f32, -0.85, 0.95) * fuera), entre(y * 33.0f32, -1.0, 1.0) * fuera, 0.0)
     }
     if c.z < 0.90f32 && ax > 0.035f32 {
-        let x = ax - 0.092f32
-        let y = c.y - 0.005f32
-        let k = fuera * 1.15f32 / std.num.max(std.f32.sqrt(x * x + y * y), 0.010f32)
-        return v3(sx * (x * k + 0.075f32), y * k, -0.06)
+        if c.z < 0.09f32 {
+            return v3(sx * (0.158f32 + (ax - 0.092f32) * 0.45f32), c.y * 0.23f32, -0.075f32 + (c.z - 0.05f32) * 0.24f32 - fuera * 0.15f32)
+        }
+        let thigh = entre((c.z - 0.40f32) * 6.0f32, 0.0, 1.0)
+        let x = (ax - mezcla(0.081, 0.089, thigh)) * mezcla(39.0, 30.0, thigh)
+        let y = (c.y - mezcla(0.028, 0.016, thigh)) * 27.0f32
+        return v3(sx * (0.158f32 + entre(x, -1.25, 1.35) * fuera), entre(y, -1.15, 1.15) * fuera, -0.065)
     }
     if capa > 4.5f32 && capa < 5.5f32 { return v3(c.x * 0.55f32, -0.20f32 - 0.35f32 * std.num.max(0.0f32 - c.y, 0.0f32), (c.z - 1.15f32) * 0.30f32) }
     let x = c.x * 2.4f32 + sx * 0.10f32
