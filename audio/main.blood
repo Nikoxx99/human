@@ -1,0 +1,177 @@
+/// ABI del AudioWorklet. La memoria de retardos y el conjunto de voces
+/// pertenecen al handle durante toda su vida.
+namespace hum_audio
+
+priv const DEFAULTS: [f32; 13] = [
+    1.0, 0.0, 0.5, 0.0, 0.16666667, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 1.0
+]
+
+priv struct Engine {
+    dt: f32
+    playing: bool = false
+    releasing: bool = false
+    fade: f64 = 0.0
+    release_start: f64 = 0.0
+    params: [f32; 13] = DEFAULTS
+    targets: [f32; 13] = DEFAULTS
+    body: Body = Body {}
+    actions: Contact
+    room: Room
+    left: Channel = Channel {}
+    right: Channel = Channel {}
+}
+
+priv fn create(sr: f32) -> Engine {
+    let rate = if sr >= 8000.0 && sr <= 384000.0 { sr } else { 48000.0f32 }
+    let pool = Vec.with_capacity<Voice>(8)
+    for _ in 0u64..8u64 { pool.push(Voice { tone: material(0) }) }
+    Engine {
+        dt: 1.0f32 / rate, room: room_at(rate),
+        actions: Contact { pool: move pool }
+    }
+}
+
+priv fn command(mut e: Engine, cmd: i32, a: i32, b: i32) {
+    match cmd {
+        0 => {
+            e.playing = false
+            e.releasing = false
+            e.fade = 0.0
+        },
+        1 => {
+            if e.playing && !e.releasing {
+                e.releasing = true
+                e.release_start = e.fade
+            }
+        },
+        3 => {
+            e.playing = true
+            e.releasing = false
+        },
+        16 => {
+            if a >= 0 && a < 13 {
+                let i = a.to_u64()
+                e.targets[i] = unit(b.to_f32() * 0.0001f32)
+                if !e.playing { e.params[i] = e.targets[i] }
+            }
+        },
+        17 => gesture(mut e.actions, a, b, (e.targets[9] - 0.5f32) * 0.74f32),
+        _ => {}
+    }
+}
+
+@inline
+priv fn write_sample(mut out: [u8], offset: u64, value: f32) {
+    let bits = std.f32.to_bits(value)
+    out[offset] = (bits & 255).to_u8()
+    out[offset + 1] = ((bits >> 8) & 255).to_u8()
+    out[offset + 2] = ((bits >> 16) & 255).to_u8()
+    out[offset + 3] = (bits >> 24).to_u8()
+}
+
+priv fn frame_mix(mut e: Engine) -> (f32, f32) {
+    let dt = e.dt
+    if e.releasing {
+        e.fade -= e.release_start * dt.to_f64() / 0.6
+        if e.fade <= 0.0000001 {
+            e.fade = 0.0
+            e.playing = false
+            e.releasing = false
+        }
+    } else if e.fade < 1.0 {
+        e.fade = std.num.min(1.0, e.fade + dt.to_f64() / 1.5)
+    }
+    for j in 0u64..13u64 {
+        let diff = e.targets[j] - e.params[j]
+        if std.f32.abs(diff) < 0.00005 {
+            e.params[j] = e.targets[j]
+        } else {
+            e.params[j] += diff * (31.0f32 * dt)
+        }
+    }
+    let (a, b) = inside(mut e.body, e.params, dt, e.actions.intro.to_f32())
+    let (x, y) = contacts(mut e.actions, dt)
+    let prominence = unit(e.actions.focus)
+    let background = 1.0f32 - 0.32f32 * prominence
+    let left = a * background + 1.29f32 * x
+    let right = b * background + 1.29f32 * y
+    let (l, r) = diffuse(mut e.room, left, right)
+    let close = std.num.max(e.params[1], e.params[10])
+    let wet = 0.152f32 - close * 0.127f32
+    let opening = 1.0f32 - e.params[0]
+    let cutoff = 520.0f32 + opening * 4180.0f32 + close * 3650.0f32 + prominence * 2550.0f32
+    let shade = 6.2831853f32 * cutoff * dt
+    let rate = shade / (1.0f32 + shade)
+    let gain = ease(e.fade.to_f32()) * e.params[12]
+    let out_l = finish(mut e.left, left + wet * l, rate, dt, gain)
+    let out_r = finish(mut e.right, right + wet * r, rate, dt, gain)
+    (out_l, out_r)
+}
+
+priv fn render(mut e: Engine, frames: u32, mut out: [u8]) -> i32 {
+    if out.len() < 2688 { return 0 }
+    let n = std.num.min(256u64, frames.to_u64())
+    let events: u64 = 0
+    let sum_l: f32 = 0.0
+    let sum_r: f32 = 0.0
+    for i in 0u64..2688u64 { out[i] = 0 }
+    for i in 0u64..n {
+        if !e.playing { break }
+        cycle(mut e.body, 40.0f32 + e.params[4] * 120.0f32, e.dt, mut out, i, mut events)
+        let (l, r) = frame_mix(mut e)
+        write_sample(mut out, i * 4, l)
+        write_sample(mut out, 1024 + i * 4, r)
+        sum_l += l * l
+        sum_r += r * r
+    }
+    if n > 0 {
+        write_sample(mut out, 2048, std.f32.sqrt(sum_l / n.to_f32()))
+        write_sample(mut out, 2052, std.f32.sqrt(sum_r / n.to_f32()))
+    }
+    if e.playing {
+        write_sample(mut out, 2056, unit(e.body.cardiac.to_f32()))
+        write_sample(mut out, 2060, unit(e.body.air.to_f32()))
+        write_sample(mut out, 2064, e.body.throb)
+        out[2624] = 1
+        if e.releasing { out[2628] = 1 }
+    }
+    events.to_i32()
+}
+
+@export("blood_seq_open")
+pub fn blood_seq_open(sample_rate: f32) -> u64 {
+    std.hot.box_new<Engine>(create(sample_rate))
+}
+
+@export("blood_seq_close")
+pub fn blood_seq_close(handle: u64) -> u32 {
+    if std.hot.try_box_drop<Engine>(handle) { return 1 }
+    0
+}
+
+@export("blood_seq_cmd")
+pub fn blood_seq_cmd(handle: u64, cmd: i32, a: i32, b: i32) {
+    let .Some(e) = std.hot.try_box_take<Engine>(handle) else { return }
+    command(mut e, cmd, a, b)
+    let _ = std.hot.try_box_put<Engine>(handle, move e)
+}
+
+@export("blood_seq_render_into")
+pub fn blood_seq_render_into(handle: u64, frames: u32, mut out: [u8]) -> i32 {
+    let .Some(e) = std.hot.try_box_take<Engine>(handle) else { return 0 }
+    let n = render(mut e, frames, mut out)
+    let _ = std.hot.try_box_put<Engine>(handle, move e)
+    n
+}
+
+@export("blood_seq_root")
+pub fn root(flag: u32) -> u32 {
+    if flag == 0x4257_4f50u32 {
+        let scratch: [u8; 2688] = [0u8; 2688]
+        let h = blood_seq_open(48000.0f32)
+        blood_seq_cmd(h, 3, 0, 0)
+        let _ = blood_seq_render_into(h, 256, mut scratch)
+        let _ = blood_seq_close(h)
+    }
+    0x4257_4f50u32
+}

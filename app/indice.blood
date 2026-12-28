@@ -1,0 +1,220 @@
+/// Índice de piezas, nombres y fichas.
+namespace hum_app
+
+pub const N_IDS: u64 = 4096u64
+pub const ID_PELO: u32 = 3103u32
+pub const ID_MICRO: u32 = 4000u32
+priv const TAM_PIEZA: u64 = 22u64
+priv const TAM_BASE: u64 = 92u64
+
+@derive(Copy)
+pub struct Ficha {
+    pub base: u32 = 0u32
+    pub lado: u32 = 0u32
+    pub tej: u32 = 0u32
+    pub capa: u32 = 0u32
+    pub c: V3 = V3 {}
+    pub r: f32 = 0.0
+    /// Punto de la superficie que se señala.
+    pub p: V3 = V3 {}
+    /// Lado desde el que se ve de frente, si la pieza tiene uno.
+    pub frente: bool = false
+    pub yaw: f32 = 0.0
+    pub pitch: f32 = 0.0
+}
+
+pub struct Indice {
+    pub crudo: Vec<u8>
+    pub nid: u32 = 0u32
+    pub nbase: u32 = 0u32
+    pub nmicro: u32 = 0u32
+    ob: u64 = 0u64
+    om: u64 = 0u64
+    ot: u64 = 0u64
+    og: u64 = 0u64
+    ngrupos: u32 = 0u32
+}
+
+pub const CAMPO_NOMBRE: u64 = 0u64
+pub const CAMPO_LA: u64 = 1u64
+pub const CAMPO_TEXTO: u64 = 2u64
+pub const CAMPO_SIS: u64 = 3u64
+pub const CAMPO_CLAVE: u64 = 4u64
+pub const CAMPO_ORIGEN: u64 = 5u64
+pub const CAMPO_INSERCION: u64 = 6u64
+pub const CAMPO_NERVIO: u64 = 7u64
+pub const CAMPO_ACCION: u64 = 8u64
+pub const CAMPO_RECORRIDO: u64 = 9u64
+pub const CAMPO_FUNCION: u64 = 10u64
+
+pub fn Indice.vacio() -> Indice { Indice { crudo: [] } }
+pub fn Indice.listo(x: Indice) -> bool { x.nid > 0 }
+
+pub fn Indice.leer(move b: Vec<u8>) -> Indice {
+    if b.len() < 32u64 { return Indice.vacio() }
+    if leer32(b, 0) != 0x58495548u32 { return Indice.vacio() }
+    let nid = leer32(b, 4)
+    let nbase = leer32(b, 8)
+    let nmicro = leer32(b, 12)
+    let ob = 32u64 + nid.to_u64() * TAM_PIEZA
+    let om = ob + nbase.to_u64() * TAM_BASE
+    Indice { crudo: move b, nid, nbase, nmicro, ob, om, ot: om + nmicro.to_u64() * 8u64, og: om + nmicro.to_u64() * 8u64 + leer32(b, 20).to_u64(), ngrupos: leer32(b, 24) }
+}
+
+pub fn Indice.ficha(x: Indice, id: u32) -> Ficha {
+    if id == 0 || id >= x.nid { return Ficha {} }
+    let o = 32u64 + id.to_u64() * TAM_PIEZA
+    let k = 1.77f32 / 65535.0f32
+    let y = x.crudo.byte(o + 5)
+    Ficha {
+        base: leer16(x.crudo, o), lado: x.crudo.byte(o + 2).to_u32(), tej: x.crudo.byte(o + 3).to_u32(), capa: x.crudo.byte(o + 4).to_u32(),
+        c: v3(leer16(x.crudo, o + 6).to_f32() * k - 0.36f32, leer16(x.crudo, o + 8).to_f32() * k - 0.17f32, leer16(x.crudo, o + 10).to_f32() * k - 0.004f32),
+        r: leer16(x.crudo, o + 12).to_f32() / 20000.0f32,
+        p: v3(leer16(x.crudo, o + 14).to_f32() * k - 0.36f32, leer16(x.crudo, o + 16).to_f32() * k - 0.17f32, leer16(x.crudo, o + 18).to_f32() * k - 0.004f32),
+        frente: y != 0, yaw: (y.to_f32() - 1.0f32) / 254.0f32 * 6.2831853f32, pitch: (leer16(x.crudo, o + 20).to_f32() - 100.0f32) / 200.0f32 * 3.14159265f32
+    }
+}
+
+priv fn Indice.tramo(x: Indice, base: u32, campo: u64) -> (u64, u64) {
+    if base >= x.nbase { return (0u64, 0u64) }
+    let o = x.ob + base.to_u64() * TAM_BASE + campo * 8u64
+    let a = x.ot + leer32(x.crudo, o).to_u64()
+    (a, a + leer16(x.crudo, o + 4).to_u64())
+}
+
+pub fn Indice.campo(x: Indice, base: u32, campo: u64) -> str {
+    let (a, b) = x.tramo(base, campo)
+    if b <= a { return "" }
+    std.text.from_utf8_lossy(x.crudo.view_range(a, b))
+}
+
+pub fn Indice.sexo(x: Indice, base: u32) -> u32 {
+    if base >= x.nbase { return 0u32 }
+    leer32(x.crudo, x.ob + base.to_u64() * TAM_BASE + 88u64)
+}
+
+/// Título y número de partes de una muestra microscópica. Las partes siguen al título.
+pub fn Indice.micro(x: Indice, k: u32) -> (u32, u32, u32) {
+    if k >= x.nmicro { return (0u32, 0u32, 0u32) }
+    let o = x.om + k.to_u64() * 8u64
+    (leer16(x.crudo, o), leer16(x.crudo, o + 2), leer32(x.crudo, o + 4))
+}
+
+pub fn lado_texto(es: bool, sexo: u32, lado: u32) -> str {
+    if lado == 0 { return "" }
+    let izq = lado == 1
+    if !es { return if izq { "left" } else { "right" } }
+    match sexo {
+        0 => if izq { "izquierdo" } else { "derecho" },
+        1 => if izq { "izquierda" } else { "derecha" },
+        2 => if izq { "izquierdos" } else { "derechos" },
+        _ => if izq { "izquierdas" } else { "derechas" }
+    }
+}
+
+/// Minúsculas sin tildes, para comparar con la clave de búsqueda.
+pub fn llano(s: str) -> str {
+    let o = std.bytes.Bytes.with_capacity(s.len() + 1u64)
+    let i: u64 = 0
+    let n = s.len()
+    while i < n {
+        let b = s.byte(i)
+        if b >= 'A' && b <= 'Z' {
+            o.push_byte(b + 32u8)
+        } else if b == 0xC3u8 && i + 1u64 < n {
+            let d = s.byte(i + 1)
+            let m = if d >= 0x80u8 && d <= 0x9Eu8 { d + 32u8 } else { d }
+            let r: u8 = if m >= 0xA0u8 && m <= 0xA5u8 { 'a' } else if m >= 0xA8u8 && m <= 0xABu8 { 'e' } else if m >= 0xACu8 && m <= 0xAFu8 { 'i' } else if m == 0xB1u8 { 'n' } else if m >= 0xB2u8 && m <= 0xB6u8 { 'o' } else if m >= 0xB9u8 && m <= 0xBCu8 { 'u' } else { 0u8 }
+            if r != 0 { o.push_byte(r) }
+            i += 1
+        } else if b == 0xCCu8 || b == 0xCDu8 {
+            i += 1
+        } else {
+            o.push_byte(b)
+        }
+        i += 1
+    }
+    std.bytes.Bytes.into_str_lossy(move o)
+}
+
+priv fn contiene(d: [u8], a: u64, b: u64, s: str) -> u32 {
+    let n = s.len()
+    if n == 0 || b - a < n { return 0u32 }
+    let mejor: u32 = 0
+    let i = a
+    while i + n <= b {
+        let j: u64 = 0
+        while j < n && d[i + j] == s.byte(j) { j += 1 }
+        if j == n {
+            let ini = i == a || d[i - 1] == ' '
+            let v: u32 = if ini && i <= a + 1u64 { 4u32 } else if ini { 3u32 } else { 1u32 }
+            if v > mejor { mejor = v }
+            if mejor >= 3 { return mejor }
+        }
+        i += 1
+    }
+    mejor
+}
+
+/// Hasta `max` nombres que contienen todas las palabras; primero los que empiezan por lo escrito.
+pub fn Indice.buscar(x: Indice, texto: str, max: u64) -> Vec<u32> {
+    let q = llano(texto)
+    let pal: Vec<str> = []
+    for w in q.split(" ") { if !w.is_empty() { pal.push(w.clone()) } }
+    let res: Vec<u32> = []
+    if pal.len() == 0 { return move res }
+    let pun: Vec<u32> = []
+    let d = x.crudo.view_of()
+    for b in 1u32..x.nbase {
+        let (i, f) = x.tramo(b, CAMPO_CLAVE)
+        if f <= i { continue }
+        let p: u32 = 0
+        let todas = true
+        for w in pal {
+            let v = contiene(d, i, f, w)
+            if v == 0 { todas = false; break }
+            p += v * 100u32
+        }
+        if !todas { continue }
+        let (_, largo) = x.tramo(b, CAMPO_NOMBRE)
+        let (ini, _) = x.tramo(b, CAMPO_NOMBRE)
+        let castigo = std.num.min(90u32, (largo - ini).to_u32())
+        let (ta, tb) = x.tramo(b, CAMPO_TEXTO)
+        let nota = p + 90u32 - castigo + (if tb > ta { 40u32 } else { 0u32 }) + (if x.es_conjunto(b) { 120u32 } else { 0u32 })
+        let k = pun.len()
+        while k > 0 && pun[k - 1] < nota { k -= 1 }
+        if k >= max { continue }
+        let _ = pun.insert_copy(k, nota) catch { _ => () }
+        let _ = res.insert_copy(k, b) catch { _ => () }
+        if res.len() > max { res.truncate(max); pun.truncate(max) }
+    }
+    move res
+}
+
+/// Piezas de un conjunto («corazón», «mano»); vacío si el nombre es de una sola estructura.
+pub fn Indice.conjunto(x: Indice, base: u32) -> Vec<u32> {
+    let r: Vec<u32> = []
+    let o = x.og
+    for _ in 0u32..x.ngrupos {
+        let b = leer16(x.crudo, o)
+        let n = leer16(x.crudo, o + 2).to_u64()
+        if b == base { for k in 0u64..n { r.push(leer16(x.crudo, o + 4u64 + k * 2u64)) } }
+        o += 4u64 + n * 2u64
+    }
+    move r
+}
+
+/// Los conjuntos van al final de la lista de nombres.
+pub fn Indice.es_conjunto(x: Indice, base: u32) -> bool { base != 0 && base >= x.nbase - x.ngrupos }
+
+/// Primera pieza con ese nombre; la segunda es su pareja del otro lado, si existe.
+pub fn Indice.piezas_de(x: Indice, base: u32) -> (u32, u32) {
+    let a: u32 = 0
+    let b: u32 = 0
+    for id in 1u32..x.nid {
+        if leer16(x.crudo, 32u64 + id.to_u64() * TAM_PIEZA) == base {
+            if a == 0 { a = id } else { b = id; break }
+        }
+    }
+    (a, b)
+}

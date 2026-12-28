@@ -1,0 +1,17 @@
+{
+  "name": "human",
+  "private": true,
+  "license": "CC-BY-SA-4.0",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "dev": "node scripts/servir.mjs",
+    "publicar": "wrangler deploy"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "wrangler": "^4.40.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "workerd"]
+  }
+}

@@ -1,0 +1,367 @@
+/// Estado completo de la app.
+namespace hum_app
+
+pub const CAPAS: u64 = 11u64
+pub const C_HUESO: u64 = 0u64
+pub const C_ARTI: u64 = 1u64
+pub const C_NERVIO: u64 = 2u64
+pub const C_VASO: u64 = 3u64
+pub const C_LINFA: u64 = 4u64
+pub const C_ORGANO: u64 = 5u64
+pub const C_PROF: u64 = 6u64
+pub const C_SUP: u64 = 7u64
+pub const C_FASCIA: u64 = 8u64
+pub const C_PIEL: u64 = 9u64
+pub const C_PELO: u64 = 10u64
+
+pub const G_HUESOS: u32 = 0u32
+pub const G_ORGANOS: u32 = 1u32
+pub const G_VASOS: u32 = 2u32
+pub const G_NERVIOS: u32 = 3u32
+pub const G_MUSCULOS: u32 = 4u32
+pub const G_PIEL: u32 = 5u32
+pub const G_FASCIAS: u32 = 6u32
+pub const G_MICRO: u32 = 7u32
+pub const GRUPOS: u64 = 8u64
+
+@derive(Copy, Eq)
+pub enum Etapa { Portada, Armado, Libre }
+
+@derive(Copy, Eq)
+pub enum Panel { Nada, Capas, Buscar, Mas, Creditos }
+
+@derive(Copy)
+pub struct Camara {
+    pub yaw: f32 = 0.0
+    pub pitch: f32 = 0.0
+    pub dist: f32 = 4.0
+    pub t: V3 = V3 {}
+    pub ox: f32 = 0.0
+    pub oy: f32 = 0.0
+}
+
+@derive(Copy)
+pub struct Dedo {
+    pub id: u32 = 0u32
+    pub x: f32 = 0.0
+    pub y: f32 = 0.0
+}
+
+@derive(Copy)
+pub struct Rango {
+    pub f0: u32 = 0u32
+    pub n0: u32 = 0u32
+    pub f1: u32 = 0u32
+    pub n1: u32 = 0u32
+}
+
+pub struct S {
+    // datos
+    pub version: str
+    pub es: bool
+    pub ind: Indice
+    pub cargas: Vec<Carga>
+    pub cola: Vec<u32>
+    pub rangos: Vec<Rango>
+    pub listas: Vec<Vec<u32>>
+    pub listo: [bool; 8]
+    pub pelo: [u32; 4]
+    pub pelo_listo: bool
+    pub recibido: u32
+    // piezas
+    pub pres: Vec<f32>
+    pub modo: Vec<u8>
+    pub oculto: Vec<bool>
+    pub aislado: Vec<u32>
+    pub realce: Vec<f32>
+    pub centro: Vec<V3>
+    pub radio: Vec<f32>
+    pub tejido: Vec<u8>
+    pub capa: Vec<u8>
+    // vista
+    pub etapa: Etapa
+    pub t_etapa: f32
+    pub capas: [bool; 11]
+    pub cam: Camara
+    pub meta: Camara
+    pub guardada: Camara
+    pub vel_y: f32
+    pub vel_p: f32
+    pub w: f32
+    pub h: f32
+    pub dpr: f32
+    pub pw: u32
+    pub ph: u32
+    pub uw: u32
+    pub uh: u32
+    pub escala: f32
+    pub tope: f32
+    pub medio: f32
+    pub gl: bool
+    pub compilado: bool
+    /// Ya está compilada la luz con todo el detalle de los tejidos.
+    pub luz_lista: bool
+    pub flota: bool
+    pub sin_gl: bool
+    pub cuadro: u32
+    pub acum: u32
+    pub par: u32
+    pub vp: [f32; 16]
+    pub vp_ant: [f32; 16]
+    pub inv_toque: [f32; 16]
+    pub ojo: V3
+    pub der: V3
+    pub arr: V3
+    pub atras: V3
+    pub luz_k: V3
+    pub luz_r: V3
+    pub m0: [f32; 16]
+    pub m1: [f32; 16]
+    pub m2: [f32; 16]
+    pub toque_uv: (f32, f32)
+    pub piel_entera: bool
+    pub sombra_sucia: bool
+    pub tablas_sucias: bool
+    pub movio: bool
+    pub raf: bool
+    pub quieto: f32
+    pub ahora: f32
+    // interacción
+    pub dedos: Vec<Dedo>
+    pub arrastro: f32
+    pub baja_t: f32
+    pub toque_t: f32
+    pub toque_p: (f32, f32)
+    pub pinza: f32
+    pub cursor: (f32, f32)
+    pub pide_toque: bool
+    pub espera_toque: bool
+    pub toque_accion: u32
+    pub hov: u32
+    pub ancla: V3
+    pub hay_ancla: bool
+    pub pan: bool
+    pub mano: bool
+    // herramientas
+    pub sel: u32
+    pub sel_par: u32
+    pub grupo: u32
+    pub punta: V3
+    pub hay_punta: bool
+    pub demo: u32
+    pub corte: bool
+    pub corte_eje: u32
+    pub corte_pos: f32
+    pub separar: f32
+    /// Punto señalado de cada parte de la muestra y lo que estaba aislado en el cuerpo antes de entrar a ella.
+    pub saliente: Vec<V3>
+    pub cuerpo: Vec<u32>
+    pub cuerpo_sel: (u32, u32, u32)
+    pub t_ciclo: f32
+    pub separar_meta: f32
+    pub lupa: bool
+    pub mitad: f32
+    pub mitad_meta: f32
+    pub vivo: bool
+    pub contorno: bool
+    pub micro: u32
+    pub micro_pide: u32
+    pub velo: f32
+    pub velo_meta: f32
+    // interfaz
+    pub panel: Panel
+    pub busca: str
+    pub hallados: Vec<u32>
+    pub ayuda: bool
+    pub movil: bool
+    pub reducido: bool
+    // sonido
+    pub sonido: bool
+    pub audio_vivo: bool
+    pub audio_env: [i32; 13]
+    pub latido: f32
+    pub aire: f32
+    pub t_audio: f32
+    pub fase_l: f32
+    pub fase_r: f32
+    pub pasos: u32
+    pub pide_micro: u32
+    pub micro_listo: bool
+    pub micro_en_gpu: u32
+    pub t_mueve: f32
+    pub pelo_crudo: Vec<u8>
+    pub fab: Fabrica
+    pub fab_lista: bool
+    pub empuje: f32
+    pub traba: f32
+}
+
+/// `estado` trae la versión de los datos y el idioma de la página: «abc123|es».
+pub fn s_nuevo(estado: str) -> S {
+    let n = N_IDS
+    let es = estado.contains("|es")
+    let version = estado.split("|")[0]
+    let listas: Vec<Vec<u32>> = []
+    for _ in 0u64..GRUPOS { listas.push([]) }
+    let cam = Camara { yaw: -0.42, pitch: 0.04, dist: 4.3, t: v3(0.0, -0.01, 0.92) }
+    S {
+        version: version.clone(), es, ind: Indice.vacio(), cargas: [], cola: [], rangos: Vec.filled(n, Rango {}), listas: move listas, listo: [false; 8], pelo: [0u32; 4], pelo_listo: false, recibido: 0,
+        pres: Vec.filled(n, 0.0f32), modo: Vec.filled(n, 0u8), oculto: Vec.filled(n, false), aislado: [], realce: Vec.filled(n, 0.0f32), centro: Vec.filled(n, V3 {}), radio: Vec.filled(n, 0.0f32), tejido: Vec.filled(n, 0u8), capa: Vec.filled(n, 0u8),
+        etapa: .Portada, t_etapa: 0.0, capas: [true, true, true, true, true, true, true, true, false, true, true], cam, meta: cam, guardada: cam, vel_y: 0.0, vel_p: 0.0,
+        w: 0.0, h: 0.0, dpr: 1.0, pw: 0, ph: 0, uw: 0, uh: 0, escala: 0.7, tope: 2300000.0, medio: 16.0, gl: false, compilado: false, luz_lista: false, flota: true, sin_gl: false,
+        cuadro: 0, acum: 0, par: 0, vp: [0.0f32; 16], vp_ant: [0.0f32; 16], inv_toque: [0.0f32; 16], ojo: V3 {}, der: V3 {}, arr: V3 {}, atras: V3 {}, luz_k: V3 {}, luz_r: V3 {}, m0: [0.0f32; 16], m1: [0.0f32; 16], m2: [0.0f32; 16], toque_uv: (0.0f32, 0.0f32), piel_entera: false,
+        sombra_sucia: true, tablas_sucias: true, movio: true, raf: false, quieto: 0.0, ahora: 0.0,
+        dedos: [], arrastro: 0.0, baja_t: 0.0, toque_t: -9.0, toque_p: (0.0f32, 0.0f32), pinza: 0.0, cursor: (-1.0f32, -1.0f32), pide_toque: false, espera_toque: false, toque_accion: 0, hov: 0, ancla: V3 {}, hay_ancla: false, pan: false, mano: false,
+        sel: 0, sel_par: 0, grupo: 0, punta: V3 {}, hay_punta: false, demo: 0, corte: false, corte_eje: 0, corte_pos: 0.0, separar: 0.0, separar_meta: 0.0, saliente: Vec.filled<V3>(96, V3 {}), cuerpo: [], cuerpo_sel: (0u32, 0u32, 0u32), t_ciclo: 0.0, lupa: false, mitad: 1.0, mitad_meta: 1.0, vivo: false, contorno: true, micro: 0, micro_pide: 0, velo: 1.0, velo_meta: 1.0,
+        panel: .Nada, busca: "", hallados: [], ayuda: true, movil: false, reducido: false,
+        sonido: true, audio_vivo: false, audio_env: [-1i32; 13], latido: 0.0, aire: 0.0, t_audio: 0.0, fase_l: 0.0, fase_r: 0.0, pasos: 0, pide_micro: 0, micro_listo: false, micro_en_gpu: 0, t_mueve: 0.0, pelo_crudo: [], fab: fabrica_nueva(), fab_lista: false, empuje: 0.0, traba: 0.0
+    }
+}
+
+/// Texto en el idioma activo.
+pub fn S.t(s: S, en: str, es: str) -> str { if s.es { es.clone() } else { en.clone() } }
+pub fn S.en_micro(s: S) -> bool { s.micro > 0 }
+
+/// Muestra microscópica que corresponde a un tejido, o cero.
+pub fn micro_de(tej: u32) -> u32 {
+    match tej {
+        4 => 1u32, 5 => 1u32,
+        0 => 2u32, 1 => 2u32, 2 => 2u32,
+        26 => 3u32, 31 => 3u32,
+        9 => 4u32, 10 => 4u32, 11 => 4u32, 12 => 4u32,
+        7 => 5u32, 8 => 5u32, 15 => 5u32,
+        13 => 6u32, 24 => 6u32,
+        _ => 0u32
+    }
+}
+
+pub fn micro_url(k: u32) -> str {
+    match k {
+        1 => "/datos/micro_musculo.gz.bin",
+        2 => "/datos/micro_hueso.gz.bin",
+        3 => "/datos/micro_piel.gz.bin",
+        4 => "/datos/micro_nervio.gz.bin",
+        5 => "/datos/micro_arteria.gz.bin",
+        _ => "/datos/micro_alveolo.gz.bin"
+    }
+}
+
+pub fn grupo_url(g: u32) -> str {
+    match g {
+        0 => "/datos/huesos.gz.bin",
+        1 => "/datos/organos.gz.bin",
+        2 => "/datos/vasos.gz.bin",
+        3 => "/datos/nervios.gz.bin",
+        4 => "/datos/musculos.gz.bin",
+        5 => "/datos/piel.gz.bin",
+        _ => "/datos/fascias.gz.bin"
+    }
+}
+
+/// Registra los rangos de dibujo y los datos de cada pieza de un grupo ya decodificado.
+pub fn S.instalar(mut s: S, c: Carga) {
+    let k = c.grupo.to_u64()
+    let lista: Vec<u32> = []
+    for lado in 0u32..2u32 {
+        let f0 = if lado == 0 { 0u32 } else { c.ni[0] }
+        let f1 = c.ni[0] + c.ni[1] + (if lado == 0 { 0u32 } else { c.ni[2] })
+        for n in 0u64..c.piezas.len() {
+            let p = c.piezas[n]
+            if lado == 1 && (p.marcas & 1u32) == 0 { continue }
+            let id = p.id + lado
+            let i = id.to_u64()
+            if i >= N_IDS { continue }
+            s.rangos[i] = Rango { f0, n0: p.n0, f1, n1: p.n1 }
+            f0 += p.n0
+            f1 += p.n1
+            s.tejido[i] = p.tej.to_u8()
+            if c.grupo == G_MICRO {
+                let b = n * 9u64
+                let e = 2.0f32 * MICRO_LADO / 65535.0f32
+                let o = v3(0.0f32 - MICRO_LADO, 0.0f32 - MICRO_LADO, MICRO_Z - MICRO_LADO)
+                let lo = v3(c.caja[b].to_f32(), c.caja[b + 1u64].to_f32(), c.caja[b + 2u64].to_f32()).por(e).mas(o)
+                let hi = v3(c.caja[b + 3u64].to_f32(), c.caja[b + 4u64].to_f32(), c.caja[b + 5u64].to_f32()).por(e).mas(o)
+                s.centro[i] = lo.mas(hi).por(0.5)
+                s.radio[i] = hi.menos(lo).largo() * 0.5f32
+                s.saliente[(id - ID_MICRO).to_u64()] = v3(c.caja[b + 6u64].to_f32(), c.caja[b + 7u64].to_f32(), c.caja[b + 8u64].to_f32()).por(e).mas(o)
+                s.capa[i] = 0
+                s.pres[i] = 1.0
+                s.oculto[i] = false
+            } else {
+                s.pres[i] = 0.0
+                s.modo[i] = 0
+            }
+            lista.push(id)
+        }
+    }
+    s.listas[k] = move lista
+    s.listo[k] = true
+    s.tablas_sucias = true
+}
+
+/// Pasa al estado los centros, radios, tejidos y capas del índice.
+pub fn S.instalar_indice(mut s: S) {
+    for id in 1u32..s.ind.nid {
+        let f = s.ind.ficha(id)
+        let i = id.to_u64()
+        s.centro[i] = f.c
+        s.radio[i] = f.r
+        s.tejido[i] = f.tej.to_u8()
+        s.capa[i] = f.capa.to_u8()
+    }
+    s.tablas_sucias = true
+}
+
+/// Presencia que le corresponde a una pieza según capas, aislamiento y ocultas.
+pub fn S.presencia_meta(s: S, id: u32) -> f32 {
+    let i = id.to_u64()
+    if id >= ID_MICRO { return if s.oculto[i] { 0.0 } else { 1.0 } }
+    if s.oculto[i] { return 0.0 }
+    if s.aislado.len() > 0 { return if s.aislado.contains(id) { 1.0 } else { 0.0 } }
+    if s.capas[s.capa[i].to_u64()] { 1.0 } else { 0.0 }
+}
+
+pub fn S.es_sel(s: S, id: u32) -> bool { id != 0 && (id == s.sel || id == s.sel_par) }
+
+/// Mueve presencias y realces hacia su meta. Devuelve si algo cambió de forma y si cambió de luz.
+pub fn S.animar_piezas(mut s: S, dt: f32) -> (bool, bool) {
+    let forma = false
+    let luz = false
+    let paso = dt / (if s.etapa == .Armado { 1.1f32 } else { 0.85f32 })
+    let n = s.pres.len()
+    for g in 0u64..GRUPOS {
+        if !s.listo[g] { continue }
+        if (g == G_MICRO.to_u64()) != s.en_micro() { continue }
+        for k in 0u64..s.listas[g].len() {
+            let id = s.listas[g][k]
+            let i = id.to_u64()
+            if i >= n { continue }
+            let m = s.presencia_meta(id)
+            let v = s.pres[i]
+            if v != m {
+                s.pres[i] = if v < m { std.num.min(m, v + paso) } else { std.num.max(m, v - paso) }
+                forma = true
+            }
+            let r: f32 = if s.es_sel(id) { 1.0f32 } else if id == s.hov { 0.55f32 } else { 0.0f32 }
+            let a = s.realce[i]
+            if a != r {
+                let d = dt * 6.0f32
+                s.realce[i] = if a < r { std.num.min(r, a + d) } else { std.num.max(r, a - d) }
+                luz = true
+            }
+        }
+    }
+    if s.pelo_listo && !s.en_micro() {
+        for k in 0u32..4u32 {
+            let id = ID_PELO + k
+            let i = id.to_u64()
+            let m = s.presencia_meta(id)
+            let v = s.pres[i]
+            if v != m { s.pres[i] = if v < m { std.num.min(m, v + paso) } else { std.num.max(m, v - paso) }; forma = true }
+            let r: f32 = if s.es_sel(id) { 1.0f32 } else if id == s.hov { 0.55f32 } else { 0.0f32 }
+            let a = s.realce[i]
+            if a != r { let d = dt * 6.0f32; s.realce[i] = if a < r { std.num.min(r, a + d) } else { std.num.max(r, a - d) }; luz = true }
+        }
+    }
+    (forma, luz)
+}

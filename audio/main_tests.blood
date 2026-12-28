@@ -1,0 +1,97 @@
+namespace hum_audio
+
+@budget(max_heap_allocs: 0)
+priv fn quantum(mut e: Engine, mut data: [u8]) -> i32 {
+    command(mut e, 17, 2, 7)
+    render(mut e, 128, mut data)
+}
+
+test "El primer bloque publica ambos relojes y respeta el presupuesto de memoria" {
+    let e = create(48000.0)
+    let data = [0u8; 2688]
+    command(mut e, 3, 0, 0)
+    assert quantum(mut e, mut data) == 2
+    assert data[2624] == 1 && data[2628] == 0
+    assert data[2115] == 64 && data[2179] == 63
+    assert quantum(mut e, mut data) == 0
+    assert data[2115] == 0 && data[2179] == 0
+}
+
+test "Los bloques incompletos no sobrescriben el siguiente búfer" {
+    let h = blood_seq_open(44100.0)
+    let short = [17u8; 2687]
+    blood_seq_cmd(h, 3, 0, 0)
+    assert blood_seq_render_into(h, 256, mut short) == 0
+    assert short[0] == 17 && short[2686] == 17
+    let large = [43u8; 2692]
+    assert blood_seq_render_into(h, 512, mut large) == 2
+    assert large[2688] == 43 && large[2691] == 43
+    blood_seq_cmd(h, 0, 0, 0)
+    assert blood_seq_render_into(h, 128, mut large) == 0
+    for i in 0u64..2688u64 { assert large[i] == 0 }
+    assert blood_seq_close(h) == 1
+    assert blood_seq_close(h) == 0
+}
+
+test "El volumen y el paneo cambian gradualmente. Se ignoran ids desconocidos" {
+    let e = create(48000.0)
+    command(mut e, 16, 9, -5)
+    command(mut e, 3, 0, 0)
+    command(mut e, 16, 9, 20000)
+    command(mut e, 16, 12, 0)
+    command(mut e, 16, -1, 5000)
+    command(mut e, 16, 13, 0)
+    let data = [0u8; 2688]
+    let _ = render(mut e, 128, mut data)
+    assert e.targets[9] == 1.0 && e.params[9] > 0.0 && e.params[9] < 0.1
+    assert e.targets[12] == 0.0 && e.params[12] > 0.9 && e.params[12] < 1.0
+    assert e.fade > 0.0 && e.fade < 0.002
+}
+
+test "Soltar durante la entrada conserva el nivel y dura 600 ms" {
+    let e = create(8000.0)
+    let data = [0u8; 2688]
+    command(mut e, 3, 0, 0)
+    let _ = render(mut e, 128, mut data)
+    let before = e.fade
+    command(mut e, 1, 0, 0)
+    assert e.fade == before
+    for _ in 0u64..37u64 {
+        let _ = render(mut e, 128, mut data)
+        assert data[2624] == 1 && data[2628] == 1
+    }
+    let _ = render(mut e, 128, mut data)
+    assert data[2624] == 0 && data[2628] == 0
+    assert e.fade == 0.0
+    for i in 256u64..512u64 { assert data[i] == 0 && data[i + 1024] == 0 }
+}
+
+test "Las ráfagas del puntero comparten una sola voz" {
+    let e = create(48000.0)
+    for _ in 0u64..100u64 { command(mut e, 17, 0, 0) }
+    assert e.actions.pool[0].phase == 0.0 && e.actions.pool[1].phase == 1.0
+}
+
+test "Acelerar el pulso conserva el tiempo residual entre muestras" {
+    let body = Body { cardiac: 1.000014, beat_period: 1.5 }
+    let events: u64 = 0
+    let data = [0u8; 2688]
+    cycle(mut body, 160.0, 1.0f32 / 44100.0f32, mut data, 47, mut events)
+    assert events == 2
+    assert body.beat_period >= 0.375 && body.beat_period < 0.39
+    let elapsed = body.cardiac * body.beat_period.to_f64()
+    assert std.f64.abs(elapsed - 0.000021) < 1.0e-9
+}
+
+test "La sala estéreo pierde energía tras un impulso" {
+    let room = room_at(8000.0)
+    let early: f32 = 0.0
+    let tail: f32 = 0.0
+    for frame in 0u64..3200u64 {
+        let x = if frame == 0 { 1.0f32 } else { 0.0f32 }
+        let (l, r) = diffuse(mut room, x, x)
+        if frame < 800 { early += l * l + r * r }
+        if frame >= 2400 { tail += l * l + r * r }
+    }
+    assert early > 0.05 && tail < early * 0.001
+}

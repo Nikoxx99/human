@@ -1,0 +1,110 @@
+/// Puente con el módulo de sonido: parámetros continuos y gestos.
+namespace hum_app
+
+pub const EV_SEL: u32 = 1u32
+pub const EV_QUITAR: u32 = 2u32
+pub const EV_PONER: u32 = 3u32
+pub const EV_AISLAR: u32 = 4u32
+pub const EV_REINICIO: u32 = 5u32
+pub const EV_MICRO: u32 = 6u32
+pub const EV_MACRO: u32 = 7u32
+pub const EV_BOTON: u32 = 8u32
+pub const EV_BUSCA: u32 = 9u32
+pub const EV_INICIO: u32 = 10u32
+pub const EV_CORTE: u32 = 11u32
+pub const EV_SEPARA: u32 = 12u32
+priv const CORAZON: V3 = V3 { x: 0.012, y: -0.012, z: 1.285 }
+
+pub fn S.arrancar_audio(mut s: S, mut cmds: web.Cmds<Msg>) {
+    let a = web.AudioBuf.new()
+    a.unlock()
+    a.worklet_start("/js/blood-worklet.js", "/w/audio.wasm", 1, 0, 0, 0.92)
+    let v = a.to_vec()
+    cmds.audio_bytes_req(7u32, v.view_of())
+    s.audio_vivo = true
+    s.audio_env = [-1i32; 13]
+}
+
+pub fn S.gesto(s: S, ev: u32, b: u32, mut cmds: web.Cmds<Msg>) {
+    if !s.audio_vivo || !s.sonido { return }
+    let a = web.AudioBuf.new()
+    a.worklet_cmd(17, ev, b)
+    let v = a.to_vec()
+    cmds.audio_bytes(v.view_of())
+}
+
+/// Familia sonora de un tejido.
+pub fn familia(tej: u32) -> u32 {
+    match tej {
+        0 => 0u32, 1 => 0u32, 2 => 0u32,
+        4 => 1u32, 3 => 2u32, 5 => 2u32, 6 => 2u32,
+        7 => 3u32, 8 => 3u32, 15 => 3u32, 37 => 3u32,
+        9 => 4u32, 10 => 4u32, 11 => 4u32, 12 => 4u32,
+        13 => 5u32, 24 => 5u32,
+        26 => 7u32, 27 => 7u32, 32 => 7u32, 31 => 8u32,
+        25 => 9u32, 33 => 9u32,
+        _ => 6u32
+    }
+}
+
+pub fn S.cercania(s: S) -> f32 { entre(1.0f32 - std.f32.ln(s.cam.dist / 0.03f32) / 4.97f32, 0.0, 1.0) }
+
+/// Envía los parámetros que cambiaron desde la última vez.
+pub fn S.ambiente(mut s: S, mut cmds: web.Cmds<Msg>) {
+    if !s.audio_vivo { return }
+    if s.ahora - s.t_audio < 0.05f32 { return }
+    s.t_audio = s.ahora
+    let c = s.cercania()
+    let foco = s.cam.t
+    let cerca = suave((c - 0.12f32) / 0.5f32)
+    let dc = foco.menos(CORAZON).largo()
+    let afuera = if s.capas[C_PIEL] { 0.0f32 } else if s.capas[C_SUP] { 0.3f32 } else if s.capas[C_ORGANO] { 0.6f32 } else { 1.0f32 }
+    let ec = CORAZON.menos(s.ojo)
+    let pan = entre(0.5f32 + ec.punto(s.der) / std.num.max(ec.largo(), 0.05f32) * 0.8f32, 0.0, 1.0)
+    let zona: f32 = 0.35f32 + 0.65f32 * cerca
+    let t = if s.sel != 0 { s.tejido[s.sel.to_u64()].to_u32() } else { s.tejido[s.hov.to_u64()].to_u32() }
+    let p: [f32; 13] = [
+        afuera, c, entre(foco.z / 1.74f32, 0.0, 1.0), entre(absol(s.vel_y) * 0.4f32, 0.0, 1.0), 0.2,
+        suave(1.0f32 - dc / 0.55f32) * zona, suave(1.0f32 - absol(foco.z - 1.30f32) / 0.4f32) * zona * 0.9f32, suave(1.0f32 - absol(foco.z - 1.06f32) / 0.32f32) * zona,
+        suave((foco.z - 1.46f32) / 0.14f32) * zona, pan, if s.en_micro() { 1.0f32 } else { 0.0f32 }, familia(t).to_f32() / 10.0f32, if s.sonido { 1.0f32 } else { 0.0f32 }
+    ]
+    let a = web.AudioBuf.new()
+    let n: u32 = 0
+    for i in 0u64..13u64 {
+        let v = redondo(p[i] * 10000.0f32).to_i32()
+        let d = v - s.audio_env[i]
+        if d > 60 || d < -60 || (v != s.audio_env[i] && (v == 0 || v == 10000)) {
+            a.worklet_cmd(16, i.to_u32(), v.to_u32())
+            s.audio_env[i] = v
+            n += 1
+        }
+    }
+    if n > 0 { let b = a.to_vec(); cmds.audio_bytes(b.view_of()) }
+}
+
+/// Fases del corazón y la respiración: avanzan solas y se ajustan con lo que informa el sonido.
+pub fn S.pulso(mut s: S, dt: f32) {
+    s.fase_l += dt * 1.02f32
+    if s.fase_l >= 1.0 { s.fase_l -= std.f32.floor(s.fase_l) }
+    s.fase_r += dt / 4.6f32
+    if s.fase_r >= 1.0 { s.fase_r -= std.f32.floor(s.fase_r) }
+    let f = s.fase_l
+    s.latido = if f < 0.36f32 { std.f32.sin(f / 0.36f32 * 3.14159265f32) } else { 0.0f32 }
+    let r = s.fase_r
+    s.aire = if r < 0.4f32 { suave(r / 0.4f32) } else { 1.0f32 - suave((r - 0.4f32) / 0.55f32) }
+}
+
+pub fn S.oir(mut s: S, m: str) {
+    // e:<eventos>|<medidores>  o  m:<medidores>
+    let c = ""
+    if m.starts_with("e:") {
+        let p = m.split("|")
+        if p.len() < 2u64 { return }
+        c = p[1].clone()
+    } else if m.starts_with("m:") { c = m[2u64..m.len()].clone() } else { return }
+    let q = c.split(",")
+    if q.len() > 3u64 {
+        s.fase_l = entre(num(q[2]), 0.0, 1.0)
+        s.fase_r = entre(num(q[3]), 0.0, 1.0)
+    }
+}

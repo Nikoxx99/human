@@ -1,0 +1,10 @@
+/// Visor del cuerpo humano: carga de mallas, cámara, imagen e interfaz en un solo módulo wasm.
+Package {
+    name: "human_app"
+    src: "."
+    entry: "hum_app.root"
+    deps: [Dep { name: "web", caps: [] }]
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["bw_*"] }
+}

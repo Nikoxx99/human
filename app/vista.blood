@@ -1,0 +1,573 @@
+/// Interfaz: portada, capas, herramientas, ficha y búsqueda, en inglés y en español.
+namespace hum_app
+
+pub fn S.capa_nombre(s: S, k: u64) -> str {
+    match k {
+        0 => s.t("skeleton", "esqueleto"), 1 => s.t("joints", "articulaciones"), 2 => s.t("brain and nerves", "cerebro y nervios"),
+        3 => s.t("arteries and veins", "arterias y venas"), 4 => s.t("lymphatic system", "sistema linfático"), 5 => s.t("organs", "órganos"),
+        6 => s.t("deep muscles", "músculos profundos"), 7 => s.t("superficial muscles", "músculos superficiales"), 8 => s.t("fasciae", "fascias"),
+        9 => s.t("skin", "piel"), _ => s.t("hair", "cabello")
+    }
+}
+
+priv fn vv_icono(mut v: web.View<Msg>, d: str) {
+    v.svg("0 0 24 24") { v =>
+        v.class("ic")
+        v.aria_hidden()
+        v.svg_path(d)
+    }
+}
+
+/// Filtros de tinta: muerden el borde de sellos, rayas y titulares como un sello de caucho.
+priv fn vv_tintas(mut v: web.View<Msg>) {
+    v.svg("0 0 1 1") { v =>
+        v.class("tintas")
+        v.aria_hidden()
+        vv_tinta(mut v, "tinta-0", "0.025 0.0325", "3", "2.4")
+        vv_tinta(mut v, "tinta-1", "0.055 0.085", "7", "3.6")
+        vv_tinta(mut v, "tinta-2", "0.055 0.085", "19", "3.6")
+        vv_tinta(mut v, "tinta-3", "0.055 0.085", "31", "3.6")
+    }
+}
+
+priv fn vv_tinta(mut v: web.View<Msg>, id: str, f: str, semilla: str, fuerza: str) {
+    v.svg_el("filter") { v =>
+        v.id(id)
+        v.attr("x", "-8%")
+        v.attr("y", "-25%")
+        v.attr("width", "116%")
+        v.attr("height", "150%")
+        v.attr("color-interpolation-filters", "sRGB")
+        v.svg_el("feTurbulence") { v => v.attr("type", "fractalNoise"); v.attr("baseFrequency", f); v.attr("numOctaves", "2"); v.attr("seed", semilla); v.attr("result", "n") }
+        v.svg_el("feDisplacementMap") { v => v.attr("in", "SourceGraphic"); v.attr("in2", "n"); v.attr("scale", fuerza); v.attr("xChannelSelector", "R"); v.attr("yChannelSelector", "G") }
+    }
+}
+
+/// Botón de herramienta: icono, texto y estado.
+priv fn vv_tecla(mut v: web.View<Msg>, clase: str, d: str, t: str, on: bool, msg: Msg) {
+    v.button { v =>
+        v.type_attr("button")
+        v.class(if on { "${clase} on" } else { clase })
+        v.aria("pressed", if on { "true" } else { "false" })
+        v.on_click(msg)
+        vv_icono(mut v, d)
+        v.span { v => v.text(t) }
+    }
+}
+
+priv fn vv_boton_icono(mut v: web.View<Msg>, clase: str, d: str, t: str, msg: Msg) {
+    v.button { v =>
+        v.type_attr("button")
+        v.class(clase)
+        v.aria_label(t)
+        v.title_attr(t)
+        v.on_click(msg)
+        vv_icono(mut v, d)
+    }
+}
+
+priv fn vv_sello(mut v: web.View<Msg>, clase: str, t: str, msg: Msg) {
+    v.button { v =>
+        v.type_attr("button")
+        v.class(clase)
+        v.on_click(msg)
+        v.text(t)
+    }
+}
+
+pub fn dibujar_vista(s: S, mut v: web.View<Msg>) {
+    v.div { v =>
+        v.class(match s.etapa { .Portada => "app en-portada", .Armado => "app en-armado", .Libre => if s.en_micro() { "app en-libre en-micro" } else { "app en-libre" } })
+        vv_tintas(mut v)
+        v.canvas { v =>
+            v.id("lienzo")
+            v.role("img")
+            v.aria_label(if s.en_micro() { s.t("Microscope sample in three dimensions", "Muestra microscópica en tres dimensiones") } else { s.t("Human body in three dimensions", "Cuerpo humano en tres dimensiones") })
+            v.on_pointer_down(.Abajo)
+            v.on_pointer_move(.Mueve)
+            v.on_pointer_up(.Arriba)
+            v.on_pointer_cancel(.Fuera)
+            v.on_pointer_leave(.Fuera)
+            v.on_wheel(.Rueda)
+        }
+        if s.sin_gl {
+            v.div { v =>
+                v.class("aviso")
+                v.p { v => v.text(s.t("this browser cannot draw the model. open it in a recent Chrome, Edge, Firefox or Safari with graphics acceleration on.", "este navegador no puede dibujar el modelo. ábrelo en una versión reciente de Chrome, Edge, Firefox o Safari con la aceleración gráfica activa.")) }
+            }
+        }
+        if s.etapa == .Portada { portada(s, mut v) } else { v.div { v =>
+            v.class("ui")
+            v.key("ui")
+            barra(s, mut v)
+            if s.en_micro() { partes(s, mut v) } else { capas(s, mut v) }
+            senal(s, mut v)
+            ficha(s, mut v)
+            herramientas(s, mut v)
+            v.div { v =>
+                v.id("rotulo")
+                v.class(if s.hov != 0 && s.hov != s.sel && !s.movil { "rotulo ver" } else { "rotulo" })
+                v.text(s.nombre_de(s.hov))
+            }
+            if s.ayuda && s.etapa == .Libre && !s.corte && s.separar_meta <= 0.0f32 {
+                v.p { v =>
+                    v.class("ayuda")
+                    v.text(if s.movil { s.t("drag to turn, pinch to zoom", "arrastra para girar, separa los dedos para acercar") } else { s.t("drag to turn, scroll to zoom, click any part", "arrastra para girar, usa la rueda para acercar, haz clic en cualquier parte") })
+                }
+            }
+        } }
+        esquina(s, mut v)
+        if s.panel == .Creditos { creditos(s, mut v) }
+    }
+}
+
+priv fn portada(s: S, mut v: web.View<Msg>) {
+    v.div { v =>
+        v.class("portada")
+        v.key("portada")
+        v.div { v =>
+            v.class("titular")
+            v.h1 { v => v.text("HUMAN") }
+            v.p { v =>
+                v.class("lema")
+                v.text(s.t("over 3,000 structures to ", "más de 3.000 estructuras para "))
+                vv_sello(mut v, "sello", s.t("spin", "girar"), .Demo(0))
+                v.text(", ")
+                vv_sello(mut v, "sello s2", s.t("peel", "pelar"), .Demo(1))
+                v.text(s.t(" and ", " y "))
+                vv_sello(mut v, "sello s3", s.t("slice", "cortar"), .Demo(2))
+                v.text(s.t(". zoom from the skin down to a single ", ". acércate desde la piel hasta una sola "))
+                vv_sello(mut v, "sello", s.t("muscle fiber", "fibra muscular"), .Demo(3))
+                v.text(".")
+            }
+            v.p { v =>
+                v.class("nota-t")
+                v.text(s.t("written in ", "escrito en "))
+                v.a("https://blood-lang.org/") { v => v.target_blank(); v.text("Blood") }
+                v.text(s.t(". the same language draws the body, runs the interface and makes the sound.", ". el mismo lenguaje dibuja el cuerpo, mueve la interfaz y genera el sonido."))
+            }
+            let p = if s.compilado && s.fab_lista { s.progreso() } else { std.num.min(s.progreso(), 0.96f32) }
+            v.div { v =>
+                v.class("arranque")
+                v.button { v =>
+                    v.type_attr("button")
+                    v.class("entrar")
+                    v.on_click(.Entrar)
+                    v.span { v => v.text(s.t("explore the body", "explorar el cuerpo")) }
+                    vv_icono(mut v, I_IR)
+                }
+                v.div { v =>
+                    v.class(if p >= 0.999f32 { "carga lista" } else { "carga" })
+                    v.role("progressbar")
+                    v.aria_label(s.t("Model loading", "Carga del modelo"))
+                    v.aria("valuenow", "${redondo(p * 100.0f32)}")
+                    v.div { v => v.class("tira"); v.div { v => v.style_attr("transform:translateX(${css(p * 100.0f32 - 100.0f32)}%)") } }
+                    v.span { v => v.text("${redondo(p * 100.0f32)}%") }
+                }
+            }
+        }
+        v.div { v =>
+            v.class("pie")
+            v.button { v => v.type_attr("button"); v.on_click(.Abre(.Creditos)); v.text(s.t("credits and license", "créditos y licencia")) }
+            v.a("https://github.com/Nikoxx99/human") { v => v.target_blank(); v.text(s.t("source ↗", "código ↗")) }
+        }
+    }
+}
+
+/// Idioma, sonido e información; siempre en la misma esquina.
+priv fn esquina(s: S, mut v: web.View<Msg>) {
+    v.div { v =>
+        v.class("esquina")
+        v.key("esquina")
+        if s.movil && !s.en_micro() && s.etapa != .Portada { vv_boton_icono(mut v, "redondo", I_BUSCAR, s.t("Search", "Buscar"), .Abre(.Buscar)) }
+        v.button { v =>
+            v.type_attr("button")
+            v.class("idioma")
+            v.aria_label(s.t("Cambiar a español", "Switch to English"))
+            v.on_click(.Idioma)
+            v.span { v => v.class(if s.es { "" } else { "on" }); v.text("EN") }
+            v.span { v => v.class(if s.es { "on" } else { "" }); v.text("ES") }
+        }
+        v.span { v => v.class("raya"); v.aria_hidden() }
+        vv_boton_icono(mut v, "redondo", if s.sonido { I_SONIDO } else { I_MUDO }, if s.sonido { s.t("Mute", "Silenciar") } else { s.t("Turn sound on", "Activar sonido") }, .Sonido)
+        if s.etapa != .Portada { vv_boton_icono(mut v, "redondo", I_INFO, s.t("Credits and license", "Créditos y licencia"), .Abre(.Creditos)) }
+    }
+}
+
+priv fn barra(s: S, mut v: web.View<Msg>) {
+    v.header { v =>
+        v.class("barra")
+        if s.en_micro() {
+            v.button { v =>
+                v.type_attr("button")
+                v.class("volver")
+                v.on_click(.SalirMicro)
+                vv_icono(mut v, I_ATRAS)
+                v.text(s.t("back to the body", "volver al cuerpo"))
+            }
+        } else {
+            v.button { v =>
+                v.type_attr("button")
+                v.class("marca")
+                v.aria_label(s.t("Back to the whole body", "Volver al cuerpo completo"))
+                v.on_click(.Inicio)
+                v.text("HUMAN")
+            }
+            v.div { v =>
+                v.class(if s.panel == .Buscar { "busca abierta" } else { "busca" })
+                v.role("search")
+                vv_icono(mut v, I_BUSCAR)
+                v.input { v =>
+                    v.id("busca")
+                    v.type_attr("search")
+                    v.placeholder(s.t("search a structure", "buscar una estructura"))
+                    v.aria_label(s.t("Search a structure", "Buscar una estructura"))
+                    v.attr("autocomplete", "off")
+                    v.attr("spellcheck", "false")
+                    v.value_prop(s.busca)
+                    v.on_input(.Busca)
+                    v.on_focus(.Abre(.Buscar))
+                }
+                if s.movil { vv_boton_icono(mut v, "redondo", I_CERRAR, s.t("Close search", "Cerrar la búsqueda"), .Abre(.Nada)) } else { v.kbd { v => v.text("/") } }
+                if s.panel == .Buscar && !s.busca.is_empty() {
+                    v.div { v =>
+                        v.class("hallados")
+                        if s.hallados.len() == 0 {
+                            v.p { v => v.class("vacio"); v.text(s.t("nothing found. try another name, such as “deltoid” or “aorta”.", "sin resultados. prueba con otro nombre, como «deltoides» o «aorta».")) }
+                        }
+                        for b in s.hallados {
+                            v.button { v =>
+                                v.type_attr("button")
+                                v.key("h${b}")
+                                v.on_click(.Elige(b))
+                                v.span { v => v.text(s.ind.campo(b, CAMPO_NOMBRE)) }
+                                v.small { v => v.text(s.ind.campo(b, CAMPO_SIS)) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+priv fn capas(s: S, mut v: web.View<Msg>) {
+    v.nav { v =>
+        v.class(if s.panel == .Capas { "capas abierta" } else { "capas" })
+        v.aria_label(s.t("Body layers", "Capas del cuerpo"))
+        v.div { v =>
+            v.class("pestanas")
+            v.role("group")
+            v.aria_label(s.t("Views", "Vistas"))
+            let nom: [str; 4] = [s.t("bones", "huesos"), s.t("organs", "órganos"), s.t("muscles", "músculos"), s.t("skin", "piel")]
+            let act = s.vista_actual()
+            for k in 0u32..4u32 {
+                v.button { v =>
+                    v.type_attr("button")
+                    v.key("v${k}")
+                    v.class(if act == k { "on" } else { "" })
+                    v.aria("pressed", if act == k { "true" } else { "false" })
+                    v.on_click(.Vista(k))
+                    v.text(nom[k.to_u64()])
+                }
+            }
+        }
+        v.ul { v =>
+            for q in 0u64..CAPAS {
+                let k = CAPAS - 1u64 - q
+                v.li { v =>
+                    v.key("c${k}")
+                    v.button { v =>
+                        v.type_attr("button")
+                        v.class(if s.capas[k] { "capa on" } else { "capa" })
+                        v.role("switch")
+                        v.aria("checked", if s.capas[k] { "true" } else { "false" })
+                        v.on_click(.Capa(k.to_u32()))
+                        v.span { v => v.class("tono t${k}") }
+                        v.span { v => v.class("n"); v.text(s.capa_nombre(k)) }
+                    }
+                }
+            }
+        }
+        if s.hay_ocultas() { vv_sello(mut v, "mostrar", s.t("show everything", "mostrar todo"), .Muestra) }
+    }
+}
+
+priv fn partes(s: S, mut v: web.View<Msg>) {
+    let (t, n, um) = s.ind.micro(s.micro - 1u32)
+    v.nav { v =>
+        v.class("capas partes")
+        v.key("partes")
+        v.aria_label(s.t("Parts of the sample", "Partes de la muestra"))
+        v.h2 { v => v.text(s.ind.campo(t, CAMPO_NOMBRE)) }
+        v.p { v => v.class("escala"); v.text(if um >= 1000 { if s.es { "la muestra mide unos ${um / 1000},${(um % 1000) / 100} mm" } else { "the sample is about ${um / 1000}.${(um % 1000) / 100} mm wide" } } else { if s.es { "la muestra mide unas ${um} micras" } else { "the sample is about ${um} microns wide" } }) }
+        v.ul { v =>
+            for k in 1u32..(n + 1u32) {
+                let id = ID_MICRO + k
+                v.li { v =>
+                    v.key("p${k}")
+                    v.button { v =>
+                        v.type_attr("button")
+                        v.class(if s.oculto[id.to_u64()] { "parte no" } else if s.sel == id { "parte on" } else { "parte" })
+                        v.on_click(.EligeParte(id))
+                        v.text(s.ind.campo(t + k, CAMPO_NOMBRE))
+                    }
+                }
+            }
+        }
+        if s.hay_ocultas() { vv_sello(mut v, "mostrar", s.t("show everything", "mostrar todo"), .Muestra) }
+    }
+}
+
+/// Retícula sobre la pieza elegida y línea hasta su ficha.
+priv fn senal(s: S, mut v: web.View<Msg>) {
+    if s.sel == 0 { return }
+    v.div { v =>
+        v.id("mira")
+        v.key("mira")
+        v.aria_hidden()
+        v.svg("0 0 44 44") { v => v.svg_path("M22 9a13 13 0 1 0 0 26 13 13 0 0 0 0-26ZM22 4v10M22 30v10M4 22h10M30 22h10"); v.svg_circle { v => v.attr("cx", "22"); v.attr("cy", "22"); v.attr("r", "2.6") } }
+    }
+    v.div { v =>
+        v.id("guia")
+        v.key("guia")
+        v.aria_hidden()
+        v.div { v => v.id("guia-a") }
+        v.div { v => v.id("guia-b") }
+    }
+}
+
+priv fn dato(mut v: web.View<Msg>, t: str, d: str) {
+    if d.is_empty() { return }
+    v.div { v =>
+        v.dt { v => v.text(t) }
+        v.dd { v => v.text(d) }
+    }
+}
+
+priv fn ficha(s: S, mut v: web.View<Msg>) {
+    let conj = s.sel == 0 && s.grupo != 0 && s.aislado.len() > 0 && !s.en_micro()
+    if s.sel == 0 && !conj { return }
+    let b = if conj { s.grupo } else { s.base_de(s.sel) }
+    let f = s.ind.ficha(if s.sel < ID_MICRO { s.sel } else { 0u32 })
+    v.aside { v =>
+        v.class("ficha")
+        v.key("ficha")
+        v.aria_label(s.t("Selected structure", "Estructura seleccionada"))
+        vv_boton_icono(mut v, "redondo cerrar", I_CERRAR, s.t("Close", "Cerrar"), .Suelta)
+        v.div { v =>
+            v.class("cuerpo")
+            v.h2 { v => v.text(s.ind.campo(b, CAMPO_NOMBRE)) }
+            let la = s.ind.campo(b, CAMPO_LA)
+            if !la.is_empty() { v.p { v => v.class("latin"); v.attr("lang", "la"); v.text(la) } }
+            if s.sel < ID_MICRO {
+                v.p { v =>
+                    v.class("clase")
+                    if !conj { v.text(s.ind.campo(b, CAMPO_SIS)) }
+                    let l = if conj { if s.es { "${s.aislado.len()} estructuras" } else { "${s.aislado.len()} structures" } } else if s.media(s.sel) { "" } else if s.sel_par != 0 { s.t("both sides", "ambos lados") } else { lado_texto(s.es, s.ind.sexo(b), f.lado) }
+                    if !l.is_empty() { v.span { v => v.text(l) } }
+                }
+            }
+            let d = s.ind.campo(b, CAMPO_TEXTO)
+            if !d.is_empty() { v.p { v => v.class("texto"); v.text(d) } }
+            let o = s.ind.campo(b, CAMPO_ORIGEN)
+            let r = s.ind.campo(b, CAMPO_RECORRIDO)
+            let q = s.ind.campo(b, CAMPO_FUNCION)
+            if !o.is_empty() || !r.is_empty() || !q.is_empty() {
+                v.dl { v =>
+                    dato(mut v, s.t("origin", "origen"), o)
+                    dato(mut v, s.t("insertion", "inserción"), s.ind.campo(b, CAMPO_INSERCION))
+                    dato(mut v, s.t("nerve", "nervio"), s.ind.campo(b, CAMPO_NERVIO))
+                    dato(mut v, s.t("action", "acción"), s.ind.campo(b, CAMPO_ACCION))
+                    dato(mut v, s.t("course", "recorrido"), r)
+                    dato(mut v, s.t("function", "función"), q)
+                }
+            }
+        }
+        v.div { v =>
+            v.class(if conj { "actos dos" } else { "actos" })
+            vv_tecla(mut v, "acto", I_ENFOCAR, s.t("zoom in", "acercar"), false, .Encuadra)
+            if conj { vv_tecla(mut v, "acto", I_VER, s.t("show all", "mostrar todo"), false, .Muestra) } else {
+                vv_tecla(mut v, "acto", I_AISLAR, s.t("isolate", "aislar"), if s.en_micro() { s.sola(s.sel) } else { s.aislado.len() > 0 }, .Aisla)
+                vv_tecla(mut v, "acto", I_NOVER, s.t("hide", "ocultar"), false, .Oculta)
+            }
+            let m = if conj { micro_de(s.tejido[s.aislado[0].to_u64()].to_u32()) } else if s.sel < ID_MICRO { micro_de(f.tej) } else { 0u32 }
+            if m > 0 { vv_tecla(mut v, "acto ancho", I_MICRO, s.muestra_texto(m), false, .Micro(m)) }
+        }
+    }
+}
+
+priv fn herramientas(s: S, mut v: web.View<Msg>) {
+    v.div { v =>
+        v.class("pie-ui")
+        if s.corte && !s.en_micro() {
+            v.div { v =>
+                v.class("ajuste")
+                v.key("aj-corte")
+                v.div { v =>
+                    v.class("pestanas")
+                    v.role("group")
+                    v.aria_label(s.t("Slice direction", "Dirección del corte"))
+                    let nom: [str; 3] = [s.t("front", "frente"), s.t("side", "lado"), s.t("top", "arriba")]
+                    for k in 0u32..3u32 {
+                        v.button { v =>
+                            v.type_attr("button")
+                            v.key("e${k}")
+                            v.class(if s.corte_eje == k { "on" } else { "" })
+                            v.on_click(.CorteEje(k))
+                            v.text(nom[k.to_u64()])
+                        }
+                    }
+                }
+                deslizador(mut v, "corte-pos", s.t("Slice position", "Posición del corte"), s.corte_pos, .CortePos)
+            }
+        }
+        if s.separar_meta > 0.0f32 && !s.en_micro() {
+            v.div { v =>
+                v.class("ajuste")
+                v.key("aj-sep")
+                deslizador(mut v, "sep-pos", s.t("Distance between parts", "Separación"), s.separar_meta, .SepararPos)
+            }
+        }
+        if s.movil && s.panel == .Mas && !s.en_micro() {
+            v.div { v =>
+                v.class("herr")
+                v.key("mas")
+                resto(s, mut v)
+                vv_tecla(mut v, "herra", I_INICIO, s.t("reset", "reiniciar"), false, .Inicio)
+            }
+        }
+        v.div { v =>
+            v.class("herr")
+            v.key("herr")
+            v.role("toolbar")
+            v.aria_label(s.t("Tools", "Herramientas"))
+            if s.en_micro() {
+                let nom: [str; 6] = [s.t("muscle", "músculo"), s.t("bone", "hueso"), s.t("skin", "piel"), s.t("nerve", "nervio"), s.t("artery", "arteria"), s.t("lung", "pulmón")]
+                for k in 1u32..7u32 {
+                    v.button { v =>
+                        v.type_attr("button")
+                        v.key("m${k}")
+                        v.class(if s.pide_micro == k { "muestra on" } else { "muestra" })
+                        v.on_click(.Micro(k))
+                        v.span { v => v.text(nom[(k - 1u32).to_u64()]) }
+                    }
+                }
+            } else {
+                if s.movil { vv_tecla(mut v, "herra", I_CAPAS, s.t("layers", "capas"), s.panel == .Capas, .Abre(.Capas)) }
+                vv_tecla(mut v, "herra", I_CORTE, s.t("slice", "corte"), s.corte, .Corte)
+                vv_tecla(mut v, "herra", I_SEPARAR, s.t("explode", "separar"), s.separar_meta > 0.0f32, .Separa)
+                if !s.movil { vv_tecla(mut v, "herra", I_LUPA, s.t("x-ray", "rayos x"), s.lupa, .Lupa) }
+                if !s.movil { resto(s, mut v) }
+                vv_tecla(mut v, "herra", I_MICRO, s.t("microscope", "microscopio"), false, .Micro(s.micro_sugerido()))
+                if s.movil { vv_tecla(mut v, "herra", I_MAS, s.t("more", "más"), s.panel == .Mas, .Abre(.Mas)) } else { vv_tecla(mut v, "herra", I_INICIO, s.t("reset", "reiniciar"), false, .Inicio) }
+            }
+        }
+    }
+}
+
+priv fn resto(s: S, mut v: web.View<Msg>) {
+    vv_tecla(mut v, "herra", I_MITAD, s.t("half", "mitad"), s.mitad_meta < 0.9f32, .Mitad)
+    vv_tecla(mut v, "herra", I_VIVO, s.t("pulse", "pulso"), s.vivo, .Vivo)
+}
+
+priv fn deslizador(mut v: web.View<Msg>, id: str, t: str, x: f32, msg: Msg) {
+    v.input { v =>
+        v.id(id)
+        v.type_attr("range")
+        v.attr("min", "0")
+        v.attr("max", "1000")
+        v.aria_label(t)
+        v.value_prop("${redondo(x * 1000.0f32)}")
+        v.on_input(msg)
+    }
+}
+
+priv fn creditos(s: S, mut v: web.View<Msg>) {
+    v.div { v =>
+        v.class("velo")
+        v.key("creditos")
+        v.section { v =>
+            v.class("creditos")
+            v.role("dialog")
+            v.aria("modal", "true")
+            v.aria_label(s.t("Credits and license", "Créditos y licencia"))
+            vv_boton_icono(mut v, "redondo cerrar", I_CERRAR, s.t("Close", "Cerrar"), .Abre(.Nada))
+            v.h2 { v => v.text(s.t("credits and license", "créditos y licencia")) }
+            v.p { v =>
+                v.text(s.t("The anatomy starts from ", "La anatomía parte de "))
+                v.a("https://www.z-anatomy.com/") { v => v.target_blank(); v.text("Z-Anatomy") }
+                v.text(s.t(", by Gauthier Kervyn and contributors, based on ", ", obra de Gauthier Kervyn y colaboradores, basada en "))
+                v.a("https://lifesciencedb.jp/bp3d/") { v => v.target_blank(); v.text("BodyParts3D") }
+                v.text(s.t(", © The Database Center for Life Science. Both are shared under CC BY-SA.", ", © The Database Center for Life Science. Ambas se comparten con licencia CC BY-SA."))
+            }
+            v.p { v => v.text(s.t("The model was modified: muscle fibers, skin relief, hair, microscope samples, names and descriptions in English and Spanish.", "El modelo fue modificado: fibras musculares, relieve de la piel, cabello, muestras microscópicas, nombres y textos en inglés y español.")) }
+            v.p { v =>
+                v.text(s.t("The derived model and the code are published under ", "El modelo derivado y el código se publican con licencia "))
+                v.a(s.t("https://creativecommons.org/licenses/by-sa/4.0/", "https://creativecommons.org/licenses/by-sa/4.0/deed.es")) { v => v.target_blank(); v.text("CC BY-SA 4.0") }
+                v.text(s.t(" on ", " en "))
+                v.a("https://github.com/Nikoxx99/human") { v => v.target_blank(); v.text("GitHub") }
+                v.text(s.t(". It is written in ", ". Está escrito en "))
+                v.a("https://blood-lang.org/") { v => v.target_blank(); v.text("Blood") }
+                v.text(s.t(" and set in OpenMono and Anton.", " y compuesto en OpenMono y Anton."))
+            }
+            v.p { v => v.class("nota"); v.text(s.t("Educational material. It does not replace an assessment by a health professional.", "Material educativo. No reemplaza la valoración de un profesional de la salud.")) }
+        }
+    }
+}
+
+pub fn S.base_de(s: S, id: u32) -> u32 {
+    if id == 0 { return 0u32 }
+    if id >= ID_MICRO { let (t, _, _) = s.ind.micro(if s.micro > 0 { s.micro - 1u32 } else { 0u32 }); return t + (id - ID_MICRO) }
+    s.ind.ficha(id).base
+}
+
+/// Nombra la muestra que se abre, para que nadie espere un tejido distinto.
+priv fn S.muestra_texto(s: S, m: u32) -> str {
+    match m {
+        1 => s.t("muscle under the microscope", "músculo al microscopio"),
+        2 => s.t("bone under the microscope", "hueso al microscopio"),
+        3 => s.t("skin under the microscope", "piel al microscopio"),
+        4 => s.t("a nerve under the microscope", "un nervio al microscopio"),
+        5 => s.t("an artery under the microscope", "una arteria al microscopio"),
+        _ => s.t("lung under the microscope", "pulmón al microscopio")
+    }
+}
+
+pub fn S.nombre_de(s: S, id: u32) -> str { s.ind.campo(s.base_de(id), CAMPO_NOMBRE) }
+pub fn S.hay_ocultas(s: S) -> bool {
+    if s.aislado.len() > 0 { return true }
+    let a = if s.en_micro() { ID_MICRO.to_u64() } else { 0u64 }
+    let b = if s.en_micro() { N_IDS } else { ID_MICRO.to_u64() }
+    for i in a..b { if s.oculto[i] { return true } }
+    false
+}
+
+/// Vista predefinida que coincide con las capas visibles, o 9.
+pub fn S.vista_actual(s: S) -> u32 {
+    if s.aislado.len() > 0 { return 9u32 }
+    for k in 0u32..4u32 {
+        let c = capas_de(k)
+        let igual = true
+        for i in 0u64..CAPAS { if i != C_FASCIA && c[i] != s.capas[i] { igual = false } }
+        if igual { return k }
+    }
+    9u32
+}
+
+pub fn capas_de(k: u32) -> [bool; 11] {
+    match k {
+        0 => [true, true, false, false, false, false, false, false, false, false, false],
+        1 => [true, true, true, true, true, true, false, false, false, false, false],
+        2 => [true, true, true, true, true, true, true, true, false, false, false],
+        _ => [true, true, true, true, true, true, true, true, false, true, true]
+    }
+}
+
+pub fn S.micro_sugerido(s: S) -> u32 {
+    if s.sel != 0 { let m = micro_de(s.tejido[s.sel.to_u64()].to_u32()); if m > 0 { return m } }
+    if s.capas[C_PIEL] { return 3u32 }
+    if s.capas[C_SUP] || s.capas[C_PROF] { return 1u32 }
+    if s.capas[C_ORGANO] { return 6u32 }
+    2u32
+}

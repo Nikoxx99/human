@@ -1,0 +1,73 @@
+/// Sirve los archivos estáticos con una política estricta y marca lo que no es canónico.
+namespace hum_borde
+
+const CSP: str = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+pub fn cabeceras() -> Vec<web.Header> {
+    let h: Vec<web.Header> = []
+    h.push(web.Header.new("X-Content-Type-Options", "nosniff"))
+    h.push(web.Header.new("Referrer-Policy", "strict-origin-when-cross-origin"))
+    h.push(web.Header.new("Strict-Transport-Security", "max-age=31536000"))
+    h.push(web.Header.new("Cross-Origin-Opener-Policy", "same-origin"))
+    h.push(web.Header.new("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()"))
+    h.push(web.Header.new("Content-Security-Policy", CSP))
+    move h
+}
+
+pub fn atender(r: web.WorkerReq) -> web.WorkerAction {
+    if r.method != "GET" && r.method != "HEAD" {
+        let h: Vec<web.Header> = []
+        h.push(web.Header.new("Allow", "GET, HEAD"))
+        return web.WorkerAction.Reply { status: 405u16, headers: move h, body: "" }
+    }
+    if r.path == "/index.html" { return web.WorkerAction.redirect(301u16, "/") }
+    web.WorkerAction.asset_with(cabeceras(), !r.canonical_host.is_empty() && r.host != r.canonical_host)
+}
+
+priv struct Con {
+    priv r: web.WorkerReq
+    priv ultima: str
+}
+
+priv fn escribir(s: str, mut out: [u8]) -> u32 {
+    let n = s.len()
+    if out.len() >= n { for i in 0u64..n { out[i] = s.byte(i) } }
+    n.to_u32()
+}
+
+@export("bw_http_start")
+pub fn bw_http_start(b: [u8]) -> u64 { std.hot.box_new(Con { r: web.WorkerReq.parse(std.text.from_utf8_lossy(b)), ultima: "" }) }
+
+@export("bw_http_resume")
+pub fn bw_http_resume(id: u64, _req: u32, _estado: u32, _cuerpo: [u8], mut out: [u8]) -> u32 {
+    let .Some(c) = std.hot.try_box_take<Con>(id) else { return 0u32 }
+    let e = web.WorkerAction.encode(atender(c.r))
+    let n = escribir(e, mut out)
+    c.ultima = e
+    let _ = std.hot.try_box_put<Con>(id, move c)
+    n
+}
+
+@export("bw_http_flush")
+pub fn bw_http_flush(id: u64, mut out: [u8]) -> u32 {
+    let .Some(c) = std.hot.try_box_take<Con>(id) else { return 0u32 }
+    let n = escribir(c.ultima, mut out)
+    let _ = std.hot.try_box_put<Con>(id, move c)
+    n
+}
+
+@export("bw_http_close")
+pub fn bw_http_close(id: u64) -> u32 { if std.hot.try_box_drop<Con>(id) { 1u32 } else { 0u32 } }
+
+@export("bw_http_root")
+pub fn root(flag: u32) -> u32 {
+    if flag == 0x4257_4f50u32 {
+        let nada: [u8; 1] = [0u8]
+        let sal: [u8; 2048] = [0u8; 2048]
+        let h = bw_http_start(nada)
+        let _ = bw_http_resume(h, 0u32, 0u32, nada, mut sal)
+        let _ = bw_http_flush(h, mut sal)
+        let _ = bw_http_close(h)
+    }
+    0x4257_4f50u32
+}

@@ -1,0 +1,9 @@
+/// Sonido del cuerpo: síntesis estéreo de 48 kHz para un AudioWorklet sin importaciones.
+Package {
+    name: "human_audio"
+    src: "."
+    entry: "hum_audio.root"
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["blood_seq_*"] }
+}

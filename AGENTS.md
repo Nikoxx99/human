@@ -1,0 +1,26 @@
+# human
+
+Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo que se puede hacer con Blood en la web. Estado, cámara, render, interfaz, sonido, generador del sitio y worker son Blood compilado a wasm sobre `vendor/blood-web`, con WebGL2 y AudioWorklet. El JS es solo el del framework, ampliado aquí.
+
+## Piezas
+
+- `app/` isla principal: `estado` (datos), `accion` (entrada y pasos), `main` (mensajes), `camara`, `cuadro` (render), `vista` (interfaz), `malla` (decodificador). `app/glsl.blood` se genera desde `app/glsl/` con `scripts/glsl.py`; no se edita.
+- `audio/` sintetizador. `borde/` worker de Cloudflare. `sitio/` generador, estilos y archivos públicos. `arte/` tarjeta para compartir e icono.
+- `pipeline/` convierte los atlas en `assets/datos/`; los pasos están en `pipeline/README.md`. Se corre a mano y los resultados se versionan.
+- `vendor/blood-web` parte del commit c5a0403 con nuestras ampliaciones de WebGL2, audio y `hreflang`.
+
+## Comandos
+
+- `bash scripts/build.sh` genera `dist/` (en Windows compila en WSL). `node scripts/servir.mjs [puerto] [carpeta]` lo sirve.
+- `bash scripts/blood.sh run "test audio"` o `run "test app"` corren las pruebas; `run "check app"` revisa tipos. Blood 0.0.23.
+- `pnpm run publicar` despliega `dist/` en Cloudflare Workers (dominio propio en `wrangler.jsonc`). Se publica después de fusionar en `main`.
+
+## Reglas
+
+- El modelo es CC BY-SA 4.0 (Z-Anatomy, a su vez de BodyParts3D). El repo es público y conserva la atribución. No se usan el riñón ni el oído interno de Z-Anatomy: provienen de modelos no comerciales.
+- La app está en inglés (por defecto, `/`) y español (`/es/`). Todo texto pasa por `s.t("en", "es")` y los del modelo por los dos índices; nombres según Terminologia Anatomica 2.
+- Estética del sitio de Blood: fondo `#0a0a0a`, rojo `#dc1f3a`, OpenMono en minúscula para controles, condensada en mayúscula para títulos, Anton solo para HUMAN, sellos de tinta para lo activo, placas planas sin radios. El rojo es de la interfaz; la luz del cuerpo es neutra.
+- En los shaders, nada de `flat` en variables entre etapas: en ANGLE sobre D3D11 multiplica por diez el costo del vértice. Los ids viajan en `float`.
+- Las tangentes llegan con 8 bits: un patrón periódico a lo largo de la fibra (`sin(dot(p, T) * f)`) produce moiré. Usa ruido estirado.
+- `separa` (Blood) y `separacion` (GLSL) son la misma función y se cambian juntas.
+- El rendimiento se mide en una gráfica integrada: 60 cuadros por segundo en movimiento a 1600×900.

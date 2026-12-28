@@ -1,0 +1,634 @@
+/// Recursos de GPU y composición de cada cuadro.
+namespace hum_app
+
+priv const T_INFO: u32 = 1u32
+priv const T_FICHA: u32 = 2u32
+priv const T_ESTADO: u32 = 3u32
+priv const T_GUIAS: u32 = 4u32
+priv const T_G0: u32 = 10u32
+priv const T_G1: u32 = 11u32
+priv const T_PROF: u32 = 12u32
+priv const T_LUZ: u32 = 13u32
+priv const T_HA: u32 = 14u32
+priv const T_HB: u32 = 15u32
+priv const T_BRI: u32 = 16u32
+priv const T_FAN: u32 = 17u32
+priv const T_SOM: u32 = 18u32
+priv const T_TEJ: u32 = 5u32
+pub const T_RUIDO: u32 = 30u32
+pub const T_CELDA: u32 = 31u32
+priv const T_TOQUE: u32 = 21u32
+priv const F_G: u32 = 1u32
+priv const F_LUZ: u32 = 2u32
+priv const F_HA: u32 = 3u32
+priv const F_BRI: u32 = 5u32
+priv const F_FAN: u32 = 6u32
+priv const F_SOM: u32 = 7u32
+priv const F_TOQUE: u32 = 10u32
+priv const P_GEO: u32 = 1u32
+priv const P_SOMBRA: u32 = 2u32
+priv const P_PELO: u32 = 3u32
+priv const P_LUZ: u32 = 5u32
+priv const P_LIGERA: u32 = 12u32
+priv const P_FAN: u32 = 6u32
+priv const P_ACUM: u32 = 7u32
+priv const P_BRI: u32 = 8u32
+priv const P_FINAL: u32 = 9u32
+priv const P_TOQUE: u32 = 10u32
+priv const P_LISO: u32 = 11u32
+priv const ID_PRENDA: u64 = 241u64
+/// Adelanto de la piel hacia la cámara, en metros.
+priv const PEGA: f32 = 0.012
+priv const LADO_SOM: u32 = 2048u32
+pub const MAX_ACUM: u32 = 72u32
+pub const REQ_PROG: u32 = 1u32
+pub const REQ_LUZ: u32 = 2u32
+
+priv fn poner_f32(mut b: std.bytes.Bytes, x: f32) { b.push_u32_le(std.f32.to_bits(x)) }
+
+/// Compila los programas y crea las texturas que no dependen del tamaño de la ventana.
+pub fn S.iniciar_gpu(mut s: S, mut g: web.GpuBuf) {
+    g.info()
+    let ll = glsl_lleno_v()
+    g.create_program(P_GEO, glsl_geo_v(), glsl_geo_f())
+    g.create_program(P_SOMBRA, glsl_geo_v(), glsl_sombra_f())
+    g.create_program(P_LISO, glsl_geo_v(), glsl_liso_f())
+    g.create_program(P_PELO, glsl_pelo_v(), glsl_pelo_f())
+    g.create_program(P_LIGERA, ll, glsl_luz_ligera_f())
+    g.create_program(P_FAN, glsl_geo_v(), glsl_fantasma_f())
+    g.create_program(P_ACUM, ll, glsl_acumular_f())
+    g.create_program(P_BRI, ll, glsl_brillo_f())
+    g.create_program(P_FINAL, ll, glsl_final_f())
+    g.create_program(P_TOQUE, ll, glsl_toque_f())
+    g.programs_ready(REQ_PROG)
+    // la luz completa tarda varios segundos la primera vez; mientras tanto dibuja la ligera
+    g.create_program(P_LUZ, ll, glsl_luz_f())
+    g.programs_ready(REQ_LUZ)
+    let nada: [u8; 0] = []
+    g.tex(T_INFO, 64, 64, web.GPU_FMT_RGBA32F, web.GPU_NEAREST, false, nada)
+    g.tex(T_FICHA, 64, 64, web.GPU_FMT_RGBA8, web.GPU_NEAREST, false, nada)
+    g.tex(T_ESTADO, 64, 64, web.GPU_FMT_RGBA8, web.GPU_NEAREST, false, nada)
+    for k in 0u32..3u32 {
+        g.tex(T_SOM + k, LADO_SOM, LADO_SOM, web.GPU_FMT_DEPTH24, web.GPU_NEAREST, false, nada)
+        let nc: [u32; 0] = []
+        g.fbo(F_SOM + k, nc, T_SOM + k)
+    }
+    let tej = std.bytes.Bytes.with_capacity(TEJIDOS * 128u64)
+    for x in tabla_tejidos() { poner_f32(mut tej, x) }
+    g.tex(T_TEJ, 8, TEJIDOS.to_u32(), web.GPU_FMT_RGBA32F, web.GPU_NEAREST, false, tej.view_of())
+    g.tex(T_TOQUE, 1, 1, web.GPU_FMT_RGBA16UI, web.GPU_NEAREST, false, nada)
+    g.fbo(F_TOQUE, [T_TOQUE], 0)
+    s.gl = true
+    s.pw = 0
+    s.sombra_sucia = true
+    s.tablas_sucias = true
+}
+
+/// Ajusta los lienzos al tamaño de la ventana.
+priv fn S.medir(mut s: S, mut g: web.GpuBuf) {
+    let area = s.w * s.h
+    let q = std.num.min(std.num.min(s.dpr, 2.0f32), std.f32.sqrt(s.tope / std.num.max(area, 1.0f32)))
+    let w = std.num.max(2.0f32, std.f32.floor(s.w * q)).to_u32()
+    let h = std.num.max(2.0f32, std.f32.floor(s.h * q)).to_u32()
+    if w == s.pw && h == s.ph { return }
+    s.pw = w
+    s.ph = h
+    g.render_size(w, h)
+    let nada: [u8; 0] = []
+    let f: u32 = if s.flota { web.GPU_FMT_RGBA16F } else { web.GPU_FMT_RGBA8 }
+    g.tex(T_G0, w, h, web.GPU_FMT_RGBA16UI, web.GPU_NEAREST, false, nada)
+    g.tex(T_G1, w, h, web.GPU_FMT_RGBA8, web.GPU_NEAREST, false, nada)
+    g.tex(T_PROF, w, h, web.GPU_FMT_DEPTH24, web.GPU_NEAREST, false, nada)
+    g.fbo(F_G, [T_G0, T_G1], T_PROF)
+    g.tex(T_LUZ, w, h, f, web.GPU_NEAREST, false, nada)
+    g.fbo(F_LUZ, [T_LUZ], 0)
+    g.tex(T_HA, w, h, f, web.GPU_LINEAR, false, nada)
+    g.fbo(F_HA, [T_HA], 0)
+    g.tex(T_HB, w, h, f, web.GPU_LINEAR, false, nada)
+    g.fbo(F_HA + 1u32, [T_HB], 0)
+    let mw = std.num.max(1u32, w / 2u32)
+    let mh = std.num.max(1u32, h / 2u32)
+    g.tex(T_BRI, mw, mh, f, web.GPU_MIPMAP, false, nada)
+    g.fbo(F_BRI, [T_BRI], 0)
+    g.tex(T_FAN, w, h, web.GPU_FMT_R8, web.GPU_LINEAR, false, nada)
+    g.fbo(F_FAN, [T_FAN], 0)
+    s.acum = 0
+    s.uw = 0
+}
+
+/// Sube centros, tejidos y presencias de cada pieza.
+priv fn S.tablas(mut s: S, mut g: web.GpuBuf) {
+    if s.tablas_sucias {
+        let b = std.bytes.Bytes.with_capacity(65536)
+        let f = std.bytes.Bytes.with_capacity(16384)
+        for i in 0u64..N_IDS {
+            poner_f32(mut b, s.centro[i].x)
+            poner_f32(mut b, s.centro[i].y)
+            poner_f32(mut b, s.centro[i].z)
+            poner_f32(mut b, s.radio[i])
+            f.push_byte(s.tejido[i])
+            f.push_byte(s.capa[i])
+            f.push_byte(((i.to_u32() * 167u32 + 13u32) % 251u32).to_u8())
+            f.push_byte(0u8)
+        }
+        g.update_tex(T_INFO, 0, 0, 64, 64, b.view_of())
+        g.update_tex(T_FICHA, 0, 0, 64, 64, f.view_of())
+        s.tablas_sucias = false
+    }
+    let e = std.bytes.Bytes.with_capacity(16384)
+    let enfoca = s.sel != 0 && s.aislado.len() == 0
+    for i in 0u64..N_IDS {
+        e.push_byte((s.pres[i] * 255.0f32).to_u8())
+        e.push_byte((s.realce[i] * 90.0f32).to_u8())
+        e.push_byte(if enfoca && !s.es_sel(i.to_u32()) { 96u8 } else { 0u8 })
+        e.push_byte(if s.modo[i] != 0 { 255u8 } else { 0u8 })
+    }
+    g.update_tex(T_ESTADO, 0, 0, 64, 64, e.view_of())
+}
+
+priv fn S.comunes(s: S, mut g: web.GpuBuf) {
+    g.bind_texture(0, T_INFO, "uInfo")
+    g.bind_texture(1, T_FICHA, "uFicha")
+    g.bind_texture(2, T_ESTADO, "uEstado")
+    g.bind_texture_3d(9, T_RUIDO, "uRuido")
+    g.bind_texture_3d(10, T_CELDA, "uCeldas")
+    g.uniform_1f("uSeparar", if s.en_micro() { 0.0f32 } else { suave(s.separar) })
+}
+
+priv fn S.recortes(s: S, mut g: web.GpuBuf, sombra: bool) {
+    let (n, w) = s.plano_corte()
+    g.uniform_4f("uCorte", n.x, n.y, n.z, w)
+    if s.lupa && !sombra && !s.en_micro() && s.cursor.0 >= 0.0 {
+        let k = s.uh.to_f32() / std.num.max(s.h, 1.0f32)
+        g.uniform_4f("uLupa", s.cursor.0 * k, s.uh.to_f32() - s.cursor.1 * k, s.radio_lupa() * k, 1.0)
+    } else { g.uniform_4f("uLupa", 0.0, 0.0, 1.0, 0.0) }
+    g.uniform_1f("uRopa", if s.ropa_puesta() { 1.0f32 } else { 0.0f32 })
+    let parte = s.mitad < 0.99f32 && !s.en_micro()
+    g.uniform_4f("uMitad", s.mitad * 0.36f32, if s.etapa == .Portada { 8.5f32 } else { 5.5f32 }, if parte { 1.0f32 } else { 0.0f32 }, if parte && sombra && s.piel_entera && s.separar < 0.001f32 && !s.corte { 1.0f32 } else { 0.0f32 })
+}
+
+pub fn S.radio_lupa(s: S) -> f32 { std.num.min(s.w, s.h) * (if s.movil { 0.27f32 } else { 0.19f32 }) }
+
+/// Plano de corte activo: normal y distancia. Una distancia grande lo deja sin efecto.
+pub fn S.plano_corte(s: S) -> (V3, f32) {
+    if !s.corte || s.en_micro() { return (v3(0.0, 0.0, 1.0), 10.0f32) }
+    match s.corte_eje {
+        0 => (v3(0.0, -1.0, 0.0), 0.0f32 - mezcla(-0.155, 0.12, s.corte_pos)),
+        1 => (v3(1.0, 0.0, 0.0), mezcla(0.31, -0.2, s.corte_pos)),
+        _ => (v3(0.0, 0.0, 1.0), mezcla(1.76, 0.03, s.corte_pos))
+    }
+}
+
+/// Rangos visibles de un grupo, unidos cuando quedan contiguos.
+/// `enteras` lleva las piezas que se dibujan completas; `partidas`, las que se disuelven o cruzan un corte.
+pub struct Tanda {
+    pub enteras: Vec<u32>
+    pub partidas: Vec<u32>
+}
+
+priv fn sumar(mut r: Vec<u32>, a: u32, n: u32) {
+    let u = r.len()
+    if u > 0 && r[u - 2u64] + r[u - 1u64] == a { r[u - 1u64] = r[u - 1u64] + n } else { r.push(a); r.push(n) }
+}
+
+/// `lejania`: distancia a partir de la cual basta la malla ligera.
+priv fn S.rangos_de(s: S, g: u64, foco: V3, lejania: f32, vp: [f32; 16], recorta: bool, sombra: bool) -> Tanda {
+    let r = Tanda { enteras: [], partidas: [] }
+    let tapado = !s.en_micro() && s.piel_cierra()
+    let sep = suave(s.separar)
+    let portada = s.etapa == .Portada
+    let parte = s.mitad < 0.99f32 && !s.en_micro()
+    let mx = s.mitad * 0.36f32
+    let umbral: u8 = if portada { 9u8 } else { 6u8 }
+    let cierra = parte && sombra && s.piel_entera && s.separar < 0.001f32 && !s.corte
+    let ropa = s.ropa_puesta()
+    let (cn, cw) = s.plano_corte()
+    let lupa = s.lupa && !sombra && !s.en_micro()
+    for k in 0u64..s.listas[g].len() {
+        let i = s.listas[g][k].to_u64()
+        let pr = s.pres[i]
+        if pr <= 0.002f32 { continue }
+        let cp = s.capa[i]
+        if tapado && cp < 9u8 && s.tejido[i] != 28u8 { continue }
+        if sombra && (cp == 2u8 || cp == 4u8) { continue }
+        let c = s.centro[i]
+        let rad = s.radio[i]
+        let rm = rad + 0.002f32
+        let partida = pr < 0.998f32 || (lupa && cp > 5u8)
+        if parte && cp >= umbral && !(portada && s.tejido[i] == 32u8) {
+            if c.x - rm > mx { continue }
+            if c.x + rm > mx { partida = true }
+        }
+        if ropa && cp > 1u8 && cp < 6u8 && c.z - rm < 0.93f32 && c.z + rm > 0.66f32 { partida = true }
+        if cierra && cp < 9u8 {
+            if c.x + rm < mx - 0.002f32 { continue }
+            if c.x - rm < mx { partida = true }
+        }
+        if cw < 9.0f32 {
+            let d = c.punto(cn)
+            if d - rm > cw { continue }
+            if d + rm > cw { partida = true }
+        }
+        if sep > 0.0f32 { c = c.mas(separa(c, cp.to_f32()).por(sep)) }
+        if recorta {
+            // esfera contra los lados del volumen de vista
+            let w = vp[3] * c.x + vp[7] * c.y + vp[11] * c.z + vp[15]
+            let x = vp[0] * c.x + vp[4] * c.y + vp[8] * c.z + vp[12]
+            let y = vp[1] * c.x + vp[5] * c.y + vp[9] * c.z + vp[13]
+            if w < 0.0f32 - rad { continue }
+            if absol(x) > w + rad * 4.6f32 || absol(y) > w + rad * 4.6f32 { continue }
+        }
+        let q = s.rangos[i]
+        let lejos = q.n1 > 0 && g != G_PIEL.to_u64() && c.menos(foco).largo() - rad > lejania
+        let a = if lejos { q.f1 } else { q.f0 }
+        let n = if lejos { q.n1 } else { q.n0 }
+        if n == 0 { continue }
+        if partida { sumar(mut r.partidas, a, n) } else { sumar(mut r.enteras, a, n) }
+    }
+    move r
+}
+
+/// Desplazamiento de una pieza al separar; mismo cálculo que en los shaders.
+pub fn separa(c: V3, capa: f32) -> V3 {
+    let sx = entre(c.x / 0.02f32, -1.0, 1.0)
+    let ax = absol(c.x)
+    if c.z > 1.475f32 {
+        let d = v3(c.x, c.y - 0.005f32, c.z - 1.600f32)
+        let r = d.largo()
+        let k = if capa < 0.5f32 { 0.24f32 * r + 0.018f32 } else if capa < 5.5f32 { r * 0.45f32 } else { 0.075f32 + 0.028f32 * (capa - 6.0f32) + r * 0.45f32 }
+        return d.por(k / std.num.max(r, 0.02f32)).mas(v3(0.0, 0.0, 0.17))
+    }
+    let fuera: f32 = if capa < 3.5f32 { 0.0f32 } else if capa < 4.5f32 { 0.03f32 } else if capa < 5.5f32 { 0.0f32 } else if capa < 6.5f32 { 0.055f32 } else if capa < 7.5f32 { 0.115f32 } else { 0.19f32 }
+    if ax > 0.185f32 && c.z > 0.70f32 {
+        let x = ax - mezcla(0.300, 0.205, entre((c.z - 0.78f32) / 0.62f32, 0.0, 1.0))
+        let y = c.y - 0.01f32
+        let k = fuera / std.num.max(std.f32.sqrt(x * x + y * y), 0.008f32)
+        return v3(sx * (x * k + 0.21f32), y * k, 0.0)
+    }
+    if c.z < 0.90f32 && ax > 0.035f32 {
+        let x = ax - 0.092f32
+        let y = c.y - 0.005f32
+        let k = fuera * 1.15f32 / std.num.max(std.f32.sqrt(x * x + y * y), 0.010f32)
+        return v3(sx * (x * k + 0.075f32), y * k, -0.06)
+    }
+    if capa > 4.5f32 && capa < 5.5f32 { return v3(c.x * 0.55f32, -0.20f32 - 0.35f32 * std.num.max(0.0f32 - c.y, 0.0f32), (c.z - 1.15f32) * 0.30f32) }
+    let x = c.x * 2.4f32 + sx * 0.10f32
+    let y = c.y - 0.01f32
+    let k = fuera * 1.55f32 / std.num.max(std.f32.sqrt(x * x + y * y), 0.02f32)
+    v3(x * k, y * k, if capa > 5.5f32 { (c.z - 1.15f32) * 0.10f32 } else { 0.0f32 })
+}
+
+/// La prenda está visible y en su sitio.
+pub fn S.ropa_puesta(s: S) -> bool { s.pres[ID_PRENDA] > 0.5f32 && !s.en_micro() && s.separar < 0.001f32 }
+
+/// Con la piel completa y sin cortes, lo interior no se ve ni se dibuja.
+pub fn S.piel_cierra(s: S) -> bool {
+    s.capas[C_PIEL] && s.listo[G_PIEL.to_u64()] && s.piel_entera && !s.corte && !s.lupa && s.mitad > 0.99f32 && s.separar < 0.001f32 && s.aislado.len() == 0
+}
+
+/// Cuánto baja el párpado, en metros: posición de reposo más el parpadeo.
+pub fn S.parpado(s: S) -> f32 {
+    let f = if s.vivo { s.fase_r } else { 0.5f32 }
+    let c: f32 = if f > 0.90f32 && f < 0.95f32 { std.f32.sin((f - 0.90f32) / 0.05f32 * 3.14159265f32) } else { 0.0f32 }
+    0.0030f32 + 0.0088f32 * c
+}
+
+priv fn S.caja(s: S, mut g: web.GpuBuf) {
+    if s.en_micro() { g.uniform_4f("uCaja", 0.0f32 - MICRO_LADO, 0.0f32 - MICRO_LADO, MICRO_Z - MICRO_LADO, 2.0f32 * MICRO_LADO / 65535.0f32) }
+    else { g.uniform_4f("uCaja", -0.36, -0.17, -0.004, 1.77f32 / 65535.0f32) }
+    g.uniform_4f("uVida", if s.vivo { s.aire } else { 0.0f32 }, if s.vivo { s.latido } else { 0.0f32 }, if s.en_micro() { 0.0f32 } else { s.parpado() }, if s.vivo { 1.0f32 } else { 0.0f32 })
+}
+
+/// Hebras por guía y grosor según la distancia, para que el pelo conserve su densidad.
+priv fn S.pelo(s: S, mut g: web.GpuBuf, vp: [f32; 16], ojo: V3, px: f32, sombra: bool) {
+    if !s.pelo_listo || s.en_micro() { return }
+    let d = s.cam.dist
+    let hay = false
+    for k in 0u64..4u64 { if s.pres[(ID_PELO.to_u64()) + k] > 0.002f32 { hay = true } }
+    if !hay { return }
+    g.use_program(P_PELO)
+    s.comunes(mut g)
+    s.recortes(mut g, sombra)
+    g.uniform_mat4("uVP", vp)
+    g.uniform_4f("uCaja", -0.36, -0.17, -0.004, 1.77f32 / 65535.0f32)
+    g.uniform_3f("uOjo", ojo.x, ojo.y, ojo.z)
+    g.uniform_1f("uPx", px)
+    g.uniform_1f("uParpado", s.parpado())
+    g.uniform_1f("uPega", if sombra || s.separar > 0.001f32 { 0.0f32 } else { PEGA })
+    g.bind_texture(3, T_GUIAS, "uGuias")
+    let ini: u32 = 0
+    for k in 0u32..4u32 {
+        let i = (ID_PELO + k).to_u64()
+        let n = s.pelo[k.to_u64()]
+        let p = s.pres[i]
+        let lejos = d > (match k { 0 => 9.0f32, 1 => 3.0f32, 2 => 1.6f32, _ => 0.75f32 })
+        if p > 0.002f32 && n > 0 && !(lejos || (sombra && k == 3)) {
+            let heb: u32 = if k != 0 { 1u32 } else if sombra { 4u32 } else if d > 2.2f32 { 9u32 } else if d > 0.9f32 { 16u32 } else { 26u32 }
+            let gro: f32 = match k { 0 => if sombra { 0.00022f32 } else if d > 2.2f32 { 0.00016f32 } else { 0.000085f32 }, 1 => 0.00011f32, 2 => 0.00006f32, _ => 0.000022f32 }
+            let dis: f32 = if k == 0 { 0.0042f32 } else { 0.0f32 }
+            let ond: f32 = match k { 0 => 0.0052f32, 1 => 0.0007f32, 2 => 0.0f32, _ => 0.0012f32 }
+            g.uniform_4f("uHebra", gro, dis, ond, if k == 0 { 0.26f32 } else { 0.8f32 })
+            g.uniform_4f("uPresencia", p, s.realce[i], 0.0, 0.0)
+            let tramos: u32 = if sombra || d > 2.2f32 { 7u32 } else { 13u32 }
+            g.uniform_1i("uTramos", tramos.to_i32())
+            poner_tanda(mut g, ini, heb, ID_PELO + k)
+            g.draw_vao(20u32, web.GPU_TRIANGLE_STRIP, 0, tramos * 2u32 + 2u32, n * heb)
+        }
+        ini += n
+    }
+}
+
+/// `uniform ivec3` por medio de tres enteros sueltos.
+priv fn poner_tanda(mut g: web.GpuBuf, a: u32, b: u32, c: u32) {
+    g.uniform_1i("uTandaA", a.to_i32())
+    g.uniform_1i("uTandaB", b.to_i32())
+    g.uniform_1i("uTandaC", c.to_i32())
+}
+
+/// Llena la profundidad. Las piezas completas no necesitan evaluar cortes y van con el programa vacío.
+priv fn S.profundidad(s: S, mut g: web.GpuBuf, tandas: Vec<Tanda>, orden: [u64; 8], vp: [f32; 16], pega: f32, ojo: V3, sombra: bool) {
+    for fase in 0u32..2u32 {
+        g.use_program(if fase == 0 { P_LISO } else { P_SOMBRA })
+        s.comunes(mut g)
+        if fase == 1 { s.recortes(mut g, sombra) }
+        s.caja(mut g)
+        g.uniform_mat4("uVP", vp)
+        g.uniform_1f("uPega", pega)
+        g.uniform_3f("uOjo", ojo.x, ojo.y, ojo.z)
+        for k in 0u64..8u64 {
+            if fase == 0 { if tandas[k].enteras.len() > 0 { g.draw_elements(1u32 + orden[k].to_u32(), web.GPU_TRIANGLES, true, tandas[k].enteras.view_of()) } }
+            else if tandas[k].partidas.len() > 0 { g.draw_elements(1u32 + orden[k].to_u32(), web.GPU_TRIANGLES, true, tandas[k].partidas.view_of()) }
+        }
+    }
+}
+
+/// Dibuja en profundidad todo lo que proyecta sombra desde una dirección. Devuelve la matriz usada.
+priv fn S.sombra(s: S, mut g: web.GpuBuf, k: u32, l: V3, ce: V3, r: f32) -> [f32; 16] {
+    let ar = if absol(l.z) > 0.92f32 { v3(0.0, 1.0, 0.0) } else { v3(0.0, 0.0, 1.0) }
+    let d = ar.cruz(l).unidad()
+    let u = l.cruz(d)
+    let ojo = ce.mas(l.por(2.2))
+    let vp = m4_por(m4_orto(r, 0.05, 4.6), m4_vista(ojo, d, u, l))
+    g.bind_fbo(F_SOM + k)
+    g.viewport(0, 0, LADO_SOM, LADO_SOM)
+    g.state(1, true, 0, false)
+    g.clear_all(false, true, 0.0, 0.0, 0.0, 0.0)
+    let tandas: Vec<Tanda> = []
+    for q in 0u64..GRUPOS {
+        if !s.listo[q] || (q == G_MICRO.to_u64()) != s.en_micro() { tandas.push(Tanda { enteras: [], partidas: [] }) } else { tandas.push(s.rangos_de(q, ce.mas(l.por(3.0)), if r < 0.3f32 { 9.0f32 } else { 0.0f32 }, vp, r < 0.6f32, true)) }
+    }
+    s.profundidad(mut g, tandas, [0, 1, 2, 3, 4, 5, 6, 7], vp, 0.0, l, true)
+    s.pelo(mut g, vp, ojo, r * 2.0f32 / LADO_SOM.to_f32() / 2.2f32, true)
+    vp
+}
+
+/// Dibuja un cuadro completo. `mueve` indica que la cámara o la forma cambiaron.
+pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool) {
+    s.medir(mut g)
+    let sc: f32 = if mueve { s.escala } else { 1.0f32 }
+    let uw = std.num.max(2.0f32, std.f32.floor(s.pw.to_f32() * sc)).to_u32()
+    let uh = std.num.max(2.0f32, std.f32.floor(s.ph.to_f32() * sc)).to_u32()
+    let previo = s.uw
+    s.uw = uw
+    s.uh = uh
+    s.tablas(mut g)
+    // cámara
+    let cam = s.cam
+    let (d, u, t) = cam.ejes()
+    let ojo = cam.ojo()
+    let asp = s.w / std.num.max(s.h, 1.0f32)
+    let cerca = std.num.max(cam.dist * 0.06f32, 0.0012f32)
+    let lejos = cam.dist + 3.2f32
+    let vpn = m4_por(m4_persp(MEDIA, asp, cerca, lejos, cam.ox, cam.oy), m4_vista(ojo, d, u, t))
+    let ix = s.cuadro % 128u32 + 1u32
+    let jx = (halton(ix, 2) - 0.5f32) * 2.0f32 / uw.to_f32()
+    let jy = (halton(ix, 3) - 0.5f32) * 2.0f32 / uh.to_f32()
+    // apertura de lente: solo en reposo, cuando la acumulación puede promediarla
+    let lente: f32 = if mueve || s.vivo { 0.0f32 } else { std.num.min(cam.dist * (if s.en_micro() { 0.0032f32 } else { 0.0013f32 }), 0.0016f32) * suave((1.3f32 - cam.dist) / 0.9f32) }
+    let la = halton(ix, 5) * 6.2831853f32
+    let lr = std.f32.sqrt(halton(ix, 7)) * lente
+    let lx = std.f32.cos(la) * lr
+    let ly = std.f32.sin(la) * lr
+    let foco = if s.hay_ancla { entre(ojo.menos(s.ancla).punto(t), cam.dist * 0.3f32, cam.dist * 2.5f32) } else { cam.dist }
+    let ojo2 = ojo.mas(d.por(lx)).mas(u.por(ly))
+    let vp = m4_por(m4_persp(MEDIA, asp, cerca, lejos, cam.ox + jx + lx / (foco * MEDIA * asp), cam.oy + jy + ly / (foco * MEDIA)), m4_vista(ojo2, d, u, t))
+    let inv = m4_inv(vp)
+    if s.acum == 0 && previo == 0 { s.vp_ant = vpn }
+    s.ojo = ojo
+    s.der = d
+    s.arr = u
+    s.atras = t
+    let rpx = MEDIA * 2.0f32 / uh.to_f32()
+    // luces ancladas a la cámara
+    let lk = d.por(0.80).mas(u.por(0.66)).mas(t.por(0.36)).unidad()
+    let lr2 = d.por(-0.72).mas(u.por(0.42)).mas(t.por(-0.55)).unidad()
+    let lf = d.por(-0.7).mas(u.por(-0.05)).mas(t.por(0.7)).unidad()
+    // la zona con sombra se ajusta a lo que se está viendo
+    let rs: f32 = if s.en_micro() { 0.088f32 } else { entre(cam.dist * 0.42f32, 0.05, 1.0) + s.separar * 0.35f32 }
+    let ce: V3 = if s.en_micro() { v3(0.0, 0.0, MICRO_Z) } else { v3(0.0, 0.0, 0.88).hacia(cam.t, suave((1.0f32 - rs) / 0.35f32)) }
+    if s.sombra_sucia || mueve || forma {
+        // en movimiento se renueva una por cuadro; las luces acompañan a la cámara y la diferencia no se nota
+        let todas = s.sombra_sucia && !mueve || previo == 0
+        if todas || s.cuadro % 2u32 == 0 { s.m0 = s.sombra(mut g, 0, lk, ce, rs) }
+        if todas || s.cuadro % 2u32 == 1 { s.m1 = s.sombra(mut g, 1, lr2, ce, rs) }
+        s.sombra_sucia = false
+    }
+    let domo: f32 = if mueve { 0.0f32 } else { 1.0f32 }
+    let dd = v3(0.0, 0.0, 1.0)
+    if domo > 0.0 {
+        let z = 1.0f32 - 1.72f32 * halton(ix, 3)
+        let a = halton(ix, 2) * 6.2831853f32
+        let q = std.f32.sqrt(std.num.max(0.0f32, 1.0f32 - z * z))
+        dd = v3(q * std.f32.cos(a), q * std.f32.sin(a), z)
+        s.m2 = s.sombra(mut g, 2, dd, ce, rs)
+    }
+    // geometría: primero solo profundidad, después el material de lo que quedó a la vista
+    let pega: f32 = if s.en_micro() || s.separar > 0.001f32 { 0.0f32 } else { PEGA }
+    // en movimiento, los equipos modestos usan la malla ligera a distancia de cuerpo entero
+    let lejania: f32 = if mueve && s.escala < 0.95f32 { 0.9f32 } else { 9.0f32 }
+    // de afuera hacia adentro, para que lo cubierto se descarte por profundidad
+    let orden: [u64; 8] = [5, 6, 4, 1, 0, 2, 3, 7]
+    let tandas: Vec<Tanda> = []
+    for q in orden {
+        if !s.listo[q] || (q == G_MICRO.to_u64()) != s.en_micro() { tandas.push(Tanda { enteras: [], partidas: [] }) } else { tandas.push(s.rangos_de(q, ojo2, lejania, vp, true, false)) }
+    }
+    g.bind_fbo(F_G)
+    g.viewport(0, 0, uw, uh)
+    g.set_blend(web.GPU_BLEND_NONE)
+    g.state(1, true, 0, true)
+    g.clear_all(false, true, 0.0, 0.0, 0.0, 0.0)
+    g.clear_ui(0)
+    g.state(1, true, 0, false)
+    s.profundidad(mut g, tandas, orden, vp, pega, ojo2, false)
+    g.state(3, false, 0, true)
+    g.use_program(P_GEO)
+    s.comunes(mut g)
+    s.recortes(mut g, false)
+    s.caja(mut g)
+    g.uniform_mat4("uVP", vp)
+    g.uniform_1f("uPega", pega)
+    g.uniform_3f("uOjo", ojo2.x, ojo2.y, ojo2.z)
+    for k in 0u64..8u64 {
+        if tandas[k].enteras.len() > 0 { g.draw_elements(1u32 + orden[k].to_u32(), web.GPU_TRIANGLES, true, tandas[k].enteras.view_of()) }
+        if tandas[k].partidas.len() > 0 { g.draw_elements(1u32 + orden[k].to_u32(), web.GPU_TRIANGLES, true, tandas[k].partidas.view_of()) }
+    }
+    g.state(1, true, 0, true)
+    s.pelo(mut g, vp, ojo2, rpx, false)
+    s.inv_toque = inv
+    s.contorno_piel(mut g, vp, ojo2, uw, uh)
+    // luz
+    g.bind_fbo(F_LUZ)
+    g.viewport(0, 0, uw, uh)
+    g.state(0, false, 0, true)
+    g.use_program(if s.luz_lista { P_LUZ } else { P_LIGERA })
+    s.comunes(mut g)
+    g.bind_texture(3, T_G0, "uG0")
+    g.bind_texture(4, T_G1, "uG1")
+    g.bind_texture(5, T_PROF, "uProf")
+    g.bind_texture(6, T_SOM, "uSom0")
+    g.bind_texture(7, T_SOM + 1u32, "uSom1")
+    g.bind_texture(8, T_SOM + 2u32, "uSom2")
+    g.uniform_1f("uPega", pega)
+    g.bind_texture(11, T_FAN, "uFan")
+    g.bind_texture(12, T_TEJ, "uTejidos")
+    g.uniform_1f("uSilueta", s.fuerza_contorno())
+    g.uniform_mat4("uInv", inv)
+    g.uniform_mat4("uLM0", s.m0)
+    g.uniform_mat4("uLM1", s.m1)
+    g.uniform_mat4("uLM2", s.m2)
+    g.uniform_3f("uOjo", ojo2.x, ojo2.y, ojo2.z)
+    g.uniform_3f("uKey", lk.x, lk.y, lk.z)
+    g.uniform_3f("uRim", lr2.x, lr2.y, lr2.z)
+    g.uniform_3f("uFill", lf.x, lf.y, lf.z)
+    g.uniform_3f("uDer", d.x, d.y, d.z)
+    g.uniform_3f("uArr", u.x, u.y, u.z)
+    g.uniform_3f("uAtras", t.x, t.y, t.z)
+    g.uniform_4f("uRes", uw.to_f32(), uh.to_f32(), (s.cuadro % 4096u32).to_f32(), rpx)
+    let tx = 2.0f32 * rs / LADO_SOM.to_f32()
+    g.uniform_4f("uTex", tx, tx / 4.55f32 + 0.00003f32, LADO_SOM.to_f32(), entre((if s.en_micro() { 0.0016f32 } else { 0.0110f32 }) / (2.0f32 * rs), 1.4f32 / LADO_SOM.to_f32(), 0.014))
+    g.uniform_4f("uDomo", dd.x, dd.y, dd.z, domo)
+    let suelo: f32 = if s.en_micro() { 0.0f32 } else { suave((cam.dist - 0.9f32) / 1.2f32) * (1.0f32 - suave(s.separar)) }
+    g.uniform_4f("uFoco", 1.0, suelo, s.micro.to_f32(), 1.0)
+    let (pn, pd) = s.plano_corte()
+    g.uniform_4f("uCorte", pn.x, pn.y, pn.z, pd)
+    let kl = uh.to_f32() / std.num.max(s.h, 1.0f32)
+    g.uniform_4f("uLupa", s.cursor.0 * kl, uh.to_f32() - s.cursor.1 * kl, s.radio_lupa() * kl, if s.lupa && s.cursor.0 >= 0.0 && !s.en_micro() { 1.0f32 } else { 0.0f32 })
+    g.draw_fullscreen()
+    // acumulación
+    let sig = 1u32 - s.par
+    g.bind_fbo(F_HA + sig)
+    g.viewport(0, 0, s.pw, s.ph)
+    g.use_program(P_ACUM)
+    g.bind_texture(0, T_LUZ, "uAct")
+    g.bind_texture(1, T_HA + s.par, "uHist")
+    g.bind_texture(2, T_PROF, "uProf")
+    g.uniform_mat4("uInv", m4_inv(vpn))
+    g.uniform_mat4("uPrev", s.vp_ant)
+    g.uniform_4f("uRes", uw.to_f32(), uh.to_f32(), 0.0, 0.0)
+    g.uniform_4f("uJit", halton(ix, 2) - 0.5f32, halton(ix, 3) - 0.5f32, 0.0, 0.0)
+    let temporal = mueve || forma || s.vivo || uw != s.pw
+    if temporal { s.acum = 6 } else { s.acum += 1 }
+    let peso: f32 = if previo == 0 { 1.0f32 } else if temporal { 0.14f32 } else { 1.0f32 / s.acum.to_f32() }
+    g.uniform_4f("uMez", peso, if temporal && previo != 0 { 1.0f32 } else { 0.0f32 }, 0.0, 0.0)
+    g.draw_fullscreen()
+    s.par = sig
+    s.vp_ant = vpn
+    s.presentar(mut g)
+    s.cuadro += 1
+}
+
+/// Silueta tenue de la piel cuando está retirada.
+priv fn S.contorno_piel(s: S, mut g: web.GpuBuf, vp: [f32; 16], ojo: V3, uw: u32, uh: u32) {
+    if s.fuerza_contorno() <= 0.003f32 { return }
+    g.bind_fbo(F_FAN)
+    g.viewport(0, 0, uw, uh)
+    g.state(0, false, 1, true)
+    g.clear_color(0.0, 0.0, 0.0, 0.0)
+    g.set_blend(web.GPU_BLEND_MAX)
+    g.use_program(P_FAN)
+    s.comunes(mut g)
+    s.recortes(mut g, false)
+    s.caja(mut g)
+    g.uniform_mat4("uVP", vp)
+    g.uniform_3f("uOjo", ojo.x, ojo.y, ojo.z)
+    let r: Vec<u32> = []
+    let k = G_PIEL.to_u64()
+    for id in s.listas[k] {
+        let i = id.to_u64()
+        if s.tejido[i] != 26u8 && s.tejido[i] != 32u8 { continue }
+        let q = s.rangos[i]
+        r.push(q.f0)
+        r.push(q.n0)
+    }
+    g.draw_elements(1u32 + G_PIEL, web.GPU_TRIANGLES, true, r.view_of())
+    g.set_blend(web.GPU_BLEND_NONE)
+}
+
+pub fn S.fuerza_contorno(s: S) -> f32 {
+    if s.en_micro() || !s.listo[G_PIEL.to_u64()] || !s.contorno || s.separar > 0.001f32 || s.lista_vacia(G_PIEL.to_u64()) { return 0.0f32 }
+    let id = s.listas[G_PIEL.to_u64()][0].to_u64()
+    let ab: f32 = if s.etapa == .Portada { 0.55f32 } else { 1.0f32 }
+    (1.0f32 - s.pres[id]) * ab * suave((s.cam.dist - 0.28f32) / 0.5f32) * s.velo * (if s.corte || s.aislado.len() > 0 { 0.6f32 } else { 1.0f32 })
+}
+priv fn S.lista_vacia(s: S, k: u64) -> bool { s.listas[k].len() == 0 }
+
+/// Resplandor y revelado final en pantalla.
+pub fn S.presentar(s: S, mut g: web.GpuBuf) {
+    g.state(0, false, 0, true)
+    g.set_blend(web.GPU_BLEND_NONE)
+    let ex: f32 = 1.0
+    let ey: f32 = 1.0
+    g.bind_fbo(F_BRI)
+    g.viewport(0, 0, std.num.max(1u32, s.pw / 2u32), std.num.max(1u32, s.ph / 2u32))
+    g.use_program(P_BRI)
+    g.bind_texture(0, T_HA + s.par, "uAct")
+    g.uniform_4f("uAnt", ex, ey, 0.0, 0.0)
+    g.draw_fullscreen()
+    g.mipmap(T_BRI)
+    g.bind_fbo(0)
+    g.viewport(0, 0, s.pw, s.ph)
+    g.use_program(P_FINAL)
+    g.bind_texture(0, T_HA + s.par, "uAct")
+    g.bind_texture(1, T_BRI, "uBri")
+    g.uniform_4f("uAnt", ex, ey, 0.0, 0.0)
+    g.uniform_4f("uFx", (s.cuadro % 60000u32).to_f32() * 0.0011f32, 0.30, 1.0f32 - s.velo, 1.25)
+    let porta = s.etapa == .Portada
+    g.uniform_4f("uTinta", if porta && !s.movil { 0.69f32 } else { 0.5f32 }, if porta && s.movil { 0.62f32 } else { 0.5f32 }, if s.en_micro() { 0.30f32 } else if s.movil { 0.34f32 } else { 0.46f32 }, std.num.max(3.0f32, std.f32.floor(4.0f32 * s.ph.to_f32() / std.num.max(s.h, 1.0f32) + 0.5f32)))
+    let kl = s.ph.to_f32() / std.num.max(s.h, 1.0f32)
+    g.uniform_4f("uLupa", s.cursor.0 * kl, s.ph.to_f32() - s.cursor.1 * kl, s.radio_lupa() * kl, if s.lupa && s.cursor.0 >= 0.0 && !s.en_micro() { 1.0f32 } else { 0.0f32 })
+    g.draw_fullscreen()
+}
+
+/// Pide el identificador y la profundidad bajo el cursor.
+pub fn S.tocar(mut s: S, mut g: web.GpuBuf, req: u32) {
+    if s.uw == 0 || s.cursor.0 < 0.0 { return }
+    let k = s.uh.to_f32() / std.num.max(s.h, 1.0f32)
+    let x = entre(s.cursor.0 * k, 0.0, s.uw.to_f32() - 1.0f32)
+    let y = entre(s.uh.to_f32() - s.cursor.1 * k, 0.0, s.uh.to_f32() - 1.0f32)
+    g.bind_fbo(F_TOQUE)
+    g.viewport(0, 0, 1, 1)
+    g.state(0, false, 0, true)
+    g.set_blend(web.GPU_BLEND_NONE)
+    g.use_program(P_TOQUE)
+    g.bind_texture(0, T_G0, "uG0")
+    g.bind_texture(1, T_PROF, "uProf")
+    g.uniform_1i("uPuntoX", x.to_i32())
+    g.uniform_1i("uPuntoY", y.to_i32())
+    g.draw_fullscreen()
+    g.read_pixel(F_TOQUE, 0, 0, 0, req)
+    g.bind_fbo(0)
+    s.espera_toque = true
+    s.pide_toque = false
+    s.toque_uv = (x / s.uw.to_f32(), y / s.uh.to_f32())
+}
+
+/// Sube la textura de guías del pelo.
+pub fn S.subir_pelo(mut s: S, crudo: Vec<u8>, mut g: web.GpuBuf) {
+    let (px, cuenta, alto) = guias_textura(crudo)
+    if alto == 0 { return }
+    g.tex(T_GUIAS, 4096, alto, web.GPU_FMT_RGBA16UI, web.GPU_NEAREST, false, px.view_of())
+    let at: [web.GpuAttr; 0] = []
+    g.vao(20u32, 0, at)
+    for k in 0u64..4u64 { s.pelo[k] = cuenta[k] }
+    s.pelo_listo = true
+}
