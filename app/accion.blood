@@ -55,10 +55,20 @@ pub fn S.despertar(mut s: S, mut cmds: web.Cmds<Msg>) {
     s.armar(mut cmds)
 }
 
-priv fn S.traer(s: S, mut cmds: web.Cmds<Msg>) {
+priv fn S.traer(mut s: S, mut cmds: web.Cmds<Msg>) {
     s.pedir(REQ_INDICE, mut cmds)
-    for g in [G_HUESOS, G_MUSCULOS, G_PIEL, G_ORGANOS, G_VASOS, G_NERVIOS, G_FASCIAS] { s.pedir(REQ_GRUPO + g, mut cmds) }
-    s.pedir(REQ_PELO, mut cmds)
+    s.pedidos = 0
+    s.turno = 0
+    s.t_turno = 0.0
+    for _ in 0u32..3u32 { s.siguiente(mut cmds) }
+}
+
+/// Tres descargas a la vez y en orden de aparición: lo primero que se ve no compite por la red con lo último.
+priv fn S.siguiente(mut s: S, mut cmds: web.Cmds<Msg>) {
+    if s.pedidos >= ORDEN.len() { return }
+    let g = ORDEN[s.pedidos]
+    s.pedidos += 1
+    s.pedir(if g == 8 { REQ_PELO } else { REQ_GRUPO + g }, mut cmds)
 }
 
 /// Olvida lo que vivía en la memoria de video.
@@ -112,6 +122,7 @@ pub fn S.recibir(mut s: S, req: u32, bytes: [u8], mut cmds: web.Cmds<Msg>) -> bo
     let v = std.Vec.with_capacity_u8(bytes.len())
     v.push_bytes(bytes)
     s.recibido += 1
+    if req != REQ_INDICE && req < REQ_MICRO { s.siguiente(mut cmds) }
     if req == REQ_INDICE {
         s.ind = Indice.leer(move v)
         s.instalar_indice()
@@ -145,6 +156,7 @@ priv fn S.armado(mut s: S, mut cmds: web.Cmds<Msg>) -> bool {
     let grupo: [u32; 11] = [G_HUESOS, G_HUESOS, G_NERVIOS, G_VASOS, G_VASOS, G_ORGANOS, G_MUSCULOS, G_MUSCULOS, G_FASCIAS, G_PIEL, G_PIEL]
     let cambio = false
     let faltan = false
+    if s.t_etapa >= DESHACE && s.mitad < 1.0f32 { s.mitad = 1.0; s.sombra_sucia = true }
     for k in 0u64..CAPAS {
         if k == C_FASCIA || s.capas[k] { continue }
         if s.t_etapa >= hora[k] {
@@ -161,6 +173,7 @@ pub fn S.terminar_armado(mut s: S) {
     if s.etapa != .Armado { return }
     for k in 0u64..CAPAS { s.capas[k] = k != C_FASCIA }
     s.etapa = .Libre
+    s.mitad = s.mitad_meta
     s.meta.yaw = s.meta.yaw - 6.2831853f32
     s.cam.yaw = s.cam.yaw - 6.2831853f32
     s.encuadre_general()
@@ -221,6 +234,7 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
         if s.t_ciclo > 4.5f32 { let q = std.f32.sin((s.t_ciclo - 4.5f32) / 7.5f32 * 3.14159265f32); s.meta.yaw += dt * 0.28f32 * q * q }
     }
     let mueve = s.mover_camara(dt)
+    s.avanzar_turno(dt)
     let (forma, luz) = s.animar_piezas(dt)
     let micro_antes = s.micro
     let anima = s.transiciones(dt, mut cmds)
@@ -231,6 +245,7 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     for id in s.listas[k] { if s.pres[id.to_u64()] < 0.997f32 { entera = false; break } }
     if s.pres[(ID_PELO).to_u64()] < 0.0f32 { entera = false }
     s.piel_entera = entera
+    if entera { s.piel_vista = true }
     if forma || anima { s.sombra_sucia = true }
     if luz && s.acum > 10 { s.acum = 10; s.reposo = std.num.min(s.reposo, 12u32) }
     let activo = mueve || forma || anima
@@ -292,7 +307,7 @@ priv fn acercar_a(mut x: f32, m: f32, k: f32) -> bool {
 priv fn S.transiciones(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
     let k = 1.0f32 - std.f32.exp(0.0f32 - dt * 5.5f32)
     let a = acercar_a(mut s.separar, s.separar_meta, k)
-    if acercar_a(mut s.mitad, s.mitad_meta, k * 0.6f32) { a = true }
+    if s.etapa != .Armado && acercar_a(mut s.mitad, s.mitad_meta, k * 0.6f32) { a = true }
     if s.velo != s.velo_meta {
         s.velo = if s.velo < s.velo_meta { std.num.min(s.velo_meta, s.velo + dt * 2.6f32) } else { std.num.max(s.velo_meta, s.velo - dt * 3.2f32) }
         a = true
@@ -415,6 +430,7 @@ pub fn S.responder(mut s: S, m: str, mut cmds: web.Cmds<Msg>) -> bool {
     if p[0] == "n" { s.sin_gl = true; return true }
     if p[0] == "r" {
         s.compilado = true
+        cmds.set_style_sel("#lienzo", "opacity", "1")
         if p[1] == "2" { s.luz_lista = true; s.acum = std.num.min(s.acum, 6u32); s.reposo = 0 }
         s.armar(mut cmds)
         return true

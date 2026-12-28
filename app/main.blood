@@ -27,10 +27,9 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
             s.etapa = .Armado
             s.t_etapa = 0.0
             s.mitad_meta = 1.0
-            s.mitad = 1.0
             s.corte = false
-            for k in 0u64..CAPAS { s.capas[k] = false }
-            for i in 0u64..N_IDS { if i < ID_MICRO.to_u64() { s.pres[i] = 0.0 } }
+            // lo de afuera se deshace y los huesos se quedan: el cuerpo se arma sobre ellos
+            for k in 0u64..CAPAS { s.capas[k] = k <= C_ARTI }
             s.meta = Camara { yaw: -0.42, pitch: 0.05, dist: if s.movil { 4.9f32 } else { 4.35f32 }, t: v3(0.0, -0.01, 0.885) }
             s.cam.yaw = s.cam.yaw - 6.2831853f32 * std.f32.floor(s.cam.yaw / 6.2831853f32 + 0.5f32)
             s.gesto(EV_INICIO, 0, mut cmds)

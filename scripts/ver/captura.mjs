@@ -1,5 +1,5 @@
-// Captura y maneja la página en Chrome sin ventana; deja las fotos en work/cap. INY inyecta un script antes de cargar.
-// URL_=http://127.0.0.1:4317/ node scripts/ver/captura.mjs <ancho> <alto> <dpr> pasos...   pasos: espera:ms | foto:nombre | clic:x,y | texto:"botón" | rueda:x,y,dy,n | arrastra:x,y,x2,y2 | mueve:x,y | ev:js | tecla:k | escribe:txt
+// Captura y maneja la página en Chrome sin ventana; deja las fotos en work/cap. INY inyecta un script antes de cargar; RED=20 limita la red a 20 Mb/s.
+// URL_=http://127.0.0.1:4317/ node scripts/ver/captura.mjs <ancho> <alto> <dpr> pasos...   pasos: espera:ms | foto:nombre | tira:n,ms | clic:x,y | texto:"botón" | rueda:x,y,dy,n | arrastra:x,y,x2,y2 | mueve:x,y | ev:js | tecla:k | escribe:txt
 import { spawn } from "node:child_process"; import { mkdtempSync, writeFileSync, rmSync, mkdirSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path";
 const [w, h, dpr, ...pasos] = process.argv.slice(2); const url = process.env.URL_ || "http://127.0.0.1:4317/";
 const dir = mkdtempSync(join(tmpdir(), "hum-")); mkdirSync("work/cap", { recursive: true }); const sl = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -13,10 +13,12 @@ const ev = async (x) => { const r = await c("Runtime.evaluate", { expression: x,
 await c("Runtime.enable"); await c("Log.enable"); await c("Page.enable"); const movil = +w < 700;
 await c("Emulation.setDeviceMetricsOverride", { width: +w, height: +h, deviceScaleFactor: +dpr, mobile: movil }); if (movil) await c("Emulation.setTouchEmulationEnabled", { enabled: true });
 if (process.env.INY) await c("Page.addScriptToEvaluateOnNewDocument", { source: (await import("node:fs")).readFileSync(process.env.INY, "utf8") });
+if (process.env.RED) { await c("Network.enable"); await c("Network.emulateNetworkConditions", { offline: false, latency: 60, downloadThroughput: +process.env.RED * 125000, uploadThroughput: 1e6 }); }
 await c("Page.navigate", { url }); const raton = (type, x, y, o = {}) => c("Input.dispatchMouseEvent", { type, x, y, button: "none", ...o });
 try { for (const p of pasos) { const i = p.indexOf(":"), k = i < 0 ? p : p.slice(0, i), a = i < 0 ? "" : p.slice(i + 1), v = a.split(",").map(Number);
   if (k === "espera") await sl(+a);
   else if (k === "foto") { const r = await c("Page.captureScreenshot", { format: "png" }); writeFileSync(`work/cap/${a}.png`, Buffer.from(r.result.data, "base64")); console.log("foto", a, ((Date.now() - t0) / 1000).toFixed(1)); }
+  else if (k === "tira") { for (let q = 0; q < v[0]; q++) { const r = await c("Page.captureScreenshot", { format: "jpeg", quality: 70 }); if (!r.result) { console.log(JSON.stringify(r.error)); q--; await sl(100); continue; } writeFileSync(`work/cap/tira${String(q).padStart(2, "0")}.jpg`, Buffer.from(r.result.data, "base64")); console.log("tira", q, ((Date.now() - t0) / 1000).toFixed(1)); await sl(v[1]); } }
   else if (k === "clic") { await raton("mouseMoved", v[0], v[1]); await raton("mousePressed", v[0], v[1], { button: "left", buttons: 1, clickCount: 1 }); await raton("mouseReleased", v[0], v[1], { button: "left", clickCount: 1 }); }
   else if (k === "texto") { const r = await ev(`(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===${JSON.stringify(a)}||b.getAttribute('aria-label')===${JSON.stringify(a)});if(!b)return 'NO HAY '+${JSON.stringify(a)};b.click();return 'ok'})()`); if (r !== "ok") console.log(r); }
   else if (k === "rueda") { await raton("mouseMoved", v[0], v[1]); await sl(60); for (let q = 0; q < v[3]; q++) { await raton("mouseWheel", v[0], v[1], { deltaX: 0, deltaY: v[2] }); await sl(70); } }
