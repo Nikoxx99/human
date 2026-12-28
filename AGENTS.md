@@ -6,14 +6,14 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 
 - `app/` isla principal: `estado` (datos), `accion` (entrada y pasos), `main` (mensajes), `camara`, `cuadro` (render), `vista` (interfaz), `malla` (decodificador). `app/glsl.blood` se genera desde `app/glsl/` con `scripts/glsl.py`; no se edita.
 - `audio/` sintetizador. `borde/` worker de Cloudflare. `sitio/` generador, estilos y archivos públicos. `arte/` tarjeta para compartir e icono. La tarjeta parte de dos capturas de la portada a 1600×900 y densidad 2, con `arte/capturar.js` inyectado: `work/cap/og_cuerpo.png` y, con `?mascara`, `work/cap/og_mascara.png`; luego `node arte/foto.mjs arte/card.html 1200 630 sitio/public/card.png`.
-- `pipeline/` convierte los atlas en `assets/datos/`; los pasos están en `pipeline/README.md`. Se corre a mano y los resultados se versionan.
+- `pipeline/` convierte los atlas en `assets/datos/` en formato binario `HUM3` (índices con caché de aristas/vértices, predicción de paralelogramo y planos omitidos) y `HUMQ` (curvas de pelo de 2º orden), comprimidos con `pigz -11`; `build/repack.py` reempaqueta y verifica bit a bit; los pasos están en `pipeline/README.md`. Se corre a mano y los resultados se versionan.
 - `vendor/blood-web` parte del commit c5a0403 con nuestras ampliaciones de WebGL2, audio y `hreflang`.
 
 ## Comandos
 
 - `bash scripts/build.sh` genera `dist/` (en Windows compila en WSL). `node scripts/servir.mjs [puerto] [carpeta]` lo sirve. Con `BLOOD_WS=nombre` compila aparte, en `dist-nombre/`.
 - `bash scripts/blood.sh run "test audio"` o `run "test app"` corren las pruebas; `run "check app"` revisa tipos. Blood 0.0.23.
-- `scripts/ver/`: `captura.mjs` maneja la página y toma fotos, `parpadeo.sh` mide saltos de luz entre cuadros y `fluidez.sh` los milisegundos por cuadro. Se corren de a uno: comparten la gráfica.
+- `scripts/ver/`: `captura.mjs` maneja la página y toma fotos, `carga.sh` mide hitos de carga, tareas largas, bytes y memoria (con `RED=40` y sin límite), `parpadeo.sh` mide saltos de luz entre cuadros y `fluidez.sh` los milisegundos por cuadro. Se corren de a uno: comparten la gráfica.
 - `pnpm run publicar` despliega `dist/` en Cloudflare Workers (dominio propio en `wrangler.jsonc`). Se publica después de fusionar en `main`.
 
 ## Reglas

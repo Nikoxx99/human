@@ -1,4 +1,4 @@
-/// Decodifica las mallas por tandas y las sube a la GPU sin detener la imagen.
+/// Decodifica las mallas (HUM3) por tandas y las sube a la GPU sin detener la imagen.
 /// El lado derecho se obtiene por reflexión, así cada pieza viaja una sola vez.
 namespace hum_app
 
@@ -31,10 +31,22 @@ pub struct Carga {
     hecho_e: u32 = 0u32
     marca: u32 = 0u32
     ant: u32 = 0u32
-    pos: u64 = 0u64
-    base: u64 = 0u64
-    base_i: u64 = 0u64
+    code_at: u64 = 0u64
+    extra_at: u64 = 0u64
+    i1_off: u64 = 0u64
+    pmask: u32 = 0u32
+    poff: [u64; 20] = [0u64; 20]
+    efifo_a: [u32; 16] = [0u32; 16]
+    efifo_b: [u32; 16] = [0u32; 16]
+    efifo_d: [u32; 16] = [0u32; 16]
+    vfifo: [u32; 16] = [0u32; 16]
+    epos: u32 = 0u32
+    vpos: u32 = 0u32
     a: [u32; 12] = [0u32; 12]
+    max_pnv: u32 = 0u32
+    pred: Vec<u16> = []
+    pv16: Vec<u16> = []
+    pv8: Vec<u8> = []
     /// Caja y punto visible de cada parte de una muestra: seis límites y tres coordenadas.
     pub caja: Vec<u32> = []
     cima: Vec<f32> = []
@@ -43,20 +55,29 @@ pub struct Carga {
 pub fn leer32(b: Vec<u8>, at: u64) -> u32 { std.bytes.load_u32_le(b.view_of(), at) }
 pub fn leer16(b: Vec<u8>, at: u64) -> u32 { b.byte(at).to_u32() | (b.byte(at + 1).to_u32() << 8u32) }
 
-/// Lee la cabecera y la tabla. Devuelve `None` si los datos no son del formato esperado.
+/// Lee la cabecera y la tabla (HUM3). Devuelve `None` si los datos no son del formato esperado.
 pub fn carga_nueva(grupo: u32, move crudo: Vec<u8>, id0: u32) -> Option<Carga> {
     if crudo.len() < 32u64 { return .None }
-    if leer32(crudo, 0) != 0x324D5548u32 { return .None }
+    if leer32(crudo, 0) != 0x334D5548u32 { return .None }
     let np = leer32(crudo, 4).to_u64()
     let nv = leer32(crudo, 8)
+    let bi0 = leer32(crudo, 20).to_u64()
+    let bi1 = leer32(crudo, 24).to_u64()
+    let pmask = leer32(crudo, 28)
+    let i0_off = 32u64 + np * 24u64
+    let i1_off = i0_off + bi0
+    let base_p = i1_off + bi1
+    if base_p > crudo.len() { return .None }
     let piezas: Vec<Pieza> = Vec.with_capacity<Pieza>(np)
     let v0: u32 = 0
     let e0: u32 = 0
+    let max_pnv: u32 = 0
     let ni: [u32; 4] = [0u32; 4]
     for k in 0u64..np {
         let o = 32u64 + k * 24u64
         let p = Pieza { id: leer32(crudo, o) + id0, tej: leer32(crudo, o + 4), marcas: leer32(crudo, o + 8), nv: leer32(crudo, o + 12), n0: leer32(crudo, o + 16), n1: leer32(crudo, o + 20), v0, e0 }
         v0 += p.nv
+        if p.nv > max_pnv { max_pnv = p.nv }
         ni[0] += p.n0
         ni[2] += p.n1
         if (p.marcas & 1u32) != 0 {
@@ -66,12 +87,24 @@ pub fn carga_nueva(grupo: u32, move crudo: Vec<u8>, id0: u32) -> Option<Carga> {
         }
         piezas.push(p)
     }
-    let base = 32u64 + np * 24u64
-    let base_i = base + nv.to_u64() * 20u64
+    let poff: [u64; 20] = [0u64; 20]
+    let cur = base_p
+    for bit in 0u64..20u64 {
+        if (pmask & (1u32 << bit.to_u32())) != 0u32 {
+            poff[bit] = cur
+            cur += nv.to_u64()
+        }
+    }
+    if cur > crudo.len() { return .None }
     let caja: Vec<u32> = []
     let cima: Vec<f32> = []
     if id0 != 0 { for _ in 0u64..np { for k in 0u64..9u64 { caja.push(if k < 3u64 { 65535u32 } else { 0u32 }) }; cima.push(-1000000.0f32) } }
-    .Some(Carga { grupo, crudo: move crudo, piezas: move piezas, nv, nve: e0, ni, base, base_i, pos: base_i, caja: move caja, cima: move cima })
+    let pred = Vec.filled<u16>(nv.to_u64() * 3u64, 65535u16)
+    .Some(Carga {
+        grupo, crudo: move crudo, piezas: move piezas, nv, nve: e0, ni,
+        code_at: i0_off, extra_at: i0_off + (ni[0] / 3u32).to_u64(), i1_off,
+        pmask, poff, max_pnv, pred: move pred, caja: move caja, cima: move cima
+    })
 }
 
 @inline(always) @overflow(wrap)
@@ -100,10 +133,224 @@ pub fn Carga.reservar(c: Carga, mut g: web.GpuBuf) {
 
 pub fn Carga.sin_empezar(c: Carga) -> bool { c.fase == 0 && c.hecho == 0 }
 
-/// Avanza hasta `cupo` vértices o triángulos. Devuelve verdadero cuando el grupo quedó completo.
+/// Avanza hasta `cupo` triángulos o vértices. Devuelve verdadero cuando el grupo quedó completo.
 pub fn Carga.avanzar(mut c: Carga, cupo: u32, mut g: web.GpuBuf) -> bool {
-    if c.fase == 0 { c.vertices(cupo, mut g) } else if c.fase < 3 { c.indices(cupo, mut g) }
+    if c.fase == 0 { c.indices_i0(cupo, mut g) }
+    else if c.fase == 1 { c.indices_i1(cupo, mut g) }
+    else if c.fase == 2 { c.vertices(cupo, mut g) }
     c.fase >= 3
+}
+
+priv fn Carga.siguiente_fase(mut c: Carga) {
+    c.fase += 1
+    c.pz = 0
+    c.dentro = 0
+    c.hecho = 0
+    c.hecho_e = 0
+    c.marca = 0
+    c.ant = 0
+    c.epos = 0
+    c.vpos = 0
+    if c.fase == 1 {
+        if c.ni[2] == 0 { c.siguiente_fase(); return }
+        c.code_at = c.i1_off
+        c.extra_at = c.i1_off + (c.ni[2] / 3u32).to_u64()
+    } else if c.fase == 2 {
+        c.pv16 = Vec.filled<u16>(c.max_pnv.to_u64() * 8u64, 0u16)
+        c.pv8 = std.Vec.zeroed_u8(c.max_pnv.to_u64() * 4u64)
+    }
+}
+
+/// Decodifica triángulos LOD0 (edge-FIFO + vertex-FIFO + HWM) y registra predictores de paralelogramo.
+priv fn Carga.indices_i0(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
+    let total = c.ni[0]
+    if total == 0 { c.siguiente_fase(); return }
+    let n = std.num.min(cupo, (total - c.hecho) / 3u32).to_u64()
+    let sal = std.Vec.zeroed_u8(n * 12u64)
+    let esp = std.Vec.zeroed_u8(n * 12u64)
+    let ini = c.hecho
+    let ini_e = c.hecho_e
+    let ne: u64 = 0
+    let cat = c.code_at
+    let eat = c.extra_at
+    let ef_a = c.efifo_a
+    let ef_b = c.efifo_b
+    let ef_d = c.efifo_d
+    let vf = c.vfifo
+    let epos = c.epos
+    let vpos = c.vpos
+    let marca = c.marca
+    let p = c.piezas[c.pz]
+    for k in 0u64..n {
+        while c.dentro >= p.n0 {
+            c.pz += 1
+            c.dentro = 0
+            marca = 0
+            epos = 0
+            vpos = 0
+            p = c.piezas[c.pz]
+        }
+        let code = c.crudo[cat].to_u32()
+        cat += 1
+        let ec = code >> 4u32
+        let cc = code & 15u32
+        let ia: u32 = 0
+        let ib: u32 = 0
+        let ic: u32 = 0
+        let opp: u32 = 65535u32
+        if ec < 15u32 {
+            let slot = ((epos + 15u32 - ec) & 15u32).to_u64()
+            ia = ef_b[slot]
+            ib = ef_a[slot]
+            opp = ef_d[slot]
+        } else {
+            let v: u32 = 0; let s: u32 = 0
+            loop { let b = c.crudo[eat].to_u32(); eat += 1; v = v | ((b & 127u32) << s); s += 7; if b < 128u32 { break } }
+            ia = marca - v; if v == 0 { marca += 1 }
+            v = 0; s = 0
+            loop { let b = c.crudo[eat].to_u32(); eat += 1; v = v | ((b & 127u32) << s); s += 7; if b < 128u32 { break } }
+            ib = marca - v; if v == 0 { marca += 1 }
+        }
+        if cc == 0u32 {
+            ic = marca
+            marca += 1
+            if ec < 15u32 {
+                let gi = (p.v0 + ic).to_u64() * 3u64
+                c.pred[gi] = ia.to_u16()
+                c.pred[gi + 1u64] = ib.to_u16()
+                c.pred[gi + 2u64] = opp.to_u16()
+            }
+        } else if cc < 15u32 {
+            ic = vf[((vpos + 16u32 - cc) & 15u32).to_u64()]
+        } else {
+            let v: u32 = 0; let s: u32 = 0
+            loop { let b = c.crudo[eat].to_u32(); eat += 1; v = v | ((b & 127u32) << s); s += 7; if b < 128u32 { break } }
+            ic = marca - v; if v == 0 { marca += 1 }
+        }
+        let s0 = epos.to_u64(); ef_a[s0] = ia; ef_b[s0] = ib; ef_d[s0] = ic; epos = (epos + 1u32) & 15u32
+        let s1 = epos.to_u64(); ef_a[s1] = ib; ef_b[s1] = ic; ef_d[s1] = ia; epos = (epos + 1u32) & 15u32
+        let s2 = epos.to_u64(); ef_a[s2] = ic; ef_b[s2] = ia; ef_d[s2] = ib; epos = (epos + 1u32) & 15u32
+        vf[vpos.to_u64()] = ia; vpos = (vpos + 1u32) & 15u32
+        vf[vpos.to_u64()] = ib; vpos = (vpos + 1u32) & 15u32
+        vf[vpos.to_u64()] = ic; vpos = (vpos + 1u32) & 15u32
+        sal.put_u32_le(k * 12u64, p.v0 + ia)
+        sal.put_u32_le(k * 12u64 + 4u64, p.v0 + ib)
+        sal.put_u32_le(k * 12u64 + 8u64, p.v0 + ic)
+        if (p.marcas & 1u32) != 0 {
+            let b0 = c.nv + p.e0
+            esp.put_u32_le(ne * 12u64, b0 + ia)
+            esp.put_u32_le(ne * 12u64 + 4u64, b0 + ic)
+            esp.put_u32_le(ne * 12u64 + 8u64, b0 + ib)
+            ne += 1
+        }
+        c.dentro += 3
+    }
+    c.code_at = cat
+    c.extra_at = eat
+    c.efifo_a = ef_a
+    c.efifo_b = ef_b
+    c.efifo_d = ef_d
+    c.vfifo = vf
+    c.epos = epos
+    c.vpos = vpos
+    c.marca = marca
+    let ibuf = 11u32 + c.grupo * 2u32
+    g.index_update(ibuf, ini * 4u32, sal.view_of())
+    if ne > 0 { g.index_update(ibuf, (total + ini_e) * 4u32, esp.view_range(0, ne * 12u64)) }
+    c.hecho += (n * 3u64).to_u32()
+    c.hecho_e += (ne * 3u64).to_u32()
+    if c.hecho + 2u32 >= total { c.siguiente_fase() }
+}
+
+/// Decodifica triángulos LOD1 (edge-FIFO + vertex-FIFO + delta zigzag).
+priv fn Carga.indices_i1(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
+    let total = c.ni[2]
+    let n = std.num.min(cupo, (total - c.hecho) / 3u32).to_u64()
+    let sal = std.Vec.zeroed_u8(n * 12u64)
+    let esp = std.Vec.zeroed_u8(n * 12u64)
+    let ini = c.hecho
+    let ini_e = c.hecho_e
+    let ne: u64 = 0
+    let cat = c.code_at
+    let eat = c.extra_at
+    let ef_a = c.efifo_a
+    let ef_b = c.efifo_b
+    let vf = c.vfifo
+    let epos = c.epos
+    let vpos = c.vpos
+    let ant = c.ant
+    let p = c.piezas[c.pz]
+    for k in 0u64..n {
+        while c.dentro >= p.n1 {
+            c.pz += 1
+            c.dentro = 0
+            ant = 0
+            epos = 0
+            vpos = 0
+            p = c.piezas[c.pz]
+        }
+        let code = c.crudo[cat].to_u32()
+        cat += 1
+        let ec = code >> 4u32
+        let cc = code & 15u32
+        let ia: u32 = 0
+        let ib: u32 = 0
+        let ic: u32 = 0
+        if ec < 15u32 {
+            let slot = ((epos + 15u32 - ec) & 15u32).to_u64()
+            ia = ef_b[slot]
+            ib = ef_a[slot]
+        } else {
+            let v: u32 = 0; let s: u32 = 0
+            loop { let b = c.crudo[eat].to_u32(); eat += 1; v = v | ((b & 127u32) << s); s += 7; if b < 128u32 { break } }
+            ant = if (v & 1u32) == 0 { ant + (v >> 1u32) } else { ant - (v >> 1u32) - 1u32 }
+            ia = ant
+            v = 0; s = 0
+            loop { let b = c.crudo[eat].to_u32(); eat += 1; v = v | ((b & 127u32) << s); s += 7; if b < 128u32 { break } }
+            ant = if (v & 1u32) == 0 { ant + (v >> 1u32) } else { ant - (v >> 1u32) - 1u32 }
+            ib = ant
+        }
+        if cc < 15u32 {
+            ic = vf[((vpos + 15u32 - cc) & 15u32).to_u64()]
+        } else {
+            let v: u32 = 0; let s: u32 = 0
+            loop { let b = c.crudo[eat].to_u32(); eat += 1; v = v | ((b & 127u32) << s); s += 7; if b < 128u32 { break } }
+            ant = if (v & 1u32) == 0 { ant + (v >> 1u32) } else { ant - (v >> 1u32) - 1u32 }
+            ic = ant
+        }
+        let s0 = epos.to_u64(); ef_a[s0] = ia; ef_b[s0] = ib; epos = (epos + 1u32) & 15u32
+        let s1 = epos.to_u64(); ef_a[s1] = ib; ef_b[s1] = ic; epos = (epos + 1u32) & 15u32
+        let s2 = epos.to_u64(); ef_a[s2] = ic; ef_b[s2] = ia; epos = (epos + 1u32) & 15u32
+        vf[vpos.to_u64()] = ia; vpos = (vpos + 1u32) & 15u32
+        vf[vpos.to_u64()] = ib; vpos = (vpos + 1u32) & 15u32
+        vf[vpos.to_u64()] = ic; vpos = (vpos + 1u32) & 15u32
+        sal.put_u32_le(k * 12u64, p.v0 + ia)
+        sal.put_u32_le(k * 12u64 + 4u64, p.v0 + ib)
+        sal.put_u32_le(k * 12u64 + 8u64, p.v0 + ic)
+        if (p.marcas & 1u32) != 0 {
+            let b0 = c.nv + p.e0
+            esp.put_u32_le(ne * 12u64, b0 + ia)
+            esp.put_u32_le(ne * 12u64 + 4u64, b0 + ic)
+            esp.put_u32_le(ne * 12u64 + 8u64, b0 + ib)
+            ne += 1
+        }
+        c.dentro += 3
+    }
+    c.code_at = cat
+    c.extra_at = eat
+    c.efifo_a = ef_a
+    c.efifo_b = ef_b
+    c.vfifo = vf
+    c.epos = epos
+    c.vpos = vpos
+    c.ant = ant
+    let ibuf = 11u32 + c.grupo * 2u32
+    let b0 = c.ni[0] + c.ni[1]
+    g.index_update(ibuf, (b0 + ini) * 4u32, sal.view_of())
+    if ne > 0 { g.index_update(ibuf, (b0 + total + ini_e) * 4u32, esp.view_range(0, ne * 12u64)) }
+    c.hecho += (n * 3u64).to_u32()
+    c.hecho_e += (ne * 3u64).to_u32()
+    if c.hecho + 2u32 >= total { c.siguiente_fase() }
 }
 
 @overflow(wrap)
@@ -114,12 +361,11 @@ priv fn Carga.vertices(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
     let ini = c.hecho
     let ini_e = c.hecho_e
     let ne: u64 = 0
-    let nv = c.nv.to_u64()
     let a: [u32; 12] = c.a
-    let d: [u64; 8] = [0u64; 8]
-    let t: [u64; 4] = [0u64; 4]
-    for j in 0u64..8u64 { d[j] = c.base + nv * 2u64 * j }
-    for j in 0u64..4u64 { t[j] = c.base + nv * (16u64 + j) }
+    let pm = c.pmask
+    let po = c.poff
+    let ao255 = (pm & (1u32 << 20u32)) != 0u32
+    let hay_q = (pm & 0xFC00u32) != 0u32
     let p = c.piezas[c.pz]
     for k in 0u64..n {
         while c.dentro >= p.nv {
@@ -128,12 +374,71 @@ priv fn Carga.vertices(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
             p = c.piezas[c.pz]
         }
         let i = ini.to_u64() + k
-        for j in 0u64..8u64 {
-            let at = d[j] + i
-            let z = c.crudo[at].to_u32() | (c.crudo[at + nv].to_u32() << 8u32)
-            a[j] = (a[j] + dz16(z)) & 65535u32
+        let lv = c.dentro.to_u64()
+        let pi = i * 3u64
+        let pd = c.pred[pi + 2u64]
+        let has_p = pd != 65535u16
+        let pa = if has_p { c.pred[pi].to_u64() } else { 0u64 }
+        let pb = if has_p { c.pred[pi + 1u64].to_u64() } else { 0u64 }
+        let pd64 = if has_p { pd.to_u64() } else { 0u64 }
+        let pa8 = pa * 8u64
+        let pb8 = pb * 8u64
+        let pd8 = pd64 * 8u64
+        let lv8 = lv * 8u64
+        // Pos (0..3): parallelogram prediction
+        for j in 0u64..3u64 {
+            let pr = if has_p { (c.pv16[pa8 + j].to_u32() + c.pv16[pb8 + j].to_u32() - c.pv16[pd8 + j].to_u32()) & 65535u32 } else { a[j] }
+            let b0 = j * 2u64
+            let lo = if (pm & (1u32 << b0.to_u32())) != 0u32 { c.crudo[po[b0] + i].to_u32() } else { 0u32 }
+            let hi = if (pm & (1u32 << (b0 + 1u64).to_u32())) != 0u32 { c.crudo[po[b0 + 1u64] + i].to_u32() } else { 0u32 }
+            let val = (pr + dz16(lo | (hi << 8u32))) & 65535u32
+            a[j] = val
+            c.pv16[lv8 + j] = val.to_u16()
         }
-        for j in 0u64..4u64 { a[8 + j] = (a[8 + j] + dz16(c.crudo[t[j] + i].to_u32())) & 255u32 }
+        // Nor (3..5): signed 16-bit edge midpoint prediction
+        for j in 3u64..5u64 {
+            let pr: u32 = if has_p {
+                let na = c.pv16[pa8 + j].to_u32().to_i32()
+                if na >= 32768 { na -= 65536 }
+                let nb = c.pv16[pb8 + j].to_u32().to_i32()
+                if nb >= 32768 { nb -= 65536 }
+                let sm = na + nb
+                let av = if sm >= 0 { sm / 2 } else { (sm - 1) / 2 }
+                av.to_u32() & 65535u32
+            } else { a[j] }
+            let b0 = j * 2u64
+            let lo = if (pm & (1u32 << b0.to_u32())) != 0u32 { c.crudo[po[b0] + i].to_u32() } else { 0u32 }
+            let hi = if (pm & (1u32 << (b0 + 1u64).to_u32())) != 0u32 { c.crudo[po[b0 + 1u64] + i].to_u32() } else { 0u32 }
+            let val = (pr + dz16(lo | (hi << 8u32))) & 65535u32
+            a[j] = val
+            c.pv16[lv8 + j] = val.to_u16()
+        }
+        // Qs (5..8): skipped completely when omitted by pmask
+        if hay_q {
+            for j in 5u64..8u64 {
+                let pr = if has_p { c.pv16[pa8 + j].to_u32() } else { a[j] }
+                let b0 = j * 2u64
+                let lo = if (pm & (1u32 << b0.to_u32())) != 0u32 { c.crudo[po[b0] + i].to_u32() } else { 0u32 }
+                let hi = if (pm & (1u32 << (b0 + 1u64).to_u32())) != 0u32 { c.crudo[po[b0 + 1u64] + i].to_u32() } else { 0u32 }
+                let val = (pr + dz16(lo | (hi << 8u32))) & 65535u32
+                a[j] = val
+                c.pv16[lv8 + j] = val.to_u16()
+            }
+        }
+        let pa4 = pa * 4u64
+        let lv4 = lv * 4u64
+        // 8-bit channels: tan0, tan1, ao, ten
+        for j in 0u64..4u64 {
+            let val: u32 = if j == 2u64 && ao255 {
+                255u32
+            } else {
+                let pr = if has_p { c.pv8[pa4 + j].to_u32() } else { a[8u64 + j] }
+                let b = if (pm & (1u32 << (16u64 + j).to_u32())) != 0u32 { c.crudo[po[16u64 + j] + i].to_u32() } else { 0u32 }
+                (pr + dz16(b)) & 255u32
+            }
+            a[8u64 + j] = val
+            c.pv8[lv4 + j] = val.to_u8()
+        }
         if c.caja.len() > 0 {
             let b = c.pz * 9u64
             for e in 0u64..3u64 {
@@ -144,9 +449,6 @@ priv fn Carga.vertices(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
             let h = a[0].to_f32() * 0.14f32 - a[1].to_f32() * 0.93f32 + a[2].to_f32() * 0.33f32
             if h > c.cima[c.pz] { c.cima[c.pz] = h; for e in 0u64..3u64 { c.caja[b + 6u64 + e] = a[e] } }
         }
-        let qx = a[5]
-        let qy = a[6]
-        let qz = a[7]
         let o = k * 24u64
         pon16(mut sal, o, a[0])
         pon16(mut sal, o + 2, a[1])
@@ -158,9 +460,11 @@ priv fn Carga.vertices(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
         sal[o + 13] = a[9].to_u8()
         sal[o + 14] = a[10].to_u8()
         sal[o + 15] = a[11].to_u8()
-        pon16(mut sal, o + 16, qx)
-        pon16(mut sal, o + 18, qy)
-        pon16(mut sal, o + 20, qz)
+        if hay_q {
+            pon16(mut sal, o + 16, a[5])
+            pon16(mut sal, o + 18, a[6])
+            pon16(mut sal, o + 20, a[7])
+        }
         pon16(mut sal, o + 22, p.tej)
         if (p.marcas & 1u32) != 0 {
             let e = ne * 24u64
@@ -169,7 +473,7 @@ priv fn Carga.vertices(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
             pon16(mut esp, e + 6, p.id + 1u32)
             pon16(mut esp, e + 8, 0u32 - (a[3] << 4u32))
             esp[e + 12] = ((0u32 - a[8]) & 255u32).to_u8()
-            if (p.marcas & 4u32) != 0 { pon16(mut esp, e + 16, 65535u32 - qx) }
+            if (p.marcas & 4u32) != 0 { pon16(mut esp, e + 16, 65535u32 - a[5]) }
             ne += 1
         }
         c.dentro += 1
@@ -183,83 +487,14 @@ priv fn Carga.vertices(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
     if c.hecho >= c.nv { c.siguiente_fase() }
 }
 
-priv fn Carga.siguiente_fase(mut c: Carga) {
-    c.fase += 1
-    c.pz = 0
-    c.dentro = 0
-    c.hecho = 0
-    c.hecho_e = 0
-    c.marca = 0
-    c.ant = 0
-    let total = if c.fase == 1 { c.ni[0] } else { c.ni[2] }
-    if c.fase < 3 && total == 0 { c.siguiente_fase() }
-}
-
-priv fn Carga.indices(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
-    let lod: u64 = if c.fase == 1 { 0u64 } else { 1u64 }
-    let total = c.ni[lod * 2u64]
-    let n = std.num.min(cupo, (total - c.hecho) / 3u32).to_u64()
-    let sal = std.Vec.zeroed_u8(n * 12u64)
-    let esp = std.Vec.zeroed_u8(n * 12u64)
-    let ini = c.hecho
-    let ini_e = c.hecho_e
-    let ne: u64 = 0
-    let at = c.pos
-    let p = c.piezas[c.pz]
-    for k in 0u64..n {
-        while c.dentro >= (if lod == 0 { p.n0 } else { p.n1 }) {
-            c.pz += 1
-            c.dentro = 0
-            c.marca = 0
-            c.ant = 0
-            p = c.piezas[c.pz]
-        }
-        let f: [u32; 3] = [0u32; 3]
-        for j in 0u64..3u64 {
-            let v: u32 = 0
-            let s: u32 = 0
-            loop {
-                let b = c.crudo[at].to_u32()
-                at += 1
-                v = v | ((b & 127u32) << s)
-                s += 7
-                if b < 128u32 { break }
-            }
-            if lod == 0 {
-                let x = c.marca - v
-                if v == 0 { c.marca = x + 1u32 }
-                f[j] = x
-            } else {
-                c.ant = if (v & 1u32) == 0 { c.ant + (v >> 1u32) } else { c.ant - (v >> 1u32) - 1u32 }
-                f[j] = c.ant
-            }
-        }
-        for j in 0u64..3u64 { sal.put_u32_le(k * 12u64 + j * 4u64, p.v0 + f[j]) }
-        if (p.marcas & 1u32) != 0 {
-            let b = c.nv + p.e0
-            esp.put_u32_le(ne * 12u64, b + f[0])
-            esp.put_u32_le(ne * 12u64 + 4, b + f[2])
-            esp.put_u32_le(ne * 12u64 + 8, b + f[1])
-            ne += 1
-        }
-        c.dentro += 3
-    }
-    c.pos = at
-    let ib = 11u32 + c.grupo * 2u32
-    let b0 = if lod == 0 { 0u32 } else { c.ni[0] + c.ni[1] }
-    g.index_update(ib, (b0 + ini) * 4u32, sal.view_of())
-    if ne > 0 { g.index_update(ib, (b0 + total + ini_e) * 4u32, esp.view_range(0, ne * 12u64)) }
-    c.hecho += (n * 3u64).to_u32()
-    c.hecho_e += (ne * 3u64).to_u32()
-    if c.hecho + 2u32 >= total { c.siguiente_fase() }
-}
-
-/// Convierte las guías del pelo a una textura de enteros de 4096 de ancho.
+/// Convierte las guías del pelo (HUMP o HUMQ de 2º orden) a una textura de enteros de 4096 de ancho.
 @overflow(wrap)
 pub fn guias_textura(crudo: Vec<u8>) -> (Vec<u8>, Vec<u32>, u32) {
     let cuenta: Vec<u32> = [0u32, 0u32, 0u32, 0u32]
     if crudo.len() < 16u64 { return ([], move cuenta, 0u32) }
-    if leer32(crudo, 0) != 0x504D5548u32 { return ([], move cuenta, 0u32) }
+    let magic = leer32(crudo, 0)
+    let ord2 = magic == 0x514D5548u32
+    if magic != 0x504D5548u32 && !ord2 { return ([], move cuenta, 0u32) }
     let n = leer32(crudo, 4).to_u64()
     for i in 0u64..n {
         let k = crudo[16u64 + i].to_u64()
@@ -277,7 +512,15 @@ pub fn guias_textura(crudo: Vec<u8>) -> (Vec<u8>, Vec<u32>, u32) {
                 let at = lo + k * n + i
                 let z = dz16(crudo[at].to_u32() | (crudo[at + total].to_u32() << 8u32))
                 let o = (i * 8u64 + k) * 8u64 + e * 2u64
-                let previo = if k == 0 { ant } else { px[o - 8u64].to_u32() | (px[o - 7u64].to_u32() << 8u32) }
+                let previo: u32 = if k == 0 {
+                    ant
+                } else if ord2 && k >= 2u64 {
+                    let p1 = px[o - 8u64].to_u32() | (px[o - 7u64].to_u32() << 8u32)
+                    let p2 = px[o - 16u64].to_u32() | (px[o - 15u64].to_u32() << 8u32)
+                    (p1 * 2u32 - p2) & 65535u32
+                } else {
+                    px[o - 8u64].to_u32() | (px[o - 7u64].to_u32() << 8u32)
+                }
                 let v = (previo + z) & 65535u32
                 if k == 0 { ant = v }
                 pon16(mut px, o, v)

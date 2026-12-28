@@ -7,7 +7,7 @@ from pathlib import Path
 
 import malla as G
 import numpy as np
-from codec import codificar, guardar, indices, octa
+from codec import codificar, guardar, octa
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(RAIZ, "assets", "datos")
@@ -98,8 +98,8 @@ def uno(n):
                 np.full(len(o), 255),
                 surface(J["partes"][p], tl > 0.1),
                 rgb[u[o]],
-                indices(a),
-                np.zeros(0, np.int64),
+                a,
+                np.zeros((0, 3), np.int64),
             ),
         ):
             stream.append(x)

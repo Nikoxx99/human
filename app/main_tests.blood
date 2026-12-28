@@ -195,3 +195,49 @@ test "La portada revela los grupos de adentro hacia afuera aunque lleguen en otr
     for _ in 0u32..900u32 { s.avanzar_turno(0.05) }
     assert s.en_turno(G_PIEL)
 }
+
+test "HUM3 decodifica triángulos con aristas compartidas y predicción de paralelogramo" {
+    // Dos triángulos (0,1,2) y (1,0,3) en un cuadrado: el vértice 3 se predice por paralelogramo (1+0-2)
+    let b = std.bytes.Bytes.new()
+    // Cabecera: magic=HUM3, np=1, nv=4, n0=6, n1=0, bi0=6, bi1=0, pmask=1 (solo plano pos.x lo)
+    let cab: [u32; 8] = [0x334D5548u32, 1u32, 4u32, 6u32, 0u32, 6u32, 0u32, 1u32 | (1u32 << 20u32)]
+    for w in cab { b.push_u32_le(w) }
+    // Tabla: id=1, tej=0, marcas=0, nv=4, n0=6, n1=0
+    let tab: [u32; 6] = [1u32, 0u32, 0u32, 4u32, 6u32, 0u32]
+    for w in tab { b.push_u32_le(w) }
+    // i0: 2 códigos: tri0 = ec=15,cc=0 (0xF0); tri1 = ec=2 (edge 0 pushed 3 steps ago -> slot (3+15-2)&15=0 -> (0,1,2) -> ia=1,ib=0,opp=2), cc=0 (0x20)
+    // extra para tri0: a=0 (hwm 0 -> v=0, hwm=1), b=1 (hwm 1 -> v=0, hwm=2), c=hwm=2 -> hwm=3; tri1: c=hwm=3 -> pred(1,0,2)
+    b.push_byte(0xF0u8); b.push_byte(0x20u8)
+    b.push_byte(0u8); b.push_byte(0u8)
+    // padding extra no needed: wait bi0=4! Fix bi0 below -> use 4 bytes for i0
+    let raw = std.bytes.Bytes.into_vec(move b)
+    raw[20] = 4u8
+    // Plano 0 (pos.x lo, zigzag): v0=10 (d=+10 -> zz=20), v1=20 (d=+10 -> zz=20), v2=15 (d=-5 -> zz=9), v3=pred(20+10-15=15)+0 -> zz=0
+    raw.push(20u8); raw.push(20u8); raw.push(9u8); raw.push(0u8)
+    let .Some(c) = carga_nueva(0u32, move raw, 0u32) else { assert false; return }
+    let g = web.GpuBuf.new()
+    c.reservar(mut g)
+    assert !c.avanzar(100u32, mut g)
+    assert c.avanzar(100u32, mut g)
+    assert c.a[0] == 15u32 && c.a[10] == 255u32
+}
+
+test "HUMQ reconstruye guías de pelo con predicción de segundo orden" {
+    let b = std.bytes.Bytes.new()
+    let cab: [u32; 4] = [0x514D5548u32, 1u32, 8u32, 0u32]
+    for w in cab { b.push_u32_le(w) }
+    b.push_byte(0u8) // clase 0
+    // 3 ejes × 8 puntos × 2 planos (lo, hi): línea recta x = 100, 110, 120, ..., 170 => d[0]=100(zz=200), d[1]=10(zz=20), d[2..7]=0
+    for e in 0u32..3u32 {
+        // lo bytes (8)
+        b.push_byte(if e == 0 { 200u8 } else { 0u8 })
+        b.push_byte(if e == 0 { 20u8 } else { 0u8 })
+        for _ in 2u32..8u32 { b.push_byte(0u8) }
+        // hi bytes (8)
+        for _ in 0u32..8u32 { b.push_byte(0u8) }
+    }
+    let (px, cuenta, alto) = guias_textura(std.bytes.Bytes.into_vec(move b))
+    assert alto == 1u32 && cuenta[0] == 1u32
+    // Punto 7 (k=7): o = 7 * 8 = 56, valor esperado = 170
+    assert (px[56].to_u32() | (px[57].to_u32() << 8u32)) == 170u32
+}

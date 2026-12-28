@@ -90,8 +90,8 @@ for arch in ORD:
         fib = r['tej'] in ('musculo', 'tendon', 'ligamento'); ap = r['tej'] in ('piel', 'una', 'esclera')
         p = cu(r['v']); q = np.clip(np.round(r['q'] * 65535), 0, 65535).astype(np.int64) if ap else np.zeros_like(p)
         fl = (1 if r['espejo'] else 0) | (2 if fib else 0) | (4 if r['tej'] == 'esclera' else 0)
-        a, b = r['f0'], r['f1']; ca, cb = indices(a), lejos(b)
-        tabla.append([idn, S.T[r['tej']], fl, len(p), len(a) * 3, len(b) * 3]); i0.append(ca); i1.append(cb)
+        a, b = r['f0'], r['f1']
+        tabla.append([idn, S.T[r['tej']], fl, len(p), len(a) * 3, len(b) * 3]); i0.append(a); i1.append(b)
         pos.append(p); nor.append(np.round(octa(r['n']) * 2047).astype(np.int64)); tan.append(np.round(octa(r['t']) * 127).astype(np.int64)); ao.append(np.round(r['ao'] * 255)); ten.append(np.round(np.clip(r['ten'], 0, 1) * 255)); qs.append(q)
         for m in ((0, 1) if r['espejo'] else (0,)):
             w = r['v'] * ([-1, 1, 1] if m else 1); lo, hi = w.min(0), w.max(0); c = (lo + hi) / 2
@@ -101,9 +101,7 @@ for arch in ORD:
 print('total gz', sum(x[4] for x in tam.values()), 'ids', idn - 1)
 
 # --- pelo
-z = np.load(S.D + 'pelo.npz'); P, C = z['p'], z['c']; q = cu(P.reshape(-1, 3)).reshape(P.shape); planos = b''
-for c in range(3):
-    d = np.diff(q[:, :, c], axis=1, prepend=0); d[1:, 0] = np.diff(q[:, 0, c]); d = (d + 32768) % 65536 - 32768; w = (((d << 1) ^ (d >> 15)) & 0xFFFF).astype(np.uint16).T.reshape(-1); planos += (w & 255).astype(np.uint8).tobytes() + (w >> 8).astype(np.uint8).tobytes()
-raw = np.array([0x504D5548, len(P), P.shape[1], 0], '<u4').tobytes() + C.tobytes() + planos; print('pelo', *guardar(os.path.join(OUT, 'pelo.gz.bin'), raw), np.bincount(C))
+z = np.load(S.D + 'pelo.npz'); P, C = z['p'], z['c']; q = cu(P.reshape(-1, 3)).reshape(P.shape)
+raw = codificar_pelo(q, C); print('pelo', *guardar(os.path.join(OUT, 'pelo.gz.bin'), raw), np.bincount(C))
 pickle.dump(META, open(S.D + 'meta.pkl', 'wb'))
 json.dump([dict(id=m['id'], base=m['base'], lado=m['lado'], tej=m['tej'], capa=m['capa'], c=[round(float(x), 4) for x in m['c']], r=round(m['r'], 4), p=[round(float(x), 4) for x in m['p']], yaw=m['yaw'], pitch=m['pitch']) for m in META], open(os.path.join(RAIZ, 'work', 'meta.json'), 'w'))
