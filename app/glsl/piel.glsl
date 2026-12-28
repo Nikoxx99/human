@@ -16,14 +16,14 @@ Mat piel(vec3 p, vec3 N, vec4 m, float px) {
   // labios
   float lx = a.x / 0.0275; float lz = p.z - (1.5322 + 0.0012 * lx * lx); float frente = smoothstep(-0.070, -0.082, p.y);
   float sup = 0.0086 * (1.0 - lx * lx) * (1.0 - 0.20 * exp(-lx * lx * 60.0)), inf = 0.0110 * pow(max(1.0 - lx * lx, 0.0), 0.75);
-  float labio = frente * (1.0 - smoothstep(0.87, 1.04, lx)) *
+  float labio = frente * (1.0 - smoothstep(0.74, 1.0, lx)) *
     (1.0 - smoothstep(-0.0013, 0.0017, abs(lz) - (lz > 0.0 ? sup : inf) + (g3 - 0.5) * 0.0007));
   barba *= 1.0 - labio;
   float lower = 1.0 - smoothstep(-0.003, 0.001, lz);
   vec3 vermilion = mix(vec3(0.335, 0.105, 0.085), vec3(0.446, 0.149, 0.122), lower);
   c = mix(c, vermilion * (0.90 + 0.2 * g3), labio * 0.84);
   float seam = lz + 0.00046 * exp(-lx * lx * 28.0) + (g3 - 0.5) * 0.0004;
-  float hilo = (1.0 - smoothstep(0.0, 0.0011 + px * 0.32, abs(seam))) * frente * (1.0 - smoothstep(0.93, 1.07, lx));
+  float hilo = (1.0 - smoothstep(0.0, 0.0011 + px * 0.32, abs(seam))) * frente * (1.0 - smoothstep(0.76, 1.02, lx));
   c *= 1.0 - hilo * 0.39;
   // Warm lid margins follow the canthi. The caruncle has its own wet surface.
   float eye = (a.x - 0.0305) / 0.014;
@@ -33,7 +33,7 @@ Mat piel(vec3 p, vec3 N, vec4 m, float px) {
   float water = socket * (1.0 - smoothstep(0.0004, 0.0022, abs(rim)));
   float tear = socket * smoothstep(0.88, 0.99, rosa) * (1.0 - smoothstep(0.005, 0.007, abs(lid)));
   c = mix(c, vec3(0.43, 0.158, 0.123), water * 0.53);
-  c = mix(c, vec3(0.61, 0.195, 0.155), tear);
+  c = mix(c, vec3(0.545, 0.285, 0.235), tear * 0.85);
   o.barniz = 0.23 * water + 0.63 * tear + 0.08 * lower * labio;
   float are = length((a - vec3(0.114, -0.098, 1.279)) * vec3(1.0, 0.4, 1.0)); float ar = smoothstep(0.0135, 0.0105, are + (g2 - 0.5) * 0.004); c = mix(c, vec3(0.215, 0.080, 0.056), ar * 0.72);
   float punto = 0.0;
