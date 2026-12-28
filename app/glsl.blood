@@ -793,8 +793,12 @@ pub fn glsl_luz_f() -> str {
       else if (tej == 21) o.color = mix(o.color, vec3(0.12, 0.01, 0.015), smoothstep(0.05, 0.0, r1) * 0.4);
       else if (tej == 27) o.color = mix(o.color, vec3(0.78, 0.72, 0.64), smoothstep(0.90, 0.97, h));
       else if (tej == 32) {
-        vec2 w = vec2(dot(p, vec3(0.7, 0.7, 0.0)), p.z) * 7461.0; o.color *= 1.0 + sin(w.x) * sin(w.y) * 0.35 * visible(1900.0, px); o.color = mix(o.color, vec3(0.034, 0.041, 0.044), m.y);
-        if (m.y > 0.5) o.N = normalize(o.N + vec3(0, 0, 1) * cos(p.z * 5200.0) * 0.22 * visible(800.0, px));
+
+        float u = (abs(N.y) > abs(N.x) ? p.x : p.y), pre = smoothstep(0.9215, 0.9221, p.z), ve = visible(700.0, px); vec2 w = vec2(dot(p, vec3(0.7, 0.7, 0.0)), p.z) * 7461.0; o.color *= 1.0 + sin(w.x) * sin(w.y) * 0.35 * visible(1900.0, px) * (1.0 - pre);
+        float surco = exp(-pow((p.z - 0.9215) / 0.0006, 2.0)) + 0.7 * exp(-pow((p.z - 0.7815) / 0.0005, 2.0)) + 0.8 * exp(-pow((abs(p.x) - 0.034 - (p.z - 0.80) * 0.16) / 0.0006, 2.0)) * step(p.y, -0.03) * (1.0 - pre);
+        float hil = max(exp(-pow((p.z - 0.9195) / 0.00036, 2.0)), max(exp(-pow((p.z - 0.7800) / 0.00036, 2.0)), exp(-pow((p.z - 0.7765) / 0.00036, 2.0)))) * smoothstep(-0.35, 0.15, sin(u * 2100.0));
+        o.color *= mix(1.0, 0.80, pre); o.color *= 1.0 - surco * 0.70 * ve; o.color = mix(o.color, vec3(0.115, 0.118, 0.120), hil * 0.75 * ve);
+        o.N = normalize(o.N + vec3(0, 0, 1) * (cos(p.z * 5200.0) * 0.22 * pre * visible(800.0, px) + clamp((p.z - 0.9215) / 0.0008, -1.0, 1.0) * exp(-pow((p.z - 0.9215) / 0.0012, 2.0)) * 0.7 * ve));
       }
       return o;
     }
@@ -1090,8 +1094,12 @@ pub fn glsl_luz_ligera_f() -> str {
       else if (tej == 21) o.color = mix(o.color, vec3(0.12, 0.01, 0.015), smoothstep(0.05, 0.0, r1) * 0.4);
       else if (tej == 27) o.color = mix(o.color, vec3(0.78, 0.72, 0.64), smoothstep(0.90, 0.97, h));
       else if (tej == 32) {
-        vec2 w = vec2(dot(p, vec3(0.7, 0.7, 0.0)), p.z) * 7461.0; o.color *= 1.0 + sin(w.x) * sin(w.y) * 0.35 * visible(1900.0, px); o.color = mix(o.color, vec3(0.034, 0.041, 0.044), m.y);
-        if (m.y > 0.5) o.N = normalize(o.N + vec3(0, 0, 1) * cos(p.z * 5200.0) * 0.22 * visible(800.0, px));
+
+        float u = (abs(N.y) > abs(N.x) ? p.x : p.y), pre = smoothstep(0.9215, 0.9221, p.z), ve = visible(700.0, px); vec2 w = vec2(dot(p, vec3(0.7, 0.7, 0.0)), p.z) * 7461.0; o.color *= 1.0 + sin(w.x) * sin(w.y) * 0.35 * visible(1900.0, px) * (1.0 - pre);
+        float surco = exp(-pow((p.z - 0.9215) / 0.0006, 2.0)) + 0.7 * exp(-pow((p.z - 0.7815) / 0.0005, 2.0)) + 0.8 * exp(-pow((abs(p.x) - 0.034 - (p.z - 0.80) * 0.16) / 0.0006, 2.0)) * step(p.y, -0.03) * (1.0 - pre);
+        float hil = max(exp(-pow((p.z - 0.9195) / 0.00036, 2.0)), max(exp(-pow((p.z - 0.7800) / 0.00036, 2.0)), exp(-pow((p.z - 0.7765) / 0.00036, 2.0)))) * smoothstep(-0.35, 0.15, sin(u * 2100.0));
+        o.color *= mix(1.0, 0.80, pre); o.color *= 1.0 - surco * 0.70 * ve; o.color = mix(o.color, vec3(0.115, 0.118, 0.120), hil * 0.75 * ve);
+        o.N = normalize(o.N + vec3(0, 0, 1) * (cos(p.z * 5200.0) * 0.22 * pre * visible(800.0, px) + clamp((p.z - 0.9215) / 0.0008, -1.0, 1.0) * exp(-pow((p.z - 0.9215) / 0.0012, 2.0)) * 0.7 * ve));
       }
       return o;
     }
