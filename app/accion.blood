@@ -232,7 +232,7 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     if s.pres[(ID_PELO).to_u64()] < 0.0f32 { entera = false }
     s.piel_entera = entera
     if forma || anima { s.sombra_sucia = true }
-    if luz && s.acum > 10 { s.acum = 10 }
+    if luz && s.acum > 10 { s.acum = 10; s.reposo = std.num.min(s.reposo, 12u32) }
     let activo = mueve || forma || anima
     if s.compilado && s.fab_lista {
         if activo || s.vivo || luz || s.tablas_sucias || s.sombra_sucia || s.acum < MAX_ACUM || w * h < 1.0f32 {
@@ -415,7 +415,7 @@ pub fn S.responder(mut s: S, m: str, mut cmds: web.Cmds<Msg>) -> bool {
     if p[0] == "n" { s.sin_gl = true; return true }
     if p[0] == "r" {
         s.compilado = true
-        if p[1] == "2" { s.luz_lista = true; s.acum = 0 }
+        if p[1] == "2" { s.luz_lista = true; s.acum = std.num.min(s.acum, 6u32); s.reposo = 0 }
         s.armar(mut cmds)
         return true
     }

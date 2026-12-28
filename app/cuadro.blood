@@ -386,7 +386,8 @@ priv fn S.sombra(s: S, mut g: web.GpuBuf, k: u32, l: V3, ce: V3, r: f32) -> [f32
 /// Dibuja un cuadro completo. `mueve` indica que la cámara o la forma cambiaron.
 pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool) {
     s.medir(mut g)
-    let sc: f32 = if mueve { s.escala } else { 1.0f32 }
+    // por escalones, para que la rejilla no cambie en cada cuadro
+    let sc: f32 = if mueve { std.f32.floor(s.escala * 16.0f32 + 0.01f32) / 16.0f32 } else { 1.0f32 }
     let uw = std.num.max(2.0f32, std.f32.floor(s.pw.to_f32() * sc)).to_u32()
     let uh = std.num.max(2.0f32, std.f32.floor(s.ph.to_f32() * sc)).to_u32()
     let previo = s.uw
@@ -429,12 +430,15 @@ pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool) {
     let ce: V3 = if s.en_micro() { v3(0.0, 0.0, MICRO_Z) } else { v3(0.0, 0.0, 0.88).hacia(cam.t, suave((1.0f32 - rs) / 0.35f32)) }
     if s.sombra_sucia || mueve || forma {
         // en movimiento se renueva una por cuadro; las luces acompañan a la cámara y la diferencia no se nota
-        let todas = s.sombra_sucia && !mueve || previo == 0
+        let todas = !mueve && !forma || previo == 0
         if todas || s.cuadro % 2u32 == 0 { s.m0 = s.sombra(mut g, 0, lk, ce, rs) }
         if todas || s.cuadro % 2u32 == 1 { s.m1 = s.sombra(mut g, 1, lr2, ce, rs) }
-        s.sombra_sucia = false
+        // al detenerse falta poner al día la que no tocó en el último cuadro
+        s.sombra_sucia = !todas
     }
-    let domo: f32 = if mueve { 0.0f32 } else { 1.0f32 }
+    // el cielo se muestrea con una dirección por cuadro: solo sirve cuando se promedian muchos, y entra poco a poco
+    if mueve || forma { s.reposo = 0 } else { s.reposo += 1 }
+    let domo: f32 = suave((s.reposo.to_f32() - 2.0f32) / 26.0f32)
     let dd = v3(0.0, 0.0, 1.0)
     if domo > 0.0 {
         let z = 1.0f32 - 1.72f32 * halton(ix, 3)
