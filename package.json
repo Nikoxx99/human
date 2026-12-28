@@ -11,7 +11,5 @@
     "esbuild": "^0.25.0",
     "wrangler": "^4.40.0"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "workerd"]
-  }
+  "packageManager": "pnpm@12.16.1"
 }
