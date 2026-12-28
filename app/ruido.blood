@@ -118,13 +118,15 @@ priv fn Fabrica.lamina_celda(mut f: Fabrica) {
     }
 }
 
-pub fn Fabrica.subir(f: Fabrica, mut g: web.GpuBuf) {
+pub fn Fabrica.subir_ruido(mut f: Fabrica, mut g: web.GpuBuf) {
+    if f.ruido.len() == 0 { return }
     g.tex_3d(T_RUIDO, RUIDO_N.to_u32(), f.ruido.view_of())
-    g.tex_3d(T_CELDA, CELDA_N.to_u32(), f.celda.view_of())
+    f.ruido = []
 }
 
-pub fn Fabrica.soltar(mut f: Fabrica) {
-    f.azar = []
-    f.ruido = []
+pub fn Fabrica.subir_celda(mut f: Fabrica, mut g: web.GpuBuf) {
+    if f.celda.len() == 0 { return }
+    g.tex_3d(T_CELDA, CELDA_N.to_u32(), f.celda.view_of())
     f.celda = []
+    f.azar = []
 }

@@ -101,7 +101,9 @@ pub struct S {
     pub ph: u32
     pub uw: u32
     pub uh: u32
+    pub lado_sombra: u32 = 2048u32
     pub escala: f32
+    pub escala_freno: u32 = 0u32
     pub tope: f32
     pub medio: f32
     pub gl: bool
@@ -109,6 +111,7 @@ pub struct S {
     /// Ya está compilada la luz con todo el detalle de los tejidos.
     pub luz_lista: bool
     pub luz_pedida: bool = false
+    pub luz_estreno: bool = false
     pub sin_contexto: bool
     pub flota: bool
     pub sin_gl: bool

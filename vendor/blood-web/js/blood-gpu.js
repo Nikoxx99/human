@@ -118,6 +118,7 @@ function createGpuState(canvas, gl, onContextEvent) {
     st.textures3d.clear();
     st.fbos.clear();
     st.vaos.clear();
+    st.reads = [];
     st.currentProgram = null;
     st.currentFbo = 0;
     st.emptyVAO = null;
@@ -349,7 +350,10 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       const vert = op === OP_CREATE_FRAG_PROGRAM ? FULLSCREEN_VERT : strRef();
       const frag = strRef();
       const old = st.programs.get(id);
-      if (old) gl.deleteProgram(old.prog);
+      if (old) {
+        if (!old.checked) gl.deleteShader(old.fs);
+        gl.deleteProgram(old.prog);
+      }
       st.programs.set(id, { gl, id, ...linkProgram(st, gl, vert, frag), checked: false, ok: false, uniforms: new Map(), samplers: new Map() });
       if (st.currentProgram === id) st.currentProgram = null;
     } else if (op === OP_USE_PROGRAM) {

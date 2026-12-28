@@ -241,3 +241,30 @@ test "HUMQ reconstruye guías de pelo con predicción de segundo orden" {
     // Punto 7 (k=7): o = 7 * 8 = 56, valor esperado = 170
     assert (px[56].to_u32() | (px[57].to_u32() << 8u32)) == 170u32
 }
+
+test "La resolución adaptable baja ante cuadros lentos y no oscila al recuperarse" {
+    let s = s_nuevo("v1")
+    s.etapa = .Libre
+    s.escala = 1.0
+    s.medio = 25.0
+    for _ in 0u32..10u32 { s.ritmo(34.0) }
+    assert s.escala < 1.0f32
+    let tras_bajar = s.escala
+    // Durante el periodo de enfriamiento no vuelve a subir aunque lleguen cuadros rápidos
+    for _ in 0u32..40u32 { s.ritmo(16.0) }
+    assert cerca(s.escala, tras_bajar)
+    // Tras sostener buen ritmo más allá del enfriamiento, vuelve a subir
+    for _ in 0u32..80u32 { s.ritmo(16.0) }
+    assert s.escala > tras_bajar
+}
+
+test "Una pestaña oculta detiene el bucle rAF hasta volver a ser visible" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.tab_oculta = true
+    s.armar(mut c)
+    assert !s.raf && c.is_empty()
+    s.tab_oculta = false
+    s.armar(mut c)
+    assert s.raf && !c.is_empty()
+}

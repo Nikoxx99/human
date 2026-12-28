@@ -99,11 +99,10 @@ pub fn carga_nueva(grupo: u32, move crudo: Vec<u8>, id0: u32) -> Option<Carga> {
     let caja: Vec<u32> = []
     let cima: Vec<f32> = []
     if id0 != 0 { for _ in 0u64..np { for k in 0u64..9u64 { caja.push(if k < 3u64 { 65535u32 } else { 0u32 }) }; cima.push(-1000000.0f32) } }
-    let pred = Vec.filled<u16>(nv.to_u64() * 3u64, 65535u16)
     .Some(Carga {
         grupo, crudo: move crudo, piezas: move piezas, nv, nve: e0, ni,
         code_at: i0_off, extra_at: i0_off + (ni[0] / 3u32).to_u64(), i1_off,
-        pmask, poff, max_pnv, pred: move pred, caja: move caja, cima: move cima
+        pmask, poff, max_pnv, caja: move caja, cima: move cima
     })
 }
 
@@ -158,6 +157,11 @@ priv fn Carga.siguiente_fase(mut c: Carga) {
     } else if c.fase == 2 {
         c.pv16 = Vec.filled<u16>(c.max_pnv.to_u64() * 8u64, 0u16)
         c.pv8 = std.Vec.zeroed_u8(c.max_pnv.to_u64() * 4u64)
+    } else if c.fase >= 3 {
+        c.crudo = []
+        c.pred = []
+        c.pv16 = []
+        c.pv8 = []
     }
 }
 
@@ -165,6 +169,7 @@ priv fn Carga.siguiente_fase(mut c: Carga) {
 priv fn Carga.indices_i0(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
     let total = c.ni[0]
     if total == 0 { c.siguiente_fase(); return }
+    if c.pred.len() == 0 { c.pred = Vec.filled<u16>(c.nv.to_u64() * 3u64, 65535u16) }
     let n = std.num.min(cupo, (total - c.hecho) / 3u32).to_u64()
     let sal = std.Vec.zeroed_u8(n * 12u64)
     let esp = std.Vec.zeroed_u8(n * 12u64)

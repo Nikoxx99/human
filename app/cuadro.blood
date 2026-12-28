@@ -65,8 +65,10 @@ pub fn S.iniciar_gpu(mut s: S, mut g: web.GpuBuf) {
     g.tex(T_INFO, 64, 64, web.GPU_FMT_RGBA32F, web.GPU_NEAREST, false, nada)
     g.tex(T_FICHA, 64, 64, web.GPU_FMT_RGBA8, web.GPU_NEAREST, false, nada)
     g.tex(T_ESTADO, 64, 64, web.GPU_FMT_RGBA8, web.GPU_NEAREST, false, nada)
+    s.lado_sombra = if s.movil { 1024u32 } else { LADO_SOM }
+    let ls = s.lado_sombra
     for k in 0u32..3u32 {
-        g.tex(T_SOM + k, LADO_SOM, LADO_SOM, web.GPU_FMT_DEPTH24, web.GPU_LINEAR, false, nada)
+        g.tex(T_SOM + k, ls, ls, web.GPU_FMT_DEPTH24, web.GPU_LINEAR, false, nada)
         let nc: [u32; 0] = []
         g.fbo(F_SOM + k, nc, T_SOM + k)
     }
@@ -93,7 +95,8 @@ pub fn S.compilar_luz(mut s: S, mut g: web.GpuBuf) {
 /// Ajusta los lienzos al tamaño de la ventana.
 pub fn S.medir(mut s: S, mut g: web.GpuBuf) {
     let area = s.w * s.h
-    let q = std.num.min(std.num.min(s.dpr, 2.0f32), std.f32.sqrt(s.tope / std.num.max(area, 1.0f32)))
+    let tope = if s.movil { std.num.min(s.tope, 1200000.0f32) } else { s.tope }
+    let q = std.num.min(std.num.min(s.dpr, 2.0f32), std.f32.sqrt(tope / std.num.max(area, 1.0f32)))
     let w = std.num.max(2.0f32, std.f32.floor(s.w * q)).to_u32()
     let h = std.num.max(2.0f32, std.f32.floor(s.h * q)).to_u32()
     if w == s.pw && h == s.ph { return }
@@ -396,8 +399,9 @@ priv fn S.sombra(s: S, mut g: web.GpuBuf, k: u32, l: V3, ce: V3, r: f32) -> [f32
     let u = l.cruz(d)
     let ojo = ce.mas(l.por(2.2))
     let vp = m4_por(m4_orto(r, 0.05, 4.6), m4_vista(ojo, d, u, l))
+    let ls = s.lado_sombra
     g.bind_fbo(F_SOM + k)
-    g.viewport(0, 0, LADO_SOM, LADO_SOM)
+    g.viewport(0, 0, ls, ls)
     g.state(1, true, 0, false)
     g.clear_all(false, true, 0.0, 0.0, 0.0, 0.0)
     let tandas: Vec<Tanda> = []
@@ -405,7 +409,7 @@ priv fn S.sombra(s: S, mut g: web.GpuBuf, k: u32, l: V3, ce: V3, r: f32) -> [f32
         if !s.listo[q] || (q == G_MICRO.to_u64()) != s.en_micro() { tandas.push(Tanda { enteras: [], partidas: [] }) } else { tandas.push(s.rangos_de(q, ce.mas(l.por(3.0)), if r < 0.3f32 { 9.0f32 } else { 0.0f32 }, vp, r < 0.6f32, true)) }
     }
     s.profundidad(mut g, tandas, [0, 1, 2, 3, 4, 5, 6, 7], vp, 0.0, l, true)
-    s.pelo(mut g, vp, ojo, r * 2.0f32 / LADO_SOM.to_f32() / 2.2f32, true)
+    s.pelo(mut g, vp, ojo, r * 2.0f32 / ls.to_f32() / 2.2f32, true)
     vp
 }
 
@@ -536,8 +540,9 @@ pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool, forma_ca
     g.uniform_3f("uArr", u.x, u.y, u.z)
     g.uniform_3f("uAtras", t.x, t.y, t.z)
     g.uniform_4f("uRes", uw.to_f32(), uh.to_f32(), (s.cuadro % 4096u32).to_f32(), rpx)
-    let tx = 2.0f32 * rs / LADO_SOM.to_f32()
-    g.uniform_4f("uTex", tx, tx / 4.55f32 + 0.00003f32, LADO_SOM.to_f32(), entre((if s.en_micro() { 0.0016f32 } else { 0.0110f32 }) / (2.0f32 * rs), 1.4f32 / LADO_SOM.to_f32(), 0.014))
+    let ls = s.lado_sombra.to_f32()
+    let tx = 2.0f32 * rs / ls
+    g.uniform_4f("uTex", tx, tx / 4.55f32 + 0.00003f32, ls, entre((if s.en_micro() { 0.0016f32 } else { 0.0110f32 }) / (2.0f32 * rs), 1.4f32 / ls, 0.014))
     g.uniform_4f("uDomo", dd.x, dd.y, dd.z, domo)
     let suelo: f32 = if s.en_micro() { 0.0f32 } else { suave((cam.dist - 0.9f32) / 1.2f32) * (1.0f32 - suave(s.separar)) }
     g.uniform_4f("uFoco", 1.0, suelo, s.micro.to_f32(), 1.0)

@@ -85,6 +85,7 @@ pub fn S.soltar_gpu(mut s: S) {
     s.compilado = false
     s.luz_lista = false
     s.luz_pedida = false
+    s.luz_estreno = false
     s.fab = fabrica_nueva()
     s.fab_lista = false
     s.pelo_listo = false
@@ -289,19 +290,24 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
         if s.pw == 0 { s.medir(mut g) }
         else if !s.luz_pedida { s.compilar_luz(mut g) }
     }
-    if !s.fab_lista { if s.fab.avanzar(6) { s.fab.subir(mut g); s.fab.soltar(); s.fab_lista = true; sucio = true } }
+    if !s.fab_lista {
+        let hecho_fab = s.fab.avanzar(6)
+        if s.fab.z >= RUIDO_N { s.fab.subir_ruido(mut g) }
+        if hecho_fab { s.fab.subir_celda(mut g); s.fab_lista = true; sucio = true }
+    }
     if s.pelo_crudo.len() > 0 {
         let p = std.mem.replace(mut s.pelo_crudo, [])
         s.subir_pelo(p, mut g)
     }
-    // carga por tandas; con la imagen quieta se avanza más por cuadro
+    // carga por tandas; cede el cuadro en el estreno del lienzo o de la luz completa para evitar picos >50 ms
     // una muestra nueva espera a que la anterior se haya desvanecido: comparten memoria de video
     let espera = s.cargas.len() > 0 && s.cargas[0].grupo == G_MICRO && s.en_micro() && s.velo > 0.0
     if espera { s.velo_meta = 0.0 }
-    if s.cargas.len() > 0 && !espera {
+    let cede = (s.compilado && s.fab_lista && (s.cuadro == 1u32 || s.cuadro == 2u32)) || s.luz_estreno
+    if s.cargas.len() > 0 && !espera && !cede {
         let c = std.mem.replace(mut s.cargas, [])
         let en_vert = c[0].fase == 2
-        let cupo: u32 = if !s.compilado { 85000u32 } else if s.etapa == .Portada { if en_vert { 48000u32 } else { 85000u32 } } else { if en_vert { 22000u32 } else { 42000u32 } }
+        let cupo: u32 = if !s.compilado { 85000u32 } else if s.etapa == .Portada { if en_vert { 36000u32 } else { 64000u32 } } else { if en_vert { 20000u32 } else { 38000u32 } }
         if c[0].fase == 0 && c[0].sin_empezar() {
             if c[0].grupo == G_MICRO { s.micro_en_gpu = 0 }
             s.listo[c[0].grupo.to_u64()] = false
@@ -353,6 +359,7 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     if s.compilado && s.fab_lista {
         if activo || s.vivo || luz || s.tablas_sucias || s.estado_sucio || s.sombra_sucia || s.acum < MAX_ACUM || w * h < 1.0f32 {
             s.dibujar(mut g, mueve || anima, forma || (s.vivo && !mueve), forma)
+            if s.luz_estreno { s.luz_estreno = false }
             if s.cuadro == 2u32 { cmds.set_style_sel("#lienzo", "opacity", "1") }
             if activo { s.ritmo(dtm) }
         }
@@ -365,12 +372,21 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     sucio
 }
 
-/// Ajusta la resolución en movimiento al ritmo real del equipo.
-priv fn S.ritmo(mut s: S, dt: f32) {
+/// Ajusta la resolución en movimiento al ritmo real del equipo, con histéresis para no oscilar.
+pub fn S.ritmo(mut s: S, dt: f32) {
     let piso: f32 = if s.etapa != .Libre { 0.75f32 } else { 0.5f32 }
     s.medio = s.medio * 0.9f32 + dt * 0.1f32
-    if s.medio > 27.0f32 && s.escala > piso { s.escala = std.num.max(piso, s.escala * 0.9f32); s.medio = 20.0 }
-    else if s.medio < 17.6f32 && s.escala < 1.0f32 { s.escala = std.num.min(1.0f32, s.escala * 1.012f32) }
+    if s.medio > 26.0f32 && s.escala > piso {
+        s.escala = std.num.max(piso, s.escala - 0.0625f32)
+        s.medio = 20.0
+        s.escala_freno = 90u32
+    } else if s.escala_freno > 0u32 {
+        s.escala_freno -= 1u32
+    } else if s.medio < 17.2f32 && s.escala < 1.0f32 {
+        s.escala = std.num.min(1.0f32, s.escala + 0.0625f32)
+        s.medio = 18.8
+        s.escala_freno = 30u32
+    }
 }
 
 /// Lleva la retícula y la línea guía a la pieza elegida.
@@ -548,7 +564,7 @@ pub fn S.responder(mut s: S, m: str, mut cmds: web.Cmds<Msg>) -> bool {
     if p[0] == "n" { s.sin_gl = true; s.aplicar_idioma(mut cmds); return true }
     if p[0] == "r" {
         s.compilado = true
-        if p[1] == "2" { s.luz_lista = true; s.acum = std.num.min(s.acum, 6u32); s.reposo = 0 }
+        if p[1] == "2" { s.luz_lista = true; s.luz_estreno = true; s.acum = std.num.min(s.acum, 6u32); s.reposo = 0 }
         s.armar(mut cmds)
         return true
     }
