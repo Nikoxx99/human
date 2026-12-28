@@ -129,8 +129,8 @@ pub fn S.comenzar(mut s: S, mut cmds: web.Cmds<Msg>) {
 /// Pide un archivo de datos; la versión en la dirección permite guardarlo para siempre.
 pub fn S.pedir(s: S, archivo: u32, mut cmds: web.Cmds<Msg>) {
     let req = if archivo == REQ_INDICE && s.es_meta { REQ_INDICE_ES } else { archivo }
-    let u = if req == REQ_INDICE { "/datos/indice_en.gz.bin" } else if req == REQ_INDICE_ES { "/datos/indice_es.gz.bin" } else if req == REQ_PELO { "/datos/pelo.gz.bin" } else if req >= REQ_MICRO { micro_url(req - REQ_MICRO) } else { grupo_url(req - REQ_GRUPO) }
-    cmds.fetch_bin(req, "${u}?v=${s.version}")
+    let u = if req == REQ_INDICE { "indice_en" } else if req == REQ_INDICE_ES { "indice_es" } else if req == REQ_PELO { "pelo" } else if req >= REQ_MICRO { micro_archivo(req - REQ_MICRO) } else { grupo_archivo(req - REQ_GRUPO) }
+    cmds.fetch_bin(req, "/datos/${s.version}/${u}.gz.bin")
 }
 
 /// Las respuestas y los temporizadores de una elección anterior pueden llegar tarde.

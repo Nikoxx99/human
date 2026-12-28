@@ -254,26 +254,26 @@ pub fn micro_de(tej: u32) -> u32 {
     }
 }
 
-pub fn micro_url(k: u32) -> str {
+pub fn micro_archivo(k: u32) -> str {
     match k {
-        1 => "/datos/micro_musculo.gz.bin",
-        2 => "/datos/micro_hueso.gz.bin",
-        3 => "/datos/micro_piel.gz.bin",
-        4 => "/datos/micro_nervio.gz.bin",
-        5 => "/datos/micro_arteria.gz.bin",
-        _ => "/datos/micro_alveolo.gz.bin"
+        1 => "micro_musculo",
+        2 => "micro_hueso",
+        3 => "micro_piel",
+        4 => "micro_nervio",
+        5 => "micro_arteria",
+        _ => "micro_alveolo"
     }
 }
 
-pub fn grupo_url(g: u32) -> str {
+pub fn grupo_archivo(g: u32) -> str {
     match g {
-        0 => "/datos/huesos.gz.bin",
-        1 => "/datos/organos.gz.bin",
-        2 => "/datos/vasos.gz.bin",
-        3 => "/datos/nervios.gz.bin",
-        4 => "/datos/musculos.gz.bin",
-        5 => "/datos/piel.gz.bin",
-        _ => "/datos/fascias.gz.bin"
+        0 => "huesos",
+        1 => "organos",
+        2 => "vasos",
+        3 => "nervios",
+        4 => "musculos",
+        5 => "piel",
+        _ => "fascias"
     }
 }
 
