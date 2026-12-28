@@ -45,6 +45,9 @@ def check(name):
     assert np.array_equal(np.unique(p), np.arange(len(data["partes"])))
     lengths = np.linalg.norm(t, axis=1)
     assert np.all((lengths == 0) | (abs(lengths - 1) < 1e-5))
+    # Material bits share the alignment byte. It must not interpolate across a face.
+    aligned = (lengths > 0.1)[f]
+    assert np.all(aligned == aligned[:, :1]), name
     a, b, d = v.astype(float)[f].transpose(1, 0, 2)
     normals = np.cross(b - a, d - a)
     area = np.linalg.norm(normals, axis=1)

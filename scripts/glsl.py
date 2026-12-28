@@ -14,4 +14,7 @@ o = '/// Generado por scripts/glsl.py a partir de app/glsl. No editar.\nnamespac
 for n in P:
     de, pre = VARIAS.get(n, (n, '')); s = '#version 300 es\n' + pre + limpio(armar(de)); assert '$' not in s and '\\' not in s and '"""' not in s
     o += f'\npub fn glsl_{n}() -> str {{\n    """\n' + ''.join(('    ' + l if l.strip() else '') + '\n' for l in s.rstrip().split('\n')) + '    """\n}\n'
-open(os.path.join(D, 'glsl.blood'), 'w', encoding='utf8', newline='\n').write(o); print(len(o))
+f = os.path.join(D, 'glsl.blood')
+if not os.path.exists(f) or open(f, encoding='utf8').read() != o:
+    t = f'{f}.{os.getpid()}'; open(t, 'w', encoding='utf8', newline='\n').write(o); os.replace(t, f)
+print(len(o))

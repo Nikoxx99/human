@@ -13,15 +13,22 @@ vec3 gradSup(float dhx, float dhy, vec3 dpx, vec3 dpy, vec3 N) {
 // Fibras de una escala. El espacio se reparte en celdas que se traslapan; en cada una el ruido se estira
 // a lo largo de la fibra desde su propio centro, así el trazo sigue curvas sin torcerse. Devuelve altura y pendiente.
 vec4 hebra(vec3 p, vec3 T, float f, float n0, float px) {
-  float ve = 1.0 - smoothstep(0.20, 0.55, px * f); if (ve <= 0.0) return vec4(0.5, 0.0, 0.0, 0.0);
+  float ve = 1.0 - smoothstep(0.25, 0.68, px * f); if (ve <= 0.0) return vec4(0.0);
   float esc = f / n0; vec3 s = p * esc, i = floor(s + (s.x + s.y + s.z) / 3.0), x0 = s - i + (i.x + i.y + i.z) / 6.0;
   vec3 g = step(x0.yzx, x0.xyz), l = 1.0 - g, i1 = min(g, l.zxy), i2 = max(g, l.zxy); vec4 a = vec4(0.0); float w2 = 0.0;
   for (int c = 0; c < 4; c++) {
-    vec3 k = c == 0 ? vec3(0.0) : c == 1 ? i1 : c == 2 ? i2 : vec3(1.0); vec3 d = x0 - k + float(c) / 6.0; float w = max(0.6 - dot(d, d), 0.0); w *= w * w; if (w <= 0.0) continue;
-    vec3 h = i + k; h = fract(sin(vec3(dot(h, vec3(127.1, 311.7, 74.7)), dot(h, vec3(269.5, 183.3, 246.1)), dot(h, vec3(113.5, 271.9, 124.6)))) * 43758.5453) * 16.0;
-    vec4 n = ruidoG((d - T * dot(d, T) * 0.990) * n0 + h); a += w * vec4(n.x - 0.5, n.yzw); w2 += w * w;
+    vec3 k = c == 0 ? vec3(0.0) : c == 1 ? i1 : c == 2 ? i2 : vec3(1.0);
+    vec3 d = x0 - k + float(c) / 6.0;
+    // Compact support keeps contributions continuous across simplex faces.
+    float w = 0.5 - dot(d, d); if (w <= 0.0) continue;
+    w *= w;
+    vec3 h = fract((i + k) * vec3(0.1031, 0.1030, 0.0973));
+    h += dot(h, h.yxz + 33.33);
+    h = fract((h.xxy + h.yxx) * h.zyx) * 16.0;
+    vec4 n = ruidoG((d - T * dot(d, T)) * n0 + h);
+    a += w * vec4(n.x - 0.5, n.yzw); w2 += w * w;
   }
-  a /= max(sqrt(w2), 1e-9); a.yzw -= T * dot(a.yzw, T); return vec4(clamp(a.x * 1.5 * ve + 0.5, 0.0, 1.0), a.yzw * ve);
+  return a * (ve * inversesqrt(max(w2, 1e-12)));
 }
 vec3 iris(vec2 e, float semilla, out float brillo) {
   float r = length(e) / 0.46, a = atan(e.y, e.x); float pup = 0.33;
@@ -41,28 +48,42 @@ void main() {
   else if (dentro) N = -N;
   vec3 T = normalize(vT - N * dot(vT, N)); vec4 mat = vec4(vA.x, vA.y, 0.5, 0.5); vec2 cuarto = aOcta(T);
   if (tej >= 3 && tej <= 5 && (marcas & 1u) == 0u) {
-    vec4 h0 = hebra(vP, T, 200.0, 11.0, px), h1 = hebra(vP + 3.1, T, 640.0, 12.0, px), h2 = hebra(vP + 7.7, T, 2300.0, 17.0, px), h3 = hebra(vP + 1.3, T, 8600.0, 32.0, px), h4 = hebra(vP + 5.9, T, 21000.0, 40.0, px); float q = 1.0 - smoothstep(0.00002, 0.00012, px);
-    float ten = vA.y, h = h0.x * mix(0.34, 0.12, q) + h1.x * mix(0.34, 0.20, q) + h2.x * mix(0.22, 0.28, q) + h3.x * mix(0.10, 0.25, q) + h4.x * 0.15 * q;
-    float t = tej == 4 ? smoothstep(0.30, 0.66, ten + ((h0.x - 0.5) * 0.35 + (h1.x - 0.5) * 0.50 + (h2.x - 0.5) * 0.25) * smoothstep(0.02, 0.30, ten)) : 1.0;
-    float amp = mix(1.0, 0.42, t);
-    vec3 g = h0.yzw * 0.42 + h1.yzw * 0.70 + h2.yzw * mix(0.55, 0.85, q) + h3.yzw * mix(0.42, 0.85, q) + h4.yzw * 0.55 * q; g -= N * dot(g, N);
-    // hendidura oscura entre fascículos
-    float hueco = smoothstep(0.42, 0.16, h1.x) * (1.0 - t) * 0.7 + smoothstep(0.36, 0.12, h0.x) * (1.0 - t) * 0.5 + smoothstep(0.40, 0.18, h2.x) * (1.0 - t) * 0.45 * q;
-    N = normalize(N - g * amp * mix(0.56, 0.72, q));
-    mat = vec4(vA.x * (1.0 - hueco * 0.6), t, clamp(h, 0.0, 1.0), clamp(h0.x * mix(0.5, 0.36, q) + h2.x * mix(0.5, 0.34, q) + h3.x * 0.30 * q, 0.0, 1.0));
+    // Only the transverse footprint blurs the strands on oblique surfaces.
+    vec3 B = cross(N, T);
+    float ancho = max(length(vec2(dot(dpx, B), dot(dpy, B))), px * 0.24);
+    vec4 h0 = hebra(vP, T, 190.0, 6.0, ancho);
+    vec4 h1 = hebra(vP + 0.31, T, 610.0, 10.0, ancho);
+    vec4 h2 = hebra(vP + 0.77, T, 1610.0, 13.0, ancho);
+    vec4 h3 = hebra(vP + 0.13, T, 3830.0, 19.0, ancho);
+    vec4 h4 = hebra(vP + 0.59, T, 9800.0, 27.0, ancho);
+    float cerca = 1.0 - smoothstep(0.00005, 0.00035, ancho);
+    float fino = 1.0 - smoothstep(0.000015, 0.00010, ancho);
+    vec4 f = mix(0.45, 0.12, cerca) * h0 + mix(0.53, 0.23, cerca) * h1
+           + mix(0.55, 0.30, fino) * h2 + 0.55 * h3 + 0.58 * h4;
+    float ten = vA.y;
+    float fleco = (h1.x * 0.075 + h2.x * 0.17 + h3.x * 0.15 + h4.x * 0.12) * (4.0 * ten * (1.0 - ten));
+    float t = tej == 4 ? smoothstep(0.06, 0.96, ten + fleco) : 1.0;
+    float h = clamp(0.5 + f.x, 0.0, 1.0);
+    float hueco = (1.0 - smoothstep(0.13, 0.43, h)) * (1.0 - t);
+    N = normalize(N - B * (dot(f.yzw, B) * mix(0.39, 0.20, t)));
+    mat = vec4(vA.x * (1.0 - hueco * 0.35), t, h, 0.5 + h2.x * 0.60 + h3.x * 0.72 + h4.x * 0.7);
   } else if (tej == 26) {
-    vec3 Ng = N; float s = (vA.y - 0.5) * 0.018, pl = vQ.z;
-    float fuerza = pl < 0.004 ? 0.0 : abs(pl - 0.5) * 2.0;
-    if (fuerza > 0.01 && px < 0.0012) {
-      vec3 G = gradSup(dFdx(vA.y), dFdy(vA.y), dpx, dpy, N) * 0.018; float gl = length(G);
-      if (gl > 0.2 && gl < 4.0) {
-        G /= gl; float w = (ruido(vP * 420.0) - 0.5) * 0.0016, d = 0.0;
-        if (pl < 0.5) { for (int i = 0; i < 3; i++) { float c = float(i - 1) * 0.0026 + w, x = (s - c) / 0.00034; d += -2.0 * x * exp(-x * x) * (i == 1 ? 1.0 : 0.55); } d *= -0.55; }
-        else { float x = s + w * 1.5; d = cos(x * 5200.0) * 0.28 * smoothstep(0.35, 0.75, ruido(vP * 300.0 + 4.0)) + cos(x * 2600.0 + 1.0) * 0.26; }
-        N = normalize(N - G * d * fuerza * (1.0 - smoothstep(0.0003, 0.0012, px)));
-      }
+    vec3 Ng = N;
+    float s = (vA.y - 0.5) * 0.018, pl = vQ.z, ao = vA.x;
+    vec2 ds = vec2(dFdx(s), dFdy(s));
+    if (pl > 0.004 && px < 0.0011) {
+      vec3 G = gradSup(ds.x, ds.y, dpx, dpy, N);
+      float gl = length(G);
+      float weight = pl * smoothstep(0.1, 0.45, gl) * (1.0 - smoothstep(1.5, 2.5, gl));
+      weight *= 1.0 - smoothstep(0.00025, 0.0011, max(px, length(ds)));
+      float w = (ruido(vP * 195.0) - 0.5) * 0.0012;
+      vec3 x = (s + vec3(-0.0022 + w, w * 0.64, 0.00185 + w)) / vec3(0.00042, 0.00057, 0.00036);
+      vec3 bands = exp(-x * x) * vec3(0.42, 1.0, 0.54);
+      N = normalize(N - G * (weight * 0.64 * dot(x, bands) / max(gl, 0.1)));
+      ao *= 1.0 - weight * dot(bands, vec3(0.23));
     }
-    mat = vec4(vA.x, fuerza > 0.0 ? 0.0 : vA.y, vQ.x, vQ.y); cuarto = aOcta(Ng);
+    mat = vec4(ao, vP.z > 1.5 ? vA.y : 0.0, vQ.x, vQ.y);
+    cuarto = aOcta(Ng);
   } else if (tej == 28) {
     vec2 e = (vQ.xy - 0.5) * 2.5; float z = (vQ.z - 0.5) * 2.5, br = 0.0;
     // refracción aproximada: el iris queda por debajo de la córnea
@@ -70,11 +91,31 @@ void main() {
     vec3 ci = iris(ei, 0.0, br); float r = length(e);
     float ven = smoothstep(0.60, 0.72, ruido(vec3(e * 7.0, 2.0)) + (ruido(vec3(e * 21.0, 5.0)) - 0.5) * 0.5) * smoothstep(0.5, 1.0, r);
     vec3 blanco = mix(vec3(0.46, 0.41, 0.37), vec3(0.50, 0.20, 0.16), ven * 0.35 + smoothstep(0.75, 1.1, r) * 0.25);
-    vec3 col = mix(blanco, ci, z > 0.0 ? br : 0.0); mat = vec4(sqrt(col), z > 0.0 ? br : 0.0);
+    float inner = 1.0 - smoothstep(0.017, 0.024, abs(vP.x));
+    blanco = mix(blanco, vec3(0.57, 0.24, 0.19), inner * 0.55);
+    vec3 col = mix(blanco, ci, z > 0.0 ? br : 0.0);
+    // Corneal reflection of the softbox, anchored to the viewing direction.
+    vec3 reflected = reflect(-V, N);
+    vec3 light = normalize(V + vec3(0.42, 0.0, 0.52));
+    float shine = 1.0 - smoothstep(0.045, 0.16, length(reflected - light));
+    col += vec3(0.75, 0.71, 0.65) * shine * smoothstep(0.53, 0.89, z) * (1.0 - smoothstep(0.00028, 0.00093, px));
+    mat = vec4(sqrt(min(col, vec3(1.0))), z > 0.0 ? br : 0.0);
   } else if (tej == 40) mat = vec4(sqrt(max(vQ, 0.0)), vA.y);
-  else if (tej == 27) mat = vec4(vA.x, 0.0, vQ.x, 0.5);
-  else if (tej == 7 || tej == 8 || tej == 9 || tej == 24) {
-    float n = ruido(vP * 900.0); mat = vec4(vA.x, 0.0, n, 0.5);
+  else if (tej == 27) {
+    float side = abs(2.0 * vQ.y - 1.0);
+    float bed = vQ.x + (0.13 - 0.20 * vQ.x) * side * side;
+    float fold = smoothstep(0.78, 1.0, side) + 1.0 - smoothstep(0.0, 0.12, vQ.x);
+    mat = vec4(vA.x * (1.0 - 0.19 * fold), 0.0, bed, 0.5);
+  }
+  else if (tej < 26 && (marcas & 1u) != 0u) {
+    // Approximate distance from the slice to the outer wall along its normal.
+    if (tej == 4) {
+      mat.w = vInfo.z < 0.90 || abs(vInfo.x) > 0.16 ? 1.0 : 0.0;
+    } else {
+      float depth = max(uCorte.w - dot(vP, N), 0.0) / max(dot(V, N), 0.08);
+      mat.w = clamp(depth * abs(dot(V, normalize(vN))) * 100.0, 0.0, 1.0);
+    }
+    mat.x = mix(0.65, 1.0, vA.x);
   }
   o0 = uvec4(uvec2(aOcta(N) * 32767.0 + 32768.0), uint(vPz + 0.5) | (marcas << 12u), 0u);
   uvec2 c = uvec2(cuarto * 127.0 + 128.0); o0.w = c.x | (c.y << 8u);

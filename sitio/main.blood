@@ -57,7 +57,14 @@ priv fn pagina(t: Textos, css: str, js: [str], wasm: str, version: str) -> web.D
     h.links.push(web.LinkTag { rel: "icon", href: "/favicon.svg" })
     h.links.push(web.LinkTag { rel: "apple-touch-icon", href: "/icono-180.png" })
     h.preload_font("/fuentes/openmono-kinky-400.woff2")
+    h.preload_font("/fuentes/openmono-brand-700.woff2")
+    h.preload_font("/fuentes/openmono-cond-500.woff2")
     h.preload_font("/fuentes/anton.woff2")
+    let ind_url = if t.es { "/datos/indice_es.gz.bin?v=${version}" } else { "/datos/indice_en.gz.bin?v=${version}" }
+    h.links.push(web.LinkTag { rel: "preload", href: wasm.clone(), as_attr: "fetch", crossorigin: true })
+    h.links.push(web.LinkTag { rel: "preload", href: ind_url, as_attr: "fetch", crossorigin: true })
+    h.links.push(web.LinkTag { rel: "preload", href: "/datos/huesos.gz.bin?v=${version}", as_attr: "fetch", crossorigin: true })
+    for i in 0u64..js.len() { h.modulepreload(js[i].clone()) }
     h.meta("twitter:card", "summary_large_image")
     h.og = web.OgMeta {
         kind: "website", site_name: "Human", title: t.titulo.clone(), description: t.resumen.clone(), locale: if t.es { "es_CO" } else { "en_US" }, url: "${SITIO}${t.ruta}",

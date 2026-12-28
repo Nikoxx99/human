@@ -75,7 +75,7 @@ nv = [r['name'] for r in R if r['tej'] == 'vena' and venas.search(r['name']) and
 sv, _ = escena(lambda r: r['name'] in nv); dv = cerca(sv, v)
 vena = np.exp(-(np.maximum(dv - .0015, 0) / .0032) ** 2)
 hu, _ = escena(lambda r: r['tej'] == 'hueso'); dh = cerca(hu, v)
-te, _ = escena(lambda r: r['tej'] == 'tendon' or r['tej'] == 'musculo' and r['ten'].mean() > .35)
+te, _ = escena(lambda r: re.search('extensor (digitorum|indicis|hallucis|pollicis|digiti minimi)', r['name'], re.I) and 'sheath' not in r['name'].lower())
 z = v[:, 2]; brazo = np.abs(v[:, 0]) > .17
 mano = np.clip((.90 - z) / .06, 0, 1) * (v[:, 0] > .2); pie = np.clip((.12 - z) / .05, 0, 1); cara = np.clip((z - 1.46) / .04, 0, 1)
 vp0 = np.zeros(len(v)); np.maximum.at(vp0, f.reshape(-1), np.repeat(np.array([n in ('Palm', 'Sole') or 'arch of foot' in n for n in nom])[reg], 3).astype(float))
@@ -85,10 +85,15 @@ amp = amp * np.clip(cKDTree(pj).query(v)[0] / .02 - .15, 0, 1)
 desp = .0011 * np.tanh(rel * amp / .0011)
 vis = np.clip(1 - dv / .0065, 0, 1); ante = brazo * np.clip((1.2 - z) / .1, 0, 1)
 desp += .0009 * K.difundir(A, s, vena, 3) * np.clip(mano * .9 + ante * .55 + pie * .8 + .08, 0, 1) * (1 - cara) * (1 - .6 * dedos)
+# Soften the relief where the neck joins the clavicles.
+neck = np.clip((z - 1.345) / .047, 0, 1) * np.clip((1.51 - z) / .04, 0, 1) * np.clip((.115 - v[:, 0]) / .04, 0, 1)
+desp += neck * (.48 * K.difundir(A, s, desp, 16) - .87 * desp)
 
 # --- pliegues de las articulaciones de los dedos
 N = {r['name']: r for r in R}; ten = np.full(len(v), .5); crease = np.zeros(len(v))
 palma = np.array([('almar' in n or n in ('Palm', 'Sole') or 'lantar' in n) for n in nom]); vp = np.zeros(len(v)); np.maximum.at(vp, f.reshape(-1), np.repeat(palma[reg], 3).astype(float))
+dorsal = 1 - K.difundir(A, s, vp, 24)
+knuckle = np.zeros(len(v))
 for ext in ('hand', 'foot'):
     zona = (v[:, 0] > .2) & (z < .95) & (z > .6) if ext == 'hand' else z < .1
     P, X, W = [], [], []
@@ -100,14 +105,21 @@ for ext in ('hand', 'foot'):
             ax = pb.mean(0) - pa.mean(0); ax /= np.linalg.norm(ax); P.append(c); X.append(ax); W.append(.55 if i == 0 else 1.)
     P, X, W = map(np.array, (P, X, W)); q = np.where(zona)[0]
     dd, j = cKDTree(P).query(v[q]); sx = ((v[q] - P[j]) * X[j]).sum(1)
-    st = np.clip(1 - np.abs(sx) / .0085, 0, 1) * W[j] * (dd < .02)
+    st = np.clip(1 - np.abs(sx) / .0085, 0, 1) * W[j] * np.clip((.021 - dd) / .008, 0, 1)
     ten[q] = np.clip(sx / .018 + .5, 0, 1); crease[q] = st
+    knuckle[q] = np.exp(-((sx / .006)**2 + (dd / .016)**2)) * dorsal[q]
+    # Follow the actual extensor bundles beneath the skin, fading toward the tips.
+    dt = cerca(te, v[q])
+    desp[q] += .0011 * np.exp(-(dt / .0052)**2) * dorsal[q] * (1 - .72 * dedos[q]) * (mano[q] + pie[q])
+knuckle = K.difundir(A, s, knuckle, 7)
+desp += .00115 * knuckle
 log('pliegues', (crease > .1).sum())
 rosa = np.clip(1 - dh / .006, 0, 1) * (mano + pie * .6 + np.clip((1.12 - z) / .02, 0, 1) * np.clip((z - 1.0) / .02, 0, 1) * brazo * .6)
 def zona(rx, it, val=1.):
     k = np.array([bool(re.search(rx, n)) for n in nom]); x = np.zeros(len(v)); np.maximum.at(x, f.reshape(-1), np.repeat(k[reg], 3).astype(float)); return K.difundir(A, s, x, it) * val
 # labios y pezones salen de la geometría: cerca de la comisura y del punto más saliente del pecho
 rosa = np.clip(rosa * .55 + zona(r'^(Helix|Lobule|Antihelix|Tragus|Apex of auricle|Concha)', 40, .55) + zona('Nasal region', 160, .35) + zona(r'^(Palm|Palmar|Sole|Plantar|Heel)', 120, .45) + zona('Zygomatic|Infra-orbital', 400, .3), 0, 1)
+rosa = np.minimum(rosa + knuckle * .45, 1)
 labio = zona(r'(Labial commissure|Tubercle of upper lip)', 6)
 log('zonas')
 v = v + nn * desp[:, None]; v[nn[:, 0] == 0, 0] = 0
@@ -115,6 +127,6 @@ mx = v[:, 0] == 0
 v = K.relajar(v, f, np.where(mano > 0, .4, .2), 4, .39); v[mx, 0] = 0
 nn = G.normales(v, f); nn[mx, 0] = 0; nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9)
 venac = np.clip(K.difundir(A, s, vis ** 1.5, 8) * (1 - .5 * cara), 0, 1)
-pl = np.where(vp > .5, crease * .5, .5 + crease * .5); pl[crease < .004] = 0
+pl = np.round(crease * 255) / 255
 np.savez(S.D + 'piel_densa.npz', v=v, f=f, n=nn, reg=reg, vena=venac, rosa=rosa, pl=pl, ten=ten, labio=labio, ojo=borde_ojo, nom=np.array(nom), dh=dh, D=D, base_v=base_v, base_f=base_f, base_r=base_r)
 assert np.isfinite(v).all() and np.isfinite(nn).all(); log('listo')

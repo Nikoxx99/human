@@ -4,6 +4,7 @@ namespace hum_app
 pub const REQ_CUADRO: u32 = 1u32
 pub const REQ_INDICE: u32 = 90u32
 pub const REQ_PELO: u32 = 91u32
+pub const REQ_INDICE_ES: u32 = 92u32
 pub const REQ_GRUPO: u32 = 100u32
 pub const REQ_MICRO: u32 = 120u32
 
@@ -14,6 +15,11 @@ pub enum Msg {
     Arriba
     Rueda
     Fuera
+    PierdeCaptura
+    Ajustando(bool)
+    TeclaBusca(u64)
+    FueraBusca
+    Reintentar
     Entrar
     Capa(u32)
     Vista(u32)
@@ -45,7 +51,7 @@ pub enum Msg {
 }
 
 pub fn S.armar(mut s: S, mut cmds: web.Cmds<Msg>) {
-    if s.raf { return }
+    if s.raf || s.tab_oculta { return }
     s.raf = true
     cmds.raf(REQ_CUADRO)
 }
@@ -55,10 +61,22 @@ pub fn S.despertar(mut s: S, mut cmds: web.Cmds<Msg>) {
     s.armar(mut cmds)
 }
 
-priv fn S.traer(s: S, mut cmds: web.Cmds<Msg>) {
+priv fn S.traer(mut s: S, mut cmds: web.Cmds<Msg>) {
     s.pedir(REQ_INDICE, mut cmds)
-    for g in [G_HUESOS, G_MUSCULOS, G_PIEL, G_ORGANOS, G_VASOS, G_NERVIOS, G_FASCIAS] { s.pedir(REQ_GRUPO + g, mut cmds) }
-    s.pedir(REQ_PELO, mut cmds)
+    s.pedidos = 0
+    s.turno = 0
+    s.piel_vista = false
+    for i in 0u64..ID_MICRO.to_u64() { s.pres[i] = 0.0 }
+    s.t_turno = 0.0
+    for _ in 0u32..3u32 { s.siguiente(mut cmds) }
+}
+
+/// Tres descargas a la vez y en orden de aparición: lo primero que se ve no compite por la red con lo último.
+priv fn S.siguiente(mut s: S, mut cmds: web.Cmds<Msg>) {
+    if s.pedidos >= ORDEN.len() { return }
+    let g = ORDEN[s.pedidos]
+    s.pedidos += 1
+    s.pedir(if g == 8 { REQ_PELO } else { REQ_GRUPO + g }, mut cmds)
 }
 
 /// Olvida lo que vivía en la memoria de video.
@@ -66,6 +84,8 @@ pub fn S.soltar_gpu(mut s: S) {
     s.gl = false
     s.compilado = false
     s.luz_lista = false
+    s.luz_pedida = false
+    s.luz_estreno = false
     s.fab = fabrica_nueva()
     s.fab_lista = false
     s.pelo_listo = false
@@ -74,6 +94,8 @@ pub fn S.soltar_gpu(mut s: S) {
     s.micro_en_gpu = 0
     s.cargas = []
     s.recibido = 0
+    s.indice_contado = false
+    s.fallos = [0u32; 37]
     s.espera_toque = false
 }
 
@@ -85,7 +107,6 @@ pub fn S.recuperar(mut s: S, mut cmds: web.Cmds<Msg>) {
     let k = s.pide_micro
     if k > 0 {
         s.micro_listo = false
-        s.micro_en_gpu = k
         s.micro_pide = k
         s.velo = 0.0
         s.velo_meta = 0.0
@@ -98,24 +119,78 @@ pub fn S.comenzar(mut s: S, mut cmds: web.Cmds<Msg>) {
     s.traer(mut cmds)
     cmds.subscribe(2, "keydown")
     cmds.subscribe(3, "visibility")
+    cmds.subscribe(5, "resize")
+    cmds.subscribe(6, "blur")
+    cmds.subscribe(7, "popstate")
     cmds.match_media(4, "(prefers-reduced-motion: reduce)")
     s.armar(mut cmds)
 }
 
 /// Pide un archivo de datos; la versión en la dirección permite guardarlo para siempre.
-pub fn S.pedir(s: S, req: u32, mut cmds: web.Cmds<Msg>) {
-    let u = if req == REQ_INDICE { s.t("/datos/indice_en.gz.bin", "/datos/indice_es.gz.bin") } else if req == REQ_PELO { "/datos/pelo.gz.bin" } else if req >= REQ_MICRO { micro_url(req - REQ_MICRO) } else { grupo_url(req - REQ_GRUPO) }
+pub fn S.pedir(s: S, archivo: u32, mut cmds: web.Cmds<Msg>) {
+    let req = if archivo == REQ_INDICE && s.es_meta { REQ_INDICE_ES } else { archivo }
+    let u = if req == REQ_INDICE { "/datos/indice_en.gz.bin" } else if req == REQ_INDICE_ES { "/datos/indice_es.gz.bin" } else if req == REQ_PELO { "/datos/pelo.gz.bin" } else if req >= REQ_MICRO { micro_url(req - REQ_MICRO) } else { grupo_url(req - REQ_GRUPO) }
     cmds.fetch_bin(req, "${u}?v=${s.version}")
 }
 
+/// Las respuestas y los temporizadores de una elección anterior pueden llegar tarde.
+pub fn S.vigente(s: S, req: u32) -> bool {
+    if s.sin_gl || s.sin_contexto { return false }
+    if req == REQ_INDICE || req == REQ_INDICE_ES { return s.es_meta == (req == REQ_INDICE_ES) && (!s.indice_contado || s.es != s.es_meta) }
+    if req > REQ_MICRO && req <= REQ_MICRO + 6u32 { return s.micro_pide == req - REQ_MICRO }
+    req == REQ_PELO || (req >= REQ_GRUPO && req < REQ_GRUPO + G_MICRO)
+}
+
+pub fn S.fallo(mut s: S, req: u32, mut cmds: web.Cmds<Msg>) -> bool {
+    if !s.vigente(req) { return false }
+    let i = (req - REQ_INDICE).to_u64()
+    let n = s.fallos[i] + 1u32
+    s.fallos[i] = n
+    if n <= 3 { cmds.timeout(req + n * 1000u32, if n == 1 { 1000u32 } else if n == 2 { 2000u32 } else { 4000u32 }) }
+    // el que se rinde deja su lugar en la cola
+    if n == 4 && req != REQ_INDICE && req != REQ_INDICE_ES && req < REQ_MICRO { s.siguiente(mut cmds) }
+    if n >= 4 && s.etapa == .Armado { s.terminar_armado() }
+    true
+}
+
+pub fn S.sin_datos(s: S) -> bool {
+    for n in s.fallos { if n >= 4 { return true } }
+    false
+}
+
+pub fn S.cambiar_idioma(mut s: S, es: bool, mut cmds: web.Cmds<Msg>) {
+    if s.es_meta == es { return }
+    s.fallos[0] = 0
+    s.fallos[(REQ_INDICE_ES - REQ_INDICE).to_u64()] = 0
+    s.es_meta = es
+    if s.sin_gl { s.aplicar_idioma(mut cmds); return }
+    if s.es != es || !s.indice_contado { s.pedir(REQ_INDICE, mut cmds) }
+}
+
+priv fn S.aplicar_idioma(mut s: S, mut cmds: web.Cmds<Msg>) {
+    if s.es == s.es_meta { return }
+    s.es = s.es_meta
+    if !s.navegando { cmds.push_state(s.t("/", "/es/")) }
+    cmds.set_doc_attr("lang", s.t("en", "es"))
+    cmds.set_title(s.t(TITULO_EN, TITULO_ES))
+}
+
 pub fn S.recibir(mut s: S, req: u32, bytes: [u8], mut cmds: web.Cmds<Msg>) -> bool {
+    if !s.vigente(req) { return false }
+    if bytes.len() == 0 { return s.fallo(req, mut cmds) }
     let v = std.Vec.with_capacity_u8(bytes.len())
     v.push_bytes(bytes)
-    s.recibido += 1
-    if req == REQ_INDICE {
-        s.ind = Indice.leer(move v)
+    if req == REQ_PELO || (req >= REQ_GRUPO && req < REQ_MICRO) { s.siguiente(mut cmds) }
+    if req == REQ_INDICE || req == REQ_INDICE_ES {
+        let ind = Indice.leer(move v)
+        if !ind.listo() { return s.fallo(req, mut cmds) }
+        if !s.indice_contado { s.recibido += 1; s.indice_contado = true }
+        s.ind = move ind
         s.instalar_indice()
+        s.aplicar_idioma(mut cmds)
+        if !s.busca.is_empty() { s.hallados = s.ind.buscar(s.busca, 9) }
     } else if req == REQ_PELO {
+        s.recibido += 1
         if s.gl {
             let g = web.GpuBuf.new()
             s.subir_pelo(v, mut g)
@@ -123,12 +198,15 @@ pub fn S.recibir(mut s: S, req: u32, bytes: [u8], mut cmds: web.Cmds<Msg>) -> bo
         } else { s.pelo_crudo = move v }
     } else {
         let grupo = if req >= REQ_MICRO { G_MICRO } else { req - REQ_GRUPO }
-        if grupo == G_MICRO && s.micro_pide != req - REQ_MICRO { return false }
         match carga_nueva(grupo, move v, if grupo == G_MICRO { ID_MICRO } else { 0u32 }) {
-            .Some(c) => s.cargas.push(move c),
-            .None => ()
+            .Some(c) => {
+                if grupo == G_MICRO { s.micro_pide = 0 } else { s.recibido += 1 }
+                s.cargas.push(move c)
+            },
+            .None => return s.fallo(req, mut cmds)
         }
     }
+    s.fallos[(req - REQ_INDICE).to_u64()] = 0
     s.despertar(mut cmds)
     true
 }
@@ -139,20 +217,31 @@ pub fn S.progreso(s: S) -> f32 {
     entre(t / 8.6f32, 0.0, 1.0)
 }
 
-/// Secuencia de armado: cada capa entra a su tiempo, siempre que ya haya llegado.
-priv fn S.armado(mut s: S, mut cmds: web.Cmds<Msg>) -> bool {
-    let hora: [f32; 11] = [0.1, 0.7, 1.1, 1.5, 1.4, 2.0, 2.9, 3.6, 99.0, 4.6, 5.6]
-    let grupo: [u32; 11] = [G_HUESOS, G_HUESOS, G_NERVIOS, G_VASOS, G_VASOS, G_ORGANOS, G_MUSCULOS, G_MUSCULOS, G_FASCIAS, G_PIEL, G_PIEL]
+/// Secuencia de armado: cada capa entra a su hora y después de las que cubre, aunque la red traiga otra antes.
+priv fn S.armado(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
+    let orden: [u64; 10] = [C_HUESO, C_ARTI, C_NERVIO, C_LINFA, C_VASO, C_ORGANO, C_PROF, C_SUP, C_PIEL, C_PELO]
+    let hora: [f32; 10] = [0.0, 0.0, 1.1, 1.4, 1.5, 2.0, 2.9, 3.6, 4.6, 5.6]
+    let grupo: [u32; 10] = [G_HUESOS, G_HUESOS, G_NERVIOS, G_VASOS, G_VASOS, G_ORGANOS, G_MUSCULOS, G_MUSCULOS, G_PIEL, 8u32]
     let cambio = false
     let faltan = false
-    for k in 0u64..CAPAS {
-        if k == C_FASCIA || s.capas[k] { continue }
-        if s.t_etapa >= hora[k] {
-            if s.listo[grupo[k].to_u64()] && (k != C_PELO || s.pelo_listo) { s.capas[k] = true; cambio = true } else { faltan = true }
+    s.t_turno += dt
+    if s.t_etapa >= DESHACE && s.mitad < 1.0f32 { s.mitad = 1.0; s.sombra_sucia = true }
+    for k in 0u64..10u64 {
+        if s.t_etapa < hora[k] { break }
+        if !s.llego(grupo[k]) {
+            faltan = true
+            // un archivo que no llega no detiene para siempre a los demás
+            if s.t_etapa < 14.0f32 { break }
+            continue
         }
+        if s.capas[orden[k]] { continue }
+        if s.t_turno < 0.3f32 { faltan = true; break }
+        s.capas[orden[k]] = true
+        if orden[k] != C_LINFA { s.t_turno = 0.0 }
+        cambio = true
     }
     s.meta.yaw = -0.42f32 + 6.2831853f32 * suave(s.t_etapa / 6.8f32)
-    if s.t_etapa > 6.8f32 && !faltan { s.terminar_armado(); return true }
+    if s.t_etapa > 6.8f32 && (!faltan || s.sin_datos()) { s.terminar_armado(); return true }
     let _ = cmds.is_empty()
     cambio
 }
@@ -161,6 +250,7 @@ pub fn S.terminar_armado(mut s: S) {
     if s.etapa != .Armado { return }
     for k in 0u64..CAPAS { s.capas[k] = k != C_FASCIA }
     s.etapa = .Libre
+    s.mitad = s.mitad_meta
     s.meta.yaw = s.meta.yaw - 6.2831853f32
     s.cam.yaw = s.cam.yaw - 6.2831853f32
     s.encuadre_general()
@@ -169,6 +259,7 @@ pub fn S.terminar_armado(mut s: S) {
 /// Un cuadro. Devuelve si la interfaz debe redibujarse.
 pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     s.raf = false
+    if s.tab_oculta { return false }
     let f = web.FrameEvent.parse(ev)
     let dtm = entre(f.dt_ms.to_f32(), 1.0, 120.0)
     let dt = std.num.min(dtm, 50.0f32) * 0.001f32
@@ -182,38 +273,59 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
         s.h = h
         s.dpr = std.num.max(0.5f32, f.dpr.to_f32())
         let m = w < 860.0f32
-        if m != s.movil || s.pasos == 0 { s.movil = m; sucio = true }
+        if m != s.movil || s.pasos == 0 {
+            s.movil = m
+            if s.panel == .Mas || s.panel == .Capas { s.panel = .Nada }
+            if s.en_micro() && s.sel == 0 { s.encuadre_muestra() }
+            sucio = true
+        }
+        s.acum = 0
         if s.etapa == .Portada { s.portada_camara() }
     }
     s.pasos += 1
     let g = web.GpuBuf.new()
     if s.sin_gl || s.sin_contexto { return sucio }
     if !s.gl { s.iniciar_gpu(mut g) }
-    if !s.fab_lista { if s.fab.avanzar(9) { s.fab.subir(mut g); s.fab_lista = true } }
+    else {
+        if s.pw == 0 { s.medir(mut g) }
+        else if !s.luz_pedida { s.compilar_luz(mut g) }
+    }
+    if !s.fab_lista {
+        let hecho_fab = s.fab.avanzar(6)
+        if s.fab.z >= RUIDO_N { s.fab.subir_ruido(mut g) }
+        if hecho_fab { s.fab.subir_celda(mut g); s.fab_lista = true; sucio = true }
+    }
     if s.pelo_crudo.len() > 0 {
         let p = std.mem.replace(mut s.pelo_crudo, [])
         s.subir_pelo(p, mut g)
     }
-    // carga por tandas; con la imagen quieta se avanza más por cuadro
+    // carga por tandas; cede el cuadro en el estreno del lienzo o de la luz completa para evitar picos >50 ms
     // una muestra nueva espera a que la anterior se haya desvanecido: comparten memoria de video
     let espera = s.cargas.len() > 0 && s.cargas[0].grupo == G_MICRO && s.en_micro() && s.velo > 0.0
-    if s.cargas.len() > 0 && !espera {
+    if espera { s.velo_meta = 0.0 }
+    let cede = (s.compilado && s.fab_lista && (s.cuadro == 1u32 || s.cuadro == 2u32)) || s.luz_estreno
+    if s.cargas.len() > 0 && !espera && !cede {
         let c = std.mem.replace(mut s.cargas, [])
-        let cupo: u32 = if s.etapa == .Portada { 26000u32 } else { 12000u32 }
-        if c[0].fase == 0 && c[0].sin_empezar() { s.listo[c[0].grupo.to_u64()] = false; c[0].reservar(mut g) }
+        let en_vert = c[0].fase == 2
+        let cupo: u32 = if !s.compilado { 85000u32 } else if s.etapa == .Portada { if en_vert { 36000u32 } else { 64000u32 } } else { if en_vert { 20000u32 } else { 38000u32 } }
+        if c[0].fase == 0 && c[0].sin_empezar() {
+            if c[0].grupo == G_MICRO { s.micro_en_gpu = 0 }
+            s.listo[c[0].grupo.to_u64()] = false
+            c[0].reservar(mut g)
+        }
         let fin = c[0].avanzar(cupo, mut g)
         if fin {
             let hecho = c.remove(0) catch { _ => return sucio }
             let es_micro = hecho.grupo == G_MICRO
             s.instalar(hecho)
-            if es_micro { s.micro_pide = 0; s.micro_listo = true }
+            if es_micro { s.micro_en_gpu = s.pide_micro; s.micro_listo = true; s.velo_meta = 0.0 }
             sucio = true
         }
         s.cargas = move c
     }
     // tiempo
     s.t_etapa += dt
-    if s.etapa == .Armado && s.armado(mut cmds) { sucio = true }
+    if s.etapa == .Armado && s.armado(dt, mut cmds) { sucio = true }
     if s.etapa == .Portada && !s.reducido {
         // gira un tramo y descansa: en el descanso la imagen llega a su mayor calidad
         s.t_ciclo += dt
@@ -221,39 +333,60 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
         if s.t_ciclo > 4.5f32 { let q = std.f32.sin((s.t_ciclo - 4.5f32) / 7.5f32 * 3.14159265f32); s.meta.yaw += dt * 0.28f32 * q * q }
     }
     let mueve = s.mover_camara(dt)
+    s.avanzar_turno(dt)
     let (forma, luz) = s.animar_piezas(dt)
     let micro_antes = s.micro
     let anima = s.transiciones(dt, mut cmds)
-    if s.micro != micro_antes { sucio = true }
+    if s.micro != micro_antes {
+        if s.panel != .Creditos {
+            s.panel = .Nada
+            if !s.en_micro() || micro_antes == 0 { cmds.focus_sel(if s.en_micro() { ".volver" } else { ".abrir-micro" }) }
+        }
+        sucio = true
+    }
     if s.vivo { s.pulso(dt) }
     let k = G_PIEL.to_u64()
     let entera = s.listo[k]
     for id in s.listas[k] { if s.pres[id.to_u64()] < 0.997f32 { entera = false; break } }
     if s.pres[(ID_PELO).to_u64()] < 0.0f32 { entera = false }
     s.piel_entera = entera
+    if entera { s.piel_vista = true }
     if forma || anima { s.sombra_sucia = true }
-    if luz && s.acum > 10 { s.acum = 10 }
+    if forma || luz { s.estado_sucio = true }
+    if luz && s.acum > 10 { s.acum = 10; s.reposo = std.num.min(s.reposo, 12u32) }
     let activo = mueve || forma || anima
+    let sen_sucio = activo || s.estado_sucio || s.tablas_sucias || s.cuadro <= 2u32
     if s.compilado && s.fab_lista {
-        if activo || s.vivo || luz || s.tablas_sucias || s.sombra_sucia || s.acum < MAX_ACUM || w * h < 1.0f32 {
-            s.dibujar(mut g, mueve || anima, forma || (s.vivo && !mueve))
+        if activo || s.vivo || luz || s.tablas_sucias || s.estado_sucio || s.sombra_sucia || s.acum < MAX_ACUM || w * h < 1.0f32 {
+            s.dibujar(mut g, mueve || anima, forma || (s.vivo && !mueve), forma)
+            if s.luz_estreno { s.luz_estreno = false }
+            if s.cuadro == 2u32 { cmds.set_style_sel("#lienzo", "opacity", "1") }
             if activo { s.ritmo(dtm) }
         }
         if s.pide_toque && !s.espera_toque && !(s.dedos.len() > 0 && s.toque_accion == 0) { s.tocar(mut g, 5) }
     }
     if !g.is_empty() { cmds.gpu_owned("#lienzo", g.to_vec()) }
-    s.senalar(mut cmds)
+    if s.sel != 0 && sen_sucio { s.senalar(mut cmds) }
     s.ambiente(mut cmds)
-    if activo || s.vivo || luz || s.cargas.len() > 0 || !s.compilado || s.acum < MAX_ACUM || s.etapa != .Libre || s.pide_toque { s.armar(mut cmds) }
+    if activo || s.vivo || luz || s.cargas.len() > 0 || !s.compilado || !s.fab_lista || s.acum < MAX_ACUM || s.etapa == .Armado || (s.etapa == .Portada && !s.reducido) || s.pide_toque { s.armar(mut cmds) }
     sucio
 }
 
-/// Ajusta la resolución en movimiento al ritmo real del equipo.
-priv fn S.ritmo(mut s: S, dt: f32) {
+/// Ajusta la resolución en movimiento al ritmo real del equipo, con histéresis para no oscilar.
+pub fn S.ritmo(mut s: S, dt: f32) {
     let piso: f32 = if s.etapa != .Libre { 0.75f32 } else { 0.5f32 }
     s.medio = s.medio * 0.9f32 + dt * 0.1f32
-    if s.medio > 27.0f32 && s.escala > piso { s.escala = std.num.max(piso, s.escala * 0.9f32); s.medio = 20.0 }
-    else if s.medio < 17.6f32 && s.escala < 1.0f32 { s.escala = std.num.min(1.0f32, s.escala * 1.012f32) }
+    if s.medio > 26.0f32 && s.escala > piso {
+        s.escala = std.num.max(piso, s.escala - 0.0625f32)
+        s.medio = 20.0
+        s.escala_freno = 90u32
+    } else if s.escala_freno > 0u32 {
+        s.escala_freno -= 1u32
+    } else if s.medio < 17.2f32 && s.escala < 1.0f32 {
+        s.escala = std.num.min(1.0f32, s.escala + 0.0625f32)
+        s.medio = 18.8
+        s.escala_freno = 30u32
+    }
 }
 
 /// Lleva la retícula y la línea guía a la pieza elegida.
@@ -267,7 +400,7 @@ priv fn S.senalar(s: S, mut cmds: web.Cmds<Msg>) {
     let ver = s.hay_punta && s.separar < 0.001f32 && w > 0.0 && y > 78.0f32 && y < s.h
     cmds.set_style_sel("#mira", "opacity", if ver { "1" } else { "0" })
     cmds.set_style_sel("#mira", "transform", "translate(${css(x)}px,${css(y)}px)")
-    if s.movil { return }
+    if s.movil { cmds.set_style_sel("#guia", "opacity", "0"); return }
     let linea = ver && x < fin - 46.0f32
     cmds.set_style_sel("#guia", "opacity", if linea { "1" } else { "0" })
     if !linea { return }
@@ -290,20 +423,24 @@ priv fn acercar_a(mut x: f32, m: f32, k: f32) -> bool {
 }
 
 priv fn S.transiciones(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
-    let k = 1.0f32 - std.f32.exp(0.0f32 - dt * 5.5f32)
+    let k = if s.reducido { 1.0f32 } else { 1.0f32 - std.f32.exp(0.0f32 - dt * 5.5f32) }
     let a = acercar_a(mut s.separar, s.separar_meta, k)
-    if acercar_a(mut s.mitad, s.mitad_meta, k * 0.6f32) { a = true }
+    if s.etapa != .Armado && acercar_a(mut s.mitad, s.mitad_meta, if s.reducido { k } else { k * 0.6f32 }) { a = true }
     if s.velo != s.velo_meta {
-        s.velo = if s.velo < s.velo_meta { std.num.min(s.velo_meta, s.velo + dt * 2.6f32) } else { std.num.max(s.velo_meta, s.velo - dt * 3.2f32) }
+        s.velo = if s.reducido { s.velo_meta } else if s.velo < s.velo_meta { std.num.min(s.velo_meta, s.velo + dt * 2.6f32) } else { std.num.max(s.velo_meta, s.velo - dt * 3.2f32) }
         a = true
     }
     if s.velo <= 0.0 {
         if s.pide_micro > 0 && s.micro_listo && s.micro != s.pide_micro {
             if !s.en_micro() {
+                s.cuerpo_sel = (s.sel, s.sel_par, s.grupo)
                 s.guardada = s.cam
                 s.cuerpo = s.aislado.clone()
                 s.aislado.clear()
             }
+            s.sel = 0
+            s.sel_par = 0
+            s.grupo = 0
             s.micro = s.pide_micro
             s.cam = Camara { yaw: 0.6, pitch: 0.42, dist: 0.9, t: v3(0.0, 0.0, MICRO_Z) }
             s.cam.ox = if s.movil { 0.0f32 } else { 0.10f32 }
@@ -312,6 +449,7 @@ priv fn S.transiciones(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
             s.velo_meta = 1.0
             s.traba = s.ahora + 0.6f32
             s.limpiar_punto()
+            s.estado_sucio = true
             a = true
         } else if s.pide_micro > 0 && s.micro_listo && s.velo_meta < 1.0f32 {
             s.velo_meta = 1.0
@@ -331,17 +469,18 @@ priv fn S.transiciones(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
             s.velo_meta = 1.0
             s.traba = s.ahora + 0.6f32
             s.limpiar_punto()
+            s.estado_sucio = true
             a = true
         }
     }
+    if s.reducido && s.velo_meta == 1.0f32 && s.velo == 0.0f32 { s.velo = 1.0; s.cam = s.meta }
     let _ = cmds.is_empty()
     a
 }
 
 pub fn S.limpiar_punto(mut s: S) {
+    s.cancelar_gesto()
     s.hay_punta = false
-    s.hay_ancla = false
-    s.hov = 0
     s.acum = 0
     s.empuje = 0.0
     s.sombra_sucia = true
@@ -354,30 +493,39 @@ pub fn S.portada_camara(mut s: S) {
     if s.pasos < 3 { s.cam = c }
 }
 
-/// Entra a la muestra microscópica `k`.
+/// Descarta también las tandas a medio decodificar: las seis muestras comparten un búfer.
+priv fn S.cancelar_muestra(mut s: S) {
+    if s.micro_pide > 0 { s.fallos[(REQ_MICRO + s.micro_pide - REQ_INDICE).to_u64()] = 0 }
+    s.micro_pide = 0
+    for i in 0u64..s.cargas.len() {
+        if s.cargas[i].grupo == G_MICRO { let _ = s.cargas.remove(i) catch { _ => return }; break }
+    }
+}
+
+/// Entra a la muestra microscópica `k`. Mantén la imagen actual hasta recibir los datos.
 pub fn S.a_micro(mut s: S, k: u32, mut cmds: web.Cmds<Msg>) {
-    if k == 0 || s.micro == k { return }
-    if !s.en_micro() && s.pide_micro == 0 { s.cuerpo_sel = (s.sel, s.sel_par, s.grupo); s.grupo = 0 }
+    if k == 0 || s.pide_micro == k { return }
+    s.cancelar_muestra()
     s.pide_micro = k
-    s.velo_meta = 0.0
-    s.sel = 0
-    s.sel_par = 0
     s.micro_listo = s.micro_en_gpu == k
-    if s.micro_en_gpu != k {
-        s.micro_en_gpu = k
+    if !s.micro_listo {
+        s.velo_meta = if s.en_micro() && s.micro_en_gpu == 0 { 0.0f32 } else { 1.0f32 }
         s.micro_pide = k
         s.pedir(REQ_MICRO + k, mut cmds)
+    } else if s.micro == k {
+        s.velo_meta = 1.0
+    } else {
+        s.velo_meta = 0.0
+        for id in s.listas[G_MICRO.to_u64()] { s.oculto[id.to_u64()] = false; s.pres[id.to_u64()] = 1.0 }
     }
-    if s.micro_listo { for id in s.listas[G_MICRO.to_u64()] { s.oculto[id.to_u64()] = false; s.pres[id.to_u64()] = 1.0 } }
     s.gesto(EV_MICRO, 0, mut cmds)
 }
 
 pub fn S.de_micro(mut s: S, mut cmds: web.Cmds<Msg>) {
     if s.pide_micro == 0 { return }
+    s.cancelar_muestra()
     s.pide_micro = 0
-    s.velo_meta = 0.0
-    s.sel = 0
-    s.sel_par = 0
+    s.velo_meta = if s.en_micro() { 0.0f32 } else { 1.0f32 }
     s.gesto(EV_MACRO, 0, mut cmds)
 }
 
@@ -393,6 +541,7 @@ priv fn S.gemela(s: S, id: u32) -> u32 {
 pub fn S.elegir(mut s: S, id: u32, par: u32, mut cmds: web.Cmds<Msg>) {
     s.sel = id
     s.sel_par = par
+    s.estado_sucio = true
     if id == 0 { return }
     s.gesto(EV_SEL, familia(s.tejido[id.to_u64()].to_u32()), mut cmds)
     let t = s.tejido[id.to_u64()].to_u32()
@@ -412,10 +561,10 @@ pub fn S.descubrir(mut s: S, id: u32) {
 pub fn S.responder(mut s: S, m: str, mut cmds: web.Cmds<Msg>) -> bool {
     let p = m.split(",")
     if p.len() < 2u64 { return false }
-    if p[0] == "n" { s.sin_gl = true; return true }
+    if p[0] == "n" { s.sin_gl = true; s.aplicar_idioma(mut cmds); return true }
     if p[0] == "r" {
         s.compilado = true
-        if p[1] == "2" { s.luz_lista = true; s.acum = 0 }
+        if p[1] == "2" { s.luz_lista = true; s.luz_estreno = true; s.acum = std.num.min(s.acum, 6u32); s.reposo = 0 }
         s.armar(mut cmds)
         return true
     }
@@ -435,31 +584,48 @@ pub fn S.responder(mut s: S, m: str, mut cmds: web.Cmds<Msg>) -> bool {
     let z = (entero(p[3]) * 4096u32 + entero(p[4])).to_f32() / 16777215.0f32
     let ac = s.toque_accion
     s.toque_accion = 0
+    if s.cursor.0 < 0.0 { return false }
+    s.hay_ancla = false
     if id != 0 && z < 0.999999f32 {
         let (q, _) = m4_punto(s.inv_toque, v3(s.toque_uv.0 * 2.0f32 - 1.0f32, s.toque_uv.1 * 2.0f32 - 1.0f32, z * 2.0f32 - 1.0f32))
         s.ancla = q
         s.hay_ancla = true
     }
     let i = id.to_u64()
-    let util = if i < N_IDS && s.tejido[i] != 32u8 { id } else { 0u32 }
+    let util = if i < N_IDS && s.tejido[i] != 32u8 && s.presencia_meta(id) > 0.0f32 && (id >= ID_MICRO) == s.en_micro() { id } else { 0u32 }
     if ac == 3 { if util != 0 { s.recentrar() } }
     if ac == 1 {
-        let dos = s.toque_t > 0.0 && s.ahora - s.toque_t < 0.38f32 && util != 0 && util == s.sel
+        let dos = s.toque_t > 0.0 && s.ahora - s.toque_t < 0.38f32 && util != 0 && util == s.sel && absol(s.toque_p.0 - s.cursor.0) + absol(s.toque_p.1 - s.cursor.1) < 36.0f32
+        s.toque_p = s.cursor
         s.toque_t = s.ahora
-        if dos { s.encuadrar(util, 0) } else {
+        if dos { if s.en_micro() { s.encuadrar_parte(util) } else { s.encuadrar(util, s.sel_par) } } else {
             if util != 0 || s.sel != 0 { s.elegir(util, s.gemela(util), mut cmds); s.punta = s.ancla; s.hay_punta = util != 0; if s.en_micro() { s.meta.ox = if s.movil || util == 0 { s.meta.ox } else { -0.03f32 }; s.mano = true } }
             if s.movil && util != 0 { s.panel = .Nada }
         }
         s.despertar(mut cmds)
         return true
     }
-    if ac == 0 && util != s.hov && s.etapa == .Libre {
+    if ac == 0 && util != s.hov && s.etapa == .Libre && s.cursor.0 >= 0.0 && s.dedos.len() == 0 {
         s.hov = util
         if util != 0 { s.gesto(0, familia(s.tejido[i].to_u32()), mut cmds) }
         s.despertar(mut cmds)
         return true
     }
     false
+}
+
+pub fn S.cancelar_gesto(mut s: S) {
+    s.dedos.clear()
+    s.pinza = 0.0
+    s.vel_y = 0.0
+    s.vel_p = 0.0
+    s.hov = 0
+    s.pide_toque = false
+    s.toque_accion = 0
+    s.toque_t = -9.0
+    s.cursor = (-1.0f32, -1.0f32)
+    s.hay_ancla = false
+    if s.lupa { s.acum = 0 }
 }
 
 priv fn S.dedo(s: S, id: u32) -> u64 {
@@ -474,7 +640,7 @@ pub fn S.puntero(mut s: S, m: Msg, v: str, mut cmds: web.Cmds<Msg>) -> bool {
     let k = s.dedo(e.pointer_id)
     match m {
         .Abajo => {
-            if s.etapa == .Portada { return false }
+            if s.etapa == .Portada || s.velo_meta == 0.0 { return false }
             if k < s.dedos.len() { let _ = s.dedos.remove(k) catch { _ => return false } }
             s.dedos.push(Dedo { id: e.pointer_id, x, y })
             cmds.pointer_capture_sel("#lienzo", e.pointer_id, true)
@@ -491,8 +657,11 @@ pub fn S.puntero(mut s: S, m: Msg, v: str, mut cmds: web.Cmds<Msg>) -> bool {
             } else { s.arrastro = 99.0; s.pinza = s.abertura() }
             s.despertar(mut cmds)
             let salta = s.etapa == .Armado
-            if salta { s.terminar_armado() }
-            let nota = s.ayuda
+            // el toque que salta la entrada no elige nada
+            if salta { s.terminar_armado(); s.arrastro = 99.0 }
+            let nota = s.ayuda || s.hov != 0 || s.panel != .Nada
+            s.hov = 0
+            s.panel = .Nada
             s.ayuda = false
             salta || nota
         }
@@ -502,7 +671,11 @@ pub fn S.puntero(mut s: S, m: Msg, v: str, mut cmds: web.Cmds<Msg>) -> bool {
                 s.cursor = (x, y)
                 if s.etapa != .Portada { s.pide_toque = true; s.armar(mut cmds) }
                 if s.lupa { s.acum = 0 }
-                cmds.set_style_sel("#rotulo", "transform", "translate(${css(entre(x, 8.0, s.w - 180.0f32))}px,${css(y + 22.0f32)}px)")
+                if !s.movil && s.etapa == .Libre {
+                    let tx = if x > s.w * 0.5f32 { "-100%" } else { "0" }
+                    let ty = if y > s.h - 100.0f32 { "calc(-100% - 44px)" } else { "0" }
+                    cmds.set_style_sel("#rotulo", "transform", "translate(${css(entre(x, 8.0, s.w - 8.0f32))}px,${css(y + 22.0f32)}px) translate(${tx},${ty})")
+                }
                 return false
             }
             let a = s.dedos[k]
@@ -539,7 +712,8 @@ pub fn S.puntero(mut s: S, m: Msg, v: str, mut cmds: web.Cmds<Msg>) -> bool {
             if k >= s.dedos.len() { return false }
             let _ = s.dedos.remove(k) catch { _ => return false }
             cmds.pointer_capture_sel("#lienzo", e.pointer_id, false)
-            if s.pan || s.ahora - s.t_mueve > 0.08f32 || s.reducido { s.vel_y = 0.0; s.vel_p = 0.0 }
+            if !(m is .Arriba) || s.pan || s.ahora - s.t_mueve > 0.08f32 || s.reducido { s.vel_y = 0.0; s.vel_p = 0.0 }
+            if s.dedos.len() > 0 { s.pinza = s.abertura(); s.pan = false; s.cursor = (s.dedos[0].x, s.dedos[0].y) }
             if s.dedos.len() == 0 && s.arrastro <= 5.0f32 && m is .Arriba && s.etapa == .Libre {
                 s.cursor = (x, y)
                 s.pide_toque = true
@@ -563,6 +737,7 @@ pub fn S.rueda(mut s: S, v: str, mut cmds: web.Cmds<Msg>) -> bool {
     if s.etapa == .Portada { return false }
     cmds.prevent_default()
     let e = web.WheelEvent.parse(v)
+    if e.dy == 0.0 { return false }
     let d = e.dy.to_f32() * (if e.mode == 1 { 18.0f32 } else if e.mode == 2 { 300.0f32 } else { 1.0f32 }) * (if (e.mods & 2u32) != 0 { 4.5f32 } else { 1.0f32 })
     let salta = s.etapa == .Armado
     if salta { s.terminar_armado() }

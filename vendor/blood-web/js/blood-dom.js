@@ -795,6 +795,17 @@ export async function mountWasm(srcOrBytes, root, { state = "", entry = "", resu
     if (!queued) lastBytes = frame.byteLength;
     const ops = frame.byteLength > 0 ? host.apply(frame, ev) : 0;
     if (!queued && frame.byteLength > 0) lastOps = ops;
+    // Shrink temporary transfer buffers after large binary blobs / uploads so WASM heap stays bounded.
+    if (!closed && inCap > 131072) {
+      ex.blood_free(inPtr, inCap);
+      inCap = 4096;
+      inPtr = ex.blood_alloc(inCap, 16) >>> 0;
+    }
+    if (!closed && outCap > 262144) {
+      ex.blood_free(outPtr, outCap);
+      outCap = 65536;
+      outPtr = ex.blood_alloc(outCap, 16) >>> 0;
+    }
   }
 
   function notify(kind, reqId, payload) {

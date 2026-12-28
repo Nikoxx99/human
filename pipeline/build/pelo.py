@@ -40,8 +40,32 @@ def sacar(P, m):
     """Ningún punto queda bajo la piel."""
     c = sk.compute_closest_points(T(P[:, 1:].reshape(-1, 3).astype('f4'))); q = c['points'].numpy(); nn = c['primitive_normals'].numpy(); y = P[:, 1:].reshape(-1, 3); h = ((y - q) * nn).sum(1); mal = h < m
     y[mal] += nn[mal] * (m - h[mal])[:, None]; P[:, 1:] = y.reshape(len(P), -1, 3); return P
-P = sacar(P, .0012); G_.append(P); C_.append(np.zeros(len(P)))
-den = np.clip(1 - cKDTree(p).query(pv)[0] / .006, 0, 1); den = np.clip(den * 1.8, 0, 1)
+# Blend the atlas locks with their neighbours and comb the short sides down.
+# Keep roots on the scalp, including behind the ears, but off the pinna itself.
+region = reg[cab][i][ok & ~oreja & ~cara][k]
+keep = ~np.array([bool(re.search('auricul|concha|antihelica|Intertragic', x, re.I)) for x in nom])[region]
+p, n, P = p[keep], n[keep], P[keep]
+tree = cKDTree(p)
+dist, near = tree.query(p, k=18)
+weights = np.exp(-(dist / .006) ** 2)
+offset = P - P[:, :1]
+flow = np.einsum('ij,ijkl->ikl', weights / weights.sum(1, keepdims=True), offset[near])
+high = np.clip((p[:, 2] - 1.605) / .081, 0, 1)
+high = high * high * (3 - 2 * high)
+down = unid(np.array([0., .16, -1.]) + n * (n[:, 2:3] - .16 * n[:, 1:2]))
+length = np.linalg.norm(np.diff(P, axis=1), axis=2).sum(1)
+edge = np.clip((dist[:, -1] - .0084) / .0038, 0., 1.)
+s = np.linspace(0., 1., K)[None, :, None]
+side = down[:, None] * s + n[:, None] * (.47 * s - .30 * s**2)
+side *= (length * (1.04 - .46 * edge))[:, None, None]
+blend = (.14 + .86 * high)[:, None, None]
+P = P[:, :1] + side * (1 - blend) + (.48 * offset + .52 * flow) * blend
+P = sacar(P, .00052)
+P[:, 1:-1] = (P[:, :-2] + 2 * P[:, 1:-1] + P[:, 2:]) * .25
+G_.append(P); C_.append(np.zeros(len(P)))
+# Fade the scalp tint over the last few millimetres instead of painting a rim.
+dist, near = tree.query(pv, k=4)
+den = np.clip((.0065 - dist.mean(1)) / .004, 0., 1.) * (1 - .55 * edge[near].mean(1))
 
 # --- cejas
 ev, ef = malla('Hairs of eyebrow.l'); i, b = muestrear(ev, ef, 420); q = (ev[ef[i]] * b[..., None]).sum(1); dd, j = cKDTree(pv).query(q); q, n = pv[j], pn[j]

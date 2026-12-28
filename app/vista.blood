@@ -48,7 +48,9 @@ priv fn vv_tecla(mut v: web.View<Msg>, clase: str, d: str, t: str, on: bool, msg
     v.button { v =>
         v.type_attr("button")
         v.class(if on { "${clase} on" } else { clase })
-        v.aria("pressed", if on { "true" } else { "false" })
+        if !(msg is .Inicio || msg is .Muestra || msg is .Oculta || msg is .Encuadra || msg is .Micro(_)) {
+            v.aria("pressed", if on { "true" } else { "false" })
+        }
         v.on_click(msg)
         vv_icono(mut v, d)
         v.span { v => v.text(t) }
@@ -59,6 +61,8 @@ priv fn vv_boton_icono(mut v: web.View<Msg>, clase: str, d: str, t: str, msg: Ms
     v.button { v =>
         v.type_attr("button")
         v.class(clase)
+        if msg is .Sonido { v.key("sonido") }
+        if msg is .Abre(_) { v.key(d) }
         v.aria_label(t)
         v.title_attr(t)
         v.on_click(msg)
@@ -88,17 +92,21 @@ pub fn dibujar_vista(s: S, mut v: web.View<Msg>) {
             v.on_pointer_up(.Arriba)
             v.on_pointer_cancel(.Fuera)
             v.on_pointer_leave(.Fuera)
+            v.on_lost_pointer_capture(.PierdeCaptura)
             v.on_wheel(.Rueda)
         }
         if s.sin_gl {
             v.div { v =>
                 v.class("aviso")
-                v.p { v => v.text(s.t("this browser cannot draw the model. open it in a recent Chrome, Edge, Firefox or Safari with graphics acceleration on.", "este navegador no puede dibujar el modelo. ábrelo en una versión reciente de Chrome, Edge, Firefox o Safari con la aceleración gráfica activa.")) }
+                v.role("alert")
+                v.p { v => v.text(s.t("WebGL 2 is unavailable. turn on graphics acceleration or open this page in a recent Chrome, Edge, Firefox or Safari.", "WebGL 2 no está disponible. activa la aceleración gráfica o abre esta página en una versión reciente de Chrome, Edge, Firefox o Safari.")) }
             }
-        }
-        if s.etapa == .Portada { portada(s, mut v) } else { v.div { v =>
-            v.class("ui")
+        } else if s.etapa == .Portada { portada(s, mut v) } else { v.div { v =>
+            let ajustes = if s.en_micro() { 0u32 } else { (if s.corte { 1u32 } else { 0u32 }) + (if s.separar_meta > 0.0f32 { 1u32 } else { 0u32 }) }
+            let panel = match s.panel { .Buscar => "buscando", .Mas => "mas", .Capas => "lista", _ => "" }
+            v.class("ui ajustes-${ajustes} ${panel}")
             v.key("ui")
+            if s.etapa == .Armado || s.panel == .Creditos { v.attr("inert", "") }
             barra(s, mut v)
             if s.en_micro() { partes(s, mut v) } else { capas(s, mut v) }
             senal(s, mut v)
@@ -106,16 +114,32 @@ pub fn dibujar_vista(s: S, mut v: web.View<Msg>) {
             herramientas(s, mut v)
             v.div { v =>
                 v.id("rotulo")
+                v.key("rotulo")
                 v.class(if s.hov != 0 && s.hov != s.sel && !s.movil { "rotulo ver" } else { "rotulo" })
                 v.text(s.nombre_de(s.hov))
             }
-            if s.ayuda && s.etapa == .Libre && !s.corte && s.separar_meta <= 0.0f32 {
+            if s.ayuda && s.etapa == .Libre && !s.corte && s.separar_meta <= 0.0f32 && s.sel == 0 && s.aislado.len() == 0 && s.panel == .Nada {
                 v.p { v =>
                     v.class(if s.en_micro() { "ayuda alta" } else { "ayuda" })
                     v.text(if s.movil { s.t("drag to turn, pinch to zoom", "arrastra para girar, pellizca para acercar") } else { s.t("drag to turn, scroll to zoom, click any part", "arrastra para girar, usa la rueda para acercar, haz clic en cualquier parte") })
                 }
             }
         } }
+        let espera = s.pide_micro != 0 && !s.micro_listo
+        if !s.sin_gl && (s.sin_datos() || espera) {
+            v.div { v =>
+                v.class("problema")
+                v.key("problema")
+                if s.panel == .Creditos { v.attr("inert", "") }
+                if s.sin_datos() {
+                    v.span { v => v.role("alert"); v.text(s.t("some files failed to load.", "algunos archivos no cargaron.")) }
+                    vv_sello(mut v, "sello", s.t("retry", "reintentar"), .Reintentar)
+                } else {
+                    v.span { v => v.role("status"); v.text(s.t("loading sample…", "cargando muestra…")) }
+                }
+                if !s.en_micro() && s.pide_micro > 0 { vv_sello(mut v, "cancelar", s.t("cancel", "cancelar"), .SalirMicro) }
+            }
+        }
         esquina(s, mut v)
         if s.panel == .Creditos { creditos(s, mut v) }
     }
@@ -125,6 +149,7 @@ priv fn portada(s: S, mut v: web.View<Msg>) {
     v.div { v =>
         v.class("portada")
         v.key("portada")
+        if s.panel == .Creditos { v.attr("inert", "") }
         v.div { v =>
             v.class("titular")
             v.h1 { v => v.text("HUMAN") }
@@ -179,18 +204,21 @@ priv fn esquina(s: S, mut v: web.View<Msg>) {
     v.div { v =>
         v.class("esquina")
         v.key("esquina")
-        if s.movil && !s.en_micro() && s.etapa != .Portada { vv_boton_icono(mut v, "redondo", I_BUSCAR, s.t("Search", "Buscar"), .Abre(.Buscar)) }
+        if s.panel == .Creditos { v.attr("inert", "") }
+        if s.movil && !s.en_micro() && s.etapa == .Libre && !s.sin_gl { vv_boton_icono(mut v, "redondo", I_BUSCAR, s.t("Search", "Buscar"), .Abre(.Buscar)) }
         v.button { v =>
             v.type_attr("button")
+            v.key("idioma")
             v.class("idioma")
-            v.aria_label(s.t("Cambiar a español", "Switch to English"))
+            v.aria_label(if s.es_meta == s.es { s.t("Cambiar a español", "Switch to English") } else { s.t("Cancel language change", "Cancelar cambio de idioma") })
+            v.aria("busy", if s.es_meta != s.es { "true" } else { "false" })
             v.on_click(.Idioma)
-            v.span { v => v.class(if s.es { "" } else { "on" }); v.text("EN") }
-            v.span { v => v.class(if s.es { "on" } else { "" }); v.text("ES") }
+            v.span { v => v.class(if s.es_meta { "" } else { "on" }); v.text("EN") }
+            v.span { v => v.class(if s.es_meta { "on" } else { "" }); v.text("ES") }
         }
         v.span { v => v.class("raya"); v.aria_hidden() }
-        vv_boton_icono(mut v, "redondo", if s.sonido { I_SONIDO } else { I_MUDO }, if s.sonido { s.t("Mute", "Silenciar") } else { s.t("Turn sound on", "Activar sonido") }, .Sonido)
-        if s.etapa != .Portada { vv_boton_icono(mut v, "redondo", I_INFO, s.t("Credits and license", "Créditos y licencia"), .Abre(.Creditos)) }
+        if !s.sin_gl { vv_boton_icono(mut v, "redondo", if s.sonido { I_SONIDO } else { I_MUDO }, if s.sonido { s.t("Mute", "Silenciar") } else { s.t("Turn sound on", "Activar sonido") }, .Sonido) }
+        if s.etapa != .Portada && !s.sin_gl { vv_boton_icono(mut v, "redondo", I_INFO, s.t("Credits and license", "Créditos y licencia"), .Abre(.Creditos)) }
     }
 }
 
@@ -209,6 +237,7 @@ priv fn barra(s: S, mut v: web.View<Msg>) {
             v.button { v =>
                 v.type_attr("button")
                 v.class("marca")
+                v.on_focus(.FueraBusca)
                 v.aria_label(s.t("Back to the whole body", "Volver al cuerpo completo"))
                 v.on_click(.Inicio)
                 v.text("HUMAN")
@@ -227,19 +256,24 @@ priv fn barra(s: S, mut v: web.View<Msg>) {
                     v.value_prop(s.busca)
                     v.on_input(.Busca)
                     v.on_focus(.Abre(.Buscar))
+                    v.on_keydown(.TeclaBusca(0))
                 }
                 if s.movil { vv_boton_icono(mut v, "redondo", I_CERRAR, s.t("Close search", "Cerrar la búsqueda"), .Abre(.Nada)) } else { v.kbd { v => v.text("/") } }
                 if s.panel == .Buscar && !s.busca.is_empty() {
                     v.div { v =>
                         v.class("hallados")
-                        if s.hallados.len() == 0 {
+                        if !s.ind.listo() {
+                            v.p { v => v.class("vacio"); v.role("status"); v.text(s.t("loading…", "cargando…")) }
+                        } else if s.hallados.len() == 0 {
                             v.p { v => v.class("vacio"); v.text(s.t("nothing found. try another name, such as “deltoid” or “aorta”.", "sin resultados. prueba con otro nombre, como «deltoides» o «aorta».")) }
                         }
-                        for b in s.hallados {
+                        for i in 0u64..s.hallados.len() {
+                            let b = s.hallados[i]
                             v.button { v =>
                                 v.type_attr("button")
                                 v.key("h${b}")
                                 v.on_click(.Elige(b))
+                                v.on_keydown(.TeclaBusca(i + 1u64))
                                 v.span { v => v.text(s.ind.campo(b, CAMPO_NOMBRE)) }
                                 v.small { v => v.text(s.ind.campo(b, CAMPO_SIS)) }
                             }
@@ -254,6 +288,8 @@ priv fn barra(s: S, mut v: web.View<Msg>) {
 priv fn capas(s: S, mut v: web.View<Msg>) {
     v.nav { v =>
         v.class(if s.panel == .Capas { "capas abierta" } else { "capas" })
+        v.key("capas")
+        v.on_focus(.FueraBusca)
         v.aria_label(s.t("Body layers", "Capas del cuerpo"))
         v.div { v =>
             v.class("pestanas")
@@ -289,7 +325,7 @@ priv fn capas(s: S, mut v: web.View<Msg>) {
                 }
             }
         }
-        if s.hay_ocultas() { vv_sello(mut v, "mostrar", s.t("show everything", "mostrar todo"), .Muestra) }
+        if s.hay_ocultas() { vv_sello(mut v, "mostrar", s.t("show everything", "mostrar todo"), .Muestra) } else { v.div { v => v.class("reserva") } }
     }
 }
 
@@ -325,12 +361,13 @@ priv fn partes(s: S, mut v: web.View<Msg>) {
                         v.type_attr("button")
                         v.class(if s.oculto[id.to_u64()] { "parte no" } else if s.sel == id { "parte on" } else { "parte" })
                         v.on_click(.EligeParte(id))
+                        v.aria("pressed", if s.sel == id { "true" } else { "false" })
                         v.text(s.ind.campo(t + k, CAMPO_NOMBRE))
                     }
                 }
             }
         }
-        if s.hay_ocultas() { vv_sello(mut v, "mostrar", s.t("show everything", "mostrar todo"), .Muestra) }
+        if s.hay_ocultas() { vv_sello(mut v, "mostrar", s.t("show everything", "mostrar todo"), .Muestra) } else { v.div { v => v.class("reserva") } }
     }
 }
 
@@ -372,7 +409,7 @@ priv fn ficha(s: S, mut v: web.View<Msg>) {
         vv_boton_icono(mut v, "redondo cerrar", I_CERRAR, s.t("Close", "Cerrar"), .Suelta)
         v.div { v =>
             v.class("cuerpo")
-            v.h2 { v => v.text(s.ind.campo(b, CAMPO_NOMBRE)) }
+            v.h2 { v => v.aria("live", "polite"); v.text(s.ind.campo(b, CAMPO_NOMBRE)) }
             let la = s.ind.campo(b, CAMPO_LA)
             if !la.is_empty() { v.p { v => v.class("latin"); v.attr("lang", "la"); v.text(la) } }
             if s.sel < ID_MICRO {
@@ -415,6 +452,8 @@ priv fn ficha(s: S, mut v: web.View<Msg>) {
 priv fn herramientas(s: S, mut v: web.View<Msg>) {
     v.div { v =>
         v.class("pie-ui")
+        v.key("pie-ui")
+        v.on_focus(.FueraBusca)
         if s.corte && !s.en_micro() {
             v.div { v =>
                 v.class("ajuste")
@@ -429,6 +468,7 @@ priv fn herramientas(s: S, mut v: web.View<Msg>) {
                             v.type_attr("button")
                             v.key("e${k}")
                             v.class(if s.corte_eje == k { "on" } else { "" })
+                            v.aria("pressed", if s.corte_eje == k { "true" } else { "false" })
                             v.on_click(.CorteEje(k))
                             v.text(nom[k.to_u64()])
                         }
@@ -464,6 +504,7 @@ priv fn herramientas(s: S, mut v: web.View<Msg>) {
                         v.type_attr("button")
                         v.key("m${k}")
                         v.class(if s.pide_micro == k { "muestra on" } else { "muestra" })
+                        v.aria("pressed", if s.pide_micro == k { "true" } else { "false" })
                         v.on_click(.Micro(k))
                         v.span { v => v.text(nom[(k - 1u32).to_u64()]) }
                     }
@@ -474,7 +515,7 @@ priv fn herramientas(s: S, mut v: web.View<Msg>) {
                 vv_tecla(mut v, "herra", I_SEPARAR, s.t("explode", "separar"), s.separar_meta > 0.0f32, .Separa)
                 if !s.movil { vv_tecla(mut v, "herra", I_LUPA, s.t("x-ray", "rayos x"), s.lupa, .Lupa) }
                 if !s.movil { resto(s, mut v) }
-                vv_tecla(mut v, "herra", I_MICRO, s.t("microscope", "microscopio"), false, .Micro(s.micro_sugerido()))
+                vv_tecla(mut v, "herra abrir-micro", I_MICRO, s.t("microscope", "microscopio"), false, .Micro(s.micro_sugerido()))
                 if s.movil { vv_tecla(mut v, "herra", I_MAS, s.t("more", "más"), s.panel == .Mas, .Abre(.Mas)) } else { vv_tecla(mut v, "herra", I_INICIO, s.t("reset", "reiniciar"), false, .Inicio) }
             }
         }
@@ -490,6 +531,8 @@ priv fn deslizador(mut v: web.View<Msg>, id: str, t: str, x: f32, msg: Msg) {
     v.input { v =>
         v.id(id)
         v.type_attr("range")
+        v.on_focus(.Ajustando(true))
+        v.on_blur(.Ajustando(false))
         v.attr("min", "0")
         v.attr("max", "1000")
         v.aria_label(t)

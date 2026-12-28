@@ -83,6 +83,32 @@ for i, x in enumerate(nom):
     a, b_ = f0[r0 == i], f1[r1 == i]
     if len(a): pieza(x + '.l', 'piel', v, n, q, Z['ten'], a, b_)
 
+# The caruncle sits inside the medial canthus. Attach it to the orbital skin
+# so the pair follows the lids, including during a blink or a layer change.
+orbit = next(r for r in P if r['base'] == 'Orbital region')
+unit = np.concatenate([np.eye(3), -np.eye(3)])
+from scipy.spatial import ConvexHull
+faces = ConvexHull(unit).simplices
+for _ in range(2):
+    unit, faces = G.loop(unit, faces)
+    unit /= np.linalg.norm(unit, axis=1, keepdims=True)
+inner = Z['ojo'][np.argmin(Z['ojo'][:, 0])]
+tear = inner + [.00225, .00255, .00010] + unit * [.00335, .00215, .00345]
+tear[:, 1] += .32 * (tear[:, 0] - inner[0])
+tri = tear[faces]
+flip = (np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]) * unit[faces].mean(1)).sum(1) < 0
+faces[flip] = faces[flip, ::-1]
+# The near index stream encodes a new vertex as the next sequential index.
+faces, order, _ = G.ordenar(len(tear), faces)
+tear = tear[order]
+tn = G.normales(tear, faces)
+for level in ('f0', 'f1'):
+    orbit[level] = np.concatenate([orbit[level], (faces + len(orbit['v'])).astype('u4')])
+for key, data in [('v', tear), ('n', tn), ('q', np.tile([0., 1., 0.], (len(tear), 1))),
+                  ('t', np.cross(tn, [0., 0., 1.])), ('ten', np.zeros(len(tear)))]:
+    orbit[key] = np.concatenate([orbit[key], data.astype('f4')])
+orbit['src'] = len(orbit['f0'])
+
 # ojos: esfera con córnea, mirada al frente; q guarda la posición local
 es, ir = N['Sclera.l']['v'], N['Iris.l']['v']; M = np.c_[2 * es, np.ones(len(es))]; s = np.linalg.lstsq(M, (es ** 2).sum(1), rcond=None)[0]; c = s[:3]; rad = float(np.sqrt(s[3] + (c ** 2).sum()))
 bo = Z['ojo']; print('ojo', c.round(4), 'radio', round(rad, 4), 'iris', ir.mean(0).round(4), 'párpado', bo.min(0).round(4), bo.max(0).round(4))
@@ -103,11 +129,40 @@ for o in J:
     if re.match(r'(Nail plate|Perionyx).*\.l$', o['name']):
         a, b_, _ = G.soldar(V[o['v0']:o['v0'] + o['vn']], Fz[o['f0']:o['f0'] + o['fn']])
         if 'Perionyx' in o['name']: continue
-        a, b_ = G.loop(a, b_); nn = G.normales(a, b_); f0 = G.simplificar(a, b_, .00004, nn, [.0002] * 3)
+        a, b_ = G.loop(a, b_); nn = G.normales(a, b_)
         nc, lab = G.islas(len(a), b_); q = np.zeros((len(a), 3)); 
         for k in range(nc):
-            m = lab == k; dd, jj = arbol.query(a[m]); giro = np.sign((nn[m] * n[jj]).sum()); nn[m] *= giro; alt = ((a[m] - v[jj]) * n[jj]).sum(1); a[m] += nn[m] * np.maximum(.00035, .0008 - np.clip(alt, -.0012, 1))[:, None]  # la lámina mira hacia afuera y sobresale del lecho
-            if giro < 0: gira = m[b_].all(1); b_[gira] = b_[gira][:, ::-1]; gira = m[f0].all(1); f0[gira] = f0[gira][:, ::-1]
-            y = a[m] - a[m].mean(0); U = np.linalg.svd(y.T @ y)[0][:, 0]; U *= -np.sign(U[2]) if 'foot' not in o['name'] else -np.sign(U[1]); s = y @ U; q[m, 0] = (s - s.min()) / np.ptp(s)
+            m = lab == k
+            if m.sum() < 3: continue
+            dd, jj = arbol.query(a[m])
+            if (nn[m] * n[jj]).sum() < 0:
+                nn[m] *= -1
+                gira = m[b_].all(1); b_[gira] = b_[gira][:, ::-1]
+            # Follow the distal phalanx even when the plate is wider than long.
+            y = a[m] - a[m].mean(0)
+            axis = np.array([0., -1., 0.]) if 'foot' in o['name'] else np.array([0., -.7, -1.])
+            normal = nn[m].mean(0)
+            side = np.cross(axis, normal)
+            along, across = y @ np.cross(normal, side), y @ side
+            u = (along - along.min()) / np.ptp(along)
+            w = (across - across.min()) / np.ptp(across)
+            q[m, :2] = np.stack([u, w], 1)
+            alt = ((a[m] - v[jj]) * n[jj]).sum(1)
+            height = .00045 + .00018 * u + .00009 * (1 - (2*w - 1)**2)
+            a[m] += n[jj] * np.clip(height - alt, -.00055, .0018)[:, None]
+        # Blend away small steps from projecting onto the sampled skin.
+        a = K.relajar(a, b_, np.full(len(a), .48), 3, .34)
+        nn = .65 * nn + .35 * G.normales(a, b_)
+        nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9)
+        # Turn the thin exposed edge down into the nail bed.
+        rim = np.array(K.dirigidas(b_, set(np.unique(K.bordes(b_)))))
+        ids = np.unique(rim)
+        other = np.zeros(len(a), int); other[ids] = np.arange(len(ids)) + len(a)
+        i, j = rim.T
+        b_ = np.concatenate([b_, np.stack([j, i, other[i]], 1), np.stack([j, other[i], other[j]], 1)])
+        a = np.concatenate([a, a[ids] - nn[ids] * .00092])
+        q = np.concatenate([q, q[ids]])
+        nn = np.concatenate([nn, nn[ids]])
+        f0 = G.simplificar(a, b_, .00004, nn, [.0002] * 3)
         pieza(o['name'], 'una', a, nn, q, np.zeros(len(a)), f0, f0)
 pickle.dump(P, open(S.D + 'piel.pkl', 'wb')); print(len(P), 'piezas', sum(len(p['f0']) for p in P), sum(len(p['v']) for p in P))

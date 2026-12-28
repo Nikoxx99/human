@@ -1,26 +1,30 @@
 //@ comun
 //@ estudio
 //@ tejido
+precision highp sampler2DShadow;
 in vec2 vUV; out vec4 o;
-uniform usampler2D uG0; uniform sampler2D uG1, uProf, uSom0, uSom1, uSom2;
+uniform usampler2D uG0; uniform sampler2D uG1, uProf; uniform sampler2DShadow uSom0, uSom1, uSom2;
 uniform mat4 uInv, uLM0, uLM1, uLM2; uniform vec3 uOjo; uniform vec4 uRes; // ancho, alto, cuadro, escala de píxel
 uniform vec4 uTex; // tamaño del texel de sombra en metros y en uv, sesgo, radio de penumbra
 uniform vec4 uDomo; // dirección de la muestra del cielo y su peso
 uniform vec4 uCorte; uniform vec4 uLupa; uniform vec4 uFoco; // atenuación general, suelo, microscopio, sombras activas
 uniform float uPega, uSilueta; uniform sampler2D uFan;
 
-float sombra(sampler2D t, mat4 M, vec3 p, vec3 N, vec3 L, float radio, int n, vec2 giro) {
+float sombra(sampler2DShadow t, mat4 M, vec3 p, vec3 N, vec3 L, float radio, int n, vec2 giro) {
   float nl = dot(N, L); vec4 q = M * vec4(p + N * uTex.x * (1.4 + 2.2 * (1.0 - clamp(nl, 0.0, 1.0))) + L * uTex.x * 0.8, 1.0); vec3 c = q.xyz * 0.5 + 0.5;
   if (any(lessThan(c, vec3(0.002))) || any(greaterThan(c, vec3(0.998)))) return 1.0;
   // pendiente de la superficie vista desde la luz: evita rayas al muestrear lejos del punto
   vec3 X = vec3(M[0].x, M[1].x, M[2].x), Y = vec3(M[0].y, M[1].y, M[2].y), Z = vec3(M[0].z, M[1].z, M[2].z); vec3 pn = vec3(dot(X, N) / dot(X, X), dot(Y, N) / dot(Y, Y), dot(Z, N) / dot(Z, Z)); vec2 pe = -pn.xy / (abs(pn.z) < 1e-5 ? 1e-5 : pn.z);
   float a = giro.x * 6.2831, s = 0.0; mat2 R = mat2(cos(a), sin(a), -sin(a), cos(a));
-#ifdef LIGERA
-  for (int i = 0; i < n; i++) { float f = (float(i) + giro.y) / float(n); float an = float(i) * 2.39996; vec2 d = R * vec2(cos(an), sin(an)) * sqrt(f) * radio; vec2 u = c.xy + d; s += step(c.z + clamp(dot(d, pe), -0.004, 0.004) - uTex.y, textureLod(t, u, 0.0).r); }
-#else
-  for (int i = 0; i < n; i++) { float f = (float(i) + giro.y) / float(n); float an = float(i) * 2.39996; vec2 d = R * vec2(cos(an), sin(an)) * sqrt(f) * radio; vec2 u = c.xy + d; vec2 g = u * uTex.z - 0.5, w = fract(g); vec4 z = vec4(textureLod(t, (floor(g) + vec2(0.5, 0.5)) / uTex.z, 0.0).r, textureLod(t, (floor(g) + vec2(1.5, 0.5)) / uTex.z, 0.0).r, textureLod(t, (floor(g) + vec2(0.5, 1.5)) / uTex.z, 0.0).r, textureLod(t, (floor(g) + vec2(1.5, 1.5)) / uTex.z, 0.0).r); vec4 k = step(vec4(c.z + clamp(dot(d, pe), -0.004, 0.004) - uTex.y), z); s += mix(mix(k.x, k.y, w.x), mix(k.z, k.w, w.x), w.y); }
-#endif
+  for (int i = 0; i < n; i++) { float f = (float(i) + giro.y) / float(n); float an = float(i) * 2.39996; vec2 d = R * vec2(cos(an), sin(an)) * sqrt(f) * radio; s += texture(t, vec3(c.xy + d, c.z + clamp(dot(d, pe), -0.004, 0.004) - uTex.y)); }
   return s / float(n);
+}
+float sombra1(sampler2DShadow t, mat4 M, vec3 p, vec3 N, vec3 L, float radio, vec2 giro) {
+  float nl = dot(N, L); vec4 q = M * vec4(p + N * uTex.x * (1.4 + 2.2 * (1.0 - clamp(nl, 0.0, 1.0))) + L * uTex.x * 0.8, 1.0); vec3 c = q.xyz * 0.5 + 0.5;
+  if (any(lessThan(c, vec3(0.002))) || any(greaterThan(c, vec3(0.998)))) return 1.0;
+  vec3 X = vec3(M[0].x, M[1].x, M[2].x), Y = vec3(M[0].y, M[1].y, M[2].y), Z = vec3(M[0].z, M[1].z, M[2].z); vec3 pn = vec3(dot(X, N) / dot(X, X), dot(Y, N) / dot(Y, Y), dot(Z, N) / dot(Z, Z)); vec2 pe = -pn.xy / (abs(pn.z) < 1e-5 ? 1e-5 : pn.z);
+  float a = giro.x * 6.2831; vec2 d = vec2(cos(a), -sin(a)) * sqrt(giro.y) * radio;
+  return texture(t, vec3(c.xy + d, c.z + clamp(dot(d, pe), -0.004, 0.004) - uTex.y));
 }
 float D_ggx(float nh, float a) { float a2 = a * a, d = nh * nh * (a2 - 1.0) + 1.0; return a2 / (PI * d * d); }
 float V_smith(float nl, float nv, float a) { float k = a * 0.5; return 0.25 / ((nl * (1.0 - k) + k) * (nv * (1.0 - k) + k)); }
@@ -40,14 +44,8 @@ vec3 lampara(Mat m, vec3 N, vec3 Nr, vec3 T, vec3 V, vec3 L, vec3 color, float s
   if (m.barniz > 0.0) { float ab = 0.030; r += vec3((0.035 + 0.965 * pow(1.0 - vh, 5.0)) * D_ggx(nh, ab + a * 0.25) * V_smith(cl, nv, ab) * m.barniz * cl * som * 0.55); }
   return r * color;
 }
-// Dos lóbulos primarios y uno secundario teñido, con luz que atraviesa la hebra.
-vec3 cabello(vec3 c, vec3 T, vec3 V, vec3 L, vec3 color, float som, float azaroso, vec3 Nr) {
-  float tl = dot(T, L), tv = dot(T, V), sl = sqrt(max(1.0 - tl * tl, 0.0)), sv = sqrt(max(1.0 - tv * tv, 0.0)); float cd = sl * sv - tl * tv; // cos(θd)
-  float d1 = asin(clamp(tl, -1.0, 1.0)) + asin(clamp(tv, -1.0, 1.0)); float sh = (azaroso - 0.5) * 0.10;
-  float r1 = exp(-pow((d1 + 0.10 + sh) / 0.13, 2.0)), r2 = exp(-pow((d1 - 0.14 + sh) / 0.26, 2.0)); float fr = 0.046 + 0.954 * pow(1.0 - max(0.5 * (1.0 + dot(L, V)), 0.0), 5.0);
-  float tras = exp(-pow((d1 - 0.05) / 0.22, 2.0)) * pow(max(-dot(L, V), 0.0), 3.0);
-  float dif = sl * (0.35 + 0.65 * clamp(dot(Nr, L) * 0.6 + 0.4, 0.0, 1.0)); vec3 r = c * dif * 0.55 + (c * 1.5 + 0.005) * r1 * 0.9 * (0.4 + fr) * sl + c * r2 * 1.5 * sl + c * tras * 3.2; return r * color * som;
-}
+//@ cabello
+//@ micro
 void main() {
   ivec2 k = ivec2(gl_FragCoord.xy); float z = texelFetch(uProf, k, 0).r; vec2 uv = gl_FragCoord.xy / uRes.xy; vec3 fd = fondo(uv, uRes.x / uRes.y) * mix(1.0, 0.72, min(uFoco.z, 1.0));
   vec2 giro = fract(ico(gl_FragCoord.xy) + mod(uRes.z, 256.0) * vec2(0.7548777, 0.5698403)); vec4 h = uInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 pw = h.xyz / h.w, V = normalize(uOjo - pw);
@@ -65,10 +63,7 @@ void main() {
   if (vacio || tej == 31) { t.color = vec3(0.0); t.N = N; }
   else if (directo) { vec3 c = m.rgb * m.rgb; ao = 1.0; t.color = c; t.N = N; t.piel = 0.0; t.paso = vec3(0.12, 0.07, 0.06); t.fibra = tej == 40 ? m.a * 0.6 : 0.0; t.f0 = 0.04; t.rugoso = tej == 28 ? 0.30 : 0.50; t.barniz = tej == 28 ? 1.0 : 0.10;
 #ifndef LIGERA
-    if (tej == 40) { vec4 e = ruidoF(p - T * dot(p, T) * 0.8 * m.a, 5200.0), e2 = ruidoF(p, 1400.0); vec4 e3 = ruidoF(p - T * dot(p, T) * 0.9 * m.a, 15000.0); float g0 = dot(t.color, vec3(0.25, 0.6, 0.15)); t.color = max(mix(vec3(g0), t.color, 1.28), 0.0) * mix(0.62, 1.05, smoothstep(0.0, 0.5, g0));
-      t.N = relieve(relieve(relieve(N, e, 0.20 * visible(5200.0, px)), e2, 0.10), e3, 0.16 * visible(15000.0, px)); t.color *= (0.80 + 0.40 * e2.x) * (0.82 + 0.36 * mix(0.5, e.x, visible(5200.0, px))) * (0.88 + 0.24 * mix(0.5, e3.x, visible(15000.0, px))); t.paso = vec3(0.24, 0.09, 0.08);
-      // estrías de las fibras musculares
-      if (uFoco.z > 0.5 && uFoco.z < 1.5 && m.a > 0.3 && c.r > c.g * 1.7) { float es = sin(dot(p - vec3(0.0, 0.0, 1.0), T) * 9500.0 + e2.x * 1.2); t.color *= 1.0 - 0.30 * smoothstep(0.1, 0.9, es) * (1.0 - smoothstep(0.00012, 0.00030, px)); } } else { t.f0 = 0.03; }
+    if (tej == 40) tejidoMicro(t, p, N, T, c, m, px); else t.f0 = 0.03;
 #endif
   }
   else if (tej == 26) { t = piel(p, N, m, px); Nr = T; }
@@ -91,7 +86,7 @@ void main() {
   } else {
     N = t.N; c = lampara(t, N, Nr, T, V, uKey, luzK, s0) + lampara(t, N, Nr, T, V, uRim, luzR, s1);
     float nv = max(dot(N, V), 0.0); vec3 oc = ocluir(ao, t.color); vec3 am = irradiancia(tej == 26 ? normalize(N + Nr) : N) * oc;
-    if (uDomo.w > 0.0) { float s2 = sombra(uSom2, uLM2, pw, Ns, uDomo.xyz, 1.2 / uTex.z, 1, giro.yx); vec3 nd = tej == 26 ? Nr : N; if (enLupa) s2 = mix(s2, 1.0, 0.8); float cl = max(dot(nd, uDomo.xyz), 0.0); vec3 ce = irradiancia(uDomo.xyz) * 1.12; am = mix(am, ce * cl * s2 * 4.0 * mix(0.55, 1.0, ao) + irradiancia(nd) * t.color * 0.16, uDomo.w); }
+    if (uDomo.w > 0.0) { float s2 = sombra1(uSom2, uLM2, pw, Ns, uDomo.xyz, 1.2 / uTex.z, giro.yx); vec3 nd = tej == 26 ? Nr : N; if (enLupa) s2 = mix(s2, 1.0, 0.8); float cl = max(dot(nd, uDomo.xyz), 0.0); vec3 ce = irradiancia(uDomo.xyz) * 1.12; am = mix(am, ce * cl * s2 * 4.0 * mix(0.55, 1.0, ao) + irradiancia(nd) * t.color * 0.16, uDomo.w); }
     c += t.color * am * (tej == 26 ? vec3(1.05, 0.96, 0.92) : vec3(1.0));
     // reflejo del estudio, apagado donde la pieza está tapada
     float ru = t.rugoso, Fe = t.f0 + (max(1.0 - ru, t.f0) - t.f0) * pow(1.0 - nv, 5.0), so = clamp(pow(nv + ao, exp2(-10.0 * ru - 1.0)) - 1.0 + ao, 0.0, 1.0) * mix(0.35, 1.0, s0 * 0.6 + s1 * 0.4); vec3 R = reflect(-V, N);

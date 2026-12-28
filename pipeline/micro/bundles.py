@@ -25,7 +25,12 @@ def fascia(s, layer, vessel, vein, r, base, tip):
     shell(s, layer, [0, 0], shape, base, tip, 0.022, "ddba9e", 26, 0.044)
     for j in range(90):
         z = line(base + 0.025, tip - 0.06, 16)
-        a = j * tau / 90 + (0.26 if j % 2 else -0.24) * z + 0.021 * sin(12 * z + j)
+        a = (
+            j * tau / 90
+            + 0.029 * sin(2.1 * j)
+            + (0.30 if j % 2 else -0.19) * z
+            + 0.032 * sin(12 * z + j)
+        )
         p = polar(
             r
             * (
@@ -36,7 +41,7 @@ def fascia(s, layer, vessel, vein, r, base, tip):
             a,
             z,
         )
-        s.tube(layer, p, 0.0027, "f4d8b9", 5)
+        s.tube(layer, p, 0.0021 * (1 + 0.24 * sin(25 * z + j)), "e6c4a8", 5)
     rng = np.random.default_rng(344)
     for j in range(5):
         for sign, k, c in [(-1, vessel, red), (1, vein, blue)]:
@@ -57,7 +62,7 @@ def fascia(s, layer, vessel, vein, r, base, tip):
             s.tube(
                 k,
                 polar(depth + 0.003 - 0.026 * line(0, 1, 32) ** 9, a, z),
-                (0.012 if sign > 0 else 0.009) * (1 + 0.06 * sin(25 * z)),
+                (0.010 if sign > 0 else 0.008) * (1 + 0.06 * sin(25 * z)),
                 c,
                 9,
             )

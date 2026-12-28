@@ -75,6 +75,18 @@ void main() {
 const td = new TextDecoder("utf-8");
 const CONTEXT_OPTS = { antialias: false, depth: false, premultipliedAlpha: true, powerPreference: "high-performance" };
 const states = new WeakMap();
+const tmpMat4 = new Float32Array(16);
+const tmpUi4 = new Uint32Array(4);
+let tmpCounts = new Int32Array(64);
+let tmpOffs = new Int32Array(64);
+function ensureMultiScratch(n) {
+  if (n > tmpCounts.length) {
+    let cap = tmpCounts.length;
+    while (cap < n) cap *= 2;
+    tmpCounts = new Int32Array(cap);
+    tmpOffs = new Int32Array(cap);
+  }
+}
 
 function createGpuState(canvas, gl, onContextEvent) {
   const st = {
@@ -85,6 +97,7 @@ function createGpuState(canvas, gl, onContextEvent) {
     gl,
     onContextEvent,
     programs: new Map(),
+    vertShaders: new Map(),
     buffers: new Map(),
     textures: new Map(),
     textures3d: new Map(),
@@ -92,19 +105,25 @@ function createGpuState(canvas, gl, onContextEvent) {
     currentProgram: null,
     currentFbo: 0,
     emptyVAO: null,
+    curBlend: -1,
+    curState: -1,
   };
   resetObjects(st);
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
     st.programs.clear();
+    st.vertShaders.clear();
     st.buffers.clear();
     st.textures.clear();
     st.textures3d.clear();
     st.fbos.clear();
     st.vaos.clear();
+    st.reads = [];
     st.currentProgram = null;
     st.currentFbo = 0;
     st.emptyVAO = null;
+    st.curBlend = -1;
+    st.curState = -1;
     st.onContextEvent?.(true);
   });
   canvas.addEventListener("webglcontextrestored", () => {
@@ -118,12 +137,15 @@ function createGpuState(canvas, gl, onContextEvent) {
 
 function resetObjects(st) {
   st.programs.clear();
+  st.vertShaders.clear();
   st.buffers.clear();
   st.textures.clear();
   st.textures3d.clear();
   st.fbos.clear();
   st.currentProgram = null;
   st.currentFbo = 0;
+  st.curBlend = -1;
+  st.curState = -1;
   st.vaos.clear();
   st.reads = [];
   if (st.gl) {
@@ -146,9 +168,14 @@ function compileShader(gl, type, src) {
 }
 
 // Links without asking for the status, so the driver compiles every program in parallel.
-// `checkProgram` reads it the first time the program is used.
-function linkProgram(gl, vertSrc, fragSrc) {
-  const vs = compileShader(gl, gl.VERTEX_SHADER, vertSrc);
+// Vertex shaders are cached by source string so shared vertex stages compile once.
+// `checkProgram` reads link status the first time the program is used.
+function linkProgram(st, gl, vertSrc, fragSrc) {
+  let vs = st.vertShaders.get(vertSrc);
+  if (!vs) {
+    vs = compileShader(gl, gl.VERTEX_SHADER, vertSrc);
+    st.vertShaders.set(vertSrc, vs);
+  }
   const fs = compileShader(gl, gl.FRAGMENT_SHADER, fragSrc);
   const prog = gl.createProgram();
   gl.attachShader(prog, vs);
@@ -168,7 +195,6 @@ function checkProgram(gl, entry) {
     }
     console.error("blood-gpu: program " + entry.id + " link failed:\n" + (gl.getProgramInfoLog(entry.prog) || ""));
   }
-  gl.deleteShader(entry.vs);
   gl.deleteShader(entry.fs);
   return entry.ok;
 }
@@ -282,7 +308,20 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
   const opsEnd = 16 + opsLen;
   if (opsEnd + dataLen > bytes.byteLength) throw new Error("blood-gpu: truncated frame");
   const data = bytes.subarray(opsEnd, opsEnd + dataLen);
-  const str = (off, len) => (len === 0 ? "" : td.decode(data.subarray(off, off + len)));
+  const str = (off, len) => {
+    if (len === 0) return "";
+    if (len <= 24) {
+      let s = "";
+      let ascii = true;
+      for (let k = 0; k < len; k++) {
+        const b = data[off + k];
+        if (b >= 128) { ascii = false; break; }
+        s += String.fromCharCode(b);
+      }
+      if (ascii) return s;
+    }
+    return td.decode(data.subarray(off, off + len));
+  };
   const blob = (off, len) => data.subarray(off, off + len);
 
   let p = 16;
@@ -311,17 +350,22 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       const vert = op === OP_CREATE_FRAG_PROGRAM ? FULLSCREEN_VERT : strRef();
       const frag = strRef();
       const old = st.programs.get(id);
-      if (old) gl.deleteProgram(old.prog);
-      st.programs.set(id, { gl, id, ...linkProgram(gl, vert, frag), checked: false, ok: false, uniforms: new Map() });
+      if (old) {
+        if (!old.checked) gl.deleteShader(old.fs);
+        gl.deleteProgram(old.prog);
+      }
+      st.programs.set(id, { gl, id, ...linkProgram(st, gl, vert, frag), checked: false, ok: false, uniforms: new Map(), samplers: new Map() });
       if (st.currentProgram === id) st.currentProgram = null;
     } else if (op === OP_USE_PROGRAM) {
       const id = u();
-      const entry = st.programs.get(id);
-      if (entry && checkProgram(gl, entry)) {
-        st.currentProgram = id;
-        gl.useProgram(entry.prog);
-      } else {
-        st.currentProgram = null;
+      if (st.currentProgram !== id) {
+        const entry = st.programs.get(id);
+        if (entry && checkProgram(gl, entry)) {
+          st.currentProgram = id;
+          gl.useProgram(entry.prog);
+        } else {
+          st.currentProgram = null;
+        }
       }
     } else if (op === OP_CREATE_BUFFER) {
       const id = u();
@@ -384,7 +428,10 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       gl.bindTexture(gl.TEXTURE_3D, entry ? entry.tex : null);
       if (name) {
         const e = currentEntry(st);
-        if (e) gl.uniform1i(uniformLoc(e, name), unit);
+        if (e && e.samplers.get(name) !== unit) {
+          gl.uniform1i(uniformLoc(e, name), unit);
+          e.samplers.set(name, unit);
+        }
       }
     } else if (op === OP_UPDATE_TEXTURE_RGBA) {
       const id = u(), w = u(), h = u();
@@ -404,9 +451,6 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
       if (texEntry) {
         gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texEntry.tex, 0);
-      }
-      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
-        console.error("blood-gpu: framebuffer " + id + " incomplete");
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, prev);
       st.fbos.set(id, { fbo, texId });
@@ -428,7 +472,8 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       gl.clearColor(f(), f(), f(), f());
       gl.clear(gl.COLOR_BUFFER_BIT);
     } else if (op === OP_SET_BLEND) {
-      setBlend(gl, bytes[p++]);
+      const mode = bytes[p++];
+      if (st.curBlend !== mode) { setBlend(gl, mode); st.curBlend = mode; }
     } else if (op === OP_UNIFORM_1F) {
       const name = strRef(); const x = f();
       const e = currentEntry(st);
@@ -451,10 +496,9 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       if (e) gl.uniform1i(uniformLoc(e, name), v);
     } else if (op === OP_UNIFORM_MAT4) {
       const name = strRef();
-      const vals = new Float32Array(16);
-      for (let k = 0; k < 16; k++) vals[k] = f();
+      for (let k = 0; k < 16; k++) tmpMat4[k] = f();
       const e = currentEntry(st);
-      if (e) gl.uniformMatrix4fv(uniformLoc(e, name), false, vals);
+      if (e) gl.uniformMatrix4fv(uniformLoc(e, name), false, tmpMat4);
     } else if (op === OP_BIND_TEXTURE) {
       const unit = u(), texId = u();
       const name = strRef();
@@ -463,7 +507,10 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       gl.bindTexture(gl.TEXTURE_2D, entry ? entry.tex : null);
       if (name) {
         const e = currentEntry(st);
-        if (e) gl.uniform1i(uniformLoc(e, name), unit);
+        if (e && e.samplers.get(name) !== unit) {
+          gl.uniform1i(uniformLoc(e, name), unit);
+          e.samplers.set(name, unit);
+        }
       }
     } else if (op === OP_BIND_ATTRIB) {
       const bufId = u(), loc = u(), size = u(), stride = u(), offset = u();
@@ -542,6 +589,10 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       const lin = filter === 0 ? gl.NEAREST : gl.LINEAR;
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, lin);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter === 2 ? gl.LINEAR_MIPMAP_LINEAR : lin);
+      if ((fmt === 5 || fmt === 6) && filter === 1) {
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+      }
       const wr = wrap === 1 ? gl.REPEAT : gl.CLAMP_TO_EDGE;
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wr);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wr);
@@ -571,27 +622,30 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       });
       if (depth) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, st.textures.get(depth)?.tex ?? null, 0);
       gl.drawBuffers(cols.length ? cols.map((_, k) => gl.COLOR_ATTACHMENT0 + k) : [gl.NONE]);
-      const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
-      if (status !== gl.FRAMEBUFFER_COMPLETE) console.error("blood-gpu: framebuffer " + id + " incomplete 0x" + status.toString(16));
       st.fbos.set(id, { fbo, texId: cols[0] || 0 });
       st.currentFbo = id;
     } else if (op === OP_CLEAR_ALL) {
       const flags = u();
       gl.clearColor(f(), f(), f(), f());
-      if (flags & 2) gl.depthMask(true);
+      if (flags & 2) { gl.depthMask(true); st.curState = -1; }
       gl.clear(((flags & 1) ? gl.COLOR_BUFFER_BIT : 0) | ((flags & 2) ? gl.DEPTH_BUFFER_BIT : 0));
     } else if (op === OP_CLEAR_UI) {
       const idx = u();
-      gl.clearBufferuiv(gl.COLOR, idx, new Uint32Array([u(), u(), u(), u()]));
+      tmpUi4[0] = u(); tmpUi4[1] = u(); tmpUi4[2] = u(); tmpUi4[3] = u();
+      gl.clearBufferuiv(gl.COLOR, idx, tmpUi4);
     } else if (op === OP_STATE) {
       const depth = u(), write = u(), cull = u(), mask = u();
-      if (depth === 0) gl.disable(gl.DEPTH_TEST);
-      else { gl.enable(gl.DEPTH_TEST); gl.depthFunc([0, gl.LESS, gl.LEQUAL, gl.EQUAL, gl.GREATER][depth]); }
-      gl.depthMask(write === 1);
-      if (cull === 0) gl.disable(gl.CULL_FACE);
-      else { gl.enable(gl.CULL_FACE); gl.cullFace(cull === 1 ? gl.BACK : gl.FRONT); }
-      const m = mask === 1;
-      gl.colorMask(m, m, m, m);
+      const key = depth | (write << 3) | (cull << 4) | (mask << 6);
+      if (st.curState !== key) {
+        st.curState = key;
+        if (depth === 0) gl.disable(gl.DEPTH_TEST);
+        else { gl.enable(gl.DEPTH_TEST); gl.depthFunc([0, gl.LESS, gl.LEQUAL, gl.EQUAL, gl.GREATER][depth]); }
+        gl.depthMask(write === 1);
+        if (cull === 0) gl.disable(gl.CULL_FACE);
+        else { gl.enable(gl.CULL_FACE); gl.cullFace(cull === 1 ? gl.BACK : gl.FRONT); }
+        const m = mask === 1;
+        gl.colorMask(m, m, m, m);
+      }
     } else if (op === OP_INDEX_BUFFER) {
       const id = u();
       const dataBytes = blobRef();
@@ -631,9 +685,9 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       const ok = vao && st.currentProgram;
       if (ok) gl.bindVertexArray(vao);
       if (n > 1 && st.ext.multi) {
-        const counts = new Int32Array(n), offs = new Int32Array(n);
-        for (let k = 0; k < n; k++) { offs[k] = u() * size; counts[k] = u(); }
-        if (ok) st.ext.multi.multiDrawElementsWEBGL(mode, counts, 0, type, offs, 0, n);
+        ensureMultiScratch(n);
+        for (let k = 0; k < n; k++) { tmpOffs[k] = u() * size; tmpCounts[k] = u(); }
+        if (ok) st.ext.multi.multiDrawElementsWEBGL(mode, tmpCounts, 0, type, tmpOffs, 0, n);
       } else {
         for (let k = 0; k < n; k++) { const first = u(), cnt = u(); if (ok) gl.drawElements(mode, cnt, type, first * size); }
       }
@@ -673,12 +727,14 @@ export function applyGpu(canvas, bytes, onContextEvent, onMessage) {
       queueMicrotask(() => st.onMessage?.(line));
     } else if (op === OP_PROGRAMS_READY) {
       const req = u();
-      const pend = [...st.programs.values()]; // only the programs created before this request
+      const pend = [...st.programs.values()].filter((e) => !e.checked);
       const poll = () => {
         if (gl.isContextLost()) return;
         const par = st.ext.par;
         for (const e of pend) {
-          if (!e.checked && par && !gl.getProgramParameter(e.prog, par.COMPLETION_STATUS_KHR)) { setTimeout(poll, 16); return; }
+          if (e.checked) continue;
+          if (par && !gl.getProgramParameter(e.prog, par.COMPLETION_STATUS_KHR)) { setTimeout(poll, 16); return; }
+          checkProgram(gl, e);
         }
         st.onMessage?.("r," + req);
       };

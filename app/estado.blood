@@ -59,9 +59,16 @@ pub struct S {
     // datos
     pub version: str
     pub es: bool
+    pub es_meta: bool
+    pub fallos: [u32; 37] = [0u32; 37]
+    pub indice_contado: bool = false
     pub ind: Indice
     pub cargas: Vec<Carga>
-    pub cola: Vec<u32>
+    /// Archivos del cuerpo ya pedidos y grupos que la portada ya puede mostrar, ambos en orden de aparición.
+    pub pedidos: u64
+    pub turno: u64
+    pub t_turno: f32
+    pub piel_vista: bool
     pub rangos: Vec<Rango>
     pub listas: Vec<Vec<u32>>
     pub listo: [bool; 8]
@@ -94,18 +101,24 @@ pub struct S {
     pub ph: u32
     pub uw: u32
     pub uh: u32
+    pub lado_sombra: u32 = 2048u32
     pub escala: f32
+    pub escala_freno: u32 = 0u32
     pub tope: f32
     pub medio: f32
     pub gl: bool
     pub compilado: bool
     /// Ya está compilada la luz con todo el detalle de los tejidos.
     pub luz_lista: bool
+    pub luz_pedida: bool = false
+    pub luz_estreno: bool = false
     pub sin_contexto: bool
     pub flota: bool
     pub sin_gl: bool
     pub cuadro: u32
     pub acum: u32
+    /// Cuadros seguidos sin movimiento ni cambios de forma: con ellos entra la luz del cielo muestreada.
+    pub reposo: u32
     pub par: u32
     pub vp: [f32; 16]
     pub vp_ant: [f32; 16]
@@ -123,6 +136,8 @@ pub struct S {
     pub piel_entera: bool
     pub sombra_sucia: bool
     pub tablas_sucias: bool
+    pub estado_sucio: bool = true
+    pub tab_oculta: bool = false
     pub movio: bool
     pub raf: bool
     pub quieto: f32
@@ -151,6 +166,7 @@ pub struct S {
     pub hay_punta: bool
     pub demo: u32
     pub corte: bool
+    pub corte_ultimo: bool = false
     pub corte_eje: u32
     pub corte_pos: f32
     pub separar: f32
@@ -171,6 +187,8 @@ pub struct S {
     pub velo_meta: f32
     // interfaz
     pub panel: Panel
+    pub ajustando: bool = false
+    pub navegando: bool = false
     pub busca: str
     pub hallados: Vec<u32>
     pub ayuda: bool
@@ -206,15 +224,15 @@ pub fn s_nuevo(estado: str) -> S {
     for _ in 0u64..GRUPOS { listas.push([]) }
     let cam = Camara { yaw: -0.42, pitch: 0.04, dist: 4.3, t: v3(0.0, -0.01, 0.92) }
     S {
-        version: version.clone(), es, ind: Indice.vacio(), cargas: [], cola: [], rangos: Vec.filled(n, Rango {}), listas: move listas, listo: [false; 8], pelo: [0u32; 4], pelo_listo: false, recibido: 0,
+        version: version.clone(), es, ind: Indice.vacio(), cargas: [], pedidos: 0, turno: 0, t_turno: 0.0, piel_vista: false, rangos: Vec.filled(n, Rango {}), listas: move listas, listo: [false; 8], pelo: [0u32; 4], pelo_listo: false, recibido: 0,
         pres: Vec.filled(n, 0.0f32), modo: Vec.filled(n, 0u8), oculto: Vec.filled(n, false), aislado: [], realce: Vec.filled(n, 0.0f32), centro: Vec.filled(n, V3 {}), radio: Vec.filled(n, 0.0f32), tejido: Vec.filled(n, 0u8), capa: Vec.filled(n, 0u8),
         etapa: .Portada, t_etapa: 0.0, capas: [true, true, true, true, true, true, true, true, false, true, true], cam, meta: cam, guardada: cam, vel_y: 0.0, vel_p: 0.0,
         w: 0.0, h: 0.0, dpr: 1.0, pw: 0, ph: 0, uw: 0, uh: 0, escala: 0.8, tope: 2300000.0, medio: 16.0, gl: false, compilado: false, luz_lista: false, sin_contexto: false, flota: true, sin_gl: false,
-        cuadro: 0, acum: 0, par: 0, vp: [0.0f32; 16], vp_ant: [0.0f32; 16], inv_toque: [0.0f32; 16], ojo: V3 {}, der: V3 {}, arr: V3 {}, atras: V3 {}, luz_k: V3 {}, luz_r: V3 {}, m0: [0.0f32; 16], m1: [0.0f32; 16], m2: [0.0f32; 16], toque_uv: (0.0f32, 0.0f32), piel_entera: false,
+        cuadro: 0, acum: 0, reposo: 0, par: 0, vp: [0.0f32; 16], vp_ant: [0.0f32; 16], inv_toque: [0.0f32; 16], ojo: V3 {}, der: V3 {}, arr: V3 {}, atras: V3 {}, luz_k: V3 {}, luz_r: V3 {}, m0: [0.0f32; 16], m1: [0.0f32; 16], m2: [0.0f32; 16], toque_uv: (0.0f32, 0.0f32), piel_entera: false,
         sombra_sucia: true, tablas_sucias: true, movio: true, raf: false, quieto: 0.0, ahora: 0.0,
         dedos: [], arrastro: 0.0, baja_t: 0.0, toque_t: -9.0, toque_p: (0.0f32, 0.0f32), pinza: 0.0, cursor: (-1.0f32, -1.0f32), pide_toque: false, espera_toque: false, toque_accion: 0, hov: 0, ancla: V3 {}, hay_ancla: false, pan: false, mano: false,
         sel: 0, sel_par: 0, grupo: 0, punta: V3 {}, hay_punta: false, demo: 0, corte: false, corte_eje: 0, corte_pos: 0.0, separar: 0.0, separar_meta: 0.0, saliente: Vec.filled<V3>(96, V3 {}), cuerpo: [], cuerpo_sel: (0u32, 0u32, 0u32), t_ciclo: 0.0, lupa: false, mitad: 1.0, mitad_meta: 1.0, vivo: false, contorno: true, micro: 0, micro_pide: 0, velo: 1.0, velo_meta: 1.0,
-        panel: .Nada, busca: "", hallados: [], ayuda: true, movil: false, reducido: false,
+        panel: .Nada, busca: "", hallados: [], ayuda: true, movil: false, reducido: false, es_meta: es,
         sonido: true, audio_vivo: false, audio_env: [-1i32; 13], latido: 0.0, aire: 0.0, t_audio: 0.0, fase_l: 0.0, fase_r: 0.0, pasos: 0, pide_micro: 0, micro_listo: false, micro_en_gpu: 0, t_mueve: 0.0, pelo_crudo: [], fab: fabrica_nueva(), fab_lista: false, empuje: 0.0, traba: 0.0
     }
 }
@@ -324,15 +342,42 @@ pub fn S.presencia_meta(s: S, id: u32) -> f32 {
 
 pub fn S.es_sel(s: S, id: u32) -> bool { id != 0 && (id == s.sel || id == s.sel_par) }
 
+/// De adentro hacia afuera: huesos, nervios, vasos, órganos, músculos, fascias, piel y cabello.
+pub const ORDEN: [u32; 8] = [0u32, 3u32, 2u32, 1u32, 4u32, 6u32, 5u32, 8u32]
+const ESPERA_TURNO: f32 = 0.26f32
+
+pub fn S.llego(s: S, g: u32) -> bool { if g == 8 { s.pelo_listo } else { s.listo[g.to_u64()] } }
+
+/// En la portada los grupos aparecen por turnos aunque lleguen en otro orden. Uno que no llega no detiene a los demás.
+pub fn S.avanzar_turno(mut s: S, dt: f32) {
+    if s.etapa != .Portada || s.turno >= 8u64 { s.turno = 8; return }
+    s.t_turno += dt
+    if s.t_turno < ESPERA_TURNO { return }
+    let pasa = s.llego(ORDEN[s.turno])
+    if !pasa && s.t_turno > 6.0f32 { for k in s.turno..8u64 { if s.llego(ORDEN[k]) { pasa = true } } }
+    if pasa { s.turno += 1; s.t_turno = 0.0 }
+}
+
+pub fn S.en_turno(s: S, g: u32) -> bool {
+    for k in 0u64..s.turno { if ORDEN[k] == g { return true } }
+    false
+}
+
+/// La portada, y el instante en que el cuerpo de la portada se deshace para armarse de nuevo.
+pub fn S.media_piel(s: S) -> bool { s.etapa == .Portada || (s.etapa == .Armado && s.t_etapa < DESHACE) }
+pub const DESHACE: f32 = 0.8f32
+
 /// Mueve presencias y realces hacia su meta. Devuelve si algo cambió de forma y si cambió de luz.
 pub fn S.animar_piezas(mut s: S, dt: f32) -> (bool, bool) {
     let forma = false
     let luz = false
-    let paso = dt / (if s.etapa == .Armado { 1.1f32 } else { 0.85f32 })
+    let paso = if s.reducido { 1.0f32 } else { dt / (if s.etapa == .Armado { 1.1f32 } else { 0.85f32 }) }
+    let quita = if s.reducido { 1.0f32 } else if s.etapa == .Armado { dt / 0.7f32 } else { paso }
     let n = s.pres.len()
     for g in 0u64..GRUPOS {
         if !s.listo[g] { continue }
         if (g == G_MICRO.to_u64()) != s.en_micro() { continue }
+        if g < G_MICRO.to_u64() && !s.en_turno(g.to_u32()) { continue }
         for k in 0u64..s.listas[g].len() {
             let id = s.listas[g][k]
             let i = id.to_u64()
@@ -340,28 +385,28 @@ pub fn S.animar_piezas(mut s: S, dt: f32) -> (bool, bool) {
             let m = s.presencia_meta(id)
             let v = s.pres[i]
             if v != m {
-                s.pres[i] = if v < m { std.num.min(m, v + paso) } else { std.num.max(m, v - paso) }
+                s.pres[i] = if v < m { std.num.min(m, v + paso) } else { std.num.max(m, v - quita) }
                 forma = true
             }
             let r: f32 = if s.es_sel(id) { 1.0f32 } else if id == s.hov { 0.55f32 } else { 0.0f32 }
             let a = s.realce[i]
             if a != r {
-                let d = dt * 6.0f32
+                let d = if s.reducido { 1.0f32 } else { dt * 6.0f32 }
                 s.realce[i] = if a < r { std.num.min(r, a + d) } else { std.num.max(r, a - d) }
                 luz = true
             }
         }
     }
-    if s.pelo_listo && !s.en_micro() {
+    if s.pelo_listo && !s.en_micro() && s.en_turno(8) {
         for k in 0u32..4u32 {
             let id = ID_PELO + k
             let i = id.to_u64()
             let m = s.presencia_meta(id)
             let v = s.pres[i]
-            if v != m { s.pres[i] = if v < m { std.num.min(m, v + paso) } else { std.num.max(m, v - paso) }; forma = true }
+            if v != m { s.pres[i] = if v < m { std.num.min(m, v + paso) } else { std.num.max(m, v - quita) }; forma = true }
             let r: f32 = if s.es_sel(id) { 1.0f32 } else if id == s.hov { 0.55f32 } else { 0.0f32 }
             let a = s.realce[i]
-            if a != r { let d = dt * 6.0f32; s.realce[i] = if a < r { std.num.min(r, a + d) } else { std.num.max(r, a - d) }; luz = true }
+            if a != r { let d = if s.reducido { 1.0f32 } else { dt * 6.0f32 }; s.realce[i] = if a < r { std.num.min(r, a + d) } else { std.num.max(r, a - d) }; luz = true }
         }
     }
     (forma, luz)
