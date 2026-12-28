@@ -1,0 +1,8 @@
+/work/
+/dist/
+/target/
+__pycache__/
+.blood/
+node_modules/
+.ruff_cache/
+.wrangler/
