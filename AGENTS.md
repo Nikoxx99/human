@@ -14,7 +14,7 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 - `bash scripts/build.sh` genera `dist/` (en Windows compila en WSL). `node scripts/servir.mjs [puerto] [carpeta]` lo sirve. Con `BLOOD_WS=nombre` compila aparte, en `dist-nombre/`.
 - `bash scripts/blood.sh run "test audio"` o `run "test app"` corren las pruebas; `run "check app"` revisa tipos. Blood 0.0.23.
 - `scripts/ver/`: `captura.mjs` maneja la página y toma fotos, `carga.sh` mide hitos de carga, tareas largas, bytes y memoria (con `RED=40` y sin límite), `parpadeo.sh` mide saltos de luz entre cuadros y `fluidez.sh` los milisegundos por cuadro. Se corren de a uno: comparten la gráfica.
-- `pnpm run publicar` despliega `dist/` en Cloudflare Workers (dominio propio en `wrangler.jsonc`). Se publica después de fusionar en `main`.
+- `pnpm run publicar` despliega `dist/` en Cloudflare Workers (dominio propio en `wrangler.jsonc`). Se publica después de fusionar en `main`. Va en dos pasos (`scripts/publicar.mjs`): primero los archivos, con los de la versión en línea todavía presentes, y luego las páginas. Todo lo que se guarda para siempre lleva la versión en la ruta: `/assets/*` y `/datos/<versión>/*`.
 
 ## Reglas
 

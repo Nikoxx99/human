@@ -60,10 +60,10 @@ priv fn pagina(t: Textos, css: str, js: [str], wasm: str, version: str) -> web.D
     h.preload_font("/fuentes/openmono-brand-700.woff2")
     h.preload_font("/fuentes/openmono-cond-500.woff2")
     h.preload_font("/fuentes/anton.woff2")
-    let ind_url = if t.es { "/datos/indice_es.gz.bin?v=${version}" } else { "/datos/indice_en.gz.bin?v=${version}" }
+    let ind_url = if t.es { "/datos/${version}/indice_es.gz.bin" } else { "/datos/${version}/indice_en.gz.bin" }
     h.links.push(web.LinkTag { rel: "preload", href: wasm.clone(), as_attr: "fetch", crossorigin: true })
     h.links.push(web.LinkTag { rel: "preload", href: ind_url, as_attr: "fetch", crossorigin: true })
-    h.links.push(web.LinkTag { rel: "preload", href: "/datos/huesos.gz.bin?v=${version}", as_attr: "fetch", crossorigin: true })
+    h.links.push(web.LinkTag { rel: "preload", href: "/datos/${version}/huesos.gz.bin", as_attr: "fetch", crossorigin: true })
     for i in 0u64..js.len() { h.modulepreload(js[i].clone()) }
     h.meta("twitter:card", "summary_large_image")
     h.og = web.OgMeta {
@@ -124,7 +124,7 @@ priv fn construir() -> () needs { std.sys.Fs, std.sys.Stdio, std.sys.Env } fails
     let wasm = s.add_asset("human.wasm", "target/app.wasm")?
     s.add_raw_file("js/blood-worklet.js", "target/js/blood-worklet.js")?
     s.add_raw_file("w/audio.wasm", "target/audio.wasm")?
-    copiar(mut s, "assets/datos", "datos/")?
+    copiar(mut s, "assets/datos", "datos/${version}/")?
     let js: Vec<str> = [gpu, audio]
     s.add_page("/", pagina(textos(false), css, js, wasm, version))
     s.add_page("/es/", pagina(textos(true), css, js, wasm, version))
