@@ -8,7 +8,7 @@
 const WORKLET_NAME = "blood-wasm-seq";
 const MAX_WASM_CHUNK = 256;
 const EVENT_STRIDE = 16;
-const METER_POST_INTERVAL = 6; // ~16 ms (62.5 Hz) at 48 kHz / 128 frames
+const METER_POST_INTERVAL = 38; // ~100 ms at 48 kHz / 128 frames: fewer messages, less garbage on the audio thread
 const PACKED_BUF_BYTES = 2688;
 
 class BloodWasmSeqProcessor extends AudioWorkletProcessor {
@@ -206,14 +206,9 @@ class BloodWasmSeqProcessor extends AudioWorkletProcessor {
         if (this.memBuf !== W.memory.buffer) this.bindViews();
       }
 
-      for (let i = 0; i < chunk; i++) {
-        chL[offset + i] = this.outLView[i];
-      }
-      if (chR) {
-        for (let i = 0; i < chunk; i++) {
-          chR[offset + i] = this.outRView[i];
-        }
-      }
+      const viewL = this.outLView, viewR = this.outRView;
+      for (let i = 0; i < chunk; i++) chL[offset + i] = viewL[i];
+      if (chR) for (let i = 0; i < chunk; i++) chR[offset + i] = viewR[i];
 
       if (evCount > 0) {
         if (!batchedEvents) batchedEvents = [];

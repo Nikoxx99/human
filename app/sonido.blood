@@ -16,6 +16,8 @@ pub const EV_SEPARA: u32 = 12u32
 priv const CORAZON: V3 = V3 { x: 0.012, y: -0.012, z: 1.285 }
 
 pub fn S.arrancar_audio(mut s: S, mut cmds: web.Cmds<Msg>) {
+    // volver a arrancarlo cortaría en seco lo que ya suena
+    if s.audio_vivo { return }
     let a = web.AudioBuf.new()
     a.unlock()
     a.worklet_start("/js/blood-worklet.js", "/w/audio.wasm", 1, 0, 0, 0.92)
@@ -94,17 +96,21 @@ pub fn S.pulso(mut s: S, dt: f32) {
     s.aire = if r < 0.4f32 { suave(r / 0.4f32) } else { 1.0f32 - suave((r - 0.4f32) / 0.55f32) }
 }
 
-pub fn S.oir(mut s: S, m: str) {
+/// Devuelve si cambió algo visible.
+pub fn S.oir(mut s: S, m: str) -> bool {
+    // el equipo no alcanza a reproducirlo sin cortes: queda en silencio y el botón permite volver a intentarlo
+    if m == "q" { s.sonido = false; s.audio_vivo = false; return true }
     // e:<eventos>|<medidores>  o  m:<medidores>
     let c = ""
     if m.starts_with("e:") {
         let p = m.split("|")
-        if p.len() < 2u64 { return }
+        if p.len() < 2u64 { return false }
         c = p[1].clone()
-    } else if m.starts_with("m:") { c = m[2u64..m.len()].clone() } else { return }
+    } else if m.starts_with("m:") { c = m[2u64..m.len()].clone() } else { return false }
     let q = c.split(",")
     if q.len() > 3u64 {
         s.fase_l = entre(num(q[2]), 0.0, 1.0)
         s.fase_r = entre(num(q[3]), 0.0, 1.0)
     }
+    false
 }

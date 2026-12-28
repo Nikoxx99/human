@@ -9,6 +9,7 @@ let masterGainValue = 1;
 let muted = false;
 let resumeAfterHidden = false;
 let visibilityHooked = false;
+let gestureHooked = false;
 
 const buffers = new Map(); // sample id -> AudioBuffer
 const voices = new Map(); // voice id -> { voiceId, id, src, gain, panner, retired }
@@ -23,6 +24,36 @@ let workletReleasePending = false;
 let workletQueue = []; // raw commands (16 and up) sent before the node exists
 const workletModules = new WeakMap(); // AudioContext -> Map<url, Promise>
 const workletWasm = new Map(); // wasm url -> Promise<WebAssembly.Module>
+const workletParams = new Map(); // last value of every raw command 16, replayed when the context is rebuilt
+let workletSpec = null; // arguments of the running worklet
+
+// Output buffer, in seconds. A bigger one survives a busy machine; the last step also halves the synthesis work.
+// The steps only go up: a machine that dropped audio once will do it again.
+const STEPS = [
+  { latencyHint: 0.09 },
+  { latencyHint: 0.17 },
+  { latencyHint: 0.3, sampleRate: 24000 },
+];
+let step = 0;
+let watchTimer = 0;
+const FADE_S = 0.06;
+
+function firstStep() {
+  if (typeof navigator === "undefined") return 0;
+  const small = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const touch = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  return small || touch ? 1 : 0;
+}
+
+function fadeMaster(value, seconds = FADE_S) {
+  if (!ctx || !master) return;
+  const g = master.gain, now = ctx.currentTime;
+  try {
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(g.value, now);
+    g.linearRampToValueAtTime(value, now + seconds);
+  } catch { g.value = value; }
+}
 
 function audioCtor() {
   if (typeof window !== "undefined") {
@@ -41,21 +72,104 @@ function hookVisibility() {
   if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
   visibilityHooked = true;
   document.addEventListener("visibilitychange", () => {
-    if (!ctx) return;
+    const c = ctx;
+    if (!c) return;
     if (document.visibilityState === "hidden") {
-      if (ctx.state === "running" && typeof ctx.suspend === "function") {
+      if (c.state === "running" && typeof c.suspend === "function") {
         resumeAfterHidden = true;
-        const p = ctx.suspend();
-        if (p && typeof p.catch === "function") p.catch(() => {});
+        fadeMaster(0);
+        // The output buffer still holds audio: stop only once it has faded.
+        setTimeout(() => {
+          if (resumeAfterHidden && ctx === c) c.suspend()?.catch?.(() => {});
+        }, FADE_S * 1000 + (c.outputLatency || c.baseLatency || 0) * 1000 + 20);
       }
-    } else if (resumeAfterHidden) {
+    } else if (resumeAfterHidden || c.state === "interrupted") {
       resumeAfterHidden = false;
-      if (typeof ctx.resume === "function") {
-        const p = ctx.resume();
-        if (p && typeof p.catch === "function") p.catch(() => {});
-      }
+      Promise.resolve(c.resume?.()).then(() => { if (ctx === c) fadeMaster(muted ? 0 : masterGainValue, 0.25); }, () => {});
     }
   });
+}
+
+// A rebuilt or interrupted context may need a gesture before it plays again.
+function hookGesture() {
+  if (gestureHooked || typeof document === "undefined" || typeof document.addEventListener !== "function") return;
+  gestureHooked = true;
+  document.addEventListener("pointerup", () => {
+    if (workletNode && ctx && ctx.state !== "running" && !resumeAfterHidden) unlockAudio();
+  }, { passive: true });
+}
+
+function newContext(AC) {
+  // Safari resamples badly when the rate differs from the device's, so a refused or unknown option falls back.
+  const { sampleRate, latencyHint } = STEPS[step];
+  const safari = typeof window !== "undefined" && !!window.webkitAudioContext && !window.chrome;
+  try { return new AC(sampleRate && !safari ? { latencyHint, sampleRate } : { latencyHint }); } catch { return new AC(); }
+}
+
+/** Seconds of audio lost since the last call: the browser's own figure when it has one, otherwise how far the audio clock fell behind. */
+function dropoutMeter(c) {
+  const known = () => (Number.isFinite(c.playbackStats?.underrunDuration) ? c.playbackStats.underrunDuration : null);
+  let seen = known();
+  let base = null;
+  return {
+    lost(lags) {
+      const total = known();
+      if (total !== null) {
+        const cut = total - (seen ?? 0);
+        seen = total;
+        return cut;
+      }
+      // The clock moves one output buffer at a time, so a smaller shift says nothing.
+      const lag = Math.min(...lags);
+      const late = base === null ? 0 : lag - base;
+      base = lag;
+      return late > Math.max(0.012, (c.baseLatency || 0) * 0.6) ? late : 0;
+    },
+    skip() { base = null; seen = known(); },
+  };
+}
+
+/** Two bad seconds out of the last ten, or one very bad second, move the sound a step up; past the last step it goes quiet. */
+function watchDropouts(c, token) {
+  clearInterval(watchTimer);
+  const meter = dropoutMeter(c);
+  const t0 = performance.now();
+  let lags = [], bad = [], second = 0;
+  watchTimer = setInterval(() => {
+    if (token !== workletToken || ctx !== c) { clearInterval(watchTimer); return; }
+    const now = performance.now();
+    if (c.state !== "running" || document.visibilityState === "hidden" || now - t0 < 800) { lags = []; meter.skip(); return; }
+    lags.push(now / 1000 - c.currentTime);
+    if (lags.length < 40) return;
+    second++;
+    const lost = meter.lost(lags);
+    lags = [];
+    if (lost > 0) bad.push(second);
+    bad = bad.filter((x) => second - x < 10);
+    const hopeless = lost > 0.25;
+    if (hopeless || bad.length >= 2) { clearInterval(watchTimer); stepUp(c, token, hopeless); }
+  }, 25);
+}
+
+function stepUp(c, token, hopeless) {
+  const spec = workletSpec;
+  if (!spec) return;
+  fadeMaster(0, 0.12);
+  setTimeout(async () => {
+    if (token !== workletToken || ctx !== c) return;
+    if (step >= STEPS.length - 1) {
+      stopWorklet();
+      spec.onMsg?.("q");
+      return;
+    }
+    step = hopeless ? STEPS.length - 1 : step + 1;
+    stopWorklet();
+    ctx = null;
+    master = null;
+    c.close?.()?.catch?.(() => {});
+    startWorklet(...spec.args, spec.onMsg);
+    for (const [a, b] of workletParams) workletQueue.push({ type: "raw", cmd: 16, a, b });
+  }, 140 + (c.outputLatency || c.baseLatency || 0) * 1000);
 }
 
 function ensureContext() {
@@ -63,11 +177,13 @@ function ensureContext() {
   const AC = audioCtor();
   if (!AC) return null;
   try {
-    ctx = new AC();
+    if (!step) step = firstStep();
+    ctx = newContext(AC);
     master = ctx.createGain();
     master.gain.value = muted ? 0 : masterGainValue;
     master.connect(ctx.destination);
     hookVisibility();
+    hookGesture();
   } catch {
     ctx = null;
     master = null;
@@ -79,7 +195,7 @@ function ensureContext() {
 function unlockAudio() {
   const c = ensureContext();
   if (!c) return;
-  if (c.state === "suspended" && typeof c.resume === "function") {
+  if (c.state !== "running" && typeof c.resume === "function") {
     const p = c.resume();
     if (p && typeof p.catch === "function") p.catch(() => {});
   }
@@ -87,12 +203,12 @@ function unlockAudio() {
 
 function setMuted(m) {
   muted = !!m;
-  if (master) master.gain.value = muted ? 0 : masterGainValue;
+  fadeMaster(muted ? 0 : masterGainValue);
 }
 
 function setMasterGain(gain) {
   masterGainValue = Number.isFinite(gain) ? gain : 1;
-  if (master) master.gain.value = muted ? 0 : masterGainValue;
+  fadeMaster(muted ? 0 : masterGainValue);
 }
 
 function loadPcm(id, sampleRate, channels, sampleCount, dataOff, bytes, opsEnd, dv) {
@@ -305,11 +421,20 @@ function cleanupWorkletNode(node) {
 function stopWorklet() {
   workletToken++;
   workletReleasePending = false;
-  const n = workletNode;
-  if (n) {
+  workletSpec = null;
+  clearInterval(watchTimer);
+  const n = workletNode, g = workletGain, c = ctx;
+  workletNode = null;
+  workletGain = null;
+  if (!n) return;
+  n.port.onmessage = null;
+  // Cutting a sounding node clicks: let it fade before it goes.
+  try { g?.gain.setTargetAtTime(0, c.currentTime, 0.012); } catch {}
+  setTimeout(() => {
     try { n.port.postMessage({ type: "stop" }); } catch {}
-  }
-  cleanupWorkletNode(n);
+    try { n.disconnect(); } catch {}
+    try { g?.disconnect(); } catch {}
+  }, 80);
 }
 
 function addWorkletModule(c, url) {
@@ -347,6 +472,7 @@ function startWorklet(workletUrl, wasmUrl, trackId, variantId, phaseId, gain, on
   const token = workletToken;
   const c = ensureContext();
   if (!c) { onMsg?.("x:no audio context"); return; }
+  workletSpec = { args: [workletUrl, wasmUrl, trackId, variantId, phaseId, gain], onMsg };
   unlockAudio();
   (async () => {
     try {
@@ -367,6 +493,8 @@ function startWorklet(workletUrl, wasmUrl, trackId, variantId, phaseId, gain, on
       workletGain = g;
       for (const m of workletQueue) { try { node.port.postMessage(m); } catch {} }
       workletQueue = [];
+      fadeMaster(muted ? 0 : masterGainValue);
+      watchDropouts(c, token);
       if (workletReleasePending) {
         workletReleasePending = false;
         try { node.port.postMessage({ type: "release" }); } catch {}
@@ -409,6 +537,7 @@ function workletCmd(cmd, a, b) {
     return;
   }
   if (cmd >= 16) {
+    if (cmd === 16) workletParams.set(a, b);
     if (workletNode) {
       try { workletNode.port.postMessage({ type: "raw", cmd, a, b }); } catch {}
     } else if (workletQueue.length < 128) {

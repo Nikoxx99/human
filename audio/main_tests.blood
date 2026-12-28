@@ -87,11 +87,32 @@ test "La sala estéreo pierde energía tras un impulso" {
     let room = room_at(8000.0)
     let early: f32 = 0.0
     let tail: f32 = 0.0
-    for frame in 0u64..3200u64 {
+    for frame in 0u64..40000u64 {
         let x = if frame == 0 { 1.0f32 } else { 0.0f32 }
         let (l, r) = diffuse(mut room, x, x)
-        if frame < 800 { early += l * l + r * r }
-        if frame >= 2400 { tail += l * l + r * r }
+        if frame < 4000 { early += l * l + r * r }
+        if frame >= 36000 { tail += l * l + r * r }
     }
     assert early > 0.05 && tail < early * 0.001
+}
+
+test "Una ráfaga de gestos no satura ni da saltos" {
+    let e = create(48000.0)
+    let data = [0u8; 2688]
+    command(mut e, 3, 0, 0)
+    e.fade = 1.0
+    let peak: f32 = 0.0
+    let jump: f32 = 0.0
+    let last: f32 = 0.0
+    for q in 0u64..1500u64 {
+        if q % 10 == 0 { command(mut e, 17, 1 + (q / 10 % 12).to_i32(), (q / 10 % 10).to_i32()) }
+        for _ in 0u64..128u64 {
+            let (l, _) = frame_mix(mut e)
+            peak = std.num.max(peak, std.f32.abs(l))
+            jump = std.num.max(jump, std.f32.abs(l - last))
+            last = l
+        }
+    }
+    assert peak > 0.02 && peak < 0.4
+    assert jump < 0.04
 }
