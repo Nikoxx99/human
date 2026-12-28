@@ -1,9 +1,10 @@
 // Sirve dist/ (u otra carpeta) en local: node scripts/servir.mjs [puerto] [carpeta]
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const raiz = (process.argv[3] ? new URL(`file:///${process.argv[3].replace(/\\/g, "/")}/`) : new URL("../dist/", import.meta.url)).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const raiz = resolve(process.argv[3] || fileURLToPath(new URL("../dist/", import.meta.url)));
 const tipos = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".bin": "application/octet-stream", ".jpg": "image/jpeg", ".png": "image/png" };
 const puerto = Number(process.argv[2] || 4317);
 

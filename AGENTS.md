@@ -11,7 +11,7 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 
 ## Comandos
 
-- `bash scripts/build.sh` genera `dist/` (en Windows compila en WSL). `node scripts/servir.mjs [puerto] [carpeta]` lo sirve.
+- `bash scripts/build.sh` genera `dist/` (en Windows compila en WSL). `node scripts/servir.mjs [puerto] [carpeta]` lo sirve. Con `BLOOD_WS=nombre` compila aparte, en `dist-nombre/`.
 - `bash scripts/blood.sh run "test audio"` o `run "test app"` corren las pruebas; `run "check app"` revisa tipos. Blood 0.0.23.
 - `scripts/ver/`: `captura.mjs` maneja la página y toma fotos, `parpadeo.sh` mide saltos de luz entre cuadros y `fluidez.sh` los milisegundos por cuadro. Se corren de a uno: comparten la gráfica.
 - `pnpm run publicar` despliega `dist/` en Cloudflare Workers (dominio propio en `wrangler.jsonc`). Se publica después de fusionar en `main`.

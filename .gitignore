@@ -1,6 +1,6 @@
 /work/
-/dist/
-/target/
+/dist*/
+/target*/
 __pycache__/
 .blood/
 node_modules/
