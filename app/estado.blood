@@ -334,7 +334,7 @@ pub fn S.es_sel(s: S, id: u32) -> bool { id != 0 && (id == s.sel || id == s.sel_
 pub const ORDEN: [u32; 8] = [0u32, 3u32, 2u32, 1u32, 4u32, 6u32, 5u32, 8u32]
 const ESPERA_TURNO: f32 = 0.26f32
 
-priv fn S.llego(s: S, g: u32) -> bool { if g == 8 { s.pelo_listo } else { s.listo[g.to_u64()] } }
+pub fn S.llego(s: S, g: u32) -> bool { if g == 8 { s.pelo_listo } else { s.listo[g.to_u64()] } }
 
 /// En la portada los grupos aparecen por turnos aunque lleguen en otro orden. Uno que no llega no detiene a los demás.
 pub fn S.avanzar_turno(mut s: S, dt: f32) {

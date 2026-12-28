@@ -59,6 +59,8 @@ priv fn S.traer(mut s: S, mut cmds: web.Cmds<Msg>) {
     s.pedir(REQ_INDICE, mut cmds)
     s.pedidos = 0
     s.turno = 0
+    s.piel_vista = false
+    for i in 0u64..ID_MICRO.to_u64() { s.pres[i] = 0.0 }
     s.t_turno = 0.0
     for _ in 0u32..3u32 { s.siguiente(mut cmds) }
 }
@@ -150,18 +152,28 @@ pub fn S.progreso(s: S) -> f32 {
     entre(t / 8.6f32, 0.0, 1.0)
 }
 
-/// Secuencia de armado: cada capa entra a su tiempo, siempre que ya haya llegado.
-priv fn S.armado(mut s: S, mut cmds: web.Cmds<Msg>) -> bool {
-    let hora: [f32; 11] = [0.1, 0.7, 1.1, 1.5, 1.4, 2.0, 2.9, 3.6, 99.0, 4.6, 5.6]
-    let grupo: [u32; 11] = [G_HUESOS, G_HUESOS, G_NERVIOS, G_VASOS, G_VASOS, G_ORGANOS, G_MUSCULOS, G_MUSCULOS, G_FASCIAS, G_PIEL, G_PIEL]
+/// Secuencia de armado: cada capa entra a su hora y después de las que cubre, aunque la red traiga otra antes.
+priv fn S.armado(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
+    let orden: [u64; 10] = [C_HUESO, C_ARTI, C_NERVIO, C_LINFA, C_VASO, C_ORGANO, C_PROF, C_SUP, C_PIEL, C_PELO]
+    let hora: [f32; 10] = [0.0, 0.0, 1.1, 1.4, 1.5, 2.0, 2.9, 3.6, 4.6, 5.6]
+    let grupo: [u32; 10] = [G_HUESOS, G_HUESOS, G_NERVIOS, G_VASOS, G_VASOS, G_ORGANOS, G_MUSCULOS, G_MUSCULOS, G_PIEL, 8u32]
     let cambio = false
     let faltan = false
+    s.t_turno += dt
     if s.t_etapa >= DESHACE && s.mitad < 1.0f32 { s.mitad = 1.0; s.sombra_sucia = true }
-    for k in 0u64..CAPAS {
-        if k == C_FASCIA || s.capas[k] { continue }
-        if s.t_etapa >= hora[k] {
-            if s.listo[grupo[k].to_u64()] && (k != C_PELO || s.pelo_listo) { s.capas[k] = true; cambio = true } else { faltan = true }
+    for k in 0u64..10u64 {
+        if s.t_etapa < hora[k] { break }
+        if !s.llego(grupo[k]) {
+            faltan = true
+            // un archivo que no llega no detiene para siempre a los demás
+            if s.t_etapa < 14.0f32 { break }
+            continue
         }
+        if s.capas[orden[k]] { continue }
+        if s.t_turno < 0.3f32 { faltan = true; break }
+        s.capas[orden[k]] = true
+        if orden[k] != C_LINFA { s.t_turno = 0.0 }
+        cambio = true
     }
     s.meta.yaw = -0.42f32 + 6.2831853f32 * suave(s.t_etapa / 6.8f32)
     if s.t_etapa > 6.8f32 && !faltan { s.terminar_armado(); return true }
@@ -226,7 +238,7 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     }
     // tiempo
     s.t_etapa += dt
-    if s.etapa == .Armado && s.armado(mut cmds) { sucio = true }
+    if s.etapa == .Armado && s.armado(dt, mut cmds) { sucio = true }
     if s.etapa == .Portada && !s.reducido {
         // gira un tramo y descansa: en el descanso la imagen llega a su mayor calidad
         s.t_ciclo += dt
