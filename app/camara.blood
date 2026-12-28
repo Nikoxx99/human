@@ -16,7 +16,7 @@ pub fn Camara.ejes(c: Camara) -> (V3, V3, V3) {
     (d, a.cruz(d), a)
 }
 
-pub fn S.limites(s: S) -> (f32, f32) { if s.en_micro() { (0.012f32, 0.42f32) } else { (0.028f32, 6.5f32) } }
+pub fn S.limites(s: S) -> (f32, f32) { if s.en_micro() { (0.012f32, 0.48f32) } else { (0.028f32, 6.5f32) } }
 
 /// Un paso de cámara. Devuelve verdadero si todavía se mueve.
 pub fn S.mover_camara(mut s: S, dt: f32) -> bool {
@@ -167,7 +167,7 @@ pub fn S.encuadrar_parte(mut s: S, id: u32) {
 
 pub fn S.encuadre_muestra(mut s: S) {
     s.meta.t = v3(0.0, 0.0, MICRO_Z)
-    s.meta.dist = if s.movil { 0.40f32 } else { 0.288f32 }
+    s.meta.dist = if s.movil { 0.455f32 } else { 0.288f32 }
     s.meta.ox = if s.movil { 0.0f32 } else { 0.10f32 }
     s.meta.oy = 0.0
     s.mano = true

@@ -213,7 +213,7 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
 
 /// Ajusta la resolución en movimiento al ritmo real del equipo.
 priv fn S.ritmo(mut s: S, dt: f32) {
-    let piso: f32 = if s.etapa == .Portada { 0.62f32 } else { 0.45f32 }
+    let piso: f32 = if s.etapa != .Libre { 0.62f32 } else { 0.5f32 }
     s.medio = s.medio * 0.9f32 + dt * 0.1f32
     if s.medio > 27.0f32 && s.escala > piso { s.escala = std.num.max(piso, s.escala * 0.9f32); s.medio = 20.0 }
     else if s.medio < 17.6f32 && s.escala < 1.0f32 { s.escala = std.num.min(1.0f32, s.escala * 1.012f32) }
@@ -270,7 +270,7 @@ priv fn S.transiciones(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
             s.micro = s.pide_micro
             s.cam = Camara { yaw: 0.6, pitch: 0.42, dist: 0.9, t: v3(0.0, 0.0, MICRO_Z) }
             s.cam.ox = if s.movil { 0.0f32 } else { 0.10f32 }
-            s.meta = Camara { yaw: 0.15, pitch: 0.34, dist: if s.movil { 0.40f32 } else { 0.27f32 }, t: v3(0.0, 0.0, MICRO_Z), ox: s.cam.ox }
+            s.meta = Camara { yaw: 0.15, pitch: 0.34, dist: if s.movil { 0.455f32 } else { 0.288f32 }, t: v3(0.0, 0.0, MICRO_Z), ox: s.cam.ox }
             s.mano = true
             s.velo_meta = 1.0
             s.traba = s.ahora + 0.6f32

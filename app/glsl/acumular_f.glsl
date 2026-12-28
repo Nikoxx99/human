@@ -1,7 +1,7 @@
 //@ base
 in vec2 vUV; out vec4 o;
 uniform sampler2D uAct, uHist, uProf; uniform mat4 uInv, uPrev; uniform vec4 uRes; uniform vec4 uJit; // desplazamiento de la muestra en píxeles
-uniform vec4 uMez; // peso del cuadro, movimiento, -, -
+uniform vec4 uMez; // peso del cuadro, movimiento, piezas que aparecen o se disuelven, -
 vec3 yc(vec3 c) { return vec3(dot(c, vec3(0.25, 0.5, 0.25)), dot(c, vec3(0.5, 0.0, -0.5)), dot(c, vec3(-0.25, 0.5, -0.25))); }
 vec3 cy(vec3 c) { return vec3(c.x + c.y - c.z, c.x + c.z, c.x - c.y - c.z); }
 vec3 tono(vec3 c) { return c / (1.0 + max(c.r, max(c.g, c.b))); }
@@ -21,5 +21,7 @@ void main() {
   vec3 act = su / max(sw, 1e-4); me /= 9.0; vec3 sd = sqrt(max(m2 / 9.0 - me * me, 0.0)); a = max(a, me - sd * 1.3); b = min(b, me + sd * 1.3);
   vec2 uv = (vec2(km) + 0.5 - uJit.xy) / uRes.xy; vec4 w = uInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec4 q = uPrev * vec4(w.xyz / w.w, 1.0); vec2 pu = q.xy / q.w * 0.5 + 0.5 + vUV - uv;
   if (any(lessThan(pu, vec2(0.0))) || any(greaterThan(pu, vec2(1.0)))) { o = vec4(dest(act), sa / max(sw, 1e-4)); return; }
-  vec4 hi = cubica(uHist, pu); vec3 hh = clamp(yc(tono(hi.rgb)), a, b); vec3 r = mix(cy(hh), act, mix(0.05, 0.17, wm * wm)); o = vec4(dest(max(r, 0.0)), mix(hi.a, sa / max(sw, 1e-4), 0.25));
+  vec4 hi = cubica(uHist, pu); 
+  // el color anterior se recorta hacia la media de la vecindad: recortar cada componente por separado cambiaba el tono en los filos
+  vec3 dv = yc(tono(hi.rgb)) - me, ma = max(b - me, 0.0), mi = min(a - me, 0.0), kt = mix(mi, ma, step(0.0, dv)) / (abs(dv) + 1e-5) * sign(dv); vec3 hh = me + dv * clamp(min(kt.x, min(kt.y, kt.z)), 0.0, 1.0); vec3 r = mix(cy(hh), act, mix(0.05 + uMez.z * 0.05, 0.17 + uMez.z * 0.13, wm * wm)); o = vec4(dest(max(r, 0.0)), mix(hi.a, sa / max(sw, 1e-4), 0.25));
 }

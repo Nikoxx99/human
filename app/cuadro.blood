@@ -529,7 +529,7 @@ pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool) {
     let temporal = mueve || forma || s.vivo || uw != s.pw
     if temporal { s.acum = 6 } else { s.acum += 1 }
     let peso: f32 = if previo == 0 { 1.0f32 } else if temporal { 0.14f32 } else { 1.0f32 / s.acum.to_f32() }
-    g.uniform_4f("uMez", peso, if temporal && previo != 0 { 1.0f32 } else { 0.0f32 }, 0.0, 0.0)
+    g.uniform_4f("uMez", peso, if temporal && previo != 0 { 1.0f32 } else { 0.0f32 }, if forma { 1.0f32 } else { 0.0f32 }, 0.0)
     g.draw_fullscreen()
     s.par = sig
     s.vp_ant = vpn

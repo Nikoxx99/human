@@ -101,7 +101,7 @@ void main() {
   }
   // atenuación de lo que rodea a la pieza enfocada y realce de la señalada
   float gris = dot(c, vec3(0.25, 0.6, 0.15)); c = mix(c, mix(vec3(gris), fd * 2.0, 0.35) * 0.42, es.z); float nv2 = 1.0 - max(dot(tej == 31 ? t.N : N, V), 0.0);
-  c += (vec3(0.150, 0.030, 0.034) * (0.25 + 2.6 * nv2 * nv2) * smoothstep(0.2, 0.35, es.y) + c * 0.38) * es.y * (tej == 26 ? 0.45 : 1.0);
+  c += (vec3(0.150, 0.030, 0.034) * (0.25 + 2.6 * nv2 * nv2) * smoothstep(0.2, 0.35, es.y) + c * 0.38) * es.y * (tej == 26 ? 0.18 : 1.0);
   if (uLupa.w > 0.5) { float d = length(gl_FragCoord.xy - uLupa.xy) / uLupa.z; c *= mix(1.0, 0.72, smoothstep(0.86, 1.0, d) * step(d, 1.0)); }
   if (uSilueta > 0.0) c += vec3(0.62, 0.085, 0.11) * texelFetch(uFan, k, 0).r * uSilueta * 0.5;
   o = vec4(max(c, vec3(0.0)) * uFoco.x, 1.0);

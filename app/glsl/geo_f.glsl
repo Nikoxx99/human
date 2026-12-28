@@ -12,14 +12,14 @@ vec3 gradSup(float dhx, float dhy, vec3 dpx, vec3 dpy, vec3 N) {
 }
 // Fibras de una escala. El espacio se reparte en celdas que se traslapan; en cada una el ruido se estira
 // a lo largo de la fibra desde su propio centro, así el trazo sigue curvas sin torcerse. Devuelve altura y pendiente.
-vec4 hebra(vec3 p, vec3 T, float f, float px) {
+vec4 hebra(vec3 p, vec3 T, float f, float n0, float px) {
   float ve = 1.0 - smoothstep(0.20, 0.55, px * f); if (ve <= 0.0) return vec4(0.5, 0.0, 0.0, 0.0);
-  float esc = f / 11.0; vec3 s = p * esc, i = floor(s + (s.x + s.y + s.z) / 3.0), x0 = s - i + (i.x + i.y + i.z) / 6.0;
+  float esc = f / n0; vec3 s = p * esc, i = floor(s + (s.x + s.y + s.z) / 3.0), x0 = s - i + (i.x + i.y + i.z) / 6.0;
   vec3 g = step(x0.yzx, x0.xyz), l = 1.0 - g, i1 = min(g, l.zxy), i2 = max(g, l.zxy); vec4 a = vec4(0.0); float w2 = 0.0;
   for (int c = 0; c < 4; c++) {
     vec3 k = c == 0 ? vec3(0.0) : c == 1 ? i1 : c == 2 ? i2 : vec3(1.0); vec3 d = x0 - k + float(c) / 6.0; float w = max(0.6 - dot(d, d), 0.0); w *= w * w; if (w <= 0.0) continue;
     vec3 h = i + k; h = fract(sin(vec3(dot(h, vec3(127.1, 311.7, 74.7)), dot(h, vec3(269.5, 183.3, 246.1)), dot(h, vec3(113.5, 271.9, 124.6)))) * 43758.5453) * 16.0;
-    vec4 n = ruidoG((d - T * dot(d, T) * 0.982) * 11.0 + h); a += w * vec4(n.x - 0.5, n.yzw); w2 += w * w;
+    vec4 n = ruidoG((d - T * dot(d, T) * 0.990) * n0 + h); a += w * vec4(n.x - 0.5, n.yzw); w2 += w * w;
   }
   a /= max(sqrt(w2), 1e-9); a.yzw -= T * dot(a.yzw, T); return vec4(clamp(a.x * 1.5 * ve + 0.5, 0.0, 1.0), a.yzw * ve);
 }
@@ -41,7 +41,7 @@ void main() {
   else if (dentro) N = -N;
   vec3 T = normalize(vT - N * dot(vT, N)); vec4 mat = vec4(vA.x, vA.y, 0.5, 0.5); vec2 cuarto = aOcta(T);
   if (tej >= 3 && tej <= 5 && (marcas & 1u) == 0u) {
-    vec4 h0 = hebra(vP, T, 200.0, px), h1 = hebra(vP + 3.1, T, 640.0, px), h2 = hebra(vP + 7.7, T, 2300.0, px), h3 = hebra(vP + 1.3, T, 8600.0, px), h4 = hebra(vP + 5.9, T, 21000.0, px); float q = 1.0 - smoothstep(0.00002, 0.00012, px);
+    vec4 h0 = hebra(vP, T, 200.0, 11.0, px), h1 = hebra(vP + 3.1, T, 640.0, 12.0, px), h2 = hebra(vP + 7.7, T, 2300.0, 17.0, px), h3 = hebra(vP + 1.3, T, 8600.0, 32.0, px), h4 = hebra(vP + 5.9, T, 21000.0, 40.0, px); float q = 1.0 - smoothstep(0.00002, 0.00012, px);
     float ten = vA.y, h = h0.x * mix(0.34, 0.12, q) + h1.x * mix(0.34, 0.20, q) + h2.x * mix(0.22, 0.28, q) + h3.x * mix(0.10, 0.25, q) + h4.x * 0.15 * q;
     float t = tej == 4 ? smoothstep(0.30, 0.66, ten + ((h0.x - 0.5) * 0.35 + (h1.x - 0.5) * 0.50 + (h2.x - 0.5) * 0.25) * smoothstep(0.02, 0.30, ten)) : 1.0;
     float amp = mix(1.0, 0.42, t);

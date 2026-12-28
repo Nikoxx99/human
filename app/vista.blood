@@ -111,8 +111,8 @@ pub fn dibujar_vista(s: S, mut v: web.View<Msg>) {
             }
             if s.ayuda && s.etapa == .Libre && !s.corte && s.separar_meta <= 0.0f32 {
                 v.p { v =>
-                    v.class("ayuda")
-                    v.text(if s.movil { s.t("drag to turn, pinch to zoom", "arrastra para girar, separa los dedos para acercar") } else { s.t("drag to turn, scroll to zoom, click any part", "arrastra para girar, usa la rueda para acercar, haz clic en cualquier parte") })
+                    v.class(if s.en_micro() { "ayuda alta" } else { "ayuda" })
+                    v.text(if s.movil { s.t("drag to turn, pinch to zoom", "arrastra para girar, pellizca para acercar") } else { s.t("drag to turn, scroll to zoom, click any part", "arrastra para girar, usa la rueda para acercar, haz clic en cualquier parte") })
                 }
             }
         } }
@@ -293,6 +293,18 @@ priv fn capas(s: S, mut v: web.View<Msg>) {
     }
 }
 
+/// Partes de cada muestra de lo que contiene a lo contenido: número de parte por diez, más su nivel.
+priv fn orden_partes(m: u32) -> Vec<u32> {
+    match m {
+        1 => [10, 150, 21, 31, 41, 51, 72, 82, 62, 92, 163, 103, 113, 123, 173, 133, 143],
+        2 => [10, 20, 31, 41, 72, 82, 51, 61, 90, 101],
+        3 => [10, 131, 20, 121, 81, 91, 101, 71, 40, 51, 61, 111, 30],
+        4 => [10, 31, 41, 20, 51, 61, 72, 82, 92],
+        5 => [10, 20, 101, 61, 31, 40, 51, 70, 80, 90],
+        _ => [10, 101, 110, 20, 30, 51, 61, 41, 80, 90, 70]
+    }
+}
+
 priv fn partes(s: S, mut v: web.View<Msg>) {
     let (t, n, um) = s.ind.micro(s.micro - 1u32)
     v.nav { v =>
@@ -302,10 +314,13 @@ priv fn partes(s: S, mut v: web.View<Msg>) {
         v.h2 { v => v.text(s.ind.campo(t, CAMPO_NOMBRE)) }
         v.p { v => v.class("escala"); v.text(if um >= 1000 { if s.es { "la muestra mide unos ${um / 1000},${(um % 1000) / 100} mm" } else { "the sample is about ${um / 1000}.${(um % 1000) / 100} mm wide" } } else { if s.es { "la muestra mide unas ${um} micras" } else { "the sample is about ${um} microns wide" } }) }
         v.ul { v =>
-            for k in 1u32..(n + 1u32) {
+            for q in orden_partes(s.micro) {
+                let k = q / 10u32
+                if k > n { continue }
                 let id = ID_MICRO + k
                 v.li { v =>
                     v.key("p${k}")
+                    v.class("nivel-${q % 10u32}")
                     v.button { v =>
                         v.type_attr("button")
                         v.class(if s.oculto[id.to_u64()] { "parte no" } else if s.sel == id { "parte on" } else { "parte" })
@@ -438,7 +453,7 @@ priv fn herramientas(s: S, mut v: web.View<Msg>) {
             }
         }
         v.div { v =>
-            v.class("herr")
+            v.class(if s.en_micro() { "herr seis" } else { "herr" })
             v.key("herr")
             v.role("toolbar")
             v.aria_label(s.t("Tools", "Herramientas"))
