@@ -13,6 +13,7 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 
 - `bash scripts/build.sh` genera `dist/` (en Windows compila en WSL). `node scripts/servir.mjs [puerto] [carpeta]` lo sirve.
 - `bash scripts/blood.sh run "test audio"` o `run "test app"` corren las pruebas; `run "check app"` revisa tipos. Blood 0.0.23.
+- `scripts/ver/`: `captura.mjs` maneja la página y toma fotos, `parpadeo.sh` mide saltos de luz entre cuadros y `fluidez.sh` los milisegundos por cuadro. Se corren de a uno: comparten la gráfica.
 - `pnpm run publicar` despliega `dist/` en Cloudflare Workers (dominio propio en `wrangler.jsonc`). Se publica después de fusionar en `main`.
 
 ## Reglas
@@ -23,6 +24,7 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 - En los shaders, nada de `flat` en variables entre etapas: en ANGLE sobre D3D11 multiplica por diez el costo del vértice. Los ids viajan en `float`.
 - Las tangentes llegan con 8 bits: un patrón periódico a lo largo de la fibra (`sin(dot(p, T) * f)`) produce moiré. Usa ruido estirado.
 - La luz tiene dos programas del mismo archivo: `luz_ligera_f` (con `#define LIGERA`) dibuja mientras compila `luz_f`. Los parámetros de cada tejido están en `app/tejidos.blood` y llegan como textura; no se escriben en el shader porque duplican el tiempo de compilación.
+- La luz del cielo se muestrea con una dirección por cuadro: solo entra en reposo y poco a poco (`reposo`). Nada que dependa de una muestra por cuadro puede pesar mientras algo se mueve o cambia de forma, porque parpadea.
 - Todo lo que vive en la GPU se puede perder: lo que se suba nuevo debe volver a pedirse en `recuperar` y olvidarse en `soltar_gpu`.
 - `separa` (Blood) y `separacion` (GLSL) son la misma función y se cambian juntas.
 - El rendimiento se mide en una gráfica integrada: 60 cuadros por segundo en movimiento a 1600×900.

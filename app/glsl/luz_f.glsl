@@ -40,14 +40,8 @@ vec3 lampara(Mat m, vec3 N, vec3 Nr, vec3 T, vec3 V, vec3 L, vec3 color, float s
   if (m.barniz > 0.0) { float ab = 0.030; r += vec3((0.035 + 0.965 * pow(1.0 - vh, 5.0)) * D_ggx(nh, ab + a * 0.25) * V_smith(cl, nv, ab) * m.barniz * cl * som * 0.55); }
   return r * color;
 }
-// Dos lóbulos primarios y uno secundario teñido, con luz que atraviesa la hebra.
-vec3 cabello(vec3 c, vec3 T, vec3 V, vec3 L, vec3 color, float som, float azaroso, vec3 Nr) {
-  float tl = dot(T, L), tv = dot(T, V), sl = sqrt(max(1.0 - tl * tl, 0.0)), sv = sqrt(max(1.0 - tv * tv, 0.0)); float cd = sl * sv - tl * tv; // cos(θd)
-  float d1 = asin(clamp(tl, -1.0, 1.0)) + asin(clamp(tv, -1.0, 1.0)); float sh = (azaroso - 0.5) * 0.10;
-  float r1 = exp(-pow((d1 + 0.10 + sh) / 0.13, 2.0)), r2 = exp(-pow((d1 - 0.14 + sh) / 0.26, 2.0)); float fr = 0.046 + 0.954 * pow(1.0 - max(0.5 * (1.0 + dot(L, V)), 0.0), 5.0);
-  float tras = exp(-pow((d1 - 0.05) / 0.22, 2.0)) * pow(max(-dot(L, V), 0.0), 3.0);
-  float dif = sl * (0.35 + 0.65 * clamp(dot(Nr, L) * 0.6 + 0.4, 0.0, 1.0)); vec3 r = c * dif * 0.55 + (c * 1.5 + 0.005) * r1 * 0.9 * (0.4 + fr) * sl + c * r2 * 1.5 * sl + c * tras * 3.2; return r * color * som;
-}
+//@ cabello
+//@ micro
 void main() {
   ivec2 k = ivec2(gl_FragCoord.xy); float z = texelFetch(uProf, k, 0).r; vec2 uv = gl_FragCoord.xy / uRes.xy; vec3 fd = fondo(uv, uRes.x / uRes.y) * mix(1.0, 0.72, min(uFoco.z, 1.0));
   vec2 giro = fract(ico(gl_FragCoord.xy) + mod(uRes.z, 256.0) * vec2(0.7548777, 0.5698403)); vec4 h = uInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 pw = h.xyz / h.w, V = normalize(uOjo - pw);
@@ -65,10 +59,7 @@ void main() {
   if (vacio || tej == 31) { t.color = vec3(0.0); t.N = N; }
   else if (directo) { vec3 c = m.rgb * m.rgb; ao = 1.0; t.color = c; t.N = N; t.piel = 0.0; t.paso = vec3(0.12, 0.07, 0.06); t.fibra = tej == 40 ? m.a * 0.6 : 0.0; t.f0 = 0.04; t.rugoso = tej == 28 ? 0.30 : 0.50; t.barniz = tej == 28 ? 1.0 : 0.10;
 #ifndef LIGERA
-    if (tej == 40) { vec4 e = ruidoF(p - T * dot(p, T) * 0.8 * m.a, 5200.0), e2 = ruidoF(p, 1400.0); vec4 e3 = ruidoF(p - T * dot(p, T) * 0.9 * m.a, 15000.0); float g0 = dot(t.color, vec3(0.25, 0.6, 0.15)); t.color = max(mix(vec3(g0), t.color, 1.28), 0.0) * mix(0.62, 1.05, smoothstep(0.0, 0.5, g0));
-      t.N = relieve(relieve(relieve(N, e, 0.20 * visible(5200.0, px)), e2, 0.10), e3, 0.16 * visible(15000.0, px)); t.color *= (0.80 + 0.40 * e2.x) * (0.82 + 0.36 * mix(0.5, e.x, visible(5200.0, px))) * (0.88 + 0.24 * mix(0.5, e3.x, visible(15000.0, px))); t.paso = vec3(0.24, 0.09, 0.08);
-      // estrías de las fibras musculares
-      if (uFoco.z > 0.5 && uFoco.z < 1.5 && m.a > 0.3 && c.r > c.g * 1.7) { float es = sin(dot(p - vec3(0.0, 0.0, 1.0), T) * 9500.0 + e2.x * 1.2); t.color *= 1.0 - 0.30 * smoothstep(0.1, 0.9, es) * (1.0 - smoothstep(0.00012, 0.00030, px)); } } else { t.f0 = 0.03; }
+    if (tej == 40) tejidoMicro(t, p, N, T, c, m, px); else t.f0 = 0.03;
 #endif
   }
   else if (tej == 26) { t = piel(p, N, m, px); Nr = T; }
