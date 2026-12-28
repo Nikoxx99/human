@@ -92,17 +92,17 @@ priv fn frame_mix(mut e: Engine) -> (f32, f32) {
     let (a, b) = inside(mut e.body, e.params, dt, e.actions.intro.to_f32())
     let (x, y) = contacts(mut e.actions, dt)
     let prominence = unit(e.actions.focus)
-    let background = 1.0f32 - 0.32f32 * prominence
-    let left = a * background + 1.29f32 * x
-    let right = b * background + 1.29f32 * y
+    let background = 1.0f32 - 0.2f32 * prominence
+    let left = a * background + 0.16f32 * x
+    let right = b * background + 0.16f32 * y
     let (l, r) = diffuse(mut e.room, left, right)
     let close = std.num.max(e.params[1], e.params[10])
-    let wet = 0.152f32 - close * 0.127f32
+    let wet = 0.3f32 - close * 0.1f32
     let opening = 1.0f32 - e.params[0]
-    let cutoff = 520.0f32 + opening * 4180.0f32 + close * 3650.0f32 + prominence * 2550.0f32
+    let cutoff = 2300.0f32 + opening * 1500.0f32 + close * 2200.0f32
     let shade = 6.2831853f32 * cutoff * dt
     let rate = shade / (1.0f32 + shade)
-    let gain = ease(e.fade.to_f32()) * e.params[12]
+    let gain = 1.35f32 * ease(e.fade.to_f32()) * e.params[12]
     let out_l = finish(mut e.left, left + wet * l, rate, dt, gain)
     let out_r = finish(mut e.right, right + wet * r, rate, dt, gain)
     (out_l, out_r)

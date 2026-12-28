@@ -336,7 +336,7 @@ priv fn al_aviso(mut s: S, tipo: u32, req: u32, datos: [u8], mut cmds: web.Cmds<
     let t = std.text.from_utf8_lossy(datos)
     if tipo == web.HOST_RAF.to_u32() { return s.paso(t, mut cmds) }
     if tipo == web.HOST_GPU_MSG.to_u32() { return s.responder(t, mut cmds) }
-    if tipo == web.HOST_AUDIO_MSG.to_u32() { s.oir(t); return false }
+    if tipo == web.HOST_AUDIO_MSG.to_u32() { return s.oir(t) }
     if tipo == web.HOST_WINDOW_KEY.to_u32() { return s.tecla(web.KeyEvent.parse(t), mut cmds) }
     if tipo == web.HOST_WINDOW_RESIZE.to_u32() { s.despertar(mut cmds); return false }
     if tipo == web.HOST_WINDOW_BLUR.to_u32() {

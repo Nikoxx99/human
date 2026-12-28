@@ -59,6 +59,14 @@ priv fn resonance(mut state: Cavity, input: f32, turns: f32, damping: f32) -> f3
     b
 }
 
+// Quita lo que un parlante pequeño no reproduce y solo lo hace vibrar.
+@inline
+priv fn highpass(mut state: Cavity, x: f32, turns: f32) -> f32 {
+    let before = state.low
+    let b = resonance(mut state, x, turns, 1.41)
+    x - 1.41f32 * b - 0.5f32 * (state.low + before)
+}
+
 @inline
 priv fn lowpass(mut state: f32, x: f32, rate: f32) -> f32 {
     state += rate * (x - state)
@@ -75,8 +83,8 @@ priv struct Room {
 
 priv fn room_at(sr: f32) -> Room {
     let size: [u64; 4] = [
-        (sr * 0.00917f32).to_u64(), (sr * 0.01361f32).to_u64(),
-        (sr * 0.01987f32).to_u64(), (sr * 0.02653f32).to_u64()
+        (sr * 0.0471f32).to_u64(), (sr * 0.0593f32).to_u64(),
+        (sr * 0.0719f32).to_u64(), (sr * 0.0867f32).to_u64()
     ]
     let n = size[0] + size[1] + size[2] + size[3]
     Room { samples: Vec.filled<f32>(n, 0.0f32), size: size, decay: 14500.0f32 / (14500.0f32 + sr) }
@@ -92,10 +100,10 @@ priv fn diffuse(mut room: Room, left: f32, right: f32) -> (f32, f32) {
     let b = lowpass(mut room.warm[1], room.samples[j], room.decay)
     let c = lowpass(mut room.warm[2], room.samples[k], room.decay)
     let d = lowpass(mut room.warm[3], room.samples[m], room.decay)
-    room.samples[i] = left + 0.32f32 * (a + b + c + d)
-    room.samples[j] = right + 0.32f32 * (a - b + c - d)
-    room.samples[k] = -right + 0.32f32 * (a + b - c - d)
-    room.samples[m] = left + 0.32f32 * (a - b - c + d)
+    room.samples[i] = left + 0.42f32 * (a + b + c + d)
+    room.samples[j] = right + 0.42f32 * (a - b + c - d)
+    room.samples[k] = -right + 0.42f32 * (a + b - c - d)
+    room.samples[m] = left + 0.42f32 * (a - b - c + d)
     for p in 0u64..4u64 {
         room.pos[p] += 1
         if room.pos[p] >= room.size[p] { room.pos[p] = 0 }
@@ -106,12 +114,12 @@ priv fn diffuse(mut room: Room, left: f32, right: f32) -> (f32, f32) {
 @derive(Copy)
 priv struct Channel {
     low: f32 = 0.0
-    dc: f32 = 0.0
+    cut: Cavity = Cavity {}
 }
 
 @inline
 priv fn finish(mut ch: Channel, x: f32, shade: f32, dt: f32, gain: f32) -> f32 {
     let dark = lowpass(mut ch.low, x, shade)
-    let y = (dark - lowpass(mut ch.dc, dark, 85.0f32 * dt)) * gain
+    let y = highpass(mut ch.cut, dark, 92.0f32 * dt) * gain
     y / std.f32.sqrt(1.0f32 + 1.3f32 * y * y)
 }

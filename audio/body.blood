@@ -2,6 +2,20 @@
 /// acústicas de cada ciclo. Los períodos se fijan al comienzo de cada ciclo.
 namespace hum_audio
 
+// Re mayor pentatónica: cualquier combinación de estas notas es consonante.
+priv const SCALE: [f32; 8] = [146.83, 185.0, 220.0, 246.94, 293.66, 369.99, 440.0, 493.88]
+
+/// Una nota larga del fondo: dos senos casi iguales, uno por lado.
+@derive(Copy)
+priv struct Note {
+    hz: f32 = 220.0
+    age: f32 = 1.0
+    speed: f32 = 0.0
+    left: f32 = 0.0
+    right: f32 = 0.0
+    pan: f32 = 0.0
+}
+
 priv struct Body {
     seed: u32 = 0xad628273
     cardiac: f64 = 1.0
@@ -9,27 +23,18 @@ priv struct Body {
     air: f64 = 1.0
     air_period: f32 = 4.5
     dub_time: f32 = 0.31
-    split: f32 = 0.018
     color: f32 = 1.0
     throb: f32 = 0.0
-    bubble_wait: f32 = 2.3
-    bubbles: i32 = 0
-    bubble_age: f32 = 1.0
-    bubble_hz: f32 = 170.0
-    bubble_pan: f32 = 0.0
+    notes: [Note; 4] = [Note {}; 4]
+    note_wait: f32 = 0.0
+    last: u64 = 9
+    root: f32 = 0.0
+    fifth: f32 = 0.0
     slow: f32 = 0.0
-    drift: f32 = 0.0
-    bed: f32 = 0.0
-    overtone: f32 = 0.0
-    valve: Cavity = Cavity {}
     flow: Cavity = Cavity {}
     throat: Cavity = Cavity {}
     lung: Cavity = Cavity {}
     air_side: Cavity = Cavity {}
-    muscle: Cavity = Cavity {}
-    nerves: Cavity = Cavity {}
-    granular: Cavity = Cavity {}
-    nerve_env: f32 = 0.0
 }
 
 priv fn cycle(mut body: Body, bpm: f32, dt: f32, mut out: [u8], frame: u64, mut count: u64) {
@@ -50,7 +55,6 @@ priv fn cycle(mut body: Body, bpm: f32, dt: f32, mut out: [u8], frame: u64, mut 
         body.beat_period = 60.0f32 / rate
         body.cardiac = past / body.beat_period.to_f64()
         body.dub_time = 0.126f32 + 0.187f32 * body.beat_period + 0.005f32 * random(mut body.seed)
-        body.split = 0.022f32 + 0.009f32 * resp
         body.color = 1.0f32 + 0.035f32 * random(mut body.seed) - 0.015f32 * resp
         let offset = 2112u64 + 64u64 * count
         write_sample(mut out, offset, 1.0)
@@ -60,8 +64,7 @@ priv fn cycle(mut body: Body, bpm: f32, dt: f32, mut out: [u8], frame: u64, mut 
     }
 }
 
-// Ataque redondeado con caída más larga. Su soporte acotado evita que una
-// subida rápida de frecuencia recorte la cola del segundo ruido.
+// Ataque redondeado con caída más larga y soporte acotado.
 @inline
 priv fn impulse(t: f32, length: f32) -> f32 {
     let x = unit(t / length)
@@ -69,109 +72,93 @@ priv fn impulse(t: f32, length: f32) -> f32 {
     9.48f32 * x * y * y * y
 }
 
-priv fn heartbeat(mut body: Body, sec: f32, dt: f32, white: f32) -> f32 {
+/// Latido de fondo. Los tonos quedan por encima de lo que hace vibrar un parlante pequeño.
+priv fn heartbeat(mut body: Body, sec: f32) -> f32 {
     let t = sec - body.dub_time
-    let s1 = impulse(sec, 0.132)
-    let s2 = impulse(t, 0.093)
-    let m = impulse(sec - 0.019f32, 0.092)
-    let p = impulse(t - body.split, 0.076)
+    let s1 = impulse(sec, 0.19)
+    let s2 = impulse(t, 0.14)
     body.throb = unit(s1 + 0.77f32 * s2)
     let pitch = body.color
-    let lub = s1 * wave(sec * pitch * (57.0f32 - 108.0f32 * sec))
-        + 0.43f32 * m * wave((sec - 0.019f32) * pitch * 86.0f32)
-    let dub = s2 * wave(t * pitch * (79.0f32 - 129.0f32 * t))
-        + 0.38f32 * p * wave((t - body.split) * pitch * 111.0f32)
-    let valve = resonance(mut body.valve, white, dt * (151.0f32 + s2 * 54.0f32), 0.64)
-    let transient = valve * (s1 + s2 + 0.75f32 * (m + p))
-    0.31f32 * lub + 0.235f32 * dub + 0.58f32 * transient
+    s1 * wave(sec * pitch * (112.0f32 - 96.0f32 * sec)) + 0.62f32 * s2 * wave(t * pitch * (138.0f32 - 110.0f32 * t))
 }
 
-priv fn abdomen(mut body: Body, dt: f32) -> f32 {
-    body.bubble_wait -= dt
-    if body.bubble_wait <= 0.0 {
-        if body.bubbles <= 0 {
-            body.bubbles = 3 + ((random(mut body.seed) + 1.0f32) * 2.0f32).to_i32()
-            body.bubble_pan = random(mut body.seed) * 0.17f32
+/// Acorde abierto que se renueva solo: cada nota entra y sale durante varios segundos.
+priv fn music(mut body: Body, dt: f32, lift: f32) -> (f32, f32) {
+    body.note_wait -= dt
+    if body.note_wait <= 0.0 {
+        let pick = ((random(mut body.seed) + 1.0f32) * 3.999f32).to_u64()
+        if pick == body.last { pick = (pick + 3u64) % 8u64 }
+        body.last = pick
+        for n in mut body.notes {
+            if n.age >= 1.0 {
+                let high = if lift > 0.5f32 && pick < 4u64 { 2.0f32 } else { 1.0f32 }
+                n = Note {
+                    hz: SCALE[pick] * high, age: 0.0, speed: 1.0f32 / (10.5f32 + 2.5f32 * random(mut body.seed)),
+                    pan: 0.5f32 * random(mut body.seed)
+                }
+                break
+            }
         }
-        body.bubbles -= 1
-        body.bubble_hz = 186.0f32 + 85.0f32 * random(mut body.seed)
-        body.bubble_age = 0.0
-        body.bubble_wait = if body.bubbles > 0 {
-            0.111f32 + 0.048f32 * random(mut body.seed)
-        } else {
-            6.7f32 + 2.8f32 * random(mut body.seed)
+        body.note_wait = 3.4f32 + 0.8f32 * random(mut body.seed)
+    }
+    let left: f32 = 0.0
+    let right: f32 = 0.0
+    for n in mut body.notes {
+        if n.age < 1.0 {
+            let swell = ease(n.age * 2.6f32) * ease((1.0f32 - n.age) * 1.7f32)
+            // las notas altas suenan más: se compensan para que ninguna sobresalga
+            let level = swell * 150.0f32 / (n.hz + 60.0f32)
+            left += level * (1.0f32 - n.pan) * oscillate(mut n.left, dt * (n.hz - 0.21f32))
+            right += level * (1.0f32 + n.pan) * oscillate(mut n.right, dt * (n.hz + 0.21f32))
+            n.age += dt * n.speed
         }
     }
-    if body.bubble_age >= 0.062 { return 0.0 }
-    let t = body.bubble_age
-    body.bubble_age += dt
-    let phase = body.bubble_hz * t * (1.0f32 + 6.2f32 * t)
-    0.073f32 * impulse(t, 0.062) * (wave(phase) + 0.25f32 * wave(phase * 1.85f32))
+    (left, right)
 }
 
 priv fn inside(mut body: Body, controls: [f32], dt: f32, intro: f32) -> (f32, f32) {
-    let layer_id = controls[0]
     let zoom = controls[1]
-    let height = controls[2]
     let spin = controls[3]
     let heart = controls[5]
     let lungs = controls[6]
+    let gut = controls[7]
     let head = controls[8]
-    let pan = (controls[9] - 0.5f32) * 0.81f32
+    let pan = (controls[9] - 0.5f32) * 0.6f32
     let micro = controls[10]
     let tissue = controls[11]
     let close = zoom + (1.0f32 - zoom) * micro
-    let muscle = micro * near(tissue, 0.0, 0.2) + (1.0f32 - micro) * zoom * near(layer_id, 0.65, 0.24)
-    let axon = micro * near(tissue, 0.6, 0.2)
     let vessel = micro * near(tissue, 0.8, 0.2)
     let alveoli = micro * near(tissue, 1.0, 0.2)
-    let shell = micro * near(tissue, 0.2, 0.2)
-    let skin = micro * near(tissue, 0.4, 0.2)
-    let n = random(mut body.seed)
-    let w = random(mut body.seed)
-    let side = random(mut body.seed)
     let norm = std.f32.sqrt(1.0f32 / (dt * 48000.0f32))
+    let n = random(mut body.seed) * norm
+    let side = random(mut body.seed) * norm
     let air = body.air.to_f32()
     let sec = body.cardiac.to_f32() * body.beat_period
     let slow = oscillate(mut body.slow, 0.067f32 * dt)
-    let drift = oscillate(mut body.drift, dt * (0.13f32 + 0.014f32 * slow))
-    let breath = wave(air)
-    let f = 43.0f32 + height * 8.0f32 + layer_id * 5.0f32 + 0.7f32 * slow + 0.39f32 * breath
-    let bed = oscillate(mut body.bed, dt * f)
-    let overtone = oscillate(mut body.overtone, dt * (2.012f32 * f + 0.52f32 * drift))
-    let ambient = (bed + 0.32f32 * overtone) * (0.018f32 + 0.006f32 * drift) * (1.0f32 - 0.64f32 * close)
 
-    let cardiac = heartbeat(mut body, sec, dt, w * norm)
+    let (ml, mr) = music(mut body, dt, std.num.max(micro, head))
+    let drone = (oscillate(mut body.root, dt * 146.83f32) + 0.6f32 * oscillate(mut body.fifth, dt * 220.3f32)) * (0.75f32 + 0.25f32 * slow)
+
+    let cardiac = heartbeat(mut body, sec)
     let pulse = impulse(sec - 0.042f32, body.beat_period * 0.61f32)
-    let blood = resonance(mut body.flow, n * norm, dt * (113.0f32 + 83.0f32 * pulse + 68.0f32 * vessel), 0.94)
-    let flow = blood * (0.22f32 + 0.36f32 * pulse + 0.2f32 * near(layer_id, 0.25, 0.19) + vessel * (0.28f32 + 0.64f32 * pulse))
-    let heart_level = (1.0f32 - close * 0.46f32 + 0.81f32 * heart + 0.56f32 * vessel) * (0.24f32 + 0.76f32 * ease((intro - 2.4f32) / 4.2f32))
+    let flow = resonance(mut body.flow, n, dt * (190.0f32 + 70.0f32 * pulse), 0.94) * (0.2f32 + 0.8f32 * pulse)
+    let heart_level = (0.028f32 + 0.075f32 * heart + 0.05f32 * vessel) * (0.24f32 + 0.76f32 * ease((intro - 2.4f32) / 4.2f32))
 
     // La inspiración abre la banda alta. La salida de aire es más larga y
     // oscura, con una breve pausa antes del ciclo siguiente.
-    let inhale = ease(air / 0.16f32) * ease((0.4f32 - air) / 0.21f32)
-    let exhale = ease((air - 0.4f32) / 0.098f32) * ease((0.945f32 - air) / 0.39f32)
-    let pressure = (0.04f32 + inhale + 0.69f32 * exhale) * (1.0f32 + 0.14f32 * drift)
-    let throat = resonance(mut body.throat, w * norm, dt * (334.0f32 + 153.0f32 * inhale + 37.0f32 * drift), 0.88)
-    let lung = resonance(mut body.lung, n * norm, dt * (716.0f32 + 485.0f32 * inhale + alveoli * 332.0f32), 1.24)
-    let air_width = resonance(mut body.air_side, side * norm, dt * (805.0f32 + inhale * 288.0f32), 1.1)
-    let wind = (throat + (0.48f32 + 0.3f32 * inhale) * lung) * pressure
-    let air_level = (0.285f32 - 0.085f32 * close + 0.34f32 * lungs + 0.44f32 * alveoli) * (0.26f32 + 0.74f32 * ease((intro - 3.45f32) / 2.65f32))
-    let breeze = air_width * (0.061f32 * pressure + spin * 0.105f32 + skin * 0.1f32)
+    let inhale = ease(air / 0.2f32) * ease((0.4f32 - air) / 0.21f32)
+    let exhale = ease((air - 0.4f32) / 0.14f32) * ease((0.945f32 - air) / 0.39f32)
+    let pressure = inhale + 0.62f32 * exhale
+    let throat = resonance(mut body.throat, n, dt * (330.0f32 + 120.0f32 * inhale), 0.95)
+    let lung = resonance(mut body.lung, side, dt * (690.0f32 + 300.0f32 * inhale), 1.24)
+    let width = resonance(mut body.air_side, n - side, dt * (780.0f32 + 200.0f32 * inhale), 1.1)
+    let breath_level = (0.022f32 + 0.05f32 * lungs + 0.06f32 * alveoli) * (0.26f32 + 0.74f32 * ease((intro - 3.45f32) / 2.65f32))
+    let wind = (throat + 0.45f32 * lung) * pressure * breath_level
 
-    let tension = resonance(mut body.muscle, side * norm, dt * (29.0f32 + 6.0f32 * drift + 2.0f32 * breath), 0.62)
-    let tremor = muscle * tension * (2.44f32 + 0.68f32 * slow)
-    if w > 1.0f32 - dt * 86.0f32 { body.nerve_env = 1.0 }
-    body.nerve_env *= 1.0f32 - 173.0f32 * dt
-    let sparks = resonance(mut body.nerves, side * norm, dt * (2280.0f32 + 190.0f32 * slow), 0.44)
-    let buzz = sparks * (head * 0.037f32 + axon * 0.083f32) * (0.21f32 + body.nerve_env)
-    let flecks = resonance(mut body.granular, n * norm, dt * (433.0f32 + 810.0f32 * skin + 274.0f32 * muscle), 0.29)
-    let grain = flecks * (0.23f32 + body.nerve_env) * (0.14f32 * shell + 0.09f32 * skin + 0.065f32 * muscle)
-    let gut = abdomen(mut body, dt) * controls[7]
-    let local = cardiac * heart_level + wind * air_level + tremor + buzz + grain + gut
-    let mid = ambient + flow * (0.44f32 + 0.56f32 * ease((intro - 1.75f32) / 2.5f32)) + local
-    let stereo = local * pan + gut * body.bubble_pan + breeze + spin * 0.08f32 * lung
+    let mid = 0.011f32 * drone + cardiac * heart_level + flow * (0.05f32 * vessel + 0.012f32 * gut) + wind
+    let stereo = mid * pan + width * (0.3f32 * pressure * breath_level + 0.012f32 * spin)
+    let bed = 0.034f32 - 0.008f32 * close
     body.air += (dt / body.air_period).to_f64()
     body.cardiac += (dt / body.beat_period).to_f64()
-    (mid - stereo, mid + stereo)
+    (mid - stereo + bed * ml, mid + stereo + bed * mr)
 }
