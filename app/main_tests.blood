@@ -60,3 +60,114 @@ test "El idioma inicial es inglés; el español se pide en la dirección" {
     assert !s_nuevo("v1").es
     assert s_nuevo("v1|es").es
 }
+
+test "Una traducción tardía no cambia el idioma ni vuelve a contar el índice" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.indice_contado = true
+    s.cambiar_idioma(true, mut c)
+    assert s.vigente(REQ_INDICE_ES) && !s.vigente(REQ_INDICE)
+    s.cambiar_idioma(false, mut c)
+    assert !s.vigente(REQ_INDICE_ES) && !s.vigente(REQ_INDICE)
+    assert !s.fallo(REQ_INDICE_ES, mut c)
+    assert !s.es && !s.sin_datos()
+}
+
+test "Tras tres reintentos se ofrece recuperar solo el archivo pendiente" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.etapa = .Armado
+    for _ in 0u32..3u32 {
+        assert s.fallo(REQ_GRUPO, mut c)
+        assert !s.sin_datos() && !c.is_empty()
+        c.clear()
+    }
+    assert s.fallo(REQ_GRUPO, mut c)
+    assert s.sin_datos() && s.etapa == .Libre && c.is_empty()
+    let _ = al_evento(mut s, .Reintentar, web.Event.empty(), mut c)
+    assert !s.sin_datos() && !c.is_empty()
+}
+
+test "Escape antes de recibir la muestra conserva la ficha y el cuerpo visible" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.etapa = .Libre
+    s.sel = 42
+    s.a_micro(2, mut c)
+    s.a_micro(2, mut c)
+    assert !s.micro_listo && s.micro_en_gpu == 0 && s.velo_meta == 1.0f32
+    let _ = s.tecla(web.KeyEvent.parse("Escape"), mut c)
+    assert s.pide_micro == 0 && s.sel == 42 && s.velo_meta == 1.0f32
+    assert !s.vigente(REQ_MICRO + 2u32)
+}
+
+test "Al volver a la muestra visible no la sustituye una descarga anterior" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.etapa = .Libre
+    s.micro = 3
+    s.micro_en_gpu = 3
+    s.pide_micro = 3
+    s.a_micro(2, mut c)
+    assert s.vigente(REQ_MICRO + 2u32)
+    s.a_micro(6, mut c)
+    assert !s.vigente(REQ_MICRO + 2u32) && s.vigente(REQ_MICRO + 6u32)
+    s.a_micro(3, mut c)
+    assert !s.vigente(REQ_MICRO + 6u32) && s.micro_listo && s.velo_meta == 1.0f32
+    s.de_micro(mut c)
+    s.a_micro(3, mut c)
+    assert s.pide_micro == 3 && s.velo_meta == 1.0f32
+}
+
+test "Cambiar de capa descarta solo una selección que deja de verse" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.sel = 42
+    s.capa[42] = C_ORGANO.to_u8()
+    let _ = al_evento(mut s, .Vista(2), web.Event.empty(), mut c)
+    assert s.sel == 42
+    let _ = al_evento(mut s, .Vista(0), web.Event.empty(), mut c)
+    assert s.sel == 0
+}
+
+test "Se puede cerrar la licencia con Escape sin entrar al atlas" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.panel = .Creditos
+    let _ = s.tecla(web.KeyEvent.parse("Escape"), mut c)
+    assert s.panel == .Nada && s.etapa == .Portada
+}
+
+test "Escape cierra los dos ajustes en orden inverso y las flechas del deslizador no giran la cámara" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.etapa = .Libre
+    let _ = al_evento(mut s, .Separa, web.Event.empty(), mut c)
+    let _ = al_evento(mut s, .Corte, web.Event.empty(), mut c)
+    let _ = al_evento(mut s, .Ajustando(true), web.Event.empty(), mut c)
+    let antes = s.meta.yaw
+    let _ = s.tecla(web.KeyEvent.parse("ArrowLeft"), mut c)
+    assert cerca(antes, s.meta.yaw)
+    let _ = s.tecla(web.KeyEvent.parse("Escape"), mut c)
+    assert !s.corte && s.separar_meta > 0.0f32
+    let _ = s.tecla(web.KeyEvent.parse("Escape"), mut c)
+    assert s.separar_meta == 0.0f32
+}
+
+test "La pinza termina sin seleccionar y un arrastre cancelado no deja inercia" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.etapa = .Libre
+    s.w = 390.0
+    s.h = 844.0
+    let _ = s.puntero(.Abajo, "110,220,110,220,390,844,1,1,0", mut c)
+    let _ = s.puntero(.Abajo, "180,220,180,220,390,844,2,1,0", mut c)
+    let _ = s.puntero(.Mueve, "250,220,250,220,390,844,2,1,0", mut c)
+    assert s.meta.dist < s.cam.dist
+    let _ = s.puntero(.Arriba, "250,220,250,220,390,844,2,0,0", mut c)
+    assert s.dedos.len() == 1
+    let _ = s.puntero(.Mueve, "140,230,140,230,390,844,1,1,0", mut c)
+    assert s.vel_y != 0.0f32
+    let _ = s.puntero(.Fuera, "140,230,140,230,390,844,1,0,0", mut c)
+    assert s.vel_y == 0.0f32 && s.dedos.len() == 0 && s.toque_accion != 1
+}

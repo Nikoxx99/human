@@ -1,14 +1,33 @@
 /// Entrada de la isla: mensajes, avisos del navegador y ABI de wasm.
 namespace hum_app
 
-priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>) -> bool {
+pub fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>) -> bool {
     match m {
+        .PierdeCaptura => return s.puntero(.PierdeCaptura, ev.value, mut cmds),
+        .Ajustando(si) => {
+            s.ajustando = si
+            if si && s.panel == .Buscar { s.panel = .Nada; return true }
+            return false
+        },
+        .Reintentar => {
+            for i in 0u64..s.fallos.len() {
+                if s.fallos[i] >= 4 {
+                    s.fallos[i] = 0
+                    let req = REQ_INDICE + i.to_u32()
+                    if s.vigente(req) { s.pedir(req, mut cmds) }
+                }
+            }
+        },
         .Abajo => return s.puntero(.Abajo, ev.value, mut cmds),
         .Mueve => return s.puntero(.Mueve, ev.value, mut cmds),
         .Arriba => return s.puntero(.Arriba, ev.value, mut cmds),
         .Fuera => {
             let r = s.puntero(.Fuera, ev.value, mut cmds)
-            if s.dedos.len() == 0 && !s.movil {
+            // El navegador despacha pointerleave justo después del último toque.
+            if s.dedos.len() == 0 && s.toque_accion != 1 {
+                s.pide_toque = false
+                s.toque_accion = 0
+                s.hay_ancla = false
                 s.cursor = (-1.0f32, -1.0f32)
                 if s.lupa { s.acum = 0; s.despertar(mut cmds) }
                 if s.hov != 0 { s.hov = 0; s.despertar(mut cmds); return true }
@@ -16,6 +35,26 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
             return r
         },
         .Rueda => return s.rueda(ev.value, mut cmds),
+        .FueraBusca => {
+            if s.panel != .Buscar { return false }
+            s.panel = .Nada
+            return true
+        },
+        .TeclaBusca(i) => {
+            let e = web.KeyEvent.parse(ev.value)
+            if e.composing || s.hallados.len() == 0 { return false }
+            if e.key == "Enter" && i == 0 {
+                cmds.prevent_default()
+                return al_evento(mut s, .Elige(s.hallados[0]), web.Event.empty(), mut cmds)
+            }
+            if e.key == "ArrowDown" || e.key == "ArrowUp" {
+                cmds.prevent_default()
+                let n = s.hallados.len() + 1u64
+                let j = (i + (if e.key == "ArrowDown" { 1u64 } else { n - 1u64 })) % n
+                cmds.focus_sel(if j == 0 { "#busca" } else { ".hallados button:nth-child(${j})" })
+            }
+            return false
+        },
         .Busca => {
             s.busca = ev.value.clone()
             s.panel = .Buscar
@@ -23,6 +62,7 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
             return true
         },
         .Entrar => {
+            if s.etapa != .Portada { return false }
             s.arrancar_audio(mut cmds)
             s.etapa = .Armado
             s.t_etapa = 0.0
@@ -39,6 +79,7 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
             let i = k.to_u64()
             s.capas[i] = !s.capas[i]
             s.aislado.clear()
+            s.depurar_seleccion()
             s.barrido(0)
             s.gesto(if s.capas[i] { EV_PONER } else { EV_QUITAR }, k, mut cmds)
         },
@@ -46,13 +87,18 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
             let antes = s.cuantas()
             s.capas = capas_de(k)
             s.aislado.clear()
+            s.depurar_seleccion()
             s.barrido(0)
             s.gesto(if s.cuantas() > antes { EV_PONER } else { EV_QUITAR }, 9, mut cmds)
         },
         .Pelar(quita) => s.pelar(quita, mut cmds),
         .Abre(p) => {
             let era = s.panel == p
+            let creditos = s.panel == .Creditos
+            if creditos { cmds.focus_sel(if s.etapa == .Portada { ".pie button" } else { ".esquina button:last-child" }) }
             s.panel = if era && p != .Buscar { Panel.Nada } else { p }
+            if p == .Creditos { cmds.focus_sel(".creditos .cerrar") }
+            if p == .Nada && s.movil && !creditos { cmds.focus_sel(".esquina button:first-child") }
             if p == .Buscar && s.movil && !era { cmds.focus_sel("#busca") }
         },
         .Elige(b) => {
@@ -60,6 +106,7 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
             s.panel = .Nada
             s.busca = ""
             s.hallados = []
+            cmds.focus_sel(".ficha .cerrar")
             if s.ind.es_conjunto(b) {
                 s.elegir(0, 0, mut cmds)
                 s.hay_punta = false
@@ -114,12 +161,17 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
             s.gesto(EV_QUITAR, 0, mut cmds)
         },
         .Muestra => {
-            for i in 0u64..N_IDS { s.oculto[i] = false }
+            let a = if s.en_micro() { ID_MICRO.to_u64() } else { 0u64 }
+            let b = if s.en_micro() { N_IDS } else { ID_MICRO.to_u64() }
+            for i in a..b { s.oculto[i] = false }
             s.aislado.clear()
+            s.depurar_seleccion()
             s.gesto(EV_PONER, 0, mut cmds)
         },
         .Corte => {
+            s.ajustando = false
             s.corte = !s.corte
+            s.corte_ultimo = s.corte
             if s.corte && s.corte_pos < 0.02f32 { s.corte_pos = 0.42 }
             if s.corte { s.mirar_corte() }
             s.acum = 0
@@ -129,6 +181,8 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
         .CorteEje(k) => { s.corte_eje = k; s.corte_pos = match k { 0 => 0.42f32, 1 => 0.60f32, _ => 0.36f32 }; s.mirar_corte(); s.acum = 0; s.sombra_sucia = true; s.gesto(EV_CORTE, 0, mut cmds) },
         .CortePos => { s.corte_pos = num(ev.value) * 0.001f32; s.toca_corte(); s.despertar(mut cmds); return false },
         .Separa => {
+            s.ajustando = false
+            s.corte_ultimo = false
             if s.separar_meta > 0.0f32 {
                 s.separar_meta = 0.0
                 if s.meta.dist > 4.0f32 { s.encuadre_general() }
@@ -137,6 +191,7 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
                 s.separar_meta = 0.7
                 s.capas[C_PIEL] = false
                 s.capas[C_PELO] = false
+                if s.aislado.len() == 0 { s.depurar_seleccion() }
                 if s.meta.dist > 2.5f32 { s.meta.dist = if s.movil { 7.6f32 } else { 5.9f32 }; s.meta.t = v3(0.0, -0.01, 0.95); s.mano = true }
             }
             s.gesto(EV_SEPARA, 0, mut cmds)
@@ -147,15 +202,25 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
         .Vivo => { s.vivo = !s.vivo; s.sombra_sucia = true; s.gesto(EV_BOTON, 0, mut cmds) },
         .Contorno => { s.contorno = !s.contorno },
         .Sonido => { s.sonido = !s.sonido; if s.sonido && !s.audio_vivo { s.arrancar_audio(mut cmds) }; s.t_audio = 0.0; s.ambiente(mut cmds) },
-        .Micro(k) => { s.a_micro(k, mut cmds); s.panel = .Nada },
+        .Micro(k) => { s.a_micro(k, mut cmds); s.ajustando = false; s.panel = .Nada },
         .SalirMicro => s.de_micro(mut cmds),
         .Inicio => {
+            if s.etapa == .Armado { s.terminar_armado() }
+            s.de_micro(mut cmds)
+            s.limpiar_punto()
+            s.grupo = 0
+            s.panel = .Nada
+            s.busca = ""
+            s.hallados = []
+            s.ajustando = false
             s.capas = capas_de(3)
             for i in 0u64..N_IDS { s.oculto[i] = false }
             s.aislado.clear()
             s.sel = 0
             s.sel_par = 0
             s.corte = false
+            s.corte_pos = 0.0
+            s.corte_eje = 0
             s.lupa = false
             s.vivo = false
             s.separar_meta = 0.0
@@ -165,13 +230,8 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
             s.gesto(EV_REINICIO, 0, mut cmds)
         },
         .Idioma => {
-            s.es = !s.es
-            s.busca = ""
-            s.hallados = []
-            s.pedir(REQ_INDICE, mut cmds)
-            cmds.replace_state(s.t("/", "/es/"))
-            cmds.set_doc_attr("lang", s.t("en", "es"))
-            cmds.set_title(s.t(TITULO_EN, TITULO_ES))
+            s.navegando = false
+            s.cambiar_idioma(!s.es_meta, mut cmds)
             s.gesto(EV_BOTON, 0, mut cmds)
         },
         // las palabras selladas de la portada actúan sobre el cuerpo que está detrás
@@ -196,6 +256,11 @@ priv fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>)
 }
 
 pub fn S.toca_corte(mut s: S) { s.sombra_sucia = true; if s.acum > 2 { s.acum = 2 } }
+priv fn S.depurar_seleccion(mut s: S) {
+    s.grupo = 0
+    s.hov = 0
+    if s.sel != 0 && s.presencia_meta(s.sel) == 0.0 { s.sel = 0; s.sel_par = 0; s.hay_punta = false }
+}
 priv fn S.cuantas(s: S) -> u32 { let n: u32 = 0; for k in 0u64..CAPAS { if s.capas[k] { n += 1 } }; n }
 /// La parte elegida es la única visible de la muestra.
 pub fn S.sola(s: S, id: u32) -> bool { for k in s.listas[G_MICRO.to_u64()] { if k != id && !s.oculto[k.to_u64()] { return false } }; true }
@@ -209,7 +274,7 @@ priv fn S.pelar(mut s: S, quita: bool, mut cmds: web.Cmds<Msg>) {
         let k = CAPAS
         while k > 1u64 {
             k -= 1
-            if s.capas[k] { s.capas[k] = false; s.gesto(EV_QUITAR, k.to_u32(), mut cmds); return }
+            if s.capas[k] { s.capas[k] = false; s.depurar_seleccion(); s.gesto(EV_QUITAR, k.to_u32(), mut cmds); return }
         }
     } else {
         let alta: u64 = 0
@@ -218,30 +283,48 @@ priv fn S.pelar(mut s: S, quita: bool, mut cmds: web.Cmds<Msg>) {
         if k == C_FASCIA { k += 1 }
         if k < CAPAS { s.capas[k] = true; s.gesto(EV_PONER, k.to_u32(), mut cmds) }
     }
+    s.depurar_seleccion()
 }
 
-priv fn S.tecla(mut s: S, e: web.KeyEvent, mut cmds: web.Cmds<Msg>) -> bool {
-    if s.etapa == .Portada || (e.mods & 14u32) != 0 { return false }
+pub fn S.tecla(mut s: S, e: web.KeyEvent, mut cmds: web.Cmds<Msg>) -> bool {
+    if e.composing || (e.mods & 14u32) != 0 { return false }
     let k = e.key
+    if s.panel == .Creditos {
+        if k == "Escape" && !e.repeat { return al_evento(mut s, .Abre(.Nada), web.Event.empty(), mut cmds) }
+        return false
+    }
+    if s.etapa == .Portada || s.sin_gl { return false }
+    if s.etapa == .Armado && (k == "Tab" || k == "Escape" || k == "Enter" || k == "/" || k == "[" || k == "]" || k.starts_with("Arrow")) {
+        s.terminar_armado()
+        s.despertar(mut cmds)
+        if k != "/" { return true }
+    }
     if k == "Escape" {
-        if s.panel != .Nada { s.panel = .Nada; s.busca = ""; s.hallados = [] }
-        else if s.sel != 0 { s.sel = 0; s.sel_par = 0 }
+        if e.repeat { return false }
+        if s.panel != .Nada {
+            if s.panel == .Buscar { cmds.focus_sel(if s.movil { ".esquina button:first-child" } else { ".marca" }) }
+            s.panel = .Nada
+            s.busca = ""
+            s.hallados = []
+        }
+        else if s.pide_micro != s.micro && s.pide_micro != 0 { if s.en_micro() { s.a_micro(s.micro, mut cmds) } else { s.de_micro(mut cmds) } }
+        else if s.sel != 0 { return al_evento(mut s, .Suelta, web.Event.empty(), mut cmds) }
         else if s.en_micro() { s.de_micro(mut cmds) }
         else if s.aislado.len() > 0 { s.aislado.clear(); s.grupo = 0 }
+        else if s.corte && s.corte_ultimo { return al_evento(mut s, .Corte, web.Event.empty(), mut cmds) }
+        else if s.separar_meta > 0.0 { return al_evento(mut s, .Separa, web.Event.empty(), mut cmds) }
+        else if s.corte { return al_evento(mut s, .Corte, web.Event.empty(), mut cmds) }
         s.despertar(mut cmds)
         return true
     }
-    if s.panel == .Buscar {
-        if k == "Enter" && s.hallados.len() > 0 { return al_evento(mut s, .Elige(s.hallados[0]), web.Event.empty(), mut cmds) }
-        return false
-    }
-    if k == "/" { cmds.focus_sel("#busca"); cmds.prevent_default(); s.panel = .Buscar; return true }
+    if s.panel == .Buscar || s.ajustando { return false }
+    if k == "/" && !s.en_micro() { cmds.focus_sel("#busca"); cmds.prevent_default(); s.panel = .Buscar; return true }
     let giro: f32 = 0.22
     if k == "ArrowLeft" { s.meta.yaw -= giro } else if k == "ArrowRight" { s.meta.yaw += giro }
     else if k == "ArrowUp" { s.meta.pitch = entre(s.meta.pitch + 0.14f32, -1.45, 1.45) } else if k == "ArrowDown" { s.meta.pitch = entre(s.meta.pitch - 0.14f32, -1.45, 1.45) }
     else if k == "+" || k == "=" { s.acercar(0.82) } else if k == "-" { s.acercar(1.22) }
-    else if k == "[" { s.pelar(true, mut cmds); s.despertar(mut cmds); return true }
-    else if k == "]" { s.pelar(false, mut cmds); s.despertar(mut cmds); return true }
+    else if k == "[" && !s.en_micro() { s.pelar(true, mut cmds); s.despertar(mut cmds); return true }
+    else if k == "]" && !s.en_micro() { s.pelar(false, mut cmds); s.despertar(mut cmds); return true }
     else { return false }
     s.despertar(mut cmds)
     false
@@ -255,18 +338,27 @@ priv fn al_aviso(mut s: S, tipo: u32, req: u32, datos: [u8], mut cmds: web.Cmds<
     if tipo == web.HOST_AUDIO_MSG.to_u32() { s.oir(t); return false }
     if tipo == web.HOST_WINDOW_KEY.to_u32() { return s.tecla(web.KeyEvent.parse(t), mut cmds) }
     if tipo == web.HOST_WINDOW_RESIZE.to_u32() { s.despertar(mut cmds); return false }
-    if tipo == web.HOST_VISIBILITY_CHANGE.to_u32() { if t != "0" { s.despertar(mut cmds) }; return false }
-    if tipo == web.HOST_MEDIA.to_u32() { s.reducido = t == "1"; return false }
+    if tipo == web.HOST_WINDOW_BLUR.to_u32() || tipo == web.HOST_VISIBILITY_CHANGE.to_u32() {
+        let cambio = s.hov != 0
+        s.cancelar_gesto()
+        s.despertar(mut cmds)
+        return cambio
+    }
+    if tipo == web.HOST_POPSTATE.to_u32() { s.navegando = true; s.cambiar_idioma(t.starts_with("/es/"), mut cmds); return true }
+    if tipo == web.HOST_MEDIA.to_u32() {
+        s.reducido = t == "1"
+        if s.reducido { s.vel_y = 0.0; s.vel_p = 0.0; s.terminar_armado() }
+        s.despertar(mut cmds)
+        return true
+    }
     if tipo == web.HOST_GPU_CONTEXT_LOST.to_u32() {
         if t == "1" { s.soltar_gpu(); s.sin_contexto = true } else { s.recuperar(mut cmds) }
         return true
     }
-    if tipo == web.HOST_FETCH_ERR.to_u32() && req >= REQ_INDICE {
-        cmds.timeout(req, 2500)
-        return false
-    }
+    if tipo == web.HOST_FETCH_ERR.to_u32() { return s.fallo(req, mut cmds) }
     if tipo == web.HOST_TIMEOUT.to_u32() {
-        s.pedir(req, mut cmds)
+        let archivo = req % 1000u32
+        if s.vigente(archivo) && s.fallos[(archivo - REQ_INDICE).to_u64()] == req / 1000u32 { s.pedir(archivo, mut cmds) }
     }
     false
 }

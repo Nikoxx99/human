@@ -1,4 +1,18 @@
-from geometry import blue, cos, faces, gold, line, np, path, red, sin, stack, tau
+from geometry import (
+    blue,
+    color,
+    cos,
+    faces,
+    gold,
+    line,
+    np,
+    path,
+    polar,
+    red,
+    sin,
+    stack,
+    tau,
+)
 
 title = "Piel con vello"
 scale = 4300
@@ -10,14 +24,24 @@ def slab(s, k, x, y, bottom, top, c):
     j = np.arange(x.size).reshape(m, n)
     border = np.concatenate([j[0, :-1], j[:-1, -1], j[-1, :0:-1], j[:0:-1, 0]])
     f = faces(m, n, wrap=False)
-    g = faces(2, len(border))
-    side = np.concatenate([border + x.size, border])[g]
+    # Support rings keep the cut planar and carry the deeper basal color.
+    caps = np.vstack((v, stack(x, y, bottom))).reshape(-1, 3)
+    rings = np.array([0.035, 0.17, 0.80, 0.965])[:, None, None]
+    wall = caps[border + x.size] * (1 - rings) + caps[border] * rings
+    rim = np.arange(wall.size // 3) + len(caps)
+    side = np.concatenate([border + x.size, rim, border])[faces(6, len(border))]
+    gains = (
+        np.array([0.70, 0.85, 1.04, 1.12])
+        if k == 0
+        else np.array([0.88, 0.97, 1.03, 1.04])
+    )
+    tint = np.concatenate([np.ones(len(caps)), np.repeat(gains, len(border))])
     s.add(
         k,
-        np.vstack((v, stack(x, y, bottom))),
+        np.vstack((caps, wall.reshape(-1, 3))),
         np.vstack((f, f[:, ::-1] + x.size, side)),
-        c,
-        noise=0.052,
+        color(c) * tint[:, None],
+        noise=0.034,
     )
 
 
@@ -103,8 +127,8 @@ def make(s):
     rng = s.rng
     x, y = np.meshgrid(line(-0.97, 0.97, 127), line(-0.51, 0.53, 61))
     follicles = [
-        (-0.51, -0.435, 0.24),
-        (0.35, -0.435, 0.27),
+        (-0.51, -0.457, 0.28),
+        (0.35, -0.451, 0.16),
         (-0.14, 0.19, 0.18),
         (0.72, 0.13, 0.26),
         (-0.66, 0.36, 0.095),
@@ -121,16 +145,16 @@ def make(s):
     def join(x, y):
         return (
             0.455
-            + 0.033 * sin(53 * x + 3 * sin(y * 14))
+            + 0.028 * sin(53 * x + 3 * sin(y * 14) + 1.32 * sin(13 * x))
             + 0.012 * sin(94 * x - 17 * y)
             + 0.014 * sin(38 * y + x * 17)
         )
 
     surface = relief(x, y) + rng.normal(0, 0.002, (61, 127))
     for a, b, _ in follicles:
-        surface -= 0.028 * np.exp(-((x - a) ** 2 + (y - b) ** 2) / 0.0017)
-    slab(s, cor, x, y, surface - 0.016, surface, "d69a74")
-    slab(s, epi, x, y, join(x, y), surface - 0.017, "b4654d")
+        surface -= 0.021 * np.exp(-((x - a) ** 2 + (y - b) ** 2) / 0.0017)
+    slab(s, cor, x, y, surface - 0.016, surface, "d29468")
+    slab(s, epi, x, y, join(x, y), surface - 0.017, "b96a52")
     # Expose the appendages on a recessed cut just under the epidermal ridges.
     x, y = np.meshgrid(line(-0.97, 0.97, 127), line(-0.383, 0.53, 48))
     slab(
@@ -140,10 +164,10 @@ def make(s):
         y,
         -0.385 + 0.023 * cos(17 * x + 6 * y),
         join(x, y) - 0.002,
-        "df927c",
+        "df907a",
     )
     for side in [-1, 1, 0]:
-        for i in range(56 if side else 102):
+        for i in range(41 if side else 79):
             t = line(0, 1, 17)
             z = (
                 rng.uniform(-0.267, 0.28)
@@ -170,7 +194,7 @@ def make(s):
         s.tube(
             collagen,
             stack(a + t * rng.uniform(0.19, 0.29), -0.383 + 0.006 * sin(t * 9 + j), z),
-            0.005 + 0.005 * sin(t * 3.14),
+            0.003 + 0.004 * sin(t * 3.14),
             "f3b89a",
             6,
         )
@@ -188,11 +212,11 @@ def make(s):
                 s.ball(
                     fat,
                     p,
-                    rng.uniform(0.07, 0.121, 3),
+                    rng.uniform(0.068, 0.124, 3),
                     rng.choice(["e8ae56", "f0bc66", "e6a04c", "f2c672"]),
-                    12,
-                    8,
-                    rough=0.07,
+                    14,
+                    10,
+                    rough=0.023,
                 )
     for i, (a, b, slope) in enumerate(follicles):
 
@@ -201,14 +225,27 @@ def make(s):
                 a
                 + slope * (z - 0.57)
                 + 0.032 * sin((z - 0.57) * 3)
-                + 0.094 * cos(i * 4) * (z - 0.57) ** 2,
-                b + 0.018 * sin((z - 0.57) * 5),
+                + 0.094 * cos(i * 4) * (z - 0.57) ** 2
+                + 0.48 * sin(i * 2.2 + 0.7) * np.maximum(0, z - 0.57) ** 2,
+                b
+                + 0.018 * sin((z - 0.57) * 5)
+                + 0.21 * sin(i + 1) * np.maximum(0, z - 0.57) ** 2,
                 z,
             )
 
         z = line(-0.303, 0.546, 34)
         r = 0.045 + 0.025 * np.exp(-(((z + 0.246) / 0.078) ** 2)) + 0.012 * sin(5 * z)
-        s.tube(follicle, shaft(z), r, "ad664e", 14, soft=0.32)
+        # Open the front of the follicle to reveal its shaft and inner sleeve.
+        if i < 2:
+            angle = line(-1.02, 4.12, 19)
+            contour = np.concatenate([polar(1, angle), polar(0.56, angle[::-1])])
+            sleeve = shaft(z)[:, None] + r[:, None, None] * contour
+            tint = np.vstack(
+                [np.tile(color("d98669"), (19, 1)), np.tile(color("f2ae84"), (19, 1))]
+            )
+            s.channel(follicle, sleeve, tint, [0, 0, 1])
+        else:
+            s.tube(follicle, shaft(z), r, "ad664e", 14, soft=0.32)
         s.ball(
             follicle,
             shaft(-0.276),
@@ -222,20 +259,31 @@ def make(s):
         s.tube(
             hair,
             shaft(z),
-            0.016 * (1 - 0.8 * np.maximum(z - 0.58, 0) ** 2 / 0.37),
-            "3d2722",
+            (0.014 + 0.003 * cos(i * 2.3))
+            * (1 - 0.92 * np.clip((z - 0.58) / (z[-1] - 0.58), 0, 1) ** 1.5),
+            "291711",
             10,
             soft=0.3,
         )
         if i >= 2:
             continue
+        gland = 0.187 + 0.044 * i
+        duct = path(
+            [
+                shaft(gland + 0.045),
+                shaft(gland) + [0.05, -0.018, 0],
+                shaft(gland) + [0.087, -0.025, -0.028],
+            ],
+            10,
+        )
+        s.tube(seb, duct, 0.019, "efb477", 9)
         for j in range(14):
-            p = shaft(0.208) + [
-                rng.uniform(0.009, 0.099),
-                rng.uniform(-0.034, 0.029),
-                rng.uniform(-0.068, 0.08),
+            p = shaft(gland) + [
+                rng.uniform(0.043, 0.119),
+                rng.uniform(-0.045, 0.009),
+                rng.uniform(-0.091, 0.029),
             ]
-            s.ball(seb, p, rng.uniform(0.031, 0.053, 3), "e8c18f", 9, 7, rough=0.085)
+            s.ball(seb, p, rng.uniform(0.031, 0.053, 3), "edbe7b", 9, 7, rough=0.051)
         for j in range(6):
             u = line(0, 1, 14)
             p = (
@@ -246,11 +294,11 @@ def make(s):
             s.tube(erect, p, 0.004 + 0.005 * sin(u * 3.14), "a44339", 6)
     for j, a in enumerate([-0.082, 0.718]):
         u = line(0, 1, 224)
-        b = tau * 8 * u
-        r = 0.052 + 0.024 * cos(2.7 * b + j)
-        z = -0.234 + 0.17 * u + 0.034 * sin(2.7 * b)
+        b = tau * (7.1 + 0.86 * j) * u
+        r = 0.058 + 0.028 * cos(2.7 * b + j) + 0.012 * sin(0.66 * b)
+        z = -0.226 - 0.046 * j + 0.165 * u + 0.038 * sin(2.7 * b + j)
         p = stack(a + r * cos(b), -0.45 + r * sin(b), z)
-        s.tube(sweat, p, 0.014, "d98b66", 9, soft=0.3)
+        s.tube(sweat, p, 0.015 + 0.003 * cos(1.3 * b), "edab83", 9, soft=0.3)
         t = line(0, 1, 92)
         q = stack(
             p[-1, 0] + 0.012 * sin(51 * t) + 0.018 * sin(17 * t),
@@ -266,17 +314,20 @@ def make(s):
             def trunk(x, level=level, side=side):
                 return stack(
                     x,
-                    -0.527 + 0.011 * cos(11 * x + level) + 0.009 * side,
+                    -0.538 + 0.011 * cos(11 * x + level) + 0.009 * side,
                     level + side * 0.025 + 0.014 * sin(14 * x) + 0.009 * cos(29 * x),
                 )
 
-            s.tube(k, trunk(x), 0.021 if level < 0 else 0.009, c, 10)
+            r = (0.017 if level < 0 else 0.008) * (
+                1 + 0.15 * sin(22 * x + side) + 0.10 * side
+            )
+            s.tube(k, trunk(x), r, c, 10)
             if level < 0:
                 for a in [-0.867, -0.261, 0.165, 0.569, 0.916]:
                     z = line(level, 0.289, 32)
                     x = (
                         a
-                        + 0.024 * sin(17 * z + a * 12)
+                        + 0.028 * sin(17 * z + a * 12 + side * 0.24)
                         + 0.017 * cos(27 * z - a * 5)
                         + side * 0.018
                     )
@@ -286,14 +337,18 @@ def make(s):
                     s.tube(
                         k,
                         connection,
-                        0.009 + 0.002 * side,
+                        (0.009 + 0.001 * side) * (1 + 0.14 * sin(31 * z + a)),
                         c,
                         8,
                     )
             else:
                 for a in line(-0.911, 0.909, 16):
                     u = line(0, 1, 17)
-                    x = a + side * 0.017 * cos(u * tau / 4) + 0.006 * sin(u * 12)
+                    x = (
+                        a
+                        + side * 0.017 * cos(u * tau / 4)
+                        + 0.009 * sin(u * 12 + a * 27)
+                    )
                     start = trunk(x[0])
                     z = start[2] + (join(a, -0.47) - 0.025 - start[2]) * sin(
                         u * tau / 4

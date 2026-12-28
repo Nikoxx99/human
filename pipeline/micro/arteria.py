@@ -153,7 +153,10 @@ def make(s):
             if mask.sum() < 5:
                 continue
             a, z = a[mask], z[mask]
-            r = 0.005 + 0.017 * sin(line(0.02, 3.12, len(a))) ** 0.55
+            r = (
+                0.005
+                + (0.016 + 0.002 * sin(j + i)) * sin(line(0.02, 3.12, len(a))) ** 0.55
+            )
             s.tube(
                 muscle,
                 polar(0.584 + 0.004 * cos(14 * a + z * 4), a, z),
@@ -208,11 +211,15 @@ def make(s):
             s.ball(
                 rbc,
                 p,
-                [r, r, r * 0.36],
+                [
+                    r * (1 + 0.055 * sin(i)),
+                    r * (1 - 0.055 * sin(i)),
+                    r * (0.34 + 0.025 * cos(i)),
+                ],
                 rng.choice(["bd1722", "ac1923", "cf2926", "a11925"]),
                 13,
                 10,
-                rough=0.018,
+                rough=0.008,
                 axis=rng.normal(size=3),
                 rbc=True,
             )

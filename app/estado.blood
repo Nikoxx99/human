@@ -59,6 +59,9 @@ pub struct S {
     // datos
     pub version: str
     pub es: bool
+    pub es_meta: bool
+    pub fallos: [u32; 37] = [0u32; 37]
+    pub indice_contado: bool = false
     pub ind: Indice
     pub cargas: Vec<Carga>
     /// Archivos del cuerpo ya pedidos y grupos que la portada ya puede mostrar, ambos en orden de aparición.
@@ -157,6 +160,7 @@ pub struct S {
     pub hay_punta: bool
     pub demo: u32
     pub corte: bool
+    pub corte_ultimo: bool = false
     pub corte_eje: u32
     pub corte_pos: f32
     pub separar: f32
@@ -177,6 +181,8 @@ pub struct S {
     pub velo_meta: f32
     // interfaz
     pub panel: Panel
+    pub ajustando: bool = false
+    pub navegando: bool = false
     pub busca: str
     pub hallados: Vec<u32>
     pub ayuda: bool
@@ -220,7 +226,7 @@ pub fn s_nuevo(estado: str) -> S {
         sombra_sucia: true, tablas_sucias: true, movio: true, raf: false, quieto: 0.0, ahora: 0.0,
         dedos: [], arrastro: 0.0, baja_t: 0.0, toque_t: -9.0, toque_p: (0.0f32, 0.0f32), pinza: 0.0, cursor: (-1.0f32, -1.0f32), pide_toque: false, espera_toque: false, toque_accion: 0, hov: 0, ancla: V3 {}, hay_ancla: false, pan: false, mano: false,
         sel: 0, sel_par: 0, grupo: 0, punta: V3 {}, hay_punta: false, demo: 0, corte: false, corte_eje: 0, corte_pos: 0.0, separar: 0.0, separar_meta: 0.0, saliente: Vec.filled<V3>(96, V3 {}), cuerpo: [], cuerpo_sel: (0u32, 0u32, 0u32), t_ciclo: 0.0, lupa: false, mitad: 1.0, mitad_meta: 1.0, vivo: false, contorno: true, micro: 0, micro_pide: 0, velo: 1.0, velo_meta: 1.0,
-        panel: .Nada, busca: "", hallados: [], ayuda: true, movil: false, reducido: false,
+        panel: .Nada, busca: "", hallados: [], ayuda: true, movil: false, reducido: false, es_meta: es,
         sonido: true, audio_vivo: false, audio_env: [-1i32; 13], latido: 0.0, aire: 0.0, t_audio: 0.0, fase_l: 0.0, fase_r: 0.0, pasos: 0, pide_micro: 0, micro_listo: false, micro_en_gpu: 0, t_mueve: 0.0, pelo_crudo: [], fab: fabrica_nueva(), fab_lista: false, empuje: 0.0, traba: 0.0
     }
 }
@@ -359,8 +365,8 @@ pub const DESHACE: f32 = 0.8f32
 pub fn S.animar_piezas(mut s: S, dt: f32) -> (bool, bool) {
     let forma = false
     let luz = false
-    let paso = dt / (if s.etapa == .Armado { 1.1f32 } else { 0.85f32 })
-    let quita = if s.etapa == .Armado { dt / 0.7f32 } else { paso }
+    let paso = if s.reducido { 1.0f32 } else { dt / (if s.etapa == .Armado { 1.1f32 } else { 0.85f32 }) }
+    let quita = if s.reducido { 1.0f32 } else if s.etapa == .Armado { dt / 0.7f32 } else { paso }
     let n = s.pres.len()
     for g in 0u64..GRUPOS {
         if !s.listo[g] { continue }
@@ -379,7 +385,7 @@ pub fn S.animar_piezas(mut s: S, dt: f32) -> (bool, bool) {
             let r: f32 = if s.es_sel(id) { 1.0f32 } else if id == s.hov { 0.55f32 } else { 0.0f32 }
             let a = s.realce[i]
             if a != r {
-                let d = dt * 6.0f32
+                let d = if s.reducido { 1.0f32 } else { dt * 6.0f32 }
                 s.realce[i] = if a < r { std.num.min(r, a + d) } else { std.num.max(r, a - d) }
                 luz = true
             }
@@ -394,7 +400,7 @@ pub fn S.animar_piezas(mut s: S, dt: f32) -> (bool, bool) {
             if v != m { s.pres[i] = if v < m { std.num.min(m, v + paso) } else { std.num.max(m, v - quita) }; forma = true }
             let r: f32 = if s.es_sel(id) { 1.0f32 } else if id == s.hov { 0.55f32 } else { 0.0f32 }
             let a = s.realce[i]
-            if a != r { let d = dt * 6.0f32; s.realce[i] = if a < r { std.num.min(r, a + d) } else { std.num.max(r, a - d) }; luz = true }
+            if a != r { let d = if s.reducido { 1.0f32 } else { dt * 6.0f32 }; s.realce[i] = if a < r { std.num.min(r, a + d) } else { std.num.max(r, a - d) }; luz = true }
         }
     }
     (forma, luz)
