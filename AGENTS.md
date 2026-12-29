@@ -5,8 +5,8 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 ## Piezas
 
 - `app/` isla principal: `estado` (datos), `accion` (entrada y pasos), `main` (mensajes), `camara`, `cuadro` (render), `vista` (interfaz), `malla` (decodificador). `app/glsl.blood` se genera desde `app/glsl/` con `scripts/glsl.py`; no se edita.
-- `audio/` sintetizador. `borde/` worker de Cloudflare. `sitio/` generador, estilos y archivos públicos. `arte/` tarjeta para compartir e icono. La tarjeta parte de dos capturas de la portada a 1600×900 y densidad 2, con `arte/capturar.js` inyectado: `work/cap/og_cuerpo.png` y, con `?mascara`, `work/cap/og_mascara.png`; luego `node arte/foto.mjs arte/card.html 1200 630 sitio/public/card.png`.
-- `pipeline/` convierte los atlas en `assets/datos/` en formato binario `HUM3` (índices con caché de aristas/vértices, predicción de paralelogramo y planos omitidos) y `HUMQ` (curvas de pelo de 2º orden), comprimidos con `pigz -11`; `build/repack.py` reempaqueta y verifica bit a bit; los pasos están en `pipeline/README.md`. Se corre a mano y los resultados se versionan.
+- `audio/` sintetizador. `borde/` worker de Cloudflare. `sitio/` generador, estilos y archivos públicos. `arte/` tarjeta para compartir e icono. La tarjeta parte de dos capturas de la portada a 1600×900 y densidad 2, con `arte/capturar.js` inyectado: `work/cap/og_cuerpo.png` y, con `?mascara`, `work/cap/og_mascara.png`; luego `node arte/foto.mjs arte/card.html 1200 630 sitio/public/card.png`. La femenina usa `og_cuerpo_f.png` y `og_mascara_f.png`, tomadas en `/female/`, y `arte/card.html?c=f`.
+- `pipeline/` convierte los atlas en `assets/datos/` en formato binario `HUM3` (índices con caché de aristas/vértices, predicción de paralelogramo y planos omitidos) y `HUMQ` (curvas de pelo de 2º orden), comprimidos con `pigz -11`; `build/repack.py` reempaqueta y verifica bit a bit; los pasos están en `pipeline/README.md`. El cuerpo femenino sale de deformar el masculino (`pipeline/femenino/`): un cambio de geometría en el atlas base obliga a repetir esos pasos. Se corre a mano y los resultados se versionan.
 - `vendor/blood-web` parte del commit c5a0403 con nuestras ampliaciones de WebGL2, audio y `hreflang`.
 
 ## Comandos
@@ -19,6 +19,8 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 ## Reglas
 
 - El modelo es CC BY-SA 4.0 (Z-Anatomy, a su vez de BodyParts3D). El repo es público y conserva la atribución. No se usan el riñón ni el oído interno de Z-Anatomy: provienen de modelos no comerciales.
+- La mama viene del Human Reference Atlas (CC BY 4.0) y las proporciones femeninas de MakeHuman (CC0); el crédito va en la app y en el README. Los dos cuerpos llevan prenda y el tratamiento es clínico.
+- Los números de pieza llegan hasta 3199: el pelo empieza en 3200 (`ID_PELO`, `pelo_v.glsl`, `luz_f.glsl`, `indice.py`) y las muestras en 4000.
 - La app está en inglés (por defecto, `/`) y español (`/es/`). Todo texto pasa por `s.t("en", "es")` y los del modelo por los dos índices; nombres según Terminologia Anatomica 2.
 - El cuerpo masculino usa `/` y `/es/` con `assets/datos/`; el femenino, `/female/` y `/es/femenino/` con `assets/datos/f/`. Ambos comparten las muestras `micro_*` de la carpeta principal.
 - Estética del sitio de Blood: fondo `#0a0a0a`, rojo `#dc1f3a`, OpenMono en minúscula para controles, condensada en mayúscula para títulos, Anton solo para HUMAN, sellos de tinta para lo activo, placas planas sin radios. El rojo es de la interfaz; la luz del cuerpo es neutra.
