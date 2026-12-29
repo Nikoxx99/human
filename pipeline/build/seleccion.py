@@ -1,6 +1,7 @@
 """Decide qué piezas del atlas entran, con qué tejido y en qué capa."""
 import json, os, re, numpy as np
 D = os.environ.get('HUMAN_D', os.path.expanduser('~/human-geo/d/'))
+MUJER = os.environ.get('HUMAN_CUERPO') == 'f'
 # tejidos
 T = {n: i for i, n in enumerate('hueso cartilago diente ligamento musculo tendon fascia arteria vena nervio corteza blanca nucleo pulmon higado corazon visceral mucosa glandula grasa bazo rinon vesicula vejiga bronquio linfa piel una esclera iris cornea pelo tela liquido encia lengua bursa valvula'.split())}
 # capas, de adentro hacia afuera
@@ -55,6 +56,14 @@ def clasificar(o):
         if b == 'Tongue': t = 'lengua'
         if b == 'Gingiva': t = 'encia'
         return (t, 'organos')
+
+
+def forma(p):
+    """Lleva puntos del atlas de origen al cuerpo que se está armando."""
+    if not MUJER: return p
+    global _campo
+    if '_campo' not in globals(): import cuerpo; _campo = cuerpo.abrir()
+    return _campo(p)
 
 
 def cargar():

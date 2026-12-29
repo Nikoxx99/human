@@ -1,9 +1,9 @@
-"""Índice de la app: nombres, fichas, búsqueda y datos por pieza, uno por idioma: assets/datos/indice_{en,es}.gz.bin."""
+"""Índice de la app: nombres, fichas, búsqueda y datos por pieza, uno por idioma: assets/datos/indice_{en,es}.gz.bin. Con `f`, los del cuerpo femenino en assets/datos/f/."""
 import gzip, io, json, re, struct, sys, unicodedata
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; leer = lambda p: json.loads((R / p).read_text(encoding='utf8'))
 sys.stdout.reconfigure(encoding='utf8')
-meta = leer('work/meta.json'); nom = leer('pipeline/content/nombres.json'); tex = leer('pipeline/content/textos.json')
+MUJER = 'f' in sys.argv[1:]; meta = leer('work/meta_f.json' if MUJER else 'work/meta.json'); nom = leer('pipeline/content/nombres.json'); tex = leer('pipeline/content/textos.json')
 MICRO = ['musculo', 'hueso', 'piel', 'nervio', 'arteria', 'alveolo']; micro = [leer(f'work/micro/{n}.json') for n in MICRO]
 EN = {k: v for n in (1, 2, 3) if (R / f'pipeline/content/en/parte_{n}.json').exists() for k, v in leer(f'pipeline/content/en/parte_{n}.json').items()}
 micro_en = leer('pipeline/content/en/micro.json') if (R / 'pipeline/content/en/micro.json').exists() else {}
@@ -12,6 +12,8 @@ SIS = {'arteria': ('arteries', 'arterias'), 'musculo': ('muscles', 'músculos'),
        'respiratorio': ('respiratory system', 'sistema respiratorio'), 'fascia': ('fasciae', 'fascias'), 'digestivo': ('digestive system', 'sistema digestivo'), 'ojo': ('eye', 'ojo'), 'cartilago': ('cartilages', 'cartílagos'),
        'corazon': ('heart', 'corazón'), 'diente': ('teeth', 'dientes'), 'reproductor': ('reproductive system', 'sistema reproductor'), 'endocrino': ('endocrine system', 'sistema endocrino'), 'urinario': ('urinary system', 'sistema urinario'),
        'oido': ('ear', 'oído'), 'pelo': ('hair', 'pelo'), 'una': ('nails', 'uñas'), 'micro': ('microscope', 'microscopio'), 'conjunto': ('whole', 'conjunto')}
+if MUJER:
+    for k, x in leer('pipeline/content/femenino.json').items(): nom[k] = {c: x[c] for c in ('es', 'la', 'sexo', 'sis')}; tex[k] = x['t']['es']; EN[k] = {'en': x['en'], 't': x['t']['en']}
 nom.setdefault('Eyeball', {'es': 'Globo ocular', 'la': 'Bulbus oculi', 'sexo': 'm', 'sis': 'ojo'})
 tex.setdefault('Eyeball', {'d': 'Esfera de unos 24 milímetros que enfoca la luz sobre la retina. Seis músculos la mueven y el párpado la limpia con cada parpadeo.'})
 EN.setdefault('Eyeball', {'en': 'Eyeball', 't': {'d': 'A sphere about 24 millimeters across that focuses light on the retina. Six muscles move it, and the eyelid wipes it clean with every blink.'}})
@@ -44,6 +46,8 @@ CONJ = [('Heart', 'Corazón', 'Cor', 'm', 'A muscular pump about the size of a f
         ('Digestive system', 'Sistema digestivo', 'Systema digestorium', 'm', 'From mouth to rectum, some nine meters of tube plus the glands that empty into it.', 'Desde la boca hasta el recto, unos nueve metros de tubo más las glándulas que vierten en él.', lambda x: es_('digestivo')(x) and not dice('(?i)omentum')(x)),
         ('Urinary system', 'Sistema urinario', 'Systema urinarium', 'm', 'The kidneys filter about 180 liters of plasma a day and return almost all of it to the blood.', 'Los riñones filtran unos 180 litros de plasma al día y devuelven casi todo a la sangre.', es_('urinario'))]
 
+if MUJER: CONJ.append(('Reproductive system', 'Sistema reproductor', 'Systema genitale femininum', 'm', 'Ovaries, uterine tubes, uterus and vagina, with the ligaments that hold them in the pelvis.', 'Ovarios, trompas, útero y vagina, con los ligamentos que los sostienen en la pelvis.', lambda x: es_('reproductor')(x) and x['c'][2] < .92))
+
 
 def generar(L):
     """L = 0 inglés, 1 español. La numeración de nombres y piezas es la misma en los dos."""
@@ -61,7 +65,7 @@ def generar(L):
     for b in usadas:
         n = nom[b]; e = EN.get(b, {'en': b, 't': tex.get(b, {})}); t = tex.get(b, {}) if L else e.get('t', {}); a = (e['en'], n['es'])
         num[b] = base(a[L], n['la'], t.get('d', ''), n['sis'], n['sexo'], tuple(t.get(k, '') for k in 'oinarf'), a[1 - L])
-    n = max(x['id'] for x in meta if x) + 1; filas = [bytes(22)] * (n + 4)
+    n = 3200; filas = [bytes(22)] * (n + 4)
     for x in meta:
         if x: filas[x['id']] = struct.pack('<HBBBBHHHHHHHH', num.get(x['base'], 0), {'': 0, 'l': 1, 'r': 2}[x['lado']], x['tej'], x['capa'], x['yaw'], q(x['c'][0], .36), q(x['c'][1], .17), q(x['c'][2], .004), min(65535, round(x['r'] * 20000)), q(x['p'][0], .36), q(x['p'][1], .17), q(x['p'][2], .004), x['pitch'])
     for k, p in enumerate(PELO): filas[n + k] = struct.pack('<HBBBBHHHHHHHH', base(p[L], p[2], p[4 + L], 'pelo', p[3], otro=p[1 - L]), 0, 31, 10, 0, q(0, .36), q(-.02, .17), q(p[6], .004), round((.13 if k < 3 else .9) * 20000), q(0, .36), q((-.08, -.093, -.088, -.12)[k], .17), q((1.70, 1.615, 1.6, 1.25)[k], .004), 0)
@@ -76,7 +80,7 @@ def generar(L):
         if L == 0: print('  ', c[0], len(ids))
     crudo = struct.pack('<8I', 0x58495548, len(filas), len(bases), len(micro), n, len(texto), len(CONJ), 0) + b''.join(filas) + b''.join(bases) + mt + bytes(texto) + gr; s = io.BytesIO()
     with gzip.GzipFile(fileobj=s, mode='wb', compresslevel=9, mtime=0) as g: g.write(crudo)
-    (R / f'assets/datos/indice_{("en", "es")[L]}.gz.bin').write_bytes(s.getvalue()); print(len(filas), 'piezas', len(bases), 'nombres', len(crudo), '→', len(s.getvalue()), 'B; pelo desde', n)
+    (R / f'assets/datos/{"f/" if MUJER else ""}indice_{("en", "es")[L]}.gz.bin').write_bytes(s.getvalue()); print(len(filas), 'piezas', len(bases), 'nombres', len(crudo), '→', len(s.getvalue()), 'B; pelo desde', n)
 
 
 generar(0); generar(1)

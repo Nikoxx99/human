@@ -1,0 +1,408 @@
+{
+ "Uterus": {
+  "en": "Uterus",
+  "es": "Útero",
+  "la": "Uterus",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "A muscular organ about the size of a pear, tilted forward over the bladder. Its lining thickens each cycle and is shed during menstruation, unless an embryo implants in it."
+   },
+   "es": {
+    "d": "Órgano muscular del tamaño aproximado de una pera, inclinado hacia delante sobre la vejiga. Su revestimiento se engrosa en cada ciclo y se desprende con la menstruación, a menos que se implante un embrión."
+   }
+  }
+ },
+ "Cervix of uterus": {
+  "en": "Cervix",
+  "es": "Cuello del útero",
+  "la": "Cervix uteri",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "The lower end of the uterus projects into the vagina. Its mucus changes over the cycle, and its narrow canal widens to about ten centimeters during birth."
+   },
+   "es": {
+    "d": "El extremo inferior del útero se asoma a la vagina. Su moco cambia a lo largo del ciclo y su canal estrecho se dilata hasta unos diez centímetros en el parto."
+   }
+  }
+ },
+ "Vagina": {
+  "en": "Vagina",
+  "es": "Vagina",
+  "la": "Vagina",
+  "sexo": "f",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "A muscular canal that runs from the cervix to the vestibule, between the bladder and the rectum. Its folded walls lie together at rest and stretch during birth."
+   },
+   "es": {
+    "d": "Conducto muscular que va del cuello del útero al vestíbulo, entre la vejiga y el recto. Sus paredes con pliegues se tocan en reposo y se distienden en el parto."
+   }
+  }
+ },
+ "Ovary": {
+  "en": "Ovary",
+  "es": "Ovario",
+  "la": "Ovarium",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "It holds the egg cells a woman is born with and usually releases one each cycle. It also produces estrogen and progesterone."
+   },
+   "es": {
+    "d": "Guarda los óvulos con los que nace la mujer y suele liberar uno en cada ciclo. También produce estrógenos y progesterona."
+   }
+  }
+ },
+ "Uterine tube": {
+  "en": "Uterine tube",
+  "es": "Trompa uterina",
+  "la": "Tuba uterina",
+  "sexo": "f",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "Its fringed end sweeps over the ovary to catch the egg. Fertilization usually happens in the wide part, and cilia then carry the embryo to the uterus."
+   },
+   "es": {
+    "d": "Su extremo con flecos barre el ovario para captar el óvulo. La fecundación suele ocurrir en la parte ancha, y los cilios llevan luego el embrión al útero."
+   }
+  }
+ },
+ "Ligament of ovary": {
+  "en": "Ligament of ovary",
+  "es": "Ligamento propio del ovario",
+  "la": "Ligamentum ovarii proprium",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "This short cord ties the ovary to the side of the uterus, just below the uterine tube."
+   },
+   "es": {
+    "d": "Este cordón corto une el ovario con el costado del útero, justo debajo de la trompa."
+   }
+  }
+ },
+ "Round ligament of uterus": {
+  "en": "Round ligament of uterus",
+  "es": "Ligamento redondo del útero",
+  "la": "Ligamentum teres uteri",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "It leaves the uterus near the tube, passes through the inguinal canal and fans out in the labium majus. It helps keep the uterus tilted forward and stretches during pregnancy."
+   },
+   "es": {
+    "d": "Sale del útero cerca de la trompa, atraviesa el conducto inguinal y se abre en el labio mayor. Ayuda a mantener el útero inclinado hacia delante y se estira en el embarazo."
+   }
+  }
+ },
+ "Uterosacral ligament": {
+  "en": "Uterosacral ligament",
+  "es": "Ligamento uterosacro",
+  "la": "Ligamentum rectouterinum",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "A band of connective tissue and smooth muscle that runs from the cervix past the rectum to the sacrum. It holds the cervix back and supports the uterus."
+   },
+   "es": {
+    "d": "Banda de tejido conectivo y músculo liso que va del cuello del útero al sacro, a los lados del recto. Retiene el cuello hacia atrás y sostiene el útero."
+   }
+  }
+ },
+ "Broad ligament of uterus": {
+  "en": "Broad ligament of uterus",
+  "es": "Ligamento ancho del útero",
+  "la": "Ligamentum latum uteri",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "A double fold of peritoneum that drapes over the uterus and tubes and reaches the pelvic wall. The uterine vessels run between its two layers."
+   },
+   "es": {
+    "d": "Doble pliegue de peritoneo que cubre el útero y las trompas y llega a la pared de la pelvis. Los vasos uterinos corren entre sus dos hojas."
+   }
+  }
+ },
+ "Suspensory ligament of ovary": {
+  "en": "Suspensory ligament of ovary",
+  "es": "Ligamento suspensorio del ovario",
+  "la": "Ligamentum suspensorium ovarii",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "This fold of peritoneum comes down from the pelvic brim and brings the ovary its vessels and nerves."
+   },
+   "es": {
+    "d": "Este pliegue de peritoneo baja desde el borde de la pelvis y lleva al ovario sus vasos y nervios."
+   }
+  }
+ },
+ "Body of clitoris": {
+  "en": "Body of clitoris",
+  "es": "Cuerpo del clítoris",
+  "la": "Corpus clitoridis",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "Two columns of erectile tissue join here under the pubic symphysis. Most of the organ lies inside the body."
+   },
+   "es": {
+    "d": "Aquí se unen dos columnas de tejido eréctil, bajo la sínfisis del pubis. La mayor parte del órgano queda dentro del cuerpo."
+   }
+  }
+ },
+ "Crus of clitoris": {
+  "en": "Crus of clitoris",
+  "es": "Pilar del clítoris",
+  "la": "Crus clitoridis",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "Each crus anchors the clitoris to the lower edge of the pubic arch. It is made of erectile tissue."
+   },
+   "es": {
+    "d": "Cada pilar ancla el clítoris al borde inferior del arco del pubis. Está formado por tejido eréctil."
+   }
+  }
+ },
+ "Bulb of vestibule": {
+  "en": "Bulb of vestibule",
+  "es": "Bulbo del vestíbulo",
+  "la": "Bulbus vestibuli",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "A mass of erectile tissue on each side of the vaginal opening."
+   },
+   "es": {
+    "d": "Masa de tejido eréctil a cada lado de la entrada de la vagina."
+   }
+  }
+ },
+ "Lobes of mammary gland": {
+  "en": "Mammary gland",
+  "es": "Glándula mamaria",
+  "la": "Lobi glandulae mammariae",
+  "sexo": "f",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "Fifteen to twenty lobes spread out like petals around the nipple. Their alveoli make milk after birth, under the control of prolactin."
+   },
+   "es": {
+    "d": "De quince a veinte lóbulos se abren como pétalos alrededor del pezón. Sus alvéolos producen leche después del parto, por acción de la prolactina."
+   }
+  }
+ },
+ "Lactiferous ducts": {
+  "en": "Lactiferous ducts",
+  "es": "Conductos galactóforos",
+  "la": "Ductus lactiferi",
+  "sexo": "mp",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "Each lobe drains through its own duct. The ducts converge behind the nipple and carry the milk when oxytocin squeezes the gland."
+   },
+   "es": {
+    "d": "Cada lóbulo desemboca por su propio conducto. Todos convergen detrás del pezón y llevan la leche cuando la oxitocina contrae la glándula."
+   }
+  }
+ },
+ "Suspensory ligaments of breast": {
+  "en": "Suspensory ligaments of breast",
+  "es": "Ligamentos suspensorios de la mama",
+  "la": "Ligamenta suspensoria mammaria",
+  "sexo": "mp",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "Thin strands of connective tissue, also called Cooper ligaments, that run from the skin to the fascia over the chest muscle and hold the breast up."
+   },
+   "es": {
+    "d": "Tabiques finos de tejido conectivo, también llamados ligamentos de Cooper, que van de la piel a la fascia del pectoral y sostienen la mama."
+   }
+  }
+ },
+ "Adipose tissue of breast": {
+  "en": "Adipose tissue of breast",
+  "es": "Tejido adiposo de la mama",
+  "la": "Corpus adiposum mammae",
+  "sexo": "m",
+  "sis": "reproductor",
+  "t": {
+   "en": {
+    "d": "Fat fills the space around the glandular lobes and gives the breast most of its volume. Its share grows with age."
+   },
+   "es": {
+    "d": "La grasa rellena el espacio entre los lóbulos y aporta la mayor parte del volumen de la mama. Su proporción aumenta con la edad."
+   }
+  }
+ },
+ "Uterine artery": {
+  "en": "Uterine artery",
+  "es": "Arteria uterina",
+  "la": "Arteria uterina",
+  "sexo": "f",
+  "sis": "arteria",
+  "t": {
+   "en": {
+    "d": "It crosses over the ureter beside the cervix and climbs the side of the uterus in tight coils that straighten out as pregnancy advances.",
+    "r": "From internal iliac artery to uterus, tube and upper vagina"
+   },
+   "es": {
+    "d": "Cruza por encima del uréter junto al cuello del útero y sube por su costado en espirales que se estiran a medida que avanza el embarazo.",
+    "r": "De la ilíaca interna al útero, la trompa y la parte alta de la vagina"
+   }
+  }
+ },
+ "Uterine vein": {
+  "en": "Uterine vein",
+  "es": "Vena uterina",
+  "la": "Vena uterina",
+  "sexo": "f",
+  "sis": "vena",
+  "t": {
+   "en": {
+    "d": "It gathers blood from the dense network of veins along the sides of the uterus.",
+    "r": "From uterus to internal iliac vein"
+   },
+   "es": {
+    "d": "Recoge la sangre de la densa red de venas que rodea los costados del útero.",
+    "r": "Del útero a la vena ilíaca interna"
+   }
+  }
+ },
+ "Vaginal artery": {
+  "en": "Vaginal artery",
+  "es": "Arteria vaginal",
+  "la": "Arteria vaginalis",
+  "sexo": "f",
+  "sis": "arteria",
+  "t": {
+   "en": {
+    "d": "It runs down the side of the vagina and joins branches of the uterine artery along the midline.",
+    "r": "From internal iliac artery to vagina and base of the bladder"
+   },
+   "es": {
+    "d": "Desciende por el costado de la vagina y se une en la línea media con ramas de la arteria uterina.",
+    "r": "De la ilíaca interna a la vagina y la base de la vejiga"
+   }
+  }
+ },
+ "Left ovarian artery": {
+  "en": "Left ovarian artery",
+  "es": "Arteria ovárica izquierda",
+  "la": "Arteria ovarica sinistra",
+  "sexo": "f",
+  "sis": "arteria",
+  "t": {
+   "en": {
+    "d": "It descends from the aorta behind the peritoneum, crosses the ureter and enters the pelvis in the suspensory ligament of the ovary.",
+    "r": "From abdominal aorta to left ovary and tube"
+   },
+   "es": {
+    "d": "Desciende desde la aorta por detrás del peritoneo, cruza el uréter y entra en la pelvis por el ligamento suspensorio del ovario.",
+    "r": "De la aorta abdominal al ovario y la trompa del lado izquierdo"
+   }
+  }
+ },
+ "Right ovarian artery": {
+  "en": "Right ovarian artery",
+  "es": "Arteria ovárica derecha",
+  "la": "Arteria ovarica dextra",
+  "sexo": "f",
+  "sis": "arteria",
+  "t": {
+   "en": {
+    "d": "It leaves the aorta below the renal arteries, crosses in front of the vena cava and follows the ureter down to the pelvis.",
+    "r": "From abdominal aorta to right ovary and tube"
+   },
+   "es": {
+    "d": "Sale de la aorta por debajo de las arterias renales, cruza por delante de la vena cava y baja junto al uréter hasta la pelvis.",
+    "r": "De la aorta abdominal al ovario y la trompa del lado derecho"
+   }
+  }
+ },
+ "Left ovarian vein": {
+  "en": "Left ovarian vein",
+  "es": "Vena ovárica izquierda",
+  "la": "Vena ovarica sinistra",
+  "sexo": "f",
+  "sis": "vena",
+  "t": {
+   "en": {
+    "d": "It climbs from the network of veins around the ovary and drains into the left renal vein at almost a right angle.",
+    "r": "From left ovary to left renal vein"
+   },
+   "es": {
+    "d": "Asciende desde la red de venas que rodea el ovario y desemboca casi en ángulo recto en la vena renal izquierda.",
+    "r": "Del ovario izquierdo a la vena renal izquierda"
+   }
+  }
+ },
+ "Right ovarian vein": {
+  "en": "Right ovarian vein",
+  "es": "Vena ovárica derecha",
+  "la": "Vena ovarica dextra",
+  "sexo": "f",
+  "sis": "vena",
+  "t": {
+   "en": {
+    "d": "It climbs beside the ovarian artery and drains directly into the inferior vena cava.",
+    "r": "From right ovary to inferior vena cava"
+   },
+   "es": {
+    "d": "Asciende junto a la arteria ovárica y desemboca directamente en la vena cava inferior.",
+    "r": "Del ovario derecho a la cava inferior"
+   }
+  }
+ },
+ "Urethra": {
+  "en": "Urethra",
+  "es": "Uretra",
+  "la": "Urethra feminina",
+  "sexo": "f",
+  "sis": "urinario",
+  "t": {
+   "en": {
+    "d": "It carries urine from the bladder out of the body. It measures about four centimeters and runs in front of the vagina."
+   },
+   "es": {
+    "d": "Conduce la orina desde la vejiga al exterior. Mide unos cuatro centímetros y pasa por delante de la vagina."
+   }
+  }
+ },
+ "Genital branch of genitofemoral nerve": {
+  "en": "Genital branch of genitofemoral nerve",
+  "es": "Ramo genital del nervio genitofemoral",
+  "la": "Ramus genitalis nervi genitofemoralis",
+  "sexo": "m",
+  "sis": "nervio",
+  "t": {
+   "en": {
+    "d": "It enters the deep inguinal ring and follows the round ligament of the uterus through the inguinal canal.",
+    "f": "Sensation from the mons pubis and labium majus"
+   },
+   "es": {
+    "d": "Entra por el anillo inguinal profundo y acompaña al ligamento redondo del útero por el conducto inguinal.",
+    "f": "Sensibilidad del monte del pubis y el labio mayor"
+   }
+  }
+ }
+}

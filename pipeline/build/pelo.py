@@ -5,7 +5,7 @@ import malla as G, seleccion as S, fibras as FI
 rng = np.random.default_rng(7); T = o3d.core.Tensor
 V, F, M, J = S.cargar(); N = {o['name']: o for o in J}; Z = np.load(S.D + 'piel_densa.npz'); nom = [str(x) for x in Z['nom']]
 def malla(n):
-    o = N[n]; v, f, _ = G.soldar(V[o['v0']:o['v0'] + o['vn']], F[o['f0']:o['f0'] + o['fn']]); return v, f
+    o = N[n]; v, f, _ = G.soldar(V[o['v0']:o['v0'] + o['vn']], F[o['f0']:o['f0'] + o['fn']]); return S.forma(v), f
 def muestrear(v, f, n, peso=None):
     a = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1); a = a * (1 if peso is None else peso); i = rng.choice(len(f), n, p=a / a.sum())
     u = rng.random((n, 2)); s = u.sum(1) > 1; u[s] = 1 - u[s]; b = np.c_[1 - u.sum(1), u]; return i, b
@@ -66,16 +66,21 @@ G_.append(P); C_.append(np.zeros(len(P)))
 # Fade the scalp tint over the last few millimetres instead of painting a rim.
 dist, near = tree.query(pv, k=4)
 den = np.clip((.0065 - dist.mean(1)) / .004, 0., 1.) * (1 - .55 * edge[near].mean(1))
+if S.MUJER:
+    import peinado; ore = np.array([bool(re.search('uricle|elix|oncha|tragus|scaph|fossa|Tragus|Scapha|auricul|Intertragic', x)) for x in nom])[reg]; P, den = peinado.recogido(*peinado.raices(sv, sn, sf, ore, rng), pv, rng); P = sacar(P, .0009); G_, C_ = [P], [np.zeros(len(P))]
 
 # --- cejas
-ev, ef = malla('Hairs of eyebrow.l'); i, b = muestrear(ev, ef, 420); q = (ev[ef[i]] * b[..., None]).sum(1); dd, j = cKDTree(pv).query(q); q, n = pv[j], pn[j]
+ev, ef = malla('Hairs of eyebrow.l')
+if S.MUJER:
+    c = np.polyval(np.polyfit(ev[:, 0], ev[:, 2], 3), ev[:, 0]); ev[:, 2] = c + (ev[:, 2] - c) * .56 + .0012 + .0016 * np.exp(-((ev[:, 0] - .043) / .010) ** 2)
+i, b = muestrear(ev, ef, 420); q = (ev[ef[i]] * b[..., None]).sum(1); dd, j = cKDTree(pv).query(q); q, n = pv[j], pn[j]
 u = np.clip((q[:, 0] - ev[:, 0].min()) / np.ptp(ev[:, 0]), 0, 1)[:, None]; d = unid(np.array([1., .25, 0]) * (.35 + u) + np.array([0, 0, 1.]) * (.85 - 1.15 * u) + rng.normal(0, .12, q.shape)); d = unid(d - n * (d * n).sum(1, keepdims=True) + n * .28)
-s = np.linspace(0, 1, K); L = .0085 * rng.uniform(.6, 1.1, len(q)); P = q[:, None] - n[:, None] * .0002 + d[:, None] * (s * L[:, None])[..., None] - n[:, None] * (s ** 2 * L[:, None] * .3)[..., None]
+s = np.linspace(0, 1, K); L = (.0056 if S.MUJER else .0085) * rng.uniform(.6, 1.1, len(q)); P = q[:, None] - n[:, None] * .0002 + d[:, None] * (s * L[:, None])[..., None] - n[:, None] * (s ** 2 * L[:, None] * .3)[..., None]
 P = sacar(P, .00035); G_ += [P, P * [-1, 1, 1]]; C_ += [np.ones(len(P))] * 2
 den = np.maximum(den, .55 * np.clip(1 - cKDTree(q).query(pv)[0] / .0022, 0, 1))
 # --- pestañas
 o = Z['ojo']; c = o.mean(0); a = np.arctan2(o[:, 2] - c[2], o[:, 0] - c[0]); o = o[np.argsort(a)]; a = np.sort(a); o = np.concatenate([o[-3:], o, o[:3]]); a = np.concatenate([a[-3:] - 2 * np.pi, a, a[:3] + 2 * np.pi])
-for sup, n_, L0 in ((1, 95, .0098), (0, 60, .0055)):
+for sup, n_, L0 in ((1, 105, .0102), (0, 60, .0046)) if S.MUJER else ((1, 95, .0098), (0, 60, .0055)):
     h = np.linspace(.12, .93, n_) * np.pi + rng.normal(0, .012, n_); h = h if sup else -h
     q = np.stack([np.interp(h, a, o[:, x]) for x in range(3)], 1); fuera = unid((q - c) * [1.1, 0, .6]) + [0, -1.35, 0]; d = unid(fuera + rng.normal(0, .1, q.shape)); L = L0 * rng.uniform(.75, 1.1, n_) * (.75 + .25 * np.sin(np.abs(h)))
     P = q[:, None] + d[:, None] * (s * L[:, None])[..., None] + np.array([0, 0, 1.]) * ((s ** 2) * L[:, None] * (.55 if sup else -.2))[..., None]
@@ -85,7 +90,8 @@ den_reg = {r'^(Posterior region of forearm|Lateral border of forearm)': 5., r'^(
            r'^(Presternal|Pectoral region|Umbilical region|Hypogastric)': 1.8, r'^(Dorsum of hand|Dorsal surfaces of digits of hand)': 1.2, r'^(Posterior region of arm|Lateral)': .8, r'^(Parotideomasseteric|Mental region|Oral region|Philtrum|Buccal)': 0.}
 w = np.zeros(len(nom))
 for a_, b_ in den_reg.items(): w[[bool(re.search(a_, x)) for x in nom]] = b_
-f_ = pf; i, b = muestrear(pv, f_, 9000, w[Z['reg']]); t = f_[i]; p = (pv[t] * b[..., None]).sum(1); n = unid((pn[t] * b[..., None]).sum(1)); libre = ~((p[:, 2] < .95) & (p[:, 2] > .765) & (p[:, 0] < .19)); p, n = p[libre], n[libre]
+if S.MUJER: w[[bool(re.search(r'^(Presternal|Pectoral|Umbilical|Hypogastric|Dorsum|Dorsal|Lateral region|Posterior region of arm|Anterior region of (leg|thigh)|Posterior region of (leg|thigh))', x)) for x in nom]] = 0.
+f_ = pf; i, b = muestrear(pv, f_, 1500 if S.MUJER else 9000, w[Z['reg']]); t = f_[i]; p = (pv[t] * b[..., None]).sum(1); n = unid((pn[t] * b[..., None]).sum(1)); libre = ~((p[:, 2] < .95) & (p[:, 2] > .765) & (p[:, 0] < .19)); p, n = p[libre], n[libre]
 ab = np.where((p[:, 0] > .17)[:, None], np.array([.25, 0, -1.]), np.array([.15, 0, -1.])); lat = np.cross(n, ab) * .35; d = ab + lat + rng.normal(0, .22, p.shape); d = unid(d - n * (d * n).sum(1, keepdims=True)); L = np.where(p[:, 2] < .7, .0125, .0095) * rng.uniform(.5, 1.2, len(p)); L = np.where((p[:, 2] < .88) & (p[:, 0] > .2), L * .6, L)
 P = p[:, None] + d[:, None] * (s * L[:, None])[..., None] + n[:, None] * ((s - .62 * s ** 2) * L[:, None] * .55)[..., None]; P = sacar(P, .0002); G_ += [P, P * [-1, 1, 1]]; C_ += [np.full(len(P), 3)] * 2
 P = np.concatenate(G_); C = np.concatenate(C_); print('guías', len(P), np.bincount(C.astype(int)))
