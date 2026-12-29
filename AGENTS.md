@@ -20,6 +20,7 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 
 - El modelo es CC BY-SA 4.0 (Z-Anatomy, a su vez de BodyParts3D). El repo es público y conserva la atribución. No se usan el riñón ni el oído interno de Z-Anatomy: provienen de modelos no comerciales.
 - La app está en inglés (por defecto, `/`) y español (`/es/`). Todo texto pasa por `s.t("en", "es")` y los del modelo por los dos índices; nombres según Terminologia Anatomica 2.
+- El cuerpo masculino usa `/` y `/es/` con `assets/datos/`; el femenino, `/female/` y `/es/femenino/` con `assets/datos/f/`. Ambos comparten las muestras `micro_*` de la carpeta principal.
 - Estética del sitio de Blood: fondo `#0a0a0a`, rojo `#dc1f3a`, OpenMono en minúscula para controles, condensada en mayúscula para títulos, Anton solo para HUMAN, sellos de tinta para lo activo, placas planas sin radios. El rojo es de la interfaz; la luz del cuerpo es neutra.
 - En los shaders, nada de `flat` en variables entre etapas: en ANGLE sobre D3D11 multiplica por diez el costo del vértice. Los ids viajan en `float`.
 - Las tangentes llegan con 8 bits: un patrón periódico a lo largo de la fibra (`sin(dot(p, T) * f)`) produce moiré. Usa ruido estirado.

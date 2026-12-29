@@ -48,6 +48,7 @@ pub enum Msg {
     SalirMicro
     Inicio
     Idioma
+    Cuerpo(u32)
     Demo(u32)
 }
 
@@ -89,8 +90,16 @@ pub fn S.soltar_gpu(mut s: S) {
     s.luz_estreno = false
     s.fab = fabrica_nueva()
     s.fab_lista = false
+    s.espera_cuerpo = false
+    s.fundido = 0.0
+    s.soltar_modelo()
+}
+
+priv fn S.soltar_modelo(mut s: S) {
+    s.serie += 1000
     s.pelo_listo = false
     s.pelo_crudo = []
+    s.reservado = [false; 8]
     s.listo = [false; 8]
     s.micro_en_gpu = 0
     s.cargas = []
@@ -98,6 +107,7 @@ pub fn S.soltar_gpu(mut s: S) {
     s.indice_contado = false
     s.fallos = [0u32; 37]
     s.espera_toque = false
+    s.prenda = 0
 }
 
 /// Con el contexto de vuelta, trae otra vez el cuerpo y la muestra que estaba a la vista.
@@ -131,26 +141,30 @@ pub fn S.comenzar(mut s: S, mut cmds: web.Cmds<Msg>) {
 pub fn S.pedir(s: S, archivo: u32, mut cmds: web.Cmds<Msg>) {
     let req = if archivo == REQ_INDICE && s.es_meta { REQ_INDICE_ES } else { archivo }
     let u = if req == REQ_INDICE { "indice_en" } else if req == REQ_INDICE_ES { "indice_es" } else if req == REQ_PELO { "pelo" } else if req >= REQ_MICRO { micro_archivo(req - REQ_MICRO) } else { grupo_archivo(req - REQ_GRUPO) }
-    cmds.fetch_bin(req, "/datos/${s.version}/${u}.gz.bin")
+    let dir = if s.cuerpo_meta == 1 && req < REQ_MICRO { "f/" } else { "" }
+    cmds.fetch_bin(s.serie + req, "/datos/${s.version}/${dir}${u}.gz.bin")
 }
 
 /// Las respuestas y los temporizadores de una elección anterior pueden llegar tarde.
-pub fn S.vigente(s: S, req: u32) -> bool {
-    if s.sin_gl || s.sin_contexto { return false }
+pub fn S.vigente(s: S, solicitud: u32) -> bool {
+    let req = solicitud % 1000u32
+    if s.sin_gl || s.sin_contexto || solicitud != s.serie + req { return false }
     if req == REQ_INDICE || req == REQ_INDICE_ES { return s.es_meta == (req == REQ_INDICE_ES) && (!s.indice_contado || s.es != s.es_meta) }
     if req > REQ_MICRO && req <= REQ_MICRO + 6u32 { return s.micro_pide == req - REQ_MICRO }
     req == REQ_PELO || (req >= REQ_GRUPO && req < REQ_GRUPO + G_MICRO)
 }
 
-pub fn S.fallo(mut s: S, req: u32, mut cmds: web.Cmds<Msg>) -> bool {
-    if !s.vigente(req) { return false }
+pub fn S.fallo(mut s: S, solicitud: u32, mut cmds: web.Cmds<Msg>) -> bool {
+    if !s.vigente(solicitud) { return false }
+    let req = solicitud - s.serie
     let i = (req - REQ_INDICE).to_u64()
     let n = s.fallos[i] + 1u32
     s.fallos[i] = n
-    if n <= 3 { cmds.timeout(req + n * 1000u32, if n == 1 { 1000u32 } else if n == 2 { 2000u32 } else { 4000u32 }) }
+    if n <= 3 { cmds.timeout(solicitud * 4u32 + n, if n == 1 { 1000u32 } else if n == 2 { 2000u32 } else { 4000u32 }) }
     // el que se rinde deja su lugar en la cola
     if n == 4 && req != REQ_INDICE && req != REQ_INDICE_ES && req < REQ_MICRO { s.siguiente(mut cmds) }
     if n >= 4 && s.etapa == .Armado { s.terminar_armado() }
+    if n >= 4 && s.espera_cuerpo { s.despertar(mut cmds) }
     true
 }
 
@@ -165,28 +179,86 @@ pub fn S.cambiar_idioma(mut s: S, es: bool, mut cmds: web.Cmds<Msg>) {
     s.fallos[(REQ_INDICE_ES - REQ_INDICE).to_u64()] = 0
     s.es_meta = es
     if s.sin_gl { s.aplicar_idioma(mut cmds); return }
+    if s.sin_contexto { return }
     if s.es != es || !s.indice_contado { s.pedir(REQ_INDICE, mut cmds) }
+}
+
+pub fn ruta_de(es: bool, cuerpo: u32) -> str {
+    if cuerpo == 1 { if es { "/es/femenino/" } else { "/female/" } }
+    else if es { "/es/" } else { "/" }
+}
+
+priv fn S.pagina(s: S, mut cmds: web.Cmds<Msg>) {
+    if !s.navegando { cmds.push_state(ruta_de(s.es, s.cuerpo_meta)) }
+    cmds.set_doc_attr("lang", s.t("en", "es"))
+    cmds.set_title(if s.cuerpo_meta == 1 { s.t("Human: the female body in 3D, written in Blood", "Human: el cuerpo femenino en 3D, escrito en Blood") } else { s.t(TITULO_EN, TITULO_ES) })
 }
 
 priv fn S.aplicar_idioma(mut s: S, mut cmds: web.Cmds<Msg>) {
     if s.es == s.es_meta { return }
     s.es = s.es_meta
-    if !s.navegando { cmds.push_state(s.t("/", "/es/")) }
-    cmds.set_doc_attr("lang", s.t("en", "es"))
-    cmds.set_title(s.t(TITULO_EN, TITULO_ES))
+    s.pagina(mut cmds)
 }
 
-pub fn S.recibir(mut s: S, req: u32, bytes: [u8], mut cmds: web.Cmds<Msg>) -> bool {
-    if !s.vigente(req) { return false }
-    if bytes.len() == 0 { return s.fallo(req, mut cmds) }
+pub fn S.cambiar_cuerpo(mut s: S, cuerpo: u32, es: bool, mut cmds: web.Cmds<Msg>) {
+    if cuerpo == s.cuerpo_meta { s.cambiar_idioma(es, mut cmds); return }
+    s.cuerpo_meta = cuerpo
+    s.es_meta = es
+    s.es = es
+    s.pagina(mut cmds)
+    if s.gl { s.liberar_mallas(mut cmds) }
+    s.soltar_modelo()
+    s.espera_cuerpo = s.gl && s.cuadro > 1
+    s.reposo = 0
+    s.fundido = 0.0
+    if s.en_micro() { s.cam = s.guardada; s.meta = s.guardada }
+    s.micro = 0
+    s.pide_micro = 0
+    s.micro_pide = 0
+    s.micro_listo = false
+    s.velo = 1.0
+    s.velo_meta = 1.0
+    s.aislado_guardado.clear()
+    s.cuerpo_sel = (0u32, 0u32, 0u32)
+    s.limpiar_punto()
+    s.sel = 0
+    s.sel_par = 0
+    s.grupo = 0
+    s.aislado.clear()
+    s.busca = ""
+    s.hallados.clear()
+    s.panel = .Nada
+    s.ajustando = false
+    s.ind = Indice.vacio()
+    for k in 0u64..GRUPOS { s.listas[k].clear() }
+    for i in 0u64..N_IDS {
+        s.oculto[i] = false
+        s.realce[i] = 0.0
+        s.modo[i] = 0
+        s.capa[i] = 0
+        s.tejido[i] = 0
+        s.centro[i] = V3 {}
+        s.radio[i] = 0.0
+        s.rangos[i] = Rango {}
+    }
+    s.estado_sucio = true
+    s.tablas_sucias = true
+    if !s.sin_gl && !s.sin_contexto { s.traer(mut cmds); s.despertar(mut cmds) }
+}
+
+pub fn S.recibir(mut s: S, solicitud: u32, bytes: [u8], mut cmds: web.Cmds<Msg>) -> bool {
+    if !s.vigente(solicitud) { return false }
+    let req = solicitud - s.serie
+    if bytes.len() == 0 { return s.fallo(solicitud, mut cmds) }
     let v = std.Vec.with_capacity_u8(bytes.len())
     v.push_bytes(bytes)
     if req == REQ_PELO || (req >= REQ_GRUPO && req < REQ_MICRO) { s.siguiente(mut cmds) }
     if req == REQ_INDICE || req == REQ_INDICE_ES {
         let ind = Indice.leer(move v)
-        if !ind.listo() { return s.fallo(req, mut cmds) }
+        if !ind.listo() { return s.fallo(solicitud, mut cmds) }
         if !s.indice_contado { s.recibido += 1; s.indice_contado = true }
         s.ind = move ind
+        s.cuerpo = s.cuerpo_meta
         s.instalar_indice()
         s.aplicar_idioma(mut cmds)
         if !s.busca.is_empty() { s.hallados = s.ind.buscar(s.busca, 9) }
@@ -204,7 +276,7 @@ pub fn S.recibir(mut s: S, req: u32, bytes: [u8], mut cmds: web.Cmds<Msg>) -> bo
                 if grupo == G_MICRO { s.micro_pide = 0 } else { s.recibido += 1 }
                 s.cargas.push(move c)
             },
-            .None => return s.fallo(req, mut cmds)
+            .None => return s.fallo(solicitud, mut cmds)
         }
     }
     s.fallos[(req - REQ_INDICE).to_u64()] = 0
@@ -216,6 +288,29 @@ pub fn S.progreso(s: S) -> f32 {
     let t: f32 = s.recibido.to_f32() * 0.4f32
     for k in 0u64..7u64 { if s.listo[k] { t += 0.72f32 } }
     entre(t / 8.6f32, 0.0, 1.0)
+}
+
+/// Conserva el último cuadro hasta que haya piezas visibles para el fundido.
+priv fn S.revelar(mut s: S, dt: f32) -> bool {
+    if s.reducido { s.fundido = 0.0 }
+    if s.espera_cuerpo {
+        if !s.indice_contado { return false }
+        let listo = s.en_micro() || s.progreso() >= 0.999f32
+        if !s.reducido && !listo && s.cam.dist > 1.0f32 {
+            for g in 0u64..G_MICRO.to_u64() {
+                if !s.listo[g] { continue }
+                for id in s.listas[g] { if s.pres[id.to_u64()] >= 0.45f32 { listo = true; break } }
+                if listo { break }
+            }
+        }
+        if !listo && !s.sin_datos() { return false }
+        s.espera_cuerpo = false
+        if !s.reducido { s.fundido = 0.4 }
+        s.acum = 0
+    }
+    if s.fundido <= 0.0 { return false }
+    s.fundido = std.num.max(0.0f32, s.fundido - dt)
+    true
 }
 
 /// Secuencia de armado: cada capa entra a su hora y después de las que cubre, aunque la red traiga otra antes.
@@ -305,12 +400,13 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     let espera = s.cargas.len() > 0 && s.cargas[0].grupo == G_MICRO && s.en_micro() && s.velo > 0.0
     if espera { s.velo_meta = 0.0 }
     let cede = (s.compilado && s.fab_lista && (s.cuadro == 1u32 || s.cuadro == 2u32)) || s.luz_estreno
-    if s.cargas.len() > 0 && !espera && !cede {
+    if s.cargas.len() > 0 && !espera && (!cede || s.espera_cuerpo) {
         let c = std.mem.replace(mut s.cargas, [])
         let en_vert = c[0].fase == 2
         let cupo: u32 = if !s.compilado { 85000u32 } else if s.etapa == .Portada { if en_vert { 36000u32 } else { 64000u32 } } else { if en_vert { 20000u32 } else { 38000u32 } }
         if c[0].fase == 0 && c[0].sin_empezar() {
             if c[0].grupo == G_MICRO { s.micro_en_gpu = 0 }
+            s.reservado[c[0].grupo.to_u64()] = true
             s.listo[c[0].grupo.to_u64()] = false
             c[0].reservar(mut g)
         }
@@ -355,21 +451,22 @@ pub fn S.paso(mut s: S, ev: str, mut cmds: web.Cmds<Msg>) -> bool {
     if forma || anima { s.sombra_sucia = true }
     if forma || luz { s.estado_sucio = true }
     if luz && s.acum > 10 { s.acum = 10; s.reposo = std.num.min(s.reposo, 12u32) }
-    let activo = mueve || forma || anima
+    let funde = s.revelar(dt)
+    let activo = mueve || forma || anima || funde
     let sen_sucio = activo || s.estado_sucio || s.tablas_sucias || s.cuadro <= 2u32
-    if s.compilado && s.fab_lista {
+    if s.compilado && s.fab_lista && !s.espera_cuerpo {
         if activo || s.vivo || luz || s.tablas_sucias || s.estado_sucio || s.sombra_sucia || s.acum < MAX_ACUM || w * h < 1.0f32 {
-            s.dibujar(mut g, mueve || anima, forma || (s.vivo && !mueve), forma)
+            s.dibujar(mut g, mueve || anima, forma || (s.vivo && !mueve), forma, if funde { dt / (s.fundido + dt) } else { 0.0f32 })
             if s.luz_estreno { s.luz_estreno = false }
             if s.cuadro == 2u32 { cmds.set_style_sel("#lienzo", "opacity", "1") }
             if activo { s.ritmo(dtm) }
         }
-        if s.pide_toque && !s.espera_toque && !(s.dedos.len() > 0 && s.toque_accion == 0) { s.tocar(mut g, 5) }
+        if s.pide_toque && !s.espera_toque && !(s.dedos.len() > 0 && s.toque_accion == 0) { s.tocar(mut g, s.serie + 5u32) }
     }
     if !g.is_empty() { cmds.gpu_owned("#lienzo", g.to_vec()) }
     if s.sel != 0 && sen_sucio { s.senalar(mut cmds) }
     s.ambiente(mut cmds)
-    if activo || s.vivo || luz || s.cargas.len() > 0 || !s.compilado || !s.fab_lista || s.acum < MAX_ACUM || s.etapa == .Armado || (s.etapa == .Portada && !s.reducido) || s.pide_toque { s.armar(mut cmds) }
+    if activo || s.vivo || luz || s.cargas.len() > 0 || !s.compilado || !s.fab_lista || (!s.espera_cuerpo && (s.acum < MAX_ACUM || s.pide_toque)) || s.etapa == .Armado || (s.etapa == .Portada && !s.reducido) { s.armar(mut cmds) }
     sucio
 }
 
@@ -436,7 +533,7 @@ priv fn S.transiciones(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
             if !s.en_micro() {
                 s.cuerpo_sel = (s.sel, s.sel_par, s.grupo)
                 s.guardada = s.cam
-                s.cuerpo = s.aislado.clone()
+                s.aislado_guardado = s.aislado.clone()
                 s.aislado.clear()
             }
             s.sel = 0
@@ -458,7 +555,7 @@ priv fn S.transiciones(mut s: S, dt: f32, mut cmds: web.Cmds<Msg>) -> bool {
         } else if s.pide_micro == 0 && s.en_micro() {
             s.micro = 0
             // el cuerpo vuelve como estaba: lo aislado, su ficha y las piezas que se veían
-            s.aislado = s.cuerpo.clone()
+            s.aislado = s.aislado_guardado.clone()
             let (a1, b1, g1) = s.cuerpo_sel
             s.sel = a1
             s.sel_par = b1
@@ -579,7 +676,7 @@ pub fn S.responder(mut s: S, m: str, mut cmds: web.Cmds<Msg>) -> bool {
         }
         return false
     }
-    if p[0] != "p" || p.len() < 6u64 { return false }
+    if p[0] != "p" || p.len() < 6u64 || entero(p[1]) != s.serie + 5u32 { return false }
     s.espera_toque = false
     let id = entero(p[2])
     let z = (entero(p[3]) * 4096u32 + entero(p[4])).to_f32() / 16777215.0f32

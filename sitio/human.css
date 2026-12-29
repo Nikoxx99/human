@@ -49,10 +49,13 @@ button{cursor:pointer}a{color:var(--rojo-t);text-decoration:none}a:hover{color:#
 .esquina{position:fixed;z-index:4;top:14px;right:16px;display:flex;align-items:center;gap:6px}
 .raya{width:1px;height:13px;background:var(--linea);margin:0 4px 0 8px}
 .idioma{display:flex;gap:12px;height:40px;align-items:center;padding:0 6px;font:500 13.5px/1 var(--cond);letter-spacing:.05em}
-.idioma span,.pestanas button{position:relative;color:var(--tinta-3);padding:5px 0 6px;transition:color .15s}
-.idioma span::after,.pestanas button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--linea)}
-.idioma .on,.pestanas .on{color:#fff}.idioma .on::after,.pestanas .on::after{height:2.5px;background:var(--rojo);filter:url(#tinta-1)}
-.idioma:hover span,.pestanas button:hover{color:#fff}
+.modelos{position:relative;display:flex;font-size:13px;line-height:1}
+.modelos button{display:grid;place-items:center;height:40px;padding:0 7px}
+.modelos .tira{position:absolute;top:100%;left:0;width:100%;height:3px}
+.esquina button span,.pestanas button{position:relative;color:var(--tinta-3);padding:5px 0 6px;transition:color .15s}
+.esquina button span::after,.pestanas button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--linea)}
+.esquina .on,.pestanas .on{color:#fff}.esquina .on::after,.pestanas .on::after{height:2.5px;background:var(--rojo);filter:url(#tinta-1)}
+.esquina button:hover span,.pestanas button:hover{color:#fff}
 .redondo{display:grid;place-items:center;width:38px;height:38px;color:var(--tinta-3);transition:color .15s}.redondo:hover{color:#fff}
 
 .ui{position:fixed;inset:0;pointer-events:none;transition:opacity .8s}
@@ -141,6 +144,8 @@ input[type=range]:hover::-webkit-slider-thumb{background:var(--rojo-2)}
 .arranque{width:100%;margin-top:20px;flex-direction:column;align-items:stretch;gap:12px;min-height:0}.entrar{justify-content:space-between;height:54px}
 .pie{position:static;margin-top:14px;min-height:32px;align-items:center}.pie>*{line-height:32px}.tira{flex:1}
 .esquina{top:8px;right:6px;gap:0}.redondo{width:44px;height:44px}.idioma{height:44px}.raya{margin:0 2px 0 6px}
+.modelos button{height:44px;width:30px;font-size:15px}.modelos button span{min-width:16px}
+.en-portada .esquina::before{content:"";position:absolute;z-index:-1;inset:-8px -6px -16px -30px;background:linear-gradient(180deg,#0a0a0ad9 0%,#0a0a0aa6 55%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%);pointer-events:none}
 .ui::before{display:none}
 .barra{height:60px;padding:0 16px}.marca{font-size:32px}
 .busca{position:fixed;left:0;right:0;top:0;width:auto;height:60px;transform:none;padding:0 6px 0 16px;display:none;z-index:6}.busca.abierta{display:flex}.busca input{font-size:16px}.hallados{top:60px;max-height:56vh}.hallados button{padding:11px 16px}
@@ -172,6 +177,12 @@ input[type=range]:hover::-webkit-slider-thumb{background:var(--rojo-2)}
 @media (max-width:390px){
 .herra{font-size:10.5px}.abrir-micro{flex-grow:1.2}.pie{font-size:12px;gap:18px}.ajuste{gap:10px;padding:0 10px}
 .titular{min-width:0}.titular h1{font-size:33vw}.entrar{font-size:15px}
+}
+@media (max-width:382px){
+.barra{padding:0 8px}.marca{font-size:25px}.esquina .redondo{width:36px}.esquina .raya{margin:0 2px}.modelos button{width:26px;padding:0 4px}
+}
+@media (min-width:860px) and (max-width:1199px){
+.busca{left:calc(50% - 80px);width:min(330px,32vw)}
 }
 @media (max-height:700px) and (min-width:860px){.capa{height:27px}.titular h1{font-size:clamp(90px,24vh,200px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

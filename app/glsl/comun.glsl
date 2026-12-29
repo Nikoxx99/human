@@ -7,6 +7,7 @@ uniform sampler2D uFicha;  // tejido, capa, semilla, varios
 uniform sampler2D uEstado; // presencia, realce, atenuación, modo de barrido
 uniform highp sampler3D uRuido, uCeldas;
 uniform float uSeparar;
+uniform float uCuerpo;
 const float PI = 3.14159265;
 
 ivec2 celda(int id) { return ivec2(id & 63, id >> 6); }
