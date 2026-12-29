@@ -2,7 +2,7 @@
 namespace hum_app
 
 pub const N_IDS: u64 = 4096u64
-pub const ID_PELO: u32 = 3103u32
+pub const ID_PELO: u32 = 3200u32
 pub const ID_MICRO: u32 = 4000u32
 priv const TAM_PIEZA: u64 = 22u64
 priv const TAM_BASE: u64 = 92u64

@@ -19,7 +19,7 @@ b.c::before{filter:url(#c)}
 <p>over 3,000 structures to <b>SPIN</b>, <b class="c">PEEL</b> and <b>SLICE</b>.<br>zoom from the skin to a <b class="c">MUSCLE FIBER</b>.<br><span style="color:#a8a5a2">human.nicodelatam.com</span></p>
 <script type="module">
 const im = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = u; });
-const [a, m] = await Promise.all([im("../work/cap/og_cuerpo.png"), im("../work/cap/og_mascara.png")]);
+const suf = new URL(location).searchParams.get("c") === "f" ? "_f" : ""; const [a, m] = await Promise.all([im(`../work/cap/og_cuerpo${suf}.png`), im(`../work/cap/og_mascara${suf}.png`)]);
 // trama de puntos detrás
 const g = document.getElementById("f").getContext("2d"); const h = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 const v = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, w = y - j; u = u * u * (3 - 2 * u); w = w * w * (3 - 2 * w); return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - w) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * w; };

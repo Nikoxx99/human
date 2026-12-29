@@ -1,7 +1,7 @@
 //@ base
 in vec2 vUV; out vec4 o;
 uniform sampler2D uAct, uHist, uProf; uniform mat4 uInv, uPrev; uniform vec4 uRes; uniform vec4 uJit; // desplazamiento de la muestra en píxeles
-uniform vec4 uMez; // peso del cuadro, movimiento, piezas que aparecen o se disuelven, -
+uniform vec4 uMez; // peso del cuadro, movimiento, disolución de piezas, fundido entre cuerpos
 vec3 yc(vec3 c) { return vec3(dot(c, vec3(0.25, 0.5, 0.25)), dot(c, vec3(0.5, 0.0, -0.5)), dot(c, vec3(-0.25, 0.5, -0.25))); }
 vec3 cy(vec3 c) { return vec3(c.x + c.y - c.z, c.x + c.z, c.x - c.y - c.z); }
 vec3 tono(vec3 c) { return c / (1.0 + max(c.r, max(c.g, c.b))); }
@@ -14,6 +14,7 @@ vec4 cubica(sampler2D t, vec2 uv) {
 }
 void main() {
   ivec2 k = ivec2(gl_FragCoord.xy), lim = ivec2(uRes.xy) - 1; vec4 c = texelFetch(uAct, k, 0);
+  if (uMez.w > 0.0) { o = mix(texelFetch(uHist, k, 0), texelFetch(uAct, ivec2(vUV * uRes.xy), 0), uMez.w); return; }
   if (uMez.y < 0.5) { vec4 h = texelFetch(uHist, k, 0); o = uMez.x >= 1.0 ? c : vec4(mix(h.rgb, min(c.rgb, vec3(24.0)), uMez.x), mix(h.a, c.a, uMez.x)); return; }
   // reconstruye a tamaño completo a partir del cuadro reducido: cada muestra pesa según su cercanía al píxel de salida
   vec2 P = vUV * uRes.xy; k = ivec2(floor(P + uJit.xy)); float z = 1.0; ivec2 km = k; vec3 a = vec3(1e9), b = vec3(-1e9), me = vec3(0.0), m2 = vec3(0.0), su = vec3(0.0), an = vec3(0.0); float aw = 0.0, sw = 0.0, wm = 0.0, sa = 0.0;

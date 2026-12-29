@@ -201,13 +201,46 @@ priv fn portada(s: S, mut v: web.View<Msg>) {
     }
 }
 
-/// Idioma, sonido e información; siempre en la misma esquina.
+priv fn modelo(s: S, mut v: web.View<Msg>, k: u32, nombre: str, corto: str) {
+    let activo = s.cuerpo_meta == k
+    v.button { v =>
+        v.type_attr("button")
+        v.aria_label(nombre)
+        v.title_attr(nombre)
+        v.aria("pressed", if activo { "true" } else { "false" })
+        v.on_click(.Cuerpo(k))
+        v.span { v => v.class(if activo { "on" } else { "" }); v.text(if s.movil { corto } else { nombre }) }
+    }
+}
+
+/// Cuerpo, idioma, sonido e información.
 priv fn esquina(s: S, mut v: web.View<Msg>) {
     v.div { v =>
         v.class("esquina")
         v.key("esquina")
         if s.panel == .Creditos { v.attr("inert", "") }
         if s.movil && !s.en_micro() && s.etapa == .Libre && !s.sin_gl { vv_boton_icono(mut v, "redondo", I_BUSCAR, s.t("Search", "Buscar"), .Abre(.Buscar)) }
+        if !s.en_micro() && !s.sin_gl {
+            v.div { v =>
+                v.key("modelos")
+                v.class("modelos")
+                v.role("group")
+                v.aria_label(s.t("Body", "Cuerpo"))
+                modelo(s, mut v, 0, s.t("male", "masculino"), "m")
+                modelo(s, mut v, 1, s.t("female", "femenino"), "f")
+                let p = s.progreso()
+                if s.etapa != .Portada && p < 0.999f32 {
+                    v.div { v =>
+                        v.class("tira")
+                        v.role("progressbar")
+                        v.aria_label(s.t("Model loading", "Carga del modelo"))
+                        v.aria("valuenow", "${redondo(p * 100.0f32)}")
+                        v.div { v => v.style_attr("transform:translateX(${css(p * 100.0f32 - 100.0f32)}%)") }
+                    }
+                }
+            }
+            v.span { v => v.class("raya"); v.aria_hidden() }
+        }
         v.button { v =>
             v.type_attr("button")
             v.key("idioma")
@@ -560,6 +593,13 @@ priv fn creditos(s: S, mut v: web.View<Msg>) {
                 v.text(s.t(", by Gauthier Kervyn and contributors, based on ", ", obra de Gauthier Kervyn y colaboradores, basada en "))
                 v.a("https://lifesciencedb.jp/bp3d/") { v => v.target_blank(); v.text("BodyParts3D") }
                 v.text(s.t(", © The Database Center for Life Science. Both are shared under CC BY-SA.", ", © The Database Center for Life Science. Ambas se comparten con licencia CC BY-SA."))
+            }
+            v.p { v =>
+                v.text(s.t("The female body reshapes that anatomy with proportions from ", "El cuerpo femenino adapta esa anatomía con proporciones de "))
+                v.a("https://www.makehumancommunity.org/") { v => v.target_blank(); v.text("MakeHuman") }
+                v.text(s.t(" (CC0). The mammary gland comes from the ", " (CC0). La glándula mamaria proviene del "))
+                v.a("https://humanatlas.io/3d-reference-library") { v => v.target_blank(); v.text("Human Reference Atlas") }
+                v.text(s.t(", by Kristen Browne, Heidi Schlehlein and colleagues (CC BY 4.0). The pelvic organs were modeled for this atlas.", ", de Kristen Browne, Heidi Schlehlein y colaboradores (CC BY 4.0). Los órganos de la pelvis se modelaron para este atlas."))
             }
             v.p { v => v.text(s.t("The model was modified: muscle fibers, skin relief, hair, microscope samples, names and descriptions in English and Spanish.", "El modelo fue modificado: fibras musculares, relieve de la piel, cabello, muestras microscópicas, nombres y textos en inglés y español.")) }
             v.p { v =>

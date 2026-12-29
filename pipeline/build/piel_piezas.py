@@ -18,7 +18,8 @@ def pieza(name, tej, v, n, q, ten, f0, f1, t=None, espejo=True, capa='piel'):
 
 # prenda: pantalón corto ajustado sobre la malla base
 bv, bf, br = Z['base_v'], Z['base_f'], Z['base_r'] % len(nom)
-def en_prenda(p, m=0.): return (p[:, 2] < .955 - m) & (p[:, 2] > .762 + m) & (np.abs(p[:, 0]) < .205)
+BAJO = .722 if S.MUJER else .772
+def en_prenda(p, m=0.): return (p[:, 2] < .955 - m) & (p[:, 2] > BAJO - .010 + m) & (np.abs(p[:, 0]) < .205)
 uro = np.zeros(len(bv), bool); uro[np.unique(bf[np.isin(br, [i for i, x in enumerate(nom) if re.search('Urogenital|Anal', x)])])] = True
 e_ = np.concatenate([bf[:, [0, 1]], bf[:, [1, 2]], bf[:, [2, 0]]]); e_ = np.concatenate([e_, e_[:, ::-1]])
 from scipy.sparse import coo_matrix, diags
@@ -26,20 +27,29 @@ from scipy.sparse.linalg import splu
 B = coo_matrix((np.ones(len(e_)), (e_[:, 0], e_[:, 1])), shape=(len(bv),) * 2).tocsr(); B.data[:] = 1; uro = (B @ uro.astype(float)) > 0
 LL = diags(np.ones(len(bv))) - diags(1 / np.maximum(np.asarray(B.sum(1)).ravel(), 1)) @ B; L2 = (LL.T @ LL).tocsr(); tv = bv.copy()
 tv[uro] = splu(L2[uro][:, uro].tocsc()).solve(-(L2[uro][:, ~uro] @ bv[~uro]))
+if S.MUJER:
+    for _ in range(2): uro = (B @ uro.astype(float)) > 0
+    tv = bv.copy(); tv[uro] = splu(LL.tocsr()[uro][:, uro].tocsc()).solve(-(LL.tocsr()[uro][:, ~uro] @ bv[~uro]))
 # volumen del tronco con la tela por encima: distancia con signo, suavizada para que la tela salte los huecos
 import open3d as o3d
 from scipy.ndimage import gaussian_filter
 from skimage.measure import marching_cubes
-HX, HZ, h = .205, (.735, .985), .0035
+HX, HZ, h = .205, (BAJO - .037, .985), .0035
 gx, gy, gz = np.arange(-HX, HX, h), np.arange(-.17, .17, h), np.arange(HZ[0], HZ[1], h)
 X = np.stack(np.meshgrid(gx, gy, gz, indexing='ij'), -1)
 brazo = np.isin(br, [i for i, x in enumerate(nom) if re.search(r'hand|Palm|wrist|forearm|elbow|arm|Radial|digits of hand', x)])
-es_ = o3d.t.geometry.RaycastingScene(); es_.add_triangles(o3d.core.Tensor(tv.astype('f4')), o3d.core.Tensor(bf[~brazo].astype('u4')))
+cuerpo = (tv, bf[~brazo])
+if S.MUJER:
+    # sin cerrar los huecos de los brazos, «adentro» y «afuera» se confunden
+    for l in K.lazos(cuerpo[1])[0]:
+        if len(l) > 2: cuerpo = K.tapar(*cuerpo, l)[:2]
+es_ = o3d.t.geometry.RaycastingScene(); es_.add_triangles(o3d.core.Tensor(cuerpo[0].astype('f4')), o3d.core.Tensor(cuerpo[1].astype('u4')))
 sd = es_.compute_signed_distance(o3d.core.Tensor(X.astype('f4')), nsamples=5).numpy()
-frente = np.linalg.norm((X - [0, -.062, .848]) / [1., .9, 1.15], axis=-1) - .036
+# el paño salta del pubis al muslo; en el cuerpo femenino basta con el tronco
+frente = np.linalg.norm((X - [0, -.062, .848]) / [1., .9, 1.15], axis=-1) - (.014 if S.MUJER else .036)
 sm = lambda a, b, k: -np.log(np.exp(-a / k) + np.exp(-b / k)) * k
 sd = np.minimum(gaussian_filter(sm(sd, frente, .012), 2.6), gaussian_filter(sd, .8)); sd = gaussian_filter(sd, 1.1)
-grueso = .0026 + .0008 * ((gz > .925) | (gz < .786))
+grueso = .0026 + .0008 * ((gz > .925) | (gz < BAJO + .014))
 cv, cf, _, _ = marching_cubes(sd - grueso, 0, spacing=(h,) * 3); cv = cv + [gx[0], gy[0], gz[0]]; cf = cf.astype(np.int64)
 if G.volumen(cv, cf) < 0: cf = cf[:, ::-1]
 cv = K.relajar(cv, cf, np.ones(len(cv)), 10, .39)
@@ -56,18 +66,34 @@ def recorte(v, f, val, mayor):
         i = int(np.where(s[c] == (k[c] == 1))[0][0]); a, b, e = (int(f[c, (i + x) % 3]) for x in range(3)); ab, ae = corte(a, b), corte(a, e)
         N += [[a, ab, ae]] if k[c] == 1 else [[ab, b, e], [ab, e, ae]]
     return np.concatenate(V), np.concatenate(F + [np.array(N)])
-cv, cf = recorte(cv, cf, .945, False); cv, cf = recorte(cv, cf, .772, True); cv, cf = G.compactar(cv, cf)
+cv, cf = recorte(cv, cf, .945, False); cv, cf = recorte(cv, cf, BAJO, True); cv, cf = G.compactar(cv, cf)
 nc, lab = G.islas(len(cv), cf); cf = cf[lab[cf[:, 0]] == np.argmax(np.bincount(lab))]; cv, cf = G.compactar(cv, cf)
+if S.MUJER:
+    # la cara interna del muslo asoma por la tela cerca del borde: la tela se aparta hasta quedar encima
+    pv = np.concatenate([v, v * [-1, 1, 1]]); pf = np.concatenate([f, f[:, ::-1] + len(v)]); pn = np.concatenate([n, n * [-1, 1, 1]]); sp = o3d.t.geometry.RaycastingScene(); sp.add_triangles(o3d.core.Tensor(pv.astype('f4')), o3d.core.Tensor(pf.astype('u4')))
+    cerca = np.clip((BAJO + .040 - cv[:, 2]) / .020, 0, 1)
+    for _ in range(6):
+        c = sp.compute_closest_points(o3d.core.Tensor(cv.astype('f4'))); m = pn[pf[c['primitive_ids'].numpy().astype(np.int64)]].mean(1); m[:, 2] = 0; m /= np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-9)
+        falta = np.clip(.0014 - ((cv - c['points'].numpy()) * m).sum(1), 0, .008) * cerca; print('tela', (falta > 1e-4).sum(), round(falta.max() * 1000, 2)); cv = cv + m * falta[:, None]; cz = cv[:, 2].copy(); cv = K.relajar(cv, cf, cerca, 8, .5); cv[:, 2] = np.where(cz < BAJO + .001, cz, cv[:, 2])
 # dobladillo: grosor hacia adentro
-E = K.dirigidas(cf, set(np.unique(K.bordes(cf)).tolist())); nn = G.normales(cv, cf); b = np.array(E); u = np.unique(b); r = np.full(len(cv), -1); r[u] = np.arange(len(u)) + len(cv)
+E = K.dirigidas(cf, set(np.unique(K.bordes(cf)).tolist())); nn = G.normales(cv, cf)
+if S.MUJER:
+    q = np.concatenate([cf[:, [0, 1]], cf[:, [1, 2]], cf[:, [2, 0]]]); q = np.concatenate([q, q[:, ::-1]]); q = coo_matrix((np.ones(len(q)), (q[:, 0], q[:, 1])), (len(cv),) * 2).tocsr()
+    for _ in range(12): nn = nn + (q @ nn) * cerca[:, None]; nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9)
+b = np.array(E); u = np.unique(b); r = np.full(len(cv), -1); r[u] = np.arange(len(u)) + len(cv)
 cf = np.concatenate([cf, np.stack([b[:, 1], b[:, 0], r[b[:, 0]]], 1), np.stack([b[:, 1], r[b[:, 0]], r[b[:, 1]]], 1)]); cv = np.concatenate([cv, cv[u] - nn[u] * .003])
-nn = np.concatenate([nn, nn[u]]); f0 = G.simplificar(cv, cf, .0001, nn, [.0006] * 3); f1 = G.simplificar(cv, f0, .0009, nn, [.0012] * 3)
-pieza('Prenda', 'tela', cv, nn, cv * 0, np.clip((cv[:, 2] - .92) * 200, 0, 1) + 0., f0, f1, espejo=False)
+nn = np.concatenate([nn, nn[u]]); costura = np.clip((cv[:, 2] - .92) * 200, 0, 1) + 0.
+if S.MUJER:
+    import prenda
+    w, g, m, tapa = prenda.superior(tv, bf, br, nom); cf = np.concatenate([cf, g + len(cv)]); cv, nn, costura = np.concatenate([cv, w]), np.concatenate([nn, m]), np.concatenate([costura, np.ones(len(w))])
+f0 = G.simplificar(cv, cf, .0001, nn, [.0006] * 3); f1 = G.simplificar(cv, f0, .0009, nn, [.0012] * 3)
+pieza('Prenda', 'tela', cv, nn, cv * 0, costura, f0, f1, espejo=False)
 print('prenda', len(f0), len(f1))
 
 # piel por regiones; se quita lo que tapa la prenda
 urof = np.isin(reg, [i for i, x in enumerate(nom) if re.search('Urogenital|Anal', x)])
 oculto = (en_prenda(v, .012)[f].all(1) & (np.abs(v[f][:, :, 0]).max(1) < .19)) | urof
+if S.MUJER: oculto |= (tapa(v) > .009)[f].all(1) & ~np.isin(reg, prenda.brazos(nom))
 f, reg = f[~oculto], reg[~oculto]
 at = np.concatenate([n, np.stack([Z['vena'], Z['rosa'], Z['pl'], Z['ten']], 1)], 1)
 lock = np.zeros(len(v), np.uint8); lock[(v[:, 0] == 0)] = 1
@@ -127,7 +153,7 @@ arbol = cKDTree(v)
 V, Fz, Mz, J = S.cargar()
 for o in J:
     if re.match(r'(Nail plate|Perionyx).*\.l$', o['name']):
-        a, b_, _ = G.soldar(V[o['v0']:o['v0'] + o['vn']], Fz[o['f0']:o['f0'] + o['fn']])
+        a, b_, _ = G.soldar(V[o['v0']:o['v0'] + o['vn']], Fz[o['f0']:o['f0'] + o['fn']]); a = S.forma(a)
         if 'Perionyx' in o['name']: continue
         a, b_ = G.loop(a, b_); nn = G.normales(a, b_)
         nc, lab = G.islas(len(a), b_); q = np.zeros((len(a), 3)); 

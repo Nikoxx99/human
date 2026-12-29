@@ -14,7 +14,7 @@ pub fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>) 
                 if s.fallos[i] >= 4 {
                     s.fallos[i] = 0
                     let req = REQ_INDICE + i.to_u32()
-                    if s.vigente(req) { s.pedir(req, mut cmds) }
+                    if s.vigente(s.serie + req) { s.pedir(req, mut cmds) }
                 }
             }
         },
@@ -235,6 +235,12 @@ pub fn al_evento(mut s: S, move m: Msg, ev: web.Event, mut cmds: web.Cmds<Msg>) 
             s.cambiar_idioma(!s.es_meta, mut cmds)
             s.gesto(EV_BOTON, 0, mut cmds)
         },
+        .Cuerpo(k) => {
+            if k == s.cuerpo_meta { return false }
+            s.navegando = false
+            s.cambiar_cuerpo(k, s.es_meta, mut cmds)
+            s.gesto(EV_BOTON, 0, mut cmds)
+        },
         // las palabras selladas de la portada actúan sobre el cuerpo que está detrás
         .Demo(k) => {
             s.arrancar_audio(mut cmds)
@@ -353,7 +359,12 @@ priv fn al_aviso(mut s: S, tipo: u32, req: u32, datos: [u8], mut cmds: web.Cmds<
         if !s.tab_oculta { s.despertar(mut cmds) }
         return cambio
     }
-    if tipo == web.HOST_POPSTATE.to_u32() { s.navegando = true; s.cambiar_idioma(t.starts_with("/es/"), mut cmds); return true }
+    if tipo == web.HOST_POPSTATE.to_u32() {
+        s.navegando = true
+        let femenino = t.starts_with("/female/") || t.starts_with("/es/femenino/")
+        s.cambiar_cuerpo(if femenino { 1u32 } else { 0u32 }, t.starts_with("/es/"), mut cmds)
+        return true
+    }
     if tipo == web.HOST_MEDIA.to_u32() {
         s.reducido = t == "1"
         if s.reducido { s.vel_y = 0.0; s.vel_p = 0.0; s.terminar_armado() }
@@ -366,8 +377,10 @@ priv fn al_aviso(mut s: S, tipo: u32, req: u32, datos: [u8], mut cmds: web.Cmds<
     }
     if tipo == web.HOST_FETCH_ERR.to_u32() { return s.fallo(req, mut cmds) }
     if tipo == web.HOST_TIMEOUT.to_u32() {
-        let archivo = req % 1000u32
-        if s.vigente(archivo) && s.fallos[(archivo - REQ_INDICE).to_u64()] == req / 1000u32 { s.pedir(archivo, mut cmds) }
+        let solicitud = req / 4u32
+        if !s.vigente(solicitud) { return false }
+        let archivo = solicitud - s.serie
+        if s.fallos[(archivo - REQ_INDICE).to_u64()] == req % 4u32 { s.pedir(archivo, mut cmds) }
     }
     false
 }

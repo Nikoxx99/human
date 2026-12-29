@@ -115,9 +115,11 @@ priv fn pon16(mut b: Vec<u8>, at: u64, v: u32) {
     b[at + 1] = ((v >> 8u32) & 255u32).to_u8()
 }
 
+pub fn buffer_grupo(grupo: u32) -> u32 { 10u32 + grupo * 2u32 }
+
 /// Reserva los búferes del grupo. Los ids de GPU se derivan del número de grupo.
 pub fn Carga.reservar(c: Carga, mut g: web.GpuBuf) {
-    let vb = 10u32 + c.grupo * 2u32
+    let vb = buffer_grupo(c.grupo)
     g.buffer_alloc(vb, (c.nv + c.nve) * VERT, false)
     g.buffer_alloc(vb + 1u32, (c.ni[0] + c.ni[1] + c.ni[2] + c.ni[3]) * 4u32, true)
     let at: [web.GpuAttr; 5] = [
@@ -484,7 +486,7 @@ priv fn Carga.vertices(mut c: Carga, cupo: u32, mut g: web.GpuBuf) {
         c.dentro += 1
     }
     c.a = a
-    let vb = 10u32 + c.grupo * 2u32
+    let vb = buffer_grupo(c.grupo)
     g.update_buffer(vb, ini * VERT, sal.view_of())
     if ne > 0 { g.update_buffer(vb, (c.nv + ini_e) * VERT, esp.view_range(0, ne * 24u64)) }
     c.hecho += n.to_u32()

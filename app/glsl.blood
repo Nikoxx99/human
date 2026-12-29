@@ -13,6 +13,7 @@ pub fn glsl_geo_v() -> str {
     uniform sampler2D uEstado;
     uniform highp sampler3D uRuido, uCeldas;
     uniform float uSeparar;
+    uniform float uCuerpo;
     const float PI = 3.14159265;
 
     ivec2 celda(int id) { return ivec2(id & 63, id >> 6); }
@@ -141,6 +142,7 @@ pub fn glsl_geo_f() -> str {
     uniform sampler2D uEstado;
     uniform highp sampler3D uRuido, uCeldas;
     uniform float uSeparar;
+    uniform float uCuerpo;
     const float PI = 3.14159265;
 
     ivec2 celda(int id) { return ivec2(id & 63, id >> 6); }
@@ -364,6 +366,7 @@ pub fn glsl_sombra_f() -> str {
     uniform sampler2D uEstado;
     uniform highp sampler3D uRuido, uCeldas;
     uniform float uSeparar;
+    uniform float uCuerpo;
     const float PI = 3.14159265;
 
     ivec2 celda(int id) { return ivec2(id & 63, id >> 6); }
@@ -481,6 +484,7 @@ pub fn glsl_pelo_v() -> str {
     uniform sampler2D uEstado;
     uniform highp sampler3D uRuido, uCeldas;
     uniform float uSeparar;
+    uniform float uCuerpo;
     const float PI = 3.14159265;
 
     ivec2 celda(int id) { return ivec2(id & 63, id >> 6); }
@@ -568,7 +572,7 @@ pub fn glsl_pelo_v() -> str {
     }
     void main() {
       int g = uTandaA + gl_InstanceID / uTandaB, h = gl_InstanceID % uTandaB; float s = float(g * 17 + h) + 0.5;
-      bool cabello = uTandaC == 3103, ceja = uTandaC == 3104, pest = uTandaC == 3105, vello = uTandaC == 3106;
+      bool cabello = uTandaC == 3200, ceja = uTandaC == 3201, pest = uTandaC == 3202, vello = uTandaC == 3203;
       vec3 root = punto(g, 0);
       float density = 1.0;
       if (cabello) {
@@ -578,6 +582,8 @@ pub fn glsl_pelo_v() -> str {
         float base = mix(1.553, 1.566, side);
         density = mix(0.035, 1.0, smoothstep(base, base + 0.028, root.z));
         density *= mix(1.0, smoothstep(-0.036, -0.020, root.y), 1.0 - smoothstep(1.599, 1.625, root.z));
+
+        density = mix(density, 1.0, uCuerpo * 0.85);
       }
 
       float pg = length(uOjo - root) * uPx * 0.9;
@@ -589,7 +595,7 @@ pub fn glsl_pelo_v() -> str {
       float largo = mix(0.72, 1.0, azar1(s * 0.37)) * (pest ? 0.56 : vello ? 0.75 : 1.0);
 
       float ini = 0.0; if (ceja) { float x = abs(punto(g, 0).x) + (azar1(s * 5.3) - 0.5) * 0.007; ini = 1.0 - smoothstep(0.0130, 0.0240, x); float borde = (1.0 - ini * 0.85) * mix(1.0, 0.55, smoothstep(0.042, 0.054, x)); if (azar1(s * 7.9) > borde) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; } largo *= mix(0.62, 0.95, borde); }
-      if (cabello) largo *= mix(0.58, 1.0, density);
+      if (cabello) largo = mix(largo, 1.0 - 0.10 * azar1(s * 0.37), uCuerpo) * mix(0.58, 1.0, density);
       float u = t * largo;
       vec3 T; vec3 p = curva(g, u, T);
       vec3 r0 = normalize(punto(g, 1) - punto(g, 0)), a = normalize(cross(r0, abs(r0.z) < 0.9 ? vec3(0, 0, 1) : vec3(1, 0, 0))), b = cross(r0, a);
@@ -605,7 +611,7 @@ pub fn glsl_pelo_v() -> str {
       if (ceja) { float lx = sign(punto(g, 0).x) * (0.0022 + 0.0030 * ini) * u * (0.5 + 0.5 * u); p.x += lx; T = normalize(T + vec3(lx * 90.0, 0.0, 0.0)); }
       vec3 V = normalize(uOjo - p), B = normalize(cross(T, V)); float px = length(uOjo - p) * uPx;
       float w = uHebra.x * (1.0 - 0.75 * t * t), ancho = max(w, px * 0.9);
-      if (cabello) ancho *= fade * mix(0.85, 1.0, density) * (1.0 - 0.80 * smoothstep(0.42, 1.0, t));
+      if (cabello) ancho *= fade * mix(0.85, 1.0, density) * (1.0 - mix(0.80, 0.35, uCuerpo) * smoothstep(0.42, 1.0, t));
       if (pest) { vec3 r0b = punto(g, 0); p += parpado(r0b, uParpado) - r0b; }
       vP = p; vT = T; vK = vec2(u, lado); vR = azar1(s * 3.1); vL = length(p - root);
       if (cabello) vR = 0.10 + vR * 0.62 + 0.25 * (1.0 - density);
@@ -627,6 +633,7 @@ pub fn glsl_pelo_f() -> str {
     uniform sampler2D uEstado;
     uniform highp sampler3D uRuido, uCeldas;
     uniform float uSeparar;
+    uniform float uCuerpo;
     const float PI = 3.14159265;
 
     ivec2 celda(int id) { return ivec2(id & 63, id >> 6); }
@@ -742,6 +749,7 @@ pub fn glsl_toque_f() -> str {
     uniform sampler2D uEstado;
     uniform highp sampler3D uRuido, uCeldas;
     uniform float uSeparar;
+    uniform float uCuerpo;
     const float PI = 3.14159265;
 
     ivec2 celda(int id) { return ivec2(id & 63, id >> 6); }
@@ -829,6 +837,7 @@ pub fn glsl_luz_f() -> str {
     uniform sampler2D uEstado;
     uniform highp sampler3D uRuido, uCeldas;
     uniform float uSeparar;
+    uniform float uCuerpo;
     const float PI = 3.14159265;
 
     ivec2 celda(int id) { return ivec2(id & 63, id >> 6); }
@@ -1065,15 +1074,15 @@ pub fn glsl_luz_f() -> str {
       c = mix(c, vec3(0.450, 0.178, 0.130), rosa * 0.58);
 
       c = mix(c, vec3(0.275, 0.205, 0.180), vena * 0.52 * (0.6 + 0.4 * g2));
-      float barba = smoothstep(1.565, 1.545, p.z) * smoothstep(1.462, 1.490, p.z) * smoothstep(-0.005, -0.040, p.y) * smoothstep(0.074, 0.060, a.x); barba *= 1.0 - smoothstep(0.030, 0.018, length((a - vec3(0.050, -0.070, 1.562)) * vec3(1.0, 0.7, 1.0))) * 0.6;
+      float barba = smoothstep(1.565, 1.545, p.z) * smoothstep(1.462, 1.490, p.z) * smoothstep(-0.005, -0.040, p.y) * smoothstep(0.074, 0.060, a.x); barba *= 1.0 - smoothstep(0.030, 0.018, length((a - vec3(0.050, -0.070, 1.562)) * vec3(1.0, 0.7, 1.0))) * 0.6; barba *= 1.0 - uCuerpo;
 
       float lx = a.x / 0.0275; float lz = p.z - (1.5322 + 0.0012 * lx * lx); float frente = smoothstep(-0.070, -0.082, p.y);
-      float sup = 0.0086 * (1.0 - lx * lx) * (1.0 - 0.20 * exp(-lx * lx * 60.0)), inf = 0.0110 * pow(max(1.0 - lx * lx, 0.0), 0.75);
+      float sup = (0.0086 + 0.0010 * uCuerpo) * (1.0 - lx * lx) * (1.0 - 0.20 * exp(-lx * lx * 60.0)), inf = (0.0110 + 0.0008 * uCuerpo) * pow(max(1.0 - lx * lx, 0.0), 0.75);
       float labio = frente * (1.0 - smoothstep(0.74, 1.0, lx)) *
         (1.0 - smoothstep(-0.0013, 0.0017, abs(lz) - (lz > 0.0 ? sup : inf) + (g3 - 0.5) * 0.0007));
       barba *= 1.0 - labio;
       float lower = 1.0 - smoothstep(-0.003, 0.001, lz);
-      vec3 vermilion = mix(vec3(0.335, 0.105, 0.085), vec3(0.446, 0.149, 0.122), lower);
+      vec3 vermilion = mix(vec3(0.335, 0.105, 0.085), vec3(0.446, 0.149, 0.122), lower) * mix(vec3(1.0), vec3(1.10, 0.90, 0.95), uCuerpo);
       c = mix(c, vermilion * (0.90 + 0.2 * g3), labio * 0.84);
       float seam = lz + 0.00046 * exp(-lx * lx * 28.0) + (g3 - 0.5) * 0.0004;
       float hilo = (1.0 - smoothstep(0.0, 0.0011 + px * 0.32, abs(seam))) * frente * (1.0 - smoothstep(0.76, 1.02, lx));
@@ -1088,7 +1097,7 @@ pub fn glsl_luz_f() -> str {
       c = mix(c, vec3(0.43, 0.158, 0.123), water * 0.53);
       c = mix(c, vec3(0.545, 0.285, 0.235), tear * 0.85);
       o.barniz = 0.23 * water + 0.63 * tear + 0.08 * lower * labio;
-      float are = length((a - vec3(0.114, -0.098, 1.279)) * vec3(1.0, 0.4, 1.0)); float ar = smoothstep(0.0135, 0.0105, are + (g2 - 0.5) * 0.004); c = mix(c, vec3(0.215, 0.080, 0.056), ar * 0.72);
+      float are = length((a - vec3(0.114, -0.098, 1.279)) * vec3(1.0, 0.4, 1.0)); float ar = smoothstep(0.0135, 0.0105, are + (g2 - 0.5) * 0.004); c = mix(c, vec3(0.215, 0.080, 0.056), ar * 0.72 * (1.0 - uCuerpo));
       float punto = 0.0;
       if (barba > 0.0 && px < 0.00052)
         punto = (1.0 - smoothstep(0.18, 0.49, celdas(p * 1137.0 + grain.yzw * 0.19).x)) * visible(1060.0, px);
@@ -1271,7 +1280,7 @@ pub fn glsl_luz_f() -> str {
       vec3 c;
       if (tej == 31) {
         vec3 cen = pw.z > 1.5 ? vec3(0.0, 0.005, 1.61) : vec3(sign(pw.x) * 0.1 * step(0.05, abs(pw.x)), 0.0, pw.z); vec3 Nh = normalize(pw - cen);
-        vec3 b = mix(vec3(0.020, 0.0115, 0.0072), vec3(0.052, 0.029, 0.016), m.z) * mix(0.75, 1.25, m.y); if (id == 3106) b = vec3(0.085, 0.046, 0.029); if (id == 3105) b *= 0.35; if (id == 3104) b *= 0.7; float a = mix(0.35, 1.0, ao);
+        vec3 b = mix(vec3(0.020, 0.0115, 0.0072), vec3(0.052, 0.029, 0.016), m.z) * mix(0.75, 1.25, m.y); if (id == 3203) b = vec3(0.085, 0.046, 0.029); if (id == 3202) b *= 0.35; if (id == 3201) b *= 0.7; float a = mix(0.35, 1.0, ao);
         c = cabello(b, T, V, uKey, luzK, s0 * a, m.z, Nh) + cabello(b, T, V, uRim, luzR, s1 * a, m.z, Nh) + b * irradiancia(Nh) * 2.6 * a; c += b * 2.6 * estudio(reflect(-V, normalize(Nh + N * 0.5)), 0.7) * 0.10 * a; t.N = Nh;
       } else {
         N = t.N; c = lampara(t, N, Nr, T, V, uKey, luzK, s0) + lampara(t, N, Nr, T, V, uRim, luzR, s1);
@@ -1308,6 +1317,7 @@ pub fn glsl_luz_ligera_f() -> str {
     uniform sampler2D uEstado;
     uniform highp sampler3D uRuido, uCeldas;
     uniform float uSeparar;
+    uniform float uCuerpo;
     const float PI = 3.14159265;
 
     ivec2 celda(int id) { return ivec2(id & 63, id >> 6); }
@@ -1544,15 +1554,15 @@ pub fn glsl_luz_ligera_f() -> str {
       c = mix(c, vec3(0.450, 0.178, 0.130), rosa * 0.58);
 
       c = mix(c, vec3(0.275, 0.205, 0.180), vena * 0.52 * (0.6 + 0.4 * g2));
-      float barba = smoothstep(1.565, 1.545, p.z) * smoothstep(1.462, 1.490, p.z) * smoothstep(-0.005, -0.040, p.y) * smoothstep(0.074, 0.060, a.x); barba *= 1.0 - smoothstep(0.030, 0.018, length((a - vec3(0.050, -0.070, 1.562)) * vec3(1.0, 0.7, 1.0))) * 0.6;
+      float barba = smoothstep(1.565, 1.545, p.z) * smoothstep(1.462, 1.490, p.z) * smoothstep(-0.005, -0.040, p.y) * smoothstep(0.074, 0.060, a.x); barba *= 1.0 - smoothstep(0.030, 0.018, length((a - vec3(0.050, -0.070, 1.562)) * vec3(1.0, 0.7, 1.0))) * 0.6; barba *= 1.0 - uCuerpo;
 
       float lx = a.x / 0.0275; float lz = p.z - (1.5322 + 0.0012 * lx * lx); float frente = smoothstep(-0.070, -0.082, p.y);
-      float sup = 0.0086 * (1.0 - lx * lx) * (1.0 - 0.20 * exp(-lx * lx * 60.0)), inf = 0.0110 * pow(max(1.0 - lx * lx, 0.0), 0.75);
+      float sup = (0.0086 + 0.0010 * uCuerpo) * (1.0 - lx * lx) * (1.0 - 0.20 * exp(-lx * lx * 60.0)), inf = (0.0110 + 0.0008 * uCuerpo) * pow(max(1.0 - lx * lx, 0.0), 0.75);
       float labio = frente * (1.0 - smoothstep(0.74, 1.0, lx)) *
         (1.0 - smoothstep(-0.0013, 0.0017, abs(lz) - (lz > 0.0 ? sup : inf) + (g3 - 0.5) * 0.0007));
       barba *= 1.0 - labio;
       float lower = 1.0 - smoothstep(-0.003, 0.001, lz);
-      vec3 vermilion = mix(vec3(0.335, 0.105, 0.085), vec3(0.446, 0.149, 0.122), lower);
+      vec3 vermilion = mix(vec3(0.335, 0.105, 0.085), vec3(0.446, 0.149, 0.122), lower) * mix(vec3(1.0), vec3(1.10, 0.90, 0.95), uCuerpo);
       c = mix(c, vermilion * (0.90 + 0.2 * g3), labio * 0.84);
       float seam = lz + 0.00046 * exp(-lx * lx * 28.0) + (g3 - 0.5) * 0.0004;
       float hilo = (1.0 - smoothstep(0.0, 0.0011 + px * 0.32, abs(seam))) * frente * (1.0 - smoothstep(0.76, 1.02, lx));
@@ -1567,7 +1577,7 @@ pub fn glsl_luz_ligera_f() -> str {
       c = mix(c, vec3(0.43, 0.158, 0.123), water * 0.53);
       c = mix(c, vec3(0.545, 0.285, 0.235), tear * 0.85);
       o.barniz = 0.23 * water + 0.63 * tear + 0.08 * lower * labio;
-      float are = length((a - vec3(0.114, -0.098, 1.279)) * vec3(1.0, 0.4, 1.0)); float ar = smoothstep(0.0135, 0.0105, are + (g2 - 0.5) * 0.004); c = mix(c, vec3(0.215, 0.080, 0.056), ar * 0.72);
+      float are = length((a - vec3(0.114, -0.098, 1.279)) * vec3(1.0, 0.4, 1.0)); float ar = smoothstep(0.0135, 0.0105, are + (g2 - 0.5) * 0.004); c = mix(c, vec3(0.215, 0.080, 0.056), ar * 0.72 * (1.0 - uCuerpo));
       float punto = 0.0;
       if (barba > 0.0 && px < 0.00052)
         punto = (1.0 - smoothstep(0.18, 0.49, celdas(p * 1137.0 + grain.yzw * 0.19).x)) * visible(1060.0, px);
@@ -1750,7 +1760,7 @@ pub fn glsl_luz_ligera_f() -> str {
       vec3 c;
       if (tej == 31) {
         vec3 cen = pw.z > 1.5 ? vec3(0.0, 0.005, 1.61) : vec3(sign(pw.x) * 0.1 * step(0.05, abs(pw.x)), 0.0, pw.z); vec3 Nh = normalize(pw - cen);
-        vec3 b = mix(vec3(0.020, 0.0115, 0.0072), vec3(0.052, 0.029, 0.016), m.z) * mix(0.75, 1.25, m.y); if (id == 3106) b = vec3(0.085, 0.046, 0.029); if (id == 3105) b *= 0.35; if (id == 3104) b *= 0.7; float a = mix(0.35, 1.0, ao);
+        vec3 b = mix(vec3(0.020, 0.0115, 0.0072), vec3(0.052, 0.029, 0.016), m.z) * mix(0.75, 1.25, m.y); if (id == 3203) b = vec3(0.085, 0.046, 0.029); if (id == 3202) b *= 0.35; if (id == 3201) b *= 0.7; float a = mix(0.35, 1.0, ao);
         c = cabello(b, T, V, uKey, luzK, s0 * a, m.z, Nh) + cabello(b, T, V, uRim, luzR, s1 * a, m.z, Nh) + b * irradiancia(Nh) * 2.6 * a; c += b * 2.6 * estudio(reflect(-V, normalize(Nh + N * 0.5)), 0.7) * 0.10 * a; t.N = Nh;
       } else {
         N = t.N; c = lampara(t, N, Nr, T, V, uKey, luzK, s0) + lampara(t, N, Nr, T, V, uRim, luzR, s1);
@@ -1786,6 +1796,7 @@ pub fn glsl_fantasma_f() -> str {
     uniform sampler2D uEstado;
     uniform highp sampler3D uRuido, uCeldas;
     uniform float uSeparar;
+    uniform float uCuerpo;
     const float PI = 3.14159265;
 
     ivec2 celda(int id) { return ivec2(id & 63, id >> 6); }
@@ -1885,6 +1896,7 @@ pub fn glsl_acumular_f() -> str {
     }
     void main() {
       ivec2 k = ivec2(gl_FragCoord.xy), lim = ivec2(uRes.xy) - 1; vec4 c = texelFetch(uAct, k, 0);
+      if (uMez.w > 0.0) { o = mix(texelFetch(uHist, k, 0), texelFetch(uAct, ivec2(vUV * uRes.xy), 0), uMez.w); return; }
       if (uMez.y < 0.5) { vec4 h = texelFetch(uHist, k, 0); o = uMez.x >= 1.0 ? c : vec4(mix(h.rgb, min(c.rgb, vec3(24.0)), uMez.x), mix(h.a, c.a, uMez.x)); return; }
 
       vec2 P = vUV * uRes.xy; k = ivec2(floor(P + uJit.xy)); float z = 1.0; ivec2 km = k; vec3 a = vec3(1e9), b = vec3(-1e9), me = vec3(0.0), m2 = vec3(0.0), su = vec3(0.0), an = vec3(0.0); float aw = 0.0, sw = 0.0, wm = 0.0, sa = 0.0;

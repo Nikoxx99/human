@@ -3,7 +3,7 @@ import pickle, re, gzip, json, os, sys, time, collections, numpy as np, open3d a
 import malla as G, seleccion as S, fibras as FI
 from codec import *
 T = o3d.core.Tensor; t0 = time.time(); log = lambda *a: print(round(time.time() - t0, 1), *a)
-RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); OUT = os.path.join(RAIZ, 'assets', 'datos'); os.makedirs(OUT, exist_ok=True)
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); OUT = os.path.join(RAIZ, 'assets', 'datos', *(['f'] if S.MUJER else [])); os.makedirs(OUT, exist_ok=True)
 
 R = pickle.load(open(S.D + 'geom.pkl', 'rb')); piel = pickle.load(open(S.D + 'piel.pkl', 'rb'))
 R = [r for r in R if r['capa'] != 'piel' and not (r['base'] == 'Cornea')]
@@ -12,7 +12,7 @@ for l in 'lr':
     v, f, _ = G.soldar(rk[l + '_v'], rk[l + '_f']); v, f = G.loop(v, f); f = f if G.volumen(v, f) > 0 else f[:, ::-1]; n = G.normales(v, f)
     f0 = G.simplificar(v, f, .00015, n, [.0008] * 3); f0, o, r_ = G.ordenar(len(v), f0); v, n = v[o], n[o]; f1 = G.simplificar(v, f0, .0009, n, [.0012] * 3)
     R.append(dict(name='Kidney.' + l, base='Kidney', lado=l, espejo=False, tej='rinon', capa='organos', v=v.astype('f4'), n=n.astype('f4'), t=FI.tangente_tubo(v, f0, n).astype('f4'), q=v.astype('f4'), ten=np.zeros(len(v), 'f4'), f0=f0.astype('u4'), f1=f1.astype('u4')))
-CORONA = np.array([0, .0126, 1.7094])
+CORONA = S.forma(np.array([[0, .0126, 1.7094]]))[0]
 for r in piel:
     # la malla de origen trae un orificio de 9 mm en la coronilla: se cierra con un abanico
     if r['tej'] != 'piel' or np.linalg.norm(r['v'] - CORONA, axis=1).min() > .007: continue
@@ -98,10 +98,11 @@ for arch in ORD:
             META.append(dict(id=idn, base=r['base'], lado=('l', 'r')[m] if r['espejo'] else r['lado'], tej=S.T[r['tej']], capa=S.C[r['capa']], c=c, r=float(np.linalg.norm(w - c, axis=1).max()), **senal(w, r['n'] * ([-1, 1, 1] if m else 1), c, r['tej']))); idn += 1
     raw, gz = guardar(os.path.join(OUT, arch + '.gz.bin'), codificar(tabla, pos, nor, tan, ao, ten, qs, i0, i1)); tam[arch] = [len(L), sum(x[3] for x in tabla), sum(x[4] for x in tabla) // 3, raw, gz]
     log(arch, tam[arch])
+assert idn <= 3200, 'el cabello ocupa los números desde 3200'
 print('total gz', sum(x[4] for x in tam.values()), 'ids', idn - 1)
 
 # --- pelo
 z = np.load(S.D + 'pelo.npz'); P, C = z['p'], z['c']; q = cu(P.reshape(-1, 3)).reshape(P.shape)
 raw = codificar_pelo(q, C); print('pelo', *guardar(os.path.join(OUT, 'pelo.gz.bin'), raw), np.bincount(C))
 pickle.dump(META, open(S.D + 'meta.pkl', 'wb'))
-json.dump([dict(id=m['id'], base=m['base'], lado=m['lado'], tej=m['tej'], capa=m['capa'], c=[round(float(x), 4) for x in m['c']], r=round(m['r'], 4), p=[round(float(x), 4) for x in m['p']], yaw=m['yaw'], pitch=m['pitch']) for m in META], open(os.path.join(RAIZ, 'work', 'meta.json'), 'w'))
+json.dump([dict(id=m['id'], base=m['base'], lado=m['lado'], tej=m['tej'], capa=m['capa'], c=[round(float(x), 4) for x in m['c']], r=round(m['r'], 4), p=[round(float(x), 4) for x in m['p']], yaw=m['yaw'], pitch=m['pitch']) for m in META], open(os.path.join(RAIZ, 'work', 'meta_f.json' if S.MUJER else 'meta.json'), 'w'))

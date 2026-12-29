@@ -36,7 +36,6 @@ priv const P_BRI: u32 = 8u32
 priv const P_FINAL: u32 = 9u32
 priv const P_TOQUE: u32 = 10u32
 priv const P_LISO: u32 = 11u32
-priv const ID_PRENDA: u64 = 241u64
 /// Adelanto de la piel hacia la cámara, en metros.
 priv const PEGA: f32 = 0.012
 priv const LADO_SOM: u32 = 2048u32
@@ -45,6 +44,20 @@ pub const REQ_PROG: u32 = 1u32
 pub const REQ_LUZ: u32 = 2u32
 
 priv fn poner_f32(mut b: std.bytes.Bytes, x: f32) { b.push_u32_le(std.f32.to_bits(x)) }
+
+/// Un VAO conserva referencias a los búferes incluso tras deleteBuffer.
+pub fn S.liberar_mallas(s: S, mut cmds: web.Cmds<Msg>) {
+    let g = web.GpuBuf.new()
+    let at: [web.GpuAttr; 0] = []
+    for k in 0u32..GRUPOS.to_u32() {
+        if !s.reservado[k.to_u64()] { continue }
+        g.vao(1u32 + k, 0, at)
+        g.delete_buffer(buffer_grupo(k))
+        g.delete_buffer(buffer_grupo(k) + 1u32)
+    }
+    g.delete_texture(T_GUIAS)
+    cmds.gpu_owned("#lienzo", g.to_vec())
+}
 
 /// Compila los programas y crea las texturas que no dependen del tamaño de la ventana.
 pub fn S.iniciar_gpu(mut s: S, mut g: web.GpuBuf) {
@@ -163,6 +176,7 @@ priv fn S.comunes_base(s: S, mut g: web.GpuBuf) {
     g.bind_texture(0, T_INFO, "uInfo")
     g.bind_texture(1, T_FICHA, "uFicha")
     g.bind_texture(2, T_ESTADO, "uEstado")
+    g.uniform_1f("uCuerpo", s.cuerpo.to_f32())
     g.uniform_1f("uSeparar", if s.en_micro() { 0.0f32 } else { suave(s.separar) })
 }
 
@@ -301,7 +315,7 @@ pub fn separa(c: V3, capa: f32) -> V3 {
 }
 
 /// La prenda está visible y en su sitio.
-pub fn S.ropa_puesta(s: S) -> bool { s.pres[ID_PRENDA] > 0.5f32 && !s.en_micro() && s.separar < 0.001f32 }
+pub fn S.ropa_puesta(s: S) -> bool { s.pres[s.prenda] > 0.5f32 && !s.en_micro() && s.separar < 0.001f32 }
 
 /// Con la piel completa y sin cortes, lo interior no se ve ni se dibuja.
 pub fn S.piel_cierra(s: S) -> bool {
@@ -414,7 +428,7 @@ priv fn S.sombra(s: S, mut g: web.GpuBuf, k: u32, l: V3, ce: V3, r: f32) -> [f32
 }
 
 /// Dibuja un cuadro completo. `mueve` indica movimiento de cámara o transición; `forma` indica cambio de geometría; `forma_capa` indica disolución de capas.
-pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool, forma_capa: bool) {
+pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool, forma_capa: bool, fundido: f32) {
     s.medir(mut g)
     // por escalones, para que la rejilla no cambie en cada cuadro
     // con la cámara quieta la imagen conserva su nitidez al cambiar de capa: bajarla y subirla se ve como un parpadeo.
@@ -567,7 +581,7 @@ pub fn S.dibujar(mut s: S, mut g: web.GpuBuf, mueve: bool, forma: bool, forma_ca
     let temporal = mueve || forma || s.vivo || uw != s.pw
     if temporal { s.acum = 6 } else { s.acum += 1 }
     let peso: f32 = if previo == 0 { 1.0f32 } else if temporal { 0.14f32 } else { 1.0f32 / s.acum.to_f32() }
-    g.uniform_4f("uMez", peso, if temporal && previo != 0 { 1.0f32 } else { 0.0f32 }, if forma { 1.0f32 } else { 0.0f32 }, 0.0)
+    g.uniform_4f("uMez", peso, if temporal && previo != 0 { 1.0f32 } else { 0.0f32 }, if forma { 1.0f32 } else { 0.0f32 }, if previo == 0 { 0.0f32 } else { fundido })
     g.draw_fullscreen()
     s.par = sig
     s.vp_ant = vpn

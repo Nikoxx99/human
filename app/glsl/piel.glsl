@@ -12,15 +12,15 @@ Mat piel(vec3 p, vec3 N, vec4 m, float px) {
   c = mix(c, vec3(0.450, 0.178, 0.130), rosa * 0.58);
   // palmas y plantas más claras; codos, rodillas y nudillos más oscuros los trae el canal rosa
   c = mix(c, vec3(0.275, 0.205, 0.180), vena * 0.52 * (0.6 + 0.4 * g2));
-  float barba = smoothstep(1.565, 1.545, p.z) * smoothstep(1.462, 1.490, p.z) * smoothstep(-0.005, -0.040, p.y) * smoothstep(0.074, 0.060, a.x); barba *= 1.0 - smoothstep(0.030, 0.018, length((a - vec3(0.050, -0.070, 1.562)) * vec3(1.0, 0.7, 1.0))) * 0.6;
+  float barba = smoothstep(1.565, 1.545, p.z) * smoothstep(1.462, 1.490, p.z) * smoothstep(-0.005, -0.040, p.y) * smoothstep(0.074, 0.060, a.x); barba *= 1.0 - smoothstep(0.030, 0.018, length((a - vec3(0.050, -0.070, 1.562)) * vec3(1.0, 0.7, 1.0))) * 0.6; barba *= 1.0 - uCuerpo;
   // labios
   float lx = a.x / 0.0275; float lz = p.z - (1.5322 + 0.0012 * lx * lx); float frente = smoothstep(-0.070, -0.082, p.y);
-  float sup = 0.0086 * (1.0 - lx * lx) * (1.0 - 0.20 * exp(-lx * lx * 60.0)), inf = 0.0110 * pow(max(1.0 - lx * lx, 0.0), 0.75);
+  float sup = (0.0086 + 0.0010 * uCuerpo) * (1.0 - lx * lx) * (1.0 - 0.20 * exp(-lx * lx * 60.0)), inf = (0.0110 + 0.0008 * uCuerpo) * pow(max(1.0 - lx * lx, 0.0), 0.75);
   float labio = frente * (1.0 - smoothstep(0.74, 1.0, lx)) *
     (1.0 - smoothstep(-0.0013, 0.0017, abs(lz) - (lz > 0.0 ? sup : inf) + (g3 - 0.5) * 0.0007));
   barba *= 1.0 - labio;
   float lower = 1.0 - smoothstep(-0.003, 0.001, lz);
-  vec3 vermilion = mix(vec3(0.335, 0.105, 0.085), vec3(0.446, 0.149, 0.122), lower);
+  vec3 vermilion = mix(vec3(0.335, 0.105, 0.085), vec3(0.446, 0.149, 0.122), lower) * mix(vec3(1.0), vec3(1.10, 0.90, 0.95), uCuerpo);
   c = mix(c, vermilion * (0.90 + 0.2 * g3), labio * 0.84);
   float seam = lz + 0.00046 * exp(-lx * lx * 28.0) + (g3 - 0.5) * 0.0004;
   float hilo = (1.0 - smoothstep(0.0, 0.0011 + px * 0.32, abs(seam))) * frente * (1.0 - smoothstep(0.76, 1.02, lx));
@@ -35,7 +35,7 @@ Mat piel(vec3 p, vec3 N, vec4 m, float px) {
   c = mix(c, vec3(0.43, 0.158, 0.123), water * 0.53);
   c = mix(c, vec3(0.545, 0.285, 0.235), tear * 0.85);
   o.barniz = 0.23 * water + 0.63 * tear + 0.08 * lower * labio;
-  float are = length((a - vec3(0.114, -0.098, 1.279)) * vec3(1.0, 0.4, 1.0)); float ar = smoothstep(0.0135, 0.0105, are + (g2 - 0.5) * 0.004); c = mix(c, vec3(0.215, 0.080, 0.056), ar * 0.72);
+  float are = length((a - vec3(0.114, -0.098, 1.279)) * vec3(1.0, 0.4, 1.0)); float ar = smoothstep(0.0135, 0.0105, are + (g2 - 0.5) * 0.004); c = mix(c, vec3(0.215, 0.080, 0.056), ar * 0.72 * (1.0 - uCuerpo));
   float punto = 0.0;
   if (barba > 0.0 && px < 0.00052)
     punto = (1.0 - smoothstep(0.18, 0.49, celdas(p * 1137.0 + grain.yzw * 0.19).x)) * visible(1060.0, px);

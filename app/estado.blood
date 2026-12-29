@@ -60,6 +60,12 @@ pub struct S {
     pub version: str
     pub es: bool
     pub es_meta: bool
+    pub cuerpo: u32
+    pub cuerpo_meta: u32
+    pub serie: u32 = 0u32
+    pub espera_cuerpo: bool = false
+    pub fundido: f32 = 0.0
+    pub prenda: u64 = 0u64
     pub fallos: [u32; 37] = [0u32; 37]
     pub indice_contado: bool = false
     pub ind: Indice
@@ -71,6 +77,7 @@ pub struct S {
     pub piel_vista: bool
     pub rangos: Vec<Rango>
     pub listas: Vec<Vec<u32>>
+    pub reservado: [bool; 8] = [false; 8]
     pub listo: [bool; 8]
     pub pelo: [u32; 4]
     pub pelo_listo: bool
@@ -173,7 +180,7 @@ pub struct S {
     pub separar: f32
     /// Punto señalado de cada parte de la muestra y lo que estaba aislado en el cuerpo antes de entrar a ella.
     pub saliente: Vec<V3>
-    pub cuerpo: Vec<u32>
+    pub aislado_guardado: Vec<u32>
     pub cuerpo_sel: (u32, u32, u32)
     pub t_ciclo: f32
     pub separar_meta: f32
@@ -216,11 +223,13 @@ pub struct S {
     pub traba: f32
 }
 
-/// `estado` trae la versión de los datos y el idioma de la página: «abc123|es».
+/// Versión, idioma y cuerpo de la página: «abc123|es|f».
 pub fn s_nuevo(estado: str) -> S {
     let n = N_IDS
-    let es = estado.contains("|es")
-    let version = estado.split("|")[0]
+    let partes = estado.split("|")
+    let es = partes.len() > 1u64 && partes[1] == "es"
+    let cuerpo = if partes.len() > 2u64 && partes[2] == "f" { 1u32 } else { 0u32 }
+    let version = partes[0]
     let listas: Vec<Vec<u32>> = []
     for _ in 0u64..GRUPOS { listas.push([]) }
     let cam = Camara { yaw: -0.42, pitch: 0.04, dist: 4.3, t: v3(0.0, -0.01, 0.92) }
@@ -232,8 +241,8 @@ pub fn s_nuevo(estado: str) -> S {
         cuadro: 0, acum: 0, reposo: 0, par: 0, vp: [0.0f32; 16], vp_ant: [0.0f32; 16], inv_toque: [0.0f32; 16], ojo: V3 {}, der: V3 {}, arr: V3 {}, atras: V3 {}, luz_k: V3 {}, luz_r: V3 {}, m0: [0.0f32; 16], m1: [0.0f32; 16], m2: [0.0f32; 16], toque_uv: (0.0f32, 0.0f32), piel_entera: false,
         sombra_sucia: true, tablas_sucias: true, movio: true, raf: false, quieto: 0.0, ahora: 0.0,
         dedos: [], arrastro: 0.0, baja_t: 0.0, toque_t: -9.0, toque_p: (0.0f32, 0.0f32), pinza: 0.0, cursor: (-1.0f32, -1.0f32), pide_toque: false, espera_toque: false, toque_accion: 0, hov: 0, ancla: V3 {}, hay_ancla: false, pan: false, sin_menu: false, mano: false,
-        sel: 0, sel_par: 0, grupo: 0, punta: V3 {}, hay_punta: false, demo: 0, corte: false, corte_eje: 0, corte_pos: 0.0, separar: 0.0, separar_meta: 0.0, saliente: Vec.filled<V3>(96, V3 {}), cuerpo: [], cuerpo_sel: (0u32, 0u32, 0u32), t_ciclo: 0.0, lupa: false, mitad: 1.0, mitad_meta: 1.0, vivo: false, contorno: true, micro: 0, micro_pide: 0, velo: 1.0, velo_meta: 1.0,
-        panel: .Nada, busca: "", hallados: [], ayuda: true, movil: false, reducido: false, es_meta: es,
+        sel: 0, sel_par: 0, grupo: 0, punta: V3 {}, hay_punta: false, demo: 0, corte: false, corte_eje: 0, corte_pos: 0.0, separar: 0.0, separar_meta: 0.0, saliente: Vec.filled<V3>(96, V3 {}), cuerpo, cuerpo_sel: (0u32, 0u32, 0u32), t_ciclo: 0.0, lupa: false, mitad: 1.0, mitad_meta: 1.0, vivo: false, contorno: true, micro: 0, micro_pide: 0, velo: 1.0, velo_meta: 1.0,
+        panel: .Nada, busca: "", hallados: [], ayuda: true, movil: false, reducido: false, es_meta: es, cuerpo_meta: cuerpo, aislado_guardado: [],
         sonido: true, audio_vivo: false, audio_env: [-1i32; 13], latido: 0.0, aire: 0.0, t_audio: 0.0, fase_l: 0.0, fase_r: 0.0, pasos: 0, pide_micro: 0, micro_listo: false, micro_en_gpu: 0, t_mueve: 0.0, pelo_crudo: [], fab: fabrica_nueva(), fab_lista: false, empuje: 0.0, traba: 0.0
     }
 }
@@ -295,6 +304,7 @@ pub fn S.instalar(mut s: S, c: Carga) {
             f0 += p.n0
             f1 += p.n1
             s.tejido[i] = p.tej.to_u8()
+            if c.grupo == G_PIEL && p.tej == 32 { s.prenda = i }
             if c.grupo == G_MICRO {
                 let b = n * 9u64
                 let e = 2.0f32 * MICRO_LADO / 65535.0f32
@@ -351,7 +361,7 @@ pub fn S.llego(s: S, g: u32) -> bool { if g == 8 { s.pelo_listo } else { s.listo
 
 /// En la portada los grupos aparecen por turnos aunque lleguen en otro orden. Uno que no llega no detiene a los demás.
 pub fn S.avanzar_turno(mut s: S, dt: f32) {
-    if s.etapa != .Portada || s.turno >= 8u64 { s.turno = 8; return }
+    if s.etapa != .Portada || s.reducido || s.turno >= 8u64 { s.turno = 8; return }
     s.t_turno += dt
     if s.t_turno < ESPERA_TURNO { return }
     let pasa = s.llego(ORDEN[s.turno])

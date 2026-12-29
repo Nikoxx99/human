@@ -61,6 +61,78 @@ test "El idioma inicial es inglés; el español se pide en la dirección" {
     assert s_nuevo("v1|es").es
 }
 
+test "El estado admite versión sola, idioma y ambos cuerpos" {
+    assert s_nuevo("v1").cuerpo == 0
+    assert s_nuevo("v1|es").cuerpo_meta == 0
+    assert s_nuevo("v1|en|m").cuerpo == 0
+    let s = s_nuevo("ab12|es|f")
+    assert s.version == "ab12" && s.es && s.es_meta && s.cuerpo == 1 && s.cuerpo_meta == 1
+    assert s_nuevo("v1|en|f").cuerpo == 1
+}
+
+test "Cada cuerpo conserva su ruta en los dos idiomas" {
+    assert ruta_de(false, 0) == "/" && ruta_de(true, 0) == "/es/"
+    assert ruta_de(false, 1) == "/female/" && ruta_de(true, 1) == "/es/femenino/"
+}
+
+test "Descargas y toques tardíos no pasan de un cuerpo al otro ni al volver" {
+    let s = s_nuevo("v1")
+    let c = web.Cmds.new<Msg>()
+    s.cambiar_cuerpo(1, false, mut c)
+    let req = s.serie + REQ_GRUPO
+    assert s.vigente(req) && !s.vigente(REQ_GRUPO) && !s.vigente(REQ_INDICE)
+    assert !s.recibir(REQ_PELO, [1u8], mut c) && s.recibido == 0
+    assert !s.fallo(REQ_GRUPO, mut c)
+    s.espera_toque = true
+    assert !s.responder("p,5,42,0,0,0", mut c) && s.espera_toque
+    s.cambiar_cuerpo(0, false, mut c)
+    assert !s.vigente(req) && !s.vigente(REQ_GRUPO)
+    assert s.vigente(s.serie + REQ_GRUPO) && s.fallos[10] == 0
+}
+
+test "Al cambiar el cuerpo se conserva el encuadre y se olvidan todas las piezas" {
+    let s = s_nuevo("v1|es")
+    let c = web.Cmds.new<Msg>()
+    s.etapa = .Libre
+    s.cam.yaw = 0.75
+    s.meta.dist = 1.23
+    s.capas = capas_de(1)
+    s.corte = true
+    s.corte_pos = 0.61
+    s.separar_meta = 0.3
+    s.sonido = false
+    s.sel = 42
+    s.sel_par = 43
+    s.aislado = [42u32]
+    s.grupo = 8
+    s.hov = 9
+    s.oculto[3] = true
+    s.hallados = [5u32]
+    s.busca = "radio"
+    let _ = al_evento(mut s, .Cuerpo(1), web.Event.empty(), mut c)
+    assert s.es && s.cuerpo_meta == 1 && s.vigente(s.serie + REQ_INDICE_ES)
+    assert s.etapa == .Libre && cerca(s.cam.yaw, 0.75) && cerca(s.meta.dist, 1.23)
+    assert s.capas[C_ORGANO] && !s.capas[C_PIEL] && !s.sonido
+    assert s.corte && cerca(s.corte_pos, 0.61) && cerca(s.separar_meta, 0.3)
+    assert s.sel == 0 && s.sel_par == 0 && s.hov == 0 && s.grupo == 0
+    assert !s.oculto[3] && s.aislado.len() == 0 && s.hallados.len() == 0 && s.busca.is_empty()
+}
+
+test "Cambiar desde una muestra sin contexto recupera solo el nuevo cuerpo" {
+    let s = s_nuevo("v1|en|f")
+    let c = web.Cmds.new<Msg>()
+    s.micro = 2
+    s.pide_micro = 2
+    s.guardada.dist = 2.1
+    s.soltar_gpu()
+    s.sin_contexto = true
+    s.cambiar_cuerpo(0, true, mut c)
+    assert !s.en_micro() && s.pide_micro == 0 && cerca(s.cam.dist, 2.1)
+    assert s.sin_contexto && !s.vigente(s.serie + REQ_INDICE_ES)
+    s.recuperar(mut c)
+    assert s.vigente(s.serie + REQ_INDICE_ES) && !s.vigente(s.serie + REQ_MICRO + 2u32)
+}
+
 test "Una traducción tardía no cambia el idioma ni vuelve a contar el índice" {
     let s = s_nuevo("v1")
     let c = web.Cmds.new<Msg>()
