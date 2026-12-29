@@ -62,7 +62,13 @@ def asas(p):
     q = p.copy(); w = esc(.052, .028, p[:, 1]); z = p[:, 2]; q[:, 2] += np.where(z < .945, (.945 - z) * .5, 0) * w; return q
 
 
-MUEVE = [(re.compile(r'^(Urinary bladder|Ureter|Lateral vesical nodes|Postvesical nodes|Prevesical nodes)'), vejiga), (re.compile(r'colon$|taenia$|^Jejunum|^Ileum|^Sigmoid|anorectal artery|^Mesocolon', re.I), asas)]
+def labio(p):
+    """Las ramas que en el hombre bajan al escroto terminan en el labio mayor."""
+    q = p.copy(); b = np.maximum(.822 - p[:, 2], 0); q[:, 2] += b * .7; q[:, 1] += b * .17; return q
+
+
+MUEVE = [(re.compile(r'^(Urinary bladder|Ureter|Lateral vesical nodes|Postvesical nodes|Prevesical nodes)'), vejiga), (re.compile(r'colon$|taenia$|^Jejunum|^Ileum|^Sigmoid|anorectal artery|^Mesocolon', re.I), asas),
+         (re.compile(r'^Genital branch|external pudendal', re.I), labio)]
 
 
 def pelvis_organos():

@@ -68,8 +68,19 @@ def recorte(v, f, val, mayor):
     return np.concatenate(V), np.concatenate(F + [np.array(N)])
 cv, cf = recorte(cv, cf, .945, False); cv, cf = recorte(cv, cf, BAJO, True); cv, cf = G.compactar(cv, cf)
 nc, lab = G.islas(len(cv), cf); cf = cf[lab[cf[:, 0]] == np.argmax(np.bincount(lab))]; cv, cf = G.compactar(cv, cf)
+if S.MUJER:
+    # la cara interna del muslo asoma por la tela cerca del borde: la tela se aparta hasta quedar encima
+    pv = np.concatenate([v, v * [-1, 1, 1]]); pf = np.concatenate([f, f[:, ::-1] + len(v)]); pn = np.concatenate([n, n * [-1, 1, 1]]); sp = o3d.t.geometry.RaycastingScene(); sp.add_triangles(o3d.core.Tensor(pv.astype('f4')), o3d.core.Tensor(pf.astype('u4')))
+    cerca = np.clip((BAJO + .040 - cv[:, 2]) / .020, 0, 1)
+    for _ in range(6):
+        c = sp.compute_closest_points(o3d.core.Tensor(cv.astype('f4'))); m = pn[pf[c['primitive_ids'].numpy().astype(np.int64)]].mean(1); m[:, 2] = 0; m /= np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-9)
+        falta = np.clip(.0014 - ((cv - c['points'].numpy()) * m).sum(1), 0, .008) * cerca; print('tela', (falta > 1e-4).sum(), round(falta.max() * 1000, 2)); cv = cv + m * falta[:, None]; cz = cv[:, 2].copy(); cv = K.relajar(cv, cf, cerca, 8, .5); cv[:, 2] = np.where(cz < BAJO + .001, cz, cv[:, 2])
 # dobladillo: grosor hacia adentro
-E = K.dirigidas(cf, set(np.unique(K.bordes(cf)).tolist())); nn = G.normales(cv, cf); b = np.array(E); u = np.unique(b); r = np.full(len(cv), -1); r[u] = np.arange(len(u)) + len(cv)
+E = K.dirigidas(cf, set(np.unique(K.bordes(cf)).tolist())); nn = G.normales(cv, cf)
+if S.MUJER:
+    q = np.concatenate([cf[:, [0, 1]], cf[:, [1, 2]], cf[:, [2, 0]]]); q = np.concatenate([q, q[:, ::-1]]); q = coo_matrix((np.ones(len(q)), (q[:, 0], q[:, 1])), (len(cv),) * 2).tocsr()
+    for _ in range(12): nn = nn + (q @ nn) * cerca[:, None]; nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9)
+b = np.array(E); u = np.unique(b); r = np.full(len(cv), -1); r[u] = np.arange(len(u)) + len(cv)
 cf = np.concatenate([cf, np.stack([b[:, 1], b[:, 0], r[b[:, 0]]], 1), np.stack([b[:, 1], r[b[:, 0]], r[b[:, 1]]], 1)]); cv = np.concatenate([cv, cv[u] - nn[u] * .003])
 nn = np.concatenate([nn, nn[u]]); costura = np.clip((cv[:, 2] - .92) * 200, 0, 1) + 0.
 if S.MUJER:
