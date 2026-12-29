@@ -17,7 +17,7 @@ vec3 curva(int g, float t, out vec3 T) {
 }
 void main() {
   int g = uTandaA + gl_InstanceID / uTandaB, h = gl_InstanceID % uTandaB; float s = float(g * 17 + h) + 0.5;
-  bool cabello = uTandaC == 3103, ceja = uTandaC == 3104, pest = uTandaC == 3105, vello = uTandaC == 3106;
+  bool cabello = uTandaC == 3200, ceja = uTandaC == 3201, pest = uTandaC == 3202, vello = uTandaC == 3203;
   vec3 root = punto(g, 0);
   float density = 1.0;
   if (cabello) {
@@ -27,6 +27,8 @@ void main() {
     float base = mix(1.553, 1.566, side);
     density = mix(0.035, 1.0, smoothstep(base, base + 0.028, root.z));
     density *= mix(1.0, smoothstep(-0.036, -0.020, root.y), 1.0 - smoothstep(1.599, 1.625, root.z));
+    // El cabello recogido conserva la densidad hasta el nacimiento.
+    density = mix(density, 1.0, uCuerpo * 0.85);
   }
   // si la hebra mide menos de un píxel se dibujan menos, no más finas
   float pg = length(uOjo - root) * uPx * 0.9;
@@ -38,7 +40,7 @@ void main() {
   float largo = mix(0.72, 1.0, azar1(s * 0.37)) * (pest ? 0.56 : vello ? 0.75 : 1.0);
   // la ceja nace rala y corta junto a la nariz, y se afina hacia la sien
   float ini = 0.0; if (ceja) { float x = abs(punto(g, 0).x) + (azar1(s * 5.3) - 0.5) * 0.007; ini = 1.0 - smoothstep(0.0130, 0.0240, x); float borde = (1.0 - ini * 0.85) * mix(1.0, 0.55, smoothstep(0.042, 0.054, x)); if (azar1(s * 7.9) > borde) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; } largo *= mix(0.62, 0.95, borde); }
-  if (cabello) largo *= mix(0.58, 1.0, density);
+  if (cabello) largo = mix(largo, 1.0 - 0.10 * azar1(s * 0.37), uCuerpo) * mix(0.58, 1.0, density);
   float u = t * largo;
   vec3 T; vec3 p = curva(g, u, T);
   vec3 r0 = normalize(punto(g, 1) - punto(g, 0)), a = normalize(cross(r0, abs(r0.z) < 0.9 ? vec3(0, 0, 1) : vec3(1, 0, 0))), b = cross(r0, a);
@@ -54,7 +56,7 @@ void main() {
   if (ceja) { float lx = sign(punto(g, 0).x) * (0.0022 + 0.0030 * ini) * u * (0.5 + 0.5 * u); p.x += lx; T = normalize(T + vec3(lx * 90.0, 0.0, 0.0)); }
   vec3 V = normalize(uOjo - p), B = normalize(cross(T, V)); float px = length(uOjo - p) * uPx;
   float w = uHebra.x * (1.0 - 0.75 * t * t), ancho = max(w, px * 0.9);
-  if (cabello) ancho *= fade * mix(0.85, 1.0, density) * (1.0 - 0.80 * smoothstep(0.42, 1.0, t));
+  if (cabello) ancho *= fade * mix(0.85, 1.0, density) * (1.0 - mix(0.80, 0.35, uCuerpo) * smoothstep(0.42, 1.0, t));
   if (pest) { vec3 r0b = punto(g, 0); p += parpado(r0b, uParpado) - r0b; }
   vP = p; vT = T; vK = vec2(u, lado); vR = azar1(s * 3.1); vL = length(p - root);
   if (cabello) vR = 0.10 + vR * 0.62 + 0.25 * (1.0 - density);

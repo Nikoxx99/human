@@ -81,7 +81,7 @@ void main() {
   vec3 c;
   if (tej == 31) {
     vec3 cen = pw.z > 1.5 ? vec3(0.0, 0.005, 1.61) : vec3(sign(pw.x) * 0.1 * step(0.05, abs(pw.x)), 0.0, pw.z); vec3 Nh = normalize(pw - cen);
-    vec3 b = mix(vec3(0.020, 0.0115, 0.0072), vec3(0.052, 0.029, 0.016), m.z) * mix(0.75, 1.25, m.y); if (id == 3106) b = vec3(0.085, 0.046, 0.029); if (id == 3105) b *= 0.35; if (id == 3104) b *= 0.7; float a = mix(0.35, 1.0, ao);
+    vec3 b = mix(vec3(0.020, 0.0115, 0.0072), vec3(0.052, 0.029, 0.016), m.z) * mix(0.75, 1.25, m.y); if (id == 3203) b = vec3(0.085, 0.046, 0.029); if (id == 3202) b *= 0.35; if (id == 3201) b *= 0.7; float a = mix(0.35, 1.0, ao);
     c = cabello(b, T, V, uKey, luzK, s0 * a, m.z, Nh) + cabello(b, T, V, uRim, luzR, s1 * a, m.z, Nh) + b * irradiancia(Nh) * 2.6 * a; c += b * 2.6 * estudio(reflect(-V, normalize(Nh + N * 0.5)), 0.7) * 0.10 * a; t.N = Nh;
   } else {
     N = t.N; c = lampara(t, N, Nr, T, V, uKey, luzK, s0) + lampara(t, N, Nr, T, V, uRim, luzR, s1);

@@ -594,6 +594,13 @@ priv fn creditos(s: S, mut v: web.View<Msg>) {
                 v.a("https://lifesciencedb.jp/bp3d/") { v => v.target_blank(); v.text("BodyParts3D") }
                 v.text(s.t(", © The Database Center for Life Science. Both are shared under CC BY-SA.", ", © The Database Center for Life Science. Ambas se comparten con licencia CC BY-SA."))
             }
+            v.p { v =>
+                v.text(s.t("The female body reshapes that anatomy with proportions from ", "El cuerpo femenino adapta esa anatomía con proporciones de "))
+                v.a("https://www.makehumancommunity.org/") { v => v.target_blank(); v.text("MakeHuman") }
+                v.text(s.t(" (CC0). The mammary gland comes from the ", " (CC0). La glándula mamaria proviene del "))
+                v.a("https://humanatlas.io/3d-reference-library") { v => v.target_blank(); v.text("Human Reference Atlas") }
+                v.text(s.t(", by Kristen Browne, Heidi Schlehlein and colleagues (CC BY 4.0). The pelvic organs were modeled for this atlas.", ", de Kristen Browne, Heidi Schlehlein y colaboradores (CC BY 4.0). Los órganos de la pelvis se modelaron para este atlas."))
+            }
             v.p { v => v.text(s.t("The model was modified: muscle fibers, skin relief, hair, microscope samples, names and descriptions in English and Spanish.", "El modelo fue modificado: fibras musculares, relieve de la piel, cabello, muestras microscópicas, nombres y textos en inglés y español.")) }
             v.p { v =>
                 v.text(s.t("The derived model and the code are published under ", "El modelo derivado y el código se publican con licencia "))
