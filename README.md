@@ -40,7 +40,7 @@ pnpm run publicar         # Cloudflare Workers
 
 ## License and credits
 
-The model and the code are published under [CC BY-SA 4.0](LICENSE).
+Human is made by [Nicolas Echeverry](https://nicodelatam.com/en/). The model and the code are published under [CC BY-SA 4.0](LICENSE).
 
 - The anatomy starts from **[Z-Anatomy](https://www.z-anatomy.com/)**, by Gauthier Kervyn and contributors (CC BY-SA 4.0), based on **[BodyParts3D](https://lifesciencedb.jp/bp3d/)**, © The Database Center for Life Science. The kidneys come from BodyParts3D 4.0.
 - It was modified: subdivided and cleaned geometry, fiber directions, rebuilt skin with relief and pigment, hair, garment, ambient occlusion, microscope samples, and names and descriptions in English and Spanish. The kidneys and inner ear of Z-Anatomy are not included, since they come from non-commercial models.
