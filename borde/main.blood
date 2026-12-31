@@ -1,7 +1,7 @@
 /// Sirve los archivos estáticos con una política estricta y marca lo que no es canónico.
 namespace hum_borde
 
-const CSP: str = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+const CSP: str = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://pulso.nicodelatam.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://pulso.nicodelatam.com https://cloudflareinsights.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 
 pub fn cabeceras() -> Vec<web.Header> {
     let h: Vec<web.Header> = []

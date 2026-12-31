@@ -14,6 +14,7 @@ Atlas interactivo del cuerpo humano en `human.nicodelatam.com`, para mostrar lo 
 - `bash scripts/build.sh` genera `dist/` (en Windows compila en WSL). `node scripts/servir.mjs [puerto] [carpeta]` lo sirve. Con `BLOOD_WS=nombre` compila aparte, en `dist-nombre/`.
 - `bash scripts/blood.sh run "test audio"` o `run "test app"` corren las pruebas; `run "check app"` revisa tipos. Blood 0.0.23.
 - `scripts/ver/`: `captura.mjs` maneja la página y toma fotos, `carga.sh` mide hitos de carga, tareas largas, bytes y memoria (con `RED=40` y sin límite), `parpadeo.sh` mide saltos de luz entre cuadros y `fluidez.sh` los milisegundos por cuadro; `oir.mjs` mide y guarda el sonido sin navegador. Se corren de a uno: comparten la gráfica.
+- Las visitas se miden con Pulso, en https://pulso.nicodelatam.com/panel/. Su dirección está permitida en la política de `borde/main.blood`.
 - `pnpm run publicar` despliega `dist/` en Cloudflare Workers (dominio propio en `wrangler.jsonc`). Se publica después de fusionar en `main`. Va en dos pasos y espera a que los archivos nuevos respondan bien dos minutos seguidos, porque Cloudflare tarda varios en repartirlos; el cargador reintenta los que aún falten. Va en dos pasos (`scripts/publicar.mjs`): primero los archivos, con los de la versión en línea todavía presentes, y luego las páginas. Todo lo que se guarda para siempre lleva la versión en la ruta: `/assets/*` y `/datos/<versión>/*`.
 
 ## Reglas
