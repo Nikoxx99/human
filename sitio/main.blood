@@ -85,6 +85,7 @@ priv fn pagina(t: Textos, css: str, js: [str], wasm: str, version: str) -> web.D
         kind: "website", site_name: "Human", title: t.titulo.clone(), description: t.resumen.clone(), locale: if t.es { "es_CO" } else { "en_US" }, url: "${SITIO}${t.ruta}",
         image: if t.femenino { "${SITIO}/card-female.png" } else { "${SITIO}/card.png" }, image_width: "1200", image_height: "630", image_alt: t.imagen.clone(),
     }
+    v.raw_html(web.SafeHtml.raw_trusted("<script defer src=\"https://pulso.nicodelatam.com/p.js\"></script>"))
     h.strict_csp = true
     h.view_transitions = false
     h.stylesheet(css)
